@@ -1,0 +1,14 @@
+units("mm")
+# MOC TRON NHO — thiet ke rieng (khong phai ban J cat doi). De tron O44 dan VHB, chot con nghieng 45 do, nut cau dau.
+# HUONG IN: de up xuong ban; chot nghieng 45 do -> overhang 45, khong support. Nut cau O13 phan duoi nho, in duoc.
+# LUC (thiet ke nhua cho 1 kg x SF3 = 29 N, tay don ~25): M ~740 N.mm. Tiet dien tron sigma = 4M/(pi r^3):
+#   o goc (r=7, co loe chan R11): ~2.7 MPa; giua chot (r=6): ~4.4 MPa. Lop in vuong goc truc chot -> so voi
+#   ben dinh lop PLA ~15 MPa van du >3 lan.
+# BANG KEO: O44 = 1520 mm2 -> ~0.27 kg treo lau dai (quy tac 3M). De tron: khong co goc nhon de keo bong.
+# VAT: de 0.8 tren / 0.4 duoi (chong chan voi).
+_de = cyl(22, 5, segs=96) | bevel(top_rim, 0.8) | bevel(bottom_rim, 0.4) | align_z0(0)
+_chan = cone(11, 6.5, 7, segs=64) | align_z0(4.5) | move(0, -4, 0)
+_than = cone(7, 5, 36, segs=64) | rot(-45, 0, 0) | move(0, 8.73, 16.73)
+_nut = sphere(6.5) | move(0, 21.46, 29.46)
+moc_tron = _de | add(_chan) | add(_than) | add(_nut) | cut(box(80, 80, 10) | move(0, 0, -5))
+  | mat("pla_moc", color=(0.25, 0.25, 0.28), roughness=0.45)
