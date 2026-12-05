@@ -4,6 +4,9 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-05, v0.5 — bớt góc cạnh)
+- Vát vành vòng 0.8 hai mặt, vát miệng lỗ 0.8 (dây không bị cứa), góc đứng chân vòng vát (bát giác), vát mép đáy đế 0.4.
+
 **Đổi** (2026-12-05, v0.4)
 - Hạ phần dốc chân vòng: dốc kết thúc ở z=5.5 (trước 7.5), tâm lỗ nâng lên 11.5 → đáy lỗ cách đỉnh dốc 3.25 mm, luồn dây dễ.
 
@@ -19,6 +22,7 @@
 
 | Bản | File | Nội dung | Vì sao bỏ |
 |---|---|---|---|
+| 0.4 | `v0.4_doc-thap.forma` | Dốc thấp, cạnh còn sắc | Cần bớt góc cạnh |
 | 0.3 | `v0.3_chan-loe-cao.forma` | Dốc chân vòng lên tới sát đáy lỗ | Dốc sát lỗ quá, khó luồn dây |
 | 0.2 | `v0.2_vong-mong-6mm.forma` | Vòng rộng 6, chân chỉ loe theo X | Người dùng muốn chắc hơn, tránh gãy |
 | 0.1 | _(không lưu, sửa trong cùng phiên)_ | Định in nằm nghiêng để lực kéo nằm trong mặt lớp | Xoay ra vòng bị treo giữa không trung; tính lại thì keo (~3 N) yếu hơn lớp in (~600 N) rất nhiều → in phẳng |

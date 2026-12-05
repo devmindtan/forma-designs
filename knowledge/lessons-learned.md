@@ -12,6 +12,8 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 - Lỗ ngang in đứng: dùng hình giọt nước (đỉnh 45°) thay vì tròn.
 - **Kiểm tra lực kéo xiên, không chỉ kéo thẳng.** Chân vòng mỏng theo một phương (6 mm) là điểm gãy khi dây kéo lệch;
   chân phải loe cả 2 phương (chóp cụt), đế dày hơn để giảm bong mép keo.
+- Forma: `bevel(sharp, …)` trên khối đã boolean phức tạp → hỏng lưới (non-manifold, tự rollback). Bo cạnh ở **từng khối
+  gốc trước khi ghép** (cyl + bevel rim rồi xoay; loft với đa giác bát giác; cut cone để vát miệng lỗ).
 
 ## 2026-12-05 · num-cua-nho v1.0.0
 
