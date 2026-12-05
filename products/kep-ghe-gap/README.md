@@ -1,0 +1,16 @@
+# kep-ghe-gap — Kẹp giữ ghế gấp dán tường
+
+Ghế gấp dựng sát tường; ống khung trên cùng ấn vào ngàm chữ C dán VHB trên tường → ghế không đổ ra.
+Rút ghế: kéo thẳng ra (~8 kg lực).
+
+**Phiên bản hiện hành:** _(chưa phát hành — nháp `src/kep_ghe.forma`)_
+**Trạng thái:** chờ duyệt
+
+| Thông số | |
+|---|---|
+| Ống khung | Ø22 (khe 0.2); ống nhỏ hơn: sửa `D` trong `src/gen_profile.py` |
+| Đế | 60 × 25 × 4, dán VHB |
+| Ngàm | càng dày 2.2, miệng mở 19, ε = 1.41% |
+| Lực rút ghế | ~78 N; lực ấn vào nhỏ hơn (đầu càng bo tròn dẫn hướng) |
+| In | biên dạng nằm trên bàn, không support; PETG khuyến nghị |
+| Nhựa | ~11 g |
