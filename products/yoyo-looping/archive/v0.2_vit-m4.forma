@@ -1,0 +1,20 @@
+units("mm")
+# YOYO LOOPING v0.2 — THAO RA DUOC: 2 nua giong het nhau + vit M4x25 dau tru + 1 dai oc M4 + vong bi Size C nua (13x6.1x3).
+#   Moi nua co hoc luc giac mat ngoai (7.2 AF, sau 5): nua A giu dai oc (khe 0.1/phia, ep nhe, khong xoay),
+#   nua B chua dau vit O7 (vua trong luc giac). Van vit qua lo O4.2 -> mo ra thay day/vong bi.
+# DINH TAM: tru O6.0 cao 1.4 moi nua cam vao lo vong bi O6.1; hai tru cach nhau 0.2 ben trong vong bi.
+# GO DEM r3..4.2 cao 0.7 chi cham VONG TRONG; vit xiet hai nua kep vong trong -> vong ngoai quay tu do.
+# GAP: 3.0 tai vong bi; mat trong phang 4.4 (r 4.2..11) roi loe cong ra vanh -> gap hep, hop looping.
+# RANH DEM PHAN HOI: vanh r7.5..10.5 sau 1.0 tren mat trong — dan dem silicone/flowable silicone (tuy chon).
+# VANH: bo R3 hai mep, mat trong cong (bezier). Khoi luong don ra vanh: in 4-5 vien + infill thap (15-20%).
+# KIEM TRA (clearance): nua A-B 0.2 (tru), vit-lo 0.09, dai oc-hoc 0.01 (tua go), vong bi cham go dem.
+# HUONG IN: up mat ngoai xuong ban; hoc luc giac mo xuong ban (khong can bridge), mat trong ngua len -> khong support.
+nua_a = revolve([(0,0),(20,0),(20.585,0.058),(21.148,0.228),(21.667,0.506),(22.121,0.879),(22.494,1.333),(22.772,1.852),(22.942,2.415),(23.0,3.0),(23,7),(22.934,7.624),(22.741,8.22),(22.427,8.763),(22.007,9.229),(21.5,9.598),(20.927,9.853),(19.761,10.199),(18.633,10.538),(17.544,10.87),(16.494,11.195),(15.482,11.513),(14.508,11.824),(13.573,12.129),(12.677,12.426),(11.819,12.717),(11.0,13.0),(4.2,13.0),(4.2,13.7),(3.0,13.7),(3.0,15.1),(0,15.1)], segs=128)
+  | cut(cyl(2.1, 20, segs=40) | align_z0(-1))
+  | cut(cyl(4.157, 5, segs=6) | align_z0(-0.01))
+  | cut(pipe(10.5, 7.5, 1.2, segs=96) | align_z0(12.0))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+nua_b = nua_a | rot(180, 0, 0) | align_z0(15.3)
+vong_bi = pipe(6.5, 3.05, 3, segs=48) | align_z0(13.71) | mat("thep", color=(0.6, 0.62, 0.65), metallic=0.8, roughness=0.3)
+vit = cyl(2, 25, segs=32) | align_z0(0.41) | add(cyl(3.5, 4, segs=32) | align_z0(25.42)) | mat("thep2", color=(0.3, 0.3, 0.32), metallic=0.8, roughness=0.3)
+dai_oc = cyl(4.04, 3.2, segs=6) | cut(cyl(2, 4, segs=32) | align_z0(-0.4)) | align_z0(1.78) | mat("thep3", color=(0.45, 0.45, 0.48), metallic=0.8, roughness=0.3)

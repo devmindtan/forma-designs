@@ -14,5 +14,17 @@ Yoyo looping Ø46, 2 nửa giống nhau, **tháo ra được** bằng vít M4 + 
 | Gờ đệm | r 3–4.2, cao 0.7 — chỉ kẹp vòng trong |
 | Gap | 3.0 tại vòng bi, mặt phẳng 4.4 rồi loe cong ra vành |
 | Rãnh đệm phản hồi | r 7.5–10.5 sâu 1.0 — dán đệm silicone (tùy chọn) |
+| Mặt ngoài | khoét vành khuyên r 6.5–18 sâu 1.0 (thành 45°) — dồn khối lượng ra vành |
 | In | 2 nửa giống nhau, úp mặt ngoài xuống, không support; 4–5 viền, infill 15–20% (dồn khối lượng ra vành) |
-| Vật tư | vòng bi Size C nửa, vít M4×25 đầu trụ, đai ốc M4, dây yoyo |
+| Vật tư | xem bảng bộ phận |
+
+## Bộ phận
+
+| # | Bộ phận | SL | Nguồn | Ghi chú |
+|---|---|---|---|---|
+| 1 | Nửa thân (`yoyo_nua.stl`) | 2 | in | giống hệt nhau |
+| 2 | Vòng bi Size C nửa (half-spec) 13×6.1×3 | 1 | mua | |
+| 3 | Vít M4×25 đầu trụ lục giác chìm (ISO 4762) | 1 | mua | lục giác 3 mm để vặn |
+| 4 | Đai ốc M4 (ISO 4032) | 1 | mua | ép vào hốc nửa A |
+| 5 | Đệm phản hồi silicone Ø20.8/Ø15.2 × 1.0 | 2 | mua hoặc đổ silicone | tùy chọn |
+| 6 | Dây yoyo polyester | 1 | mua | |
