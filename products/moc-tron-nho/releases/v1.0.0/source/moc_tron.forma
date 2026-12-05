@@ -1,0 +1,16 @@
+units("mm")
+# MOC TRON NHO — thiet ke rieng (khong phai ban J cat doi). De tron O44 dan VHB, chot con nghieng 45 do, nut cau dau.
+# HUONG IN: de up xuong ban; chot nghieng 45 do -> overhang 45, khong support. Nut cau O13 phan duoi nho, in duoc.
+# LUC (thiet ke nhua cho 1 kg x SF3 = 29 N, tay don ~25): M ~740 N.mm. Tiet dien tron sigma = 4M/(pi r^3):
+#   o goc (r=7, co loe chan R11): ~2.7 MPa; giua chot (r=6): ~4.4 MPa. Lop in vuong goc truc chot -> so voi
+#   ben dinh lop PLA ~15 MPa van du >3 lan.
+# BANG KEO: O44 = 1520 mm2 -> ~0.27 kg treo lau dai (quy tac 3M). De tron: khong co goc nhon de keo bong.
+# v0.2 GOC: chan loe tron xoay, bo lom R7 noi tiep tuyen mat de + bo loi R2.5 mep tren (truoc: con nhon).
+#   Giam tap trung ung suat o goc va bong mep keo.
+# VAT: de 0.8 tren / 0.4 duoi (chong chan voi).
+_de = cyl(22, 5, segs=96) | bevel(top_rim, 0.8) | bevel(bottom_rim, 0.4) | align_z0(0)
+_chan = revolve([(0,4.5),(16,4.5),(16,5),(15.086,5.06),(14.188,5.239),(13.321,5.533),(12.5,5.938),(11.739,6.447),(11.05,7.05),(10.447,7.739),(9.938,8.5),(9.533,9.321),(9.239,10.188),(9.06,11.086),(9.0,12.0),(8.952,12.488),(8.81,12.957),(8.579,13.389),(8.268,13.768),(7.889,14.079),(7.457,14.31),(6.988,14.452),(6.5,14.5),(0,14.5)], segs=64) | move(0, -1, 0)
+_than = cone(7, 5, 36, segs=64) | rot(-45, 0, 0) | move(0, 8.73, 16.73)
+_nut = sphere(6.5) | move(0, 21.46, 29.46)
+moc_tron = _de | add(_chan) | add(_than) | add(_nut) | cut(box(80, 80, 10) | move(0, 0, -5))
+  | mat("pla_moc", color=(0.25, 0.25, 0.28), roughness=0.45)

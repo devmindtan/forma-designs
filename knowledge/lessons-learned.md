@@ -3,6 +3,13 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · moc-tron-nho v1.0.0
+
+- "Bản nhỏ hơn" = **thiết kế mới**, không phải thu hẹp bản cũ. Khi người dùng nói "phiên bản khác", hỏi kiểu dáng + cỡ trước.
+- Biến thể khác hình dáng → tách thành sản phẩm riêng (người dùng yêu cầu), không nhét vào sản phẩm cũ.
+- Chốt nghiêng 45° trên đế in phẳng: không support. Gốc chốt: chân loe `revolve` có bo lõm + bo lồi mép trên → không cạnh sắc.
+- Forma: `cone`/`cyl` tâm ở giữa chiều cao — dùng `align_z0` hoặc tính tâm sau khi xoay; `[...] + [...]` nối list không được → sinh điểm bằng Python.
+
 ## 2026-12-05 · moc-treo-ao v1.0.0 (+ biến thể hẹp)
 
 - **Hỏi tải và cách gắn trước khi tính.** Người dùng chọn VHB + 3 kg → mâu thuẫn vật lý (VHB 30×68 chỉ ~0.36 kg lâu dài):
