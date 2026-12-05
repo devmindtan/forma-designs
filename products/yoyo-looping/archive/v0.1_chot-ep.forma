@@ -1,0 +1,17 @@
+units("mm")
+# YOYO LOOPING — 2 nua giong nhau + chot ep + vong bi Size C nua (13 x 6.1 x 3) + day.
+# Lap theo huong dan "Parametric Looping Yoyo Assembly guide" (chot ep vao nua A, dat vong bi, ep nua B; co the dan keo).
+# KICH THUOC: O46, rong tong 30.4. Gap tai vong bi 3.0 (= be rong vong bi), mat trong loe ra 5.2 o r=14 -> gap hep, hop looping.
+# GO DEM (spacer) r 3..4.2 cao 0.3 chi cham vong trong cua vong bi (vong ngoai chay tu do -> sleep tot).
+# CHOT: O5.96 dai 15, vat 0.4 hai dau. Lo nua than O6.0 sau 6.2 (FDM lo nho ~0.1 -> ep chat). Vong bi lo 6.1 -> khe 0.07/phia.
+#   min_dist chot-nua = 0.01 (ep), nua A - nua B = 3.0 (CLEAR).
+# HUONG IN: nua than up MAT NGOAI xuong ban (mat phang), mat trong lo len -> khong support. Chot in dung.
+# KHOI LUONG: 18.6 cm3/nua; 4 vien + infill 30% -> ~14 g/nua, tong ~30 g + vong bi.
+nua_a = revolve([(0,0),(22.2,0),(23,0.8),(23,6.5),(22.2,8.5),(20,10),(14,12.6),(8,13.4),(4.2,13.4),(4.2,13.7),(0,13.7)], segs=96)
+  | cut(cyl(3.0, 6.4, segs=48) | align_z0(7.5))
+  | cut(cone(3.0, 3.4, 0.4, segs=48) | align_z0(13.31))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+nua_b = nua_a | rot(180, 0, 0) | align_z0(16.7)
+vong_bi = pipe(6.5, 3.05, 3, segs=48) | align_z0(13.7) | mat("thep", color=(0.6, 0.62, 0.65), metallic=0.8, roughness=0.3)
+chot = cyl(2.98, 15.0, segs=40) | bevel(top_rim, 0.4) | bevel(bottom_rim, 0.4) | align_z0(7.65)
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
