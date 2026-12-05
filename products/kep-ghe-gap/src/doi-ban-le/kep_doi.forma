@@ -15,8 +15,9 @@ kep = extrude2d([(0.0,-20.5),(0.114,-21.074),(0.439,-21.561),(0.926,-21.886),(1.
 # ===== KEP DOI (2 GHE) — BAN LE GAP LEN + GO CHAN DUOI (theo y nguoi dung, khong khoa) =====
 # Ong O18; khe 2 ong 58 -> tam cach 76 (ong 1 x=13.15 sat tuong, ong 2 x=89.15).
 # Truc ban le // ong tai (9.3, 22), vit M3x25 + dai oc. Tay gap LEN 90 do doc tuong.
-# GO CHAN DUOI: khoi x14.6..19.2, y12.8..17.6, noi 2 tai (z 8..17); do mat duoi tay (y17.8) khe 0.2.
-#   Chiu ghe de xuong: 4 N.m / ~7.5 mm -> ~530 N tren ~40 mm2 -> ~13 MPa. Cach cang tren ngam 1 >= 1.8 (cang uon 1.25).
+# GO CHAN DUOI: dia r10 cua tai keo lien qua khe giua (z 8..17), cat phang y<=16.8 (duoi khop) / y<=17.6 (x>=14.6, do mat duoi tay y17.8, khe 0.2)
+#   -> lien khoi voi 2 tai, vien tron theo tai.
+#   Chiu ghe de xuong: 4 N.m / ~7.5 mm -> ~530 N tren ~40 mm2 -> ~13 MPa. Cach cang tren ngam 1 >= 1.28 (cang uon 1.25).
 # LUU Y (da bao nguoi dung): ghe 2 do RA ngoai (keo +x tai y=0, thap hon truc 22) tao mo-men theo chieu GAP LEN;
 #   khong co gi chan chieu nay ngoai trong luong tay -> can in thu kiem chung.
 # Kiem tra: mo khe 0.2; xoay xuong 3 do -> cham go; gap 45/90 do khe 0.2.
@@ -26,7 +27,7 @@ gia_b = kep
   | add(box(4, 10, 25) | move(2, 27, 12.5))
   | add(cyl(10, 8, segs=64) | align_z0(0) | move(9.3, 22, 0))
   | add(cyl(10, 8, segs=64) | align_z0(17) | move(9.3, 22, 0))
-  | add(box(4.6, 4.8, 9) | move(16.9, 15.2, 12.5))
+  | add(cyl(10, 9, segs=72) | align_z0(8) | move(9.3, 22, 0) | intersect(extrude2d([(4,10),(20,10),(20,17.6),(14.6,17.6),(14.6,16.8),(4,16.8)], 7, 18)))
   | cut(box(10, 30, 40) | move(-5, 22, 12.5))
   | cut(cyl(1.65, 40, segs=24) | move(9.3, 22, 12.5))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
