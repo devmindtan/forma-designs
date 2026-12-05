@@ -43,6 +43,7 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
    - Tạo `releases/vX.Y.Z/` với `print/` (STL + 3MF, đã xoay hướng in), `cad/` (STEP từng chi tiết + lắp ráp
      STEP/GLB/OBJ), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in), `source/` (bản sao `.forma`), `README.md`
      (BOM, thông số in, lắp ráp, sử dụng, thông số kỹ thuật, bảng tinh chỉnh, giới hạn đã biết).
+   - Ngoại lệ bất biến: **render lại ảnh** (màu, góc nhìn) không đổi hình học → được ghi đè ảnh trong `images/`, không tính phiên bản (người dùng 2026-12-05).
    - Thêm mục vào `CHANGELOG.md`, cập nhật phiên bản hiện hành ở README sản phẩm và README gốc.
    - Ghi bài học mới vào `knowledge/lessons-learned.md`; nếu thành quy tắc chung thì thêm vào skill.
 4. **Commit sau MỖI việc hoàn thành** (quy tắc người dùng 2026-12-05): `git add` + `git commit` với message tiếng Việt
@@ -52,8 +53,8 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
 
 ## Màu render (đồng nhất, người dùng yêu cầu 2026-12-05)
 
-Mọi chi tiết dùng `mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)` (xám nhạt — thấy rõ bóng đổ, vát).
-Lắp ráp nhiều chi tiết: chi tiết thứ hai dùng xám đậm `(0.55, 0.57, 0.6)` để phân biệt. Không dùng màu khác.
+Mọi chi tiết (trừ `hop-ban-le` giữ màu xanh/cam riêng) dùng `mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)` (xám nhạt — thấy rõ bóng đổ, vát).
+Lắp ráp nhiều chi tiết: chi tiết thứ hai dùng xám đậm `(0.55, 0.57, 0.6)`.
 
 ## Quy tắc máy
 
