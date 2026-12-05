@@ -4,6 +4,11 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-05, v0.3 — gia cố chống gãy)
+- Chân vòng thành khối chóp cụt loe cả 2 phương (trước chỉ loe theo X, dày 6 theo Y → kéo xiên dễ bẻ gãy).
+- Vòng rộng 8 (trước 6), vành 3.75 (trước 3.25): tiết diện 2 chân 60 mm² (trước 39).
+- Đế dày 3.5 (trước 3): cứng hơn, phân bố lực đều lên băng keo.
+
 **Thêm** (2026-12-05)
 - Đế dán 40×40 + vòng lỗ Ø5.5 giọt nước, chân loe 45°, in mặt dán xuống bàn không support.
 
@@ -11,4 +16,5 @@
 
 | Bản | File | Nội dung | Vì sao bỏ |
 |---|---|---|---|
+| 0.2 | `v0.2_vong-mong-6mm.forma` | Vòng rộng 6, chân chỉ loe theo X | Người dùng muốn chắc hơn, tránh gãy |
 | 0.1 | _(không lưu, sửa trong cùng phiên)_ | Định in nằm nghiêng để lực kéo nằm trong mặt lớp | Xoay ra vòng bị treo giữa không trung; tính lại thì keo (~3 N) yếu hơn lớp in (~600 N) rất nhiều → in phẳng |

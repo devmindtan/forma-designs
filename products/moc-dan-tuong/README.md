@@ -11,11 +11,12 @@
 
 | | |
 |---|---|
-| Đế | 40 × 40 × 3, bo góc R6, vát mép trên 0.8 — 1600 mm² mặt dán |
-| Vòng | lỗ Ø5.5 (hình giọt nước), vành dày 3.25, rộng 6; tâm lỗ cách mặt dán 10 mm; chân loe 45° |
+| Đế | 40 × 40 × 3.5, bo góc R6, vát mép trên 0.8 — 1600 mm² mặt dán |
+| Vòng | lỗ Ø5.5 (hình giọt nước), vành dày 3.75, rộng 8; tâm lỗ cách mặt dán 10.5 mm |
+| Chân vòng | khối chóp cụt loe cả 2 phương: 20×14 ở mặt đế → 13×8 |
 | Dây phù hợp | dây dù, dây gai, ruy băng, móc chữ S — đến ~4 mm |
 | Tải khuyến nghị | ≤ 0.25 kg treo lâu dài (theo quy tắc 3M VHB cho tải tĩnh: ~0.45 kg / 2580 mm²) |
-| In | mặt dán úp xuống bàn, không support; ~7 g PLA |
+| In | mặt dán úp xuống bàn, không support; ~8.5 g PLA |
 | Băng keo | 3M VHB vuông 40×40 (hoặc cắt từ cuộn) |
 
 ## Việc tiếp theo

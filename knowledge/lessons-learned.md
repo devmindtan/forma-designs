@@ -10,6 +10,8 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 - **Render thử hướng in trước khi kết luận** — xoay nghiêng làm vòng treo giữa không trung, chỉ thấy khi nhìn ảnh.
 - Tải tĩnh băng keo VHB (quy tắc 3M): ~0.45 kg trên 2580 mm² (4 in²). Dùng để chọn diện tích đế.
 - Lỗ ngang in đứng: dùng hình giọt nước (đỉnh 45°) thay vì tròn.
+- **Kiểm tra lực kéo xiên, không chỉ kéo thẳng.** Chân vòng mỏng theo một phương (6 mm) là điểm gãy khi dây kéo lệch;
+  chân phải loe cả 2 phương (chóp cụt), đế dày hơn để giảm bong mép keo.
 
 ## 2026-12-05 · num-cua-nho v1.0.0
 
