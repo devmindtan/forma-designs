@@ -13,4 +13,4 @@ _chan = revolve([(0,4.5),(16,4.5),(16,5),(15.086,5.06),(14.188,5.239),(13.321,5.
 _than = cone(7, 5, 36, segs=64) | rot(-45, 0, 0) | move(0, 8.73, 16.73)
 _nut = sphere(6.5) | move(0, 21.46, 29.46)
 moc_tron = _de | add(_chan) | add(_than) | add(_nut) | cut(box(80, 80, 10) | move(0, 0, -5))
-  | mat("pla_moc", color=(0.25, 0.25, 0.28), roughness=0.45)
+  | mat("pla_moc", color=(0.78, 0.79, 0.81), roughness=0.5)

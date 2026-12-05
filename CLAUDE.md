@@ -50,6 +50,11 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
    Push lên `origin main` khi người dùng yêu cầu.
 5. **Phản hồi in thử**: ghi vào CHANGELOG mục "Phản hồi in thử" của phiên bản đó → bản vá PATCH.
 
+## Màu render (đồng nhất, người dùng yêu cầu 2026-12-05)
+
+Mọi chi tiết dùng `mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)` (xám nhạt — thấy rõ bóng đổ, vát).
+Lắp ráp nhiều chi tiết: chi tiết thứ hai dùng xám đậm `(0.55, 0.57, 0.6)` để phân biệt. Không dùng màu khác.
+
 ## Quy tắc máy
 
 Export/render nặng tuân thủ quy tắc 10% tài nguyên trong CLAUDE.md toàn máy. Không có Blender → không xuất `.blend`.

@@ -6,4 +6,4 @@ units("mm")
 # Co O11 tao khe ngon tay giua de (z=3) va mu (z~8..12.5).
 # Bang keo goi y: 3M VHB tron O25, day 1.1 mm.
 num = revolve([(0,0),(12.6,0),(13,0.4),(13,2.0),(12,3.0),(7,4.5),(5.5,6),(5.5,8),(10,12.5),(10,15.8),(9,17.2),(6,17.8),(0,18)], segs=64)
-  | mat("pla_num", color=(0.85, 0.82, 0.75), roughness=0.5)
+  | mat("pla_num", color=(0.78, 0.79, 0.81), roughness=0.5)

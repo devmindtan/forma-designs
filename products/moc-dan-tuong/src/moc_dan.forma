@@ -24,4 +24,4 @@ moc = box(40, 40, 3.5) | align_z0(0) | bevel(vertical, 6, segs=6) | bevel(top_ri
   | add(_eye)
   | cut(cyl(2.75, 12, segs=48, axis=y), at=(0, 0, 11.5))
   | cut(_tear) | cut(_ch1) | cut(_ch2)
-  | mat("pla_moc", color=(0.92, 0.92, 0.9), roughness=0.5)
+  | mat("pla_moc", color=(0.78, 0.79, 0.81), roughness=0.5)
