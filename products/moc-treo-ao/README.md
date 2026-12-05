@@ -30,4 +30,4 @@ Móc treo chữ J dán băng keo VHB (không khoan). Phần nhựa thiết kế 
 ## Việc tiếp theo
 
 - [x] Chốt v1.0.0
-- [ ] Biến thể hẹp (đang làm)
+- [ ] Biến thể hẹp 15 mm (`src/moc_treo_hep.forma`, nháp) → chốt v1.1.0

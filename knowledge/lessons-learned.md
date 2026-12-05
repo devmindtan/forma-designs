@@ -3,6 +3,15 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · moc-treo-ao v1.0.0 (+ biến thể hẹp)
+
+- **Hỏi tải và cách gắn trước khi tính.** Người dùng chọn VHB + 3 kg → mâu thuẫn vật lý (VHB 30×68 chỉ ~0.36 kg lâu dài):
+  nói rõ ngay, nhựa vẫn thiết kế đủ 3 kg × SF3 nhưng ghi giới hạn thực tế là keo.
+- Gia cố hiệu quả nhất ở gốc móc là **gờ đỡ bo lõm lớn (R12)** — tăng chiều cao tiết diện gốc 16 → 26 mm, ứng suất gốc giảm ~2.6 lần.
+- Giảm bề ngang b → ứng suất σ = 6M/(b t²) tăng tỉ lệ nghịch; kiểm lại trước khi làm biến thể.
+- **Không dùng `scale` theo một trục để đổi bề ngang** — méo vát 0.8 thành 0.8×0.4. Đùn lại biên dạng với chiều dày mới.
+- Biên dạng phức tạp: sinh bằng script Python tham số (`src/gen_profile.py`) rồi dán vào `.forma`; lưu script cùng mã nguồn.
+
 ## 2026-12-05 · moc-dan-tuong (nháp)
 
 - **Tìm khâu yếu nhất trước khi tối ưu hướng in.** Chi tiết dán keo: keo VHB chịu ~3 N lâu dài, lớp in PLA chịu hàng trăm N

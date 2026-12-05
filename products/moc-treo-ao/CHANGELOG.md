@@ -4,7 +4,8 @@
 
 ## [Chưa phát hành]
 
-_(trống)_
+**Thêm** (2026-12-05) — sẽ là v1.1.0
+- Biến thể hẹp `src/moc_treo_hep.forma`: cùng biên dạng, bề ngang 15 (bản gốc 30). Ứng suất uốn gấp đôi (~9.4 MPa ở 3 kg × SF3, vẫn < 15 MPa); keo 1020 mm² → ~0.18 kg treo lâu dài.
 
 ## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
 
