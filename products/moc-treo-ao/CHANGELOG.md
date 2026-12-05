@@ -4,6 +4,14 @@
 
 ## [Chưa phát hành]
 
+_(trống)_
+
+## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
+
+Móc chữ J dán VHB, đế 30×68, cánh thuôn 9→6 uốn R11, gờ đỡ R12, vát 0.8; in nằm nghiêng.
+
+Quá trình phát triển trước phát hành:
+
 **Bỏ** (2026-12-05, v0.4)
 - 2 lỗ vít — chỉ dán VHB. Giới hạn tải treo lâu dài ~0.36 kg theo quy tắc 3M (phần nhựa vẫn chịu 3 kg × SF3).
 
@@ -17,6 +25,8 @@
 
 **Thêm** (2026-12-05)
 - Móc chữ J đế 30×90, cánh thuôn 7.5→5, uốn R10, bo gốc R4, vát đều 0.8; 2 lỗ vít chìm M4; in nằm nghiêng.
+
+Phản hồi in thử: _(chưa có)_
 
 ## Các vòng lặp trước phát hành (lưu trong `archive/`)
 

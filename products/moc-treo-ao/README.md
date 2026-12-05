@@ -2,8 +2,8 @@
 
 Móc treo chữ J dán băng keo VHB (không khoan). Phần nhựa thiết kế theo tính toán lực, chịu 3 kg × hệ số an toàn 3; giới hạn thực tế là băng keo.
 
-- **Phiên bản hiện hành:** _(chưa phát hành — bản nháp trong `work/`)_
-- **Trạng thái:** chờ duyệt / in thử
+- **Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-05)
+- **Trạng thái:** đã phát hành
 - **Mã nguồn:** [src/moc_treo.forma](src/moc_treo.forma) · biên dạng sinh bởi [src/gen_profile.py](src/gen_profile.py) (sửa tham số ở đó rồi dán lại vào `.forma`)
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -29,4 +29,5 @@ Móc treo chữ J dán băng keo VHB (không khoan). Phần nhựa thiết kế 
 
 ## Việc tiếp theo
 
-- [ ] In thử, treo thử → chốt v1.0.0
+- [x] Chốt v1.0.0
+- [ ] Biến thể hẹp (đang làm)
