@@ -4,6 +4,9 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-05, v0.4)
+- Hạ phần dốc chân vòng: dốc kết thúc ở z=5.5 (trước 7.5), tâm lỗ nâng lên 11.5 → đáy lỗ cách đỉnh dốc 3.25 mm, luồn dây dễ.
+
 **Đổi** (2026-12-05, v0.3 — gia cố chống gãy)
 - Chân vòng thành khối chóp cụt loe cả 2 phương (trước chỉ loe theo X, dày 6 theo Y → kéo xiên dễ bẻ gãy).
 - Vòng rộng 8 (trước 6), vành 3.75 (trước 3.25): tiết diện 2 chân 60 mm² (trước 39).
@@ -16,5 +19,6 @@
 
 | Bản | File | Nội dung | Vì sao bỏ |
 |---|---|---|---|
+| 0.3 | `v0.3_chan-loe-cao.forma` | Dốc chân vòng lên tới sát đáy lỗ | Dốc sát lỗ quá, khó luồn dây |
 | 0.2 | `v0.2_vong-mong-6mm.forma` | Vòng rộng 6, chân chỉ loe theo X | Người dùng muốn chắc hơn, tránh gãy |
 | 0.1 | _(không lưu, sửa trong cùng phiên)_ | Định in nằm nghiêng để lực kéo nằm trong mặt lớp | Xoay ra vòng bị treo giữa không trung; tính lại thì keo (~3 N) yếu hơn lớp in (~600 N) rất nhiều → in phẳng |

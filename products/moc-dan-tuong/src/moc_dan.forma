@@ -2,20 +2,20 @@ units("mm")
 # Moc dan tuong/tran co lo tron de buoc day (kieu "adhesive tie mount / eyelet").
 # De 40x40x3.5 bo goc R6 -> 1600 mm2 bang keo VHB. Quy tac 3M cho tai tinh: ~0.45 kg / 2580 mm2 (4 in2)
 #   -> ~0.28 kg tai treo lau dai (tran: tinh theo keo thang, nen <= 0.25 kg).
-# Vong: lo O5.5 (day/ruy bang/moc S den 4 mm). Tam lo cach mat dan 10.5.
+# Vong: lo O5.5 (day/ruy bang/moc S den 4 mm). Tam lo cach mat dan 11.5.
 # Huong in: MAT DAN XUONG BAN (phang nhat cho keo). Luc keo theo truc lop nhung 2 chan vong ~60 mm2
 #   chiu ~600 N (bam lop PLA ~15 MPa) >> keo (~3 N) -> keo moi la gioi han.
 #   Lo hinh giot nuoc (dinh 45 do) -> khong can support.
 # v0.3 gia co (chong gay):
 #   - Chan vong la khoi chop cut loe CA 2 PHUONG (truoc: chi loe theo X, day 6 theo Y -> keo xien theo Y de bẻ gay).
-#     Day 20x14 tai mat de -> 13x8 tai z=7.5.
+#     Day 20x14 tai mat de -> 13x8 tai z=5.5 (v0.4: ha doc xuong, cach day lo 3.25 de luon day de).
 #   - Vong rong 8 (truoc 6), vanh 3.75 (truoc 3.25): tiet dien 2 chan 60 mm2 (truoc 39).
 #   - De day 3.5 (truoc 3): cung hon -> phan bo luc deu len bang keo, giam bong mep (peel).
-_post = loft([(3.4,[(-10,-7),(10,-7),(10,7),(-10,7)]),(7.5,[(-6.5,-4),(6.5,-4),(6.5,4),(-6.5,4)]),(10.5,[(-6.5,-4),(6.5,-4),(6.5,4),(-6.5,4)])])
-_tear = extrude2d([(-1.945,12.445),(1.945,12.445),(0,14.39)], -6, 6) | rot(90,0,0)
+_post = loft([(3.4,[(-10,-7),(10,-7),(10,7),(-10,7)]),(5.5,[(-6.5,-4),(6.5,-4),(6.5,4),(-6.5,4)]),(11.5,[(-6.5,-4),(6.5,-4),(6.5,4),(-6.5,4)])])
+_tear = extrude2d([(-1.945,13.445),(1.945,13.445),(0,15.39)], -6, 6) | rot(90,0,0)
 moc = box(40, 40, 3.5) | align_z0(0) | bevel(vertical, 6, segs=6) | bevel(top_rim, 0.8)
   | add(_post)
-  | add(cyl(6.5, 8, segs=64, axis=y), at=(0, 0, 10.5))
-  | cut(cyl(2.75, 12, segs=48, axis=y), at=(0, 0, 10.5))
+  | add(cyl(6.5, 8, segs=64, axis=y), at=(0, 0, 11.5))
+  | cut(cyl(2.75, 12, segs=48, axis=y), at=(0, 0, 11.5))
   | cut(_tear)
   | mat("pla_moc", color=(0.92, 0.92, 0.9), roughness=0.5)
