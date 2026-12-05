@@ -3,6 +3,14 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · moc-dan-tuong (nháp)
+
+- **Tìm khâu yếu nhất trước khi tối ưu hướng in.** Chi tiết dán keo: keo VHB chịu ~3 N lâu dài, lớp in PLA chịu hàng trăm N
+  → tối ưu hướng in theo độ bền lớp là thừa; ưu tiên mặt dán phẳng (úp xuống bàn).
+- **Render thử hướng in trước khi kết luận** — xoay nghiêng làm vòng treo giữa không trung, chỉ thấy khi nhìn ảnh.
+- Tải tĩnh băng keo VHB (quy tắc 3M): ~0.45 kg trên 2580 mm² (4 in²). Dùng để chọn diện tích đế.
+- Lỗ ngang in đứng: dùng hình giọt nước (đỉnh 45°) thay vì tròn.
+
 ## 2026-12-05 · num-cua-nho v1.0.0
 
 - Chi tiết đơn giản, không cơ cấu: hỏi 2 điều quyết định (cách gắn, cỡ) rồi làm một lần là đạt — không cần nhiều vòng.
