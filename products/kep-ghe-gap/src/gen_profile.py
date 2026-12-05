@@ -2,7 +2,7 @@
 import sys
 from math import *
 D   = 22.0          # duong kinh ong khung ghe thiet ke
-ri  = D/2 + 0.25    # khe 0.25/phia (lo O22.5) — v1.0.0 0.35 hoi rong
+ri  = D/2 + 0.15    # lo O22.3 (khe 0.15/phia) — nguoi dung chon
 t   = 2.2           # day cang kep
 ro  = ri + t
 T   = 4.0           # day de dan VHB

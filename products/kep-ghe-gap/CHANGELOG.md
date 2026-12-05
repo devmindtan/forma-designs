@@ -3,7 +3,7 @@
 ## [Chưa phát hành]
 
 **Sửa** (2026-12-05) — sẽ là v1.0.1
-- Lỗ ôm ống Ø22.7 → Ø22.5 (khe 0.35 → 0.25/phía): người dùng thấy hơi rộng. ε 1.39%, lực rút ~76 N.
+- Lỗ ôm ống Ø22.7 → Ø22.3 (khe 0.35 → 0.15/phía): người dùng thấy hơi rộng, chọn 22.3. ε 1.44%, lực rút ~80 N.
 
 ## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
 
