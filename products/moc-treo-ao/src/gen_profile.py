@@ -1,6 +1,6 @@
 import math
 # --- params (mm) ---
-PT, PH = 5.0, 100.0         # plate thickness (x), height (y)
+PT, PH = 5.0, 68.0          # plate thickness (x), height (y)
 B = 30.0                     # width (extrusion, z)
 y0, Rc, xa = 26.0, 11.0, 17.0  # arm centreline height, bend radius, bend start x
 L3 = 12.0                    # vertical lip length after bend
