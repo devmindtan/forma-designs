@@ -4,6 +4,14 @@
 
 ## [Chưa phát hành]
 
+_(trống)_
+
+## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
+
+Đế 40×40×3.5, vòng lỗ Ø5.5 giọt nước, chân chóp cụt loe 2 phương, vát đều 0.8×45°.
+
+Quá trình phát triển trước phát hành:
+
 **Sửa** (2026-12-05, v0.6 — vát đều)
 - Mọi cạnh lộ ra vát 45° × 0.8 (riêng mép đáy đế 0.4 để chống phình lớp đầu). Trước đó vát lẫn lộn 0.6–2 mm, chỗ phẳng chỗ tròn.
 - Vòng + thân vòng dựng từ một biên dạng 2D duy nhất → đường vát chạy liền một vòng, hết khấc ở chỗ nối vòng–chân.
@@ -21,6 +29,8 @@
 
 **Thêm** (2026-12-05)
 - Đế dán 40×40 + vòng lỗ Ø5.5 giọt nước, chân loe 45°, in mặt dán xuống bàn không support.
+
+Phản hồi in thử: _(chưa có)_
 
 ## Các vòng lặp trước phát hành (lưu trong `archive/`)
 

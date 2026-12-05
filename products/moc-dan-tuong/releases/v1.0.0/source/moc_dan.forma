@@ -1,0 +1,27 @@
+units("mm")
+# Moc dan tuong/tran co lo tron de buoc day (kieu "adhesive tie mount / eyelet").
+# De 40x40x3.5 bo goc R6 -> 1600 mm2 bang keo VHB. Quy tac 3M cho tai tinh: ~0.45 kg / 2580 mm2 (4 in2)
+#   -> ~0.28 kg tai treo lau dai (tran: tinh theo keo thang, nen <= 0.25 kg).
+# Vong: lo O5.5 (day/ruy bang/moc S den 4 mm). Tam lo cach mat dan 11.5.
+# Huong in: MAT DAN XUONG BAN (phang nhat cho keo). Luc keo theo truc lop nhung 2 chan vong ~60 mm2
+#   chiu ~600 N (bam lop PLA ~15 MPa) >> keo (~3 N) -> keo moi la gioi han.
+#   Lo hinh giot nuoc (dinh 45 do) -> khong can support.
+# v0.3 gia co (chong gay):
+#   - Chan vong la khoi chop cut loe CA 2 PHUONG (truoc: chi loe theo X, day 6 theo Y -> keo xien theo Y de bẻ gay).
+#     Day 20x14 tai mat de -> 13x8 tai z=5.5 (v0.4: ha doc xuong, cach day lo 3.25 de luon day de).
+#   - Vong rong 8 (truoc 6), vanh 3.75 (truoc 3.25): tiet dien 2 chan 60 mm2 (truoc 39).
+#   - De day 3.5 (truoc 3): cung hon -> phan bo luc deu len bang keo, giam bong mep (peel).
+# v0.6 vat DEU: moi canh lo ra deu vat 45 do x 0.8 (rieng mep day de 0.4 chong phinh lop dau).
+#   Vong + than vong la MOT bien dang 2D (nua tron + 2 canh thang) dun 8 mm -> vat 2 mat cung luc, khong con khac.
+#   Chan loe bat giac vat goc 0.8 khop voi vat cua than vong.
+_eye = extrude2d([(-6.5,2),(6.5,2),(6.5,11.5),(6.469,12.137),(6.375,12.768),(6.22,13.387),(6.005,13.987),(5.732,14.564),(5.405,15.111),(5.025,15.624),(4.596,16.096),(4.124,16.525),(3.611,16.905),(3.064,17.232),(2.487,17.505),(1.887,17.72),(1.268,17.875),(0.637,17.969),(0,18),(-0.637,17.969),(-1.268,17.875),(-1.887,17.72),(-2.487,17.505),(-3.064,17.232),(-3.611,16.905),(-4.124,16.525),(-4.596,16.096),(-5.025,15.624),(-5.405,15.111),(-5.732,14.564),(-6.005,13.987),(-6.22,13.387),(-6.375,12.768),(-6.469,12.137),(-6.5,11.5)], -4, 4) | bevel(top_rim, 0.8) | bevel(bottom_rim, 0.8) | rot(90,0,0)
+_post = loft([(3.4,[(-9.2,-7),(9.2,-7),(10,-6.2),(10,6.2),(9.2,7),(-9.2,7),(-10,6.2),(-10,-6.2)]),(5.5,[(-5.7,-4),(5.7,-4),(6.5,-3.2),(6.5,3.2),(5.7,4),(-5.7,4),(-6.5,3.2),(-6.5,-3.2)])])
+_ch1 = cone(3.55, 2.75, 0.8, segs=48) | rot(90,0,0) | move(0, 4.01, 11.5)
+_ch2 = cone(3.55, 2.75, 0.8, segs=48) | rot(-90,0,0) | move(0, -4.01, 11.5)
+_tear = extrude2d([(-1.945,13.445),(1.945,13.445),(0,15.39)], -6, 6) | rot(90,0,0)
+moc = box(40, 40, 3.5) | align_z0(0) | bevel(vertical, 6, segs=6) | bevel(top_rim, 0.8) | bevel(bottom_rim, 0.4)
+  | add(_post)
+  | add(_eye)
+  | cut(cyl(2.75, 12, segs=48, axis=y), at=(0, 0, 11.5))
+  | cut(_tear) | cut(_ch1) | cut(_ch2)
+  | mat("pla_moc", color=(0.92, 0.92, 0.9), roughness=0.5)

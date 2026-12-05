@@ -2,8 +2,8 @@
 
 Đế dán băng keo 2 mặt có vòng lỗ tròn để buộc dây, ở chỗ không có gì để cột (tường, trần, mặt tủ).
 
-- **Phiên bản hiện hành:** _(chưa phát hành — bản nháp trong `work/`)_
-- **Trạng thái:** chờ duyệt / in thử
+- **Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-05)
+- **Trạng thái:** đã phát hành, chờ phản hồi sử dụng
 - **Mã nguồn đang làm:** [src/moc_dan.forma](src/moc_dan.forma)
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -22,4 +22,4 @@
 
 ## Việc tiếp theo
 
-- [ ] In thử, dán thử → chốt v1.0.0
+- [x] Chốt v1.0.0
