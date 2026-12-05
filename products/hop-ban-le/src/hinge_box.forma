@@ -1,0 +1,27 @@
+units("mm")
+# Hop ban le 80x60x40. Truc ban le song song X tai y=34, z=40. Chot: soi filament 1.75mm (lo 2.2mm)
+# Lay khoa kieu BoxKit (zef/BoxKit lid_latch_shape): canh deo tren nap om qua go ngang tren than.
+#   Go than: nho 1.5, mat tren vat 30 do (dan huong), mat duoi nghieng am ~11 do (lui 0.3) -> keo nap thi moc bi ep vao trong, khong tu bung.
+#   Canh: rong 20, day 1.6, L~16 (goc z=40 -> moc z=24), an khop 1.3 -> eps = 1.5*1.6*1.3/16^2 = 1.2% (dam in theo Z, gioi han ~1.5%: dat).
+#   Khe ho: moc-go 0.15, moc-thanh 0.2, canh-dinh go 0.2. Mo: ngon cai day tai duoi canh ra ngoai roi nhac nap.
+# Huong in: than dung day xuong ban; nap up mat tren xuong ban. Mat giu cua go/moc la overhang ~1.5mm: in duoc, lam mat tot.
+# Profile (y,z) -> extrude theo X: extrude2d(...) | rot(0,90,0) | rot(90,0,0)
+_rib = extrude2d([(-30,24.3),(-31.5,24.0),(-31.5,24.4),(-30,27.0)], -12, 12) | rot(0,90,0) | rot(90,0,0)
+body = box(80, 60, 40) | align_z0(0) | bevel(vertical, 4, segs=4) | shell(2, open_top=true)
+  | add(_rib)
+  | add(box(10, 4, 6), at=[(-24, 32, 37), (0, 32, 37), (24, 32, 37)])
+  | add(cyl(3, 10, segs=32, axis=x), at=[(-24, 34, 40), (0, 34, 40), (24, 34, 40)])
+  | cut(cyl(1.1, 90, segs=24, axis=x), at=(0, 34, 40))
+  | mat("pla_body", color=(0.2, 0.45, 0.8), roughness=0.6)
+_lip = extrude2d([(-31.7,23.81),(-30.2,24.11),(-30.2,23.5),(-31.7,20.9)], -10, 10) | rot(0,90,0) | rot(90,0,0)
+_root = extrude2d([(-31.7,39.2),(-31.7,40),(-30.9,40)], -10, 10) | rot(0,90,0) | rot(90,0,0)
+lid = box(80, 60, 3) | align_z0(40) | bevel(vertical, 4, segs=4)
+  | add(box(12, 4, 3), at=[(-12, 32, 41.5), (12, 32, 41.5)])
+  | add(cyl(3, 12, segs=32, axis=x), at=[(-12, 34, 40), (12, 34, 40)])
+  | cut(cyl(1.1, 90, segs=24, axis=x), at=(0, 34, 40))
+  | add(box(20, 3.3, 3), at=(0, -31.65, 41.5))
+  | add(box(20, 1.6, 21), at=(0, -32.5, 29.5))
+  | add(_lip)
+  | add(_root)
+  | add(box(20, 2.5, 1.2), at=(0, -34.55, 19.6))
+  | mat("pla_lid", color=(0.95, 0.6, 0.15), roughness=0.6)

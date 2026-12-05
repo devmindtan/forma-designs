@@ -1,0 +1,9 @@
+# forma-designs
+
+Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE.md).
+
+| Sản phẩm | Mô tả | Phiên bản hiện hành | Trạng thái |
+|---|---|---|---|
+| [hop-ban-le](products/hop-ban-le/) | Hộp 80×60×43 mm, bản lề chốt filament, lẫy cánh dẻo | [v1.0.0](products/hop-ban-le/releases/v1.0.0/) | Chờ in thử |
+
+Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)

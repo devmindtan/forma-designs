@@ -1,0 +1,30 @@
+# Nhật ký bài học
+
+Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
+Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
+
+## 2026-12-05 · hop-ban-le v0.1 → v1.0.0
+
+### Quy trình
+- **Tìm thiết kế thực tế trước khi vẽ.** Sáu vòng lặp (v0.1–v0.6) tự nghĩ ra kiểu "hốc + móc 90° + tay kéo";
+  chỉ khi đọc code BoxKit/YAPP mới thấy hộp nhỏ thực tế không làm vậy. → Với cơ cấu mới: đọc 2–3 repo
+  mã nguồn mở trước (GitHub đọc được; Printables/MakerWorld chặn tự động).
+- **Viết quy tắc rồi phải chạy checklist thật.** Lần đầu có skill vẫn bỏ sót góc vào (43° → cứng tay),
+  bo chân dầm, vát mép thành.
+- **Hỏi kiểu cơ cấu khi có nhiều hướng hợp lý** (cánh dẻo / gờ tròn / khóa vali) thay vì tự chọn rồi sửa nhiều vòng.
+- Mỗi vòng sửa phải **lưu bản trước vào `archive/`** — scratchpad bị xoá, v0.2/v0.3 đã mất.
+
+### Kỹ thuật
+- Lẫy cánh trên nắp: chiều dài dầm quyết định ε. Gờ đặt gần mép trên (L≈6) → ε ≈ 9% (gãy); hạ gờ xuống để L≈16 → 1.2%.
+- Móc sâu hơn ⇒ ε tăng; muốn ăn sâu mà không quá giới hạn thì **giảm độ dày dầm** (2 → 1.6) hoặc tăng L.
+- Bo chân dầm khi dầm sát thành (khe ~0.3): vát mép trên thành 1 mm để nhường chỗ, đắp tam giác 0.8 ở chân dầm.
+- Mặt giữ 90° của móc trên nắp in úp = overhang ngang ~1.3–1.5 mm: in được nếu làm mát tốt; lớn hơn thì đổi kiểu.
+- Hốc khoét trên thân in đứng: trần hốc là cầu (bridge) — in tốt; gờ lồi có mặt dưới vuông là overhang.
+- Gờ định vị (lip) dưới nắp: người dùng thấy thừa với hộp có bản lề — bản lề + lẫy đã đủ căn tâm.
+
+### Forma (công cụ)
+- Không nạp file `.forma` trực tiếp: dán nội dung vào `eval`. Biến `_tmp` không giữ giữa các lần eval → dán lại định nghĩa.
+- Kiểm tra trạng thái mở: `oo = lid | move(0,-yh,-zh) | rot(-110,0,0) | move(0,yh,zh)` rồi `clearance(body, oo)`.
+- Mặt cắt: `intersect(box(2, ...))` lát mỏng ở x=0, render `view=right`. Lát rộng sẽ chỉ thấy mặt ngoài.
+- Dùng `tx checkpoint/rollback` trước khi biến đổi tạm để render.
+- `.blend` cần Blender (máy chưa cài).

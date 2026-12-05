@@ -1,0 +1,33 @@
+units("mm")
+# Hop ban le 80x60x40. Truc ban le song song X tai y=34, z=40. Chot: soi filament 1.75mm (lo 2.2mm)
+# Lay khoa: hoc 20x2.8 sau 1.2 khoet vao thanh, co pad trong day 1.2 -> thanh con 2.0 quanh hoc.
+#   Dam rong 18, day 2, L~15.8 (goc z=40 -> moc), cong y=1.0 khi vuot thanh -> eps = 1.5*2*1.0/15.8^2 = 1.2%
+#   (nap in up -> dam in theo Z -> gioi han PLA ~1.5%: dat). Mat giu 90 do + tay keo de nha.
+#   Goc vao 30 do (moc doc 2.25 / sau 1.3) cho dong em tay. Chan dam bo vat 0.8 (~0.4t);
+#   mep tren thanh truoc vat 1mm cho moc truot vao va nhuong cho cho vat chan dam.
+# Nap co go dinh vi (lip) cao 2, khe 0.25/phia de can tam; lay chi lo viec giu.
+# Huong in: than dung day xuong ban; nap up mat tren xuong ban.
+# Profile (y,z) -> extrude theo X: extrude2d(...) | rot(0,90,0) | rot(90,0,0)
+_chamf = extrude2d([(-30.01,38.99),(-30.01,40.01),(-28.99,40.01)], -11, 11) | rot(0,90,0) | rot(90,0,0)
+body = box(80, 60, 40) | align_z0(0) | bevel(vertical, 4, segs=4) | shell(2, open_top=true)
+  | add(box(24, 1.2, 7), at=(0, -27.4, 23.0))
+  | cut(box(20, 1.2, 3.4), at=(0, -29.4, 22.7))
+  | cut(_chamf)
+  | add(box(10, 4, 6), at=[(-24, 32, 37), (0, 32, 37), (24, 32, 37)])
+  | add(cyl(3, 10, segs=32, axis=x), at=[(-24, 34, 40), (0, 34, 40), (24, 34, 40)])
+  | cut(cyl(1.1, 90, segs=24, axis=x), at=(0, 34, 40))
+  | mat("pla_body", color=(0.2, 0.45, 0.8), roughness=0.6)
+_hook = extrude2d([(-30.3,21.0),(-29,23.25),(-29,24.2),(-30.3,24.2)], -9, 9) | rot(0,90,0) | rot(90,0,0)
+_root = extrude2d([(-30.3,39.2),(-30.3,40),(-29.5,40)], -9, 9) | rot(0,90,0) | rot(90,0,0)
+_lip = box(75.5, 55.5, 2) | align_z0(38) | bevel(vertical, 2, segs=3) | cut(box(72.3, 52.3, 4), at=(0, 0, 39))
+lid = box(80, 60, 3) | align_z0(40) | bevel(vertical, 4, segs=4)
+  | add(box(12, 4, 3), at=[(-12, 32, 41.5), (12, 32, 41.5)])
+  | add(cyl(3, 12, segs=32, axis=x), at=[(-12, 34, 40), (12, 34, 40)])
+  | cut(cyl(1.1, 90, segs=24, axis=x), at=(0, 34, 40))
+  | add(box(18, 2.3, 3), at=(0, -31.15, 41.5))
+  | add(box(18, 2, 19), at=(0, -31.3, 30.5))
+  | add(_hook)
+  | add(_root)
+  | add(_lip)
+  | add(box(18, 3, 1.5), at=(0, -33.8, 21.75))
+  | mat("pla_lid", color=(0.95, 0.6, 0.15), roughness=0.6)

@@ -1,0 +1,52 @@
+# forma-designs — quy ước dự án
+
+Thiết kế sản phẩm in 3D bằng Forma (MCP `forma`, ngôn ngữ Forma-Pipe, đơn vị mm).
+
+## Cấu trúc
+
+```
+forma-designs/
+├── CLAUDE.md                  quy ước này
+├── README.md                  danh mục sản phẩm + phiên bản hiện hành
+├── .claude/skills/mech-design-3dprint/   quy tắc thiết kế cơ khí (đọc TRƯỚC khi thiết kế)
+├── knowledge/                 kiến thức tích lũy
+│   ├── lessons-learned.md     nhật ký bài học (mới nhất ở trên), gắn sản phẩm + phiên bản
+│   └── references.md          nguồn tham khảo đã đọc (repo, hướng dẫn) + điều rút ra
+├── templates/product/         khung README/CHANGELOG cho sản phẩm mới
+└── products/<ten-san-pham>/
+    ├── README.md              mô tả, trạng thái, phiên bản hiện hành, thông số chính
+    ├── CHANGELOG.md           lịch sử phiên bản (mới nhất ở trên)
+    ├── src/<ten>.forma        mã nguồn ĐANG LÀM (chỉ một bản)
+    ├── work/                  file nháp: render, export thử — được phép ghi đè/xoá
+    ├── archive/               bản .forma trung gian trước phát hành (vX.Y_mo-ta.forma)
+    └── releases/vX.Y.Z/       bản phát hành — KHÔNG BAO GIỜ sửa sau khi tạo
+        ├── README.md  print/  cad/  images/  source/
+```
+
+Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file xuất: tiếng Việt không dấu, gạch dưới.
+
+## Đánh số phiên bản (MAJOR.MINOR.PATCH)
+
+- **PATCH** (1.0.1): chỉnh dung sai/khe hở sau in thử, sửa lỗi nhỏ; chi tiết vẫn lắp lẫn với bản cũ.
+- **MINOR** (1.1.0): thêm tính năng tương thích (vách ngăn, chữ, lỗ treo…).
+- **MAJOR** (2.0.0): đổi cơ cấu/kích thước, không lắp lẫn với bản cũ (vd đổi kiểu lẫy).
+- **0.x**: các vòng lặp trước bản phát hành đầu tiên — lưu ở `archive/`, ghi trong CHANGELOG.
+
+## Quy trình làm việc
+
+1. **Thiết kế/sửa**: nạp skill `mech-design-3dprint`, đọc `knowledge/lessons-learned.md`. Sửa `src/*.forma`;
+   ghi số tính toán (ε, khe hở, hướng in) vào comment đầu file. Render/kiểm tra xuất vào `work/`.
+   Forma không nạp file trực tiếp: dán nội dung `.forma` vào `eval`. Biến `_tmp` không giữ giữa các lần eval.
+2. **Kiểm tra trước phát hành**: checklist trong skill + `clearance()` trạng thái đóng và mở + mặt cắt qua
+   chi tiết lắp ghép + `inspect(lint=true)`.
+3. **Phát hành** (chỉ khi người dùng chốt):
+   - Tạo `releases/vX.Y.Z/` với `print/` (STL + 3MF, đã xoay hướng in), `cad/` (STEP từng chi tiết + lắp ráp
+     STEP/GLB/OBJ), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in), `source/` (bản sao `.forma`), `README.md`
+     (BOM, thông số in, lắp ráp, sử dụng, thông số kỹ thuật, bảng tinh chỉnh, giới hạn đã biết).
+   - Thêm mục vào `CHANGELOG.md`, cập nhật phiên bản hiện hành ở README sản phẩm và README gốc.
+   - Ghi bài học mới vào `knowledge/lessons-learned.md`; nếu thành quy tắc chung thì thêm vào skill.
+4. **Phản hồi in thử**: ghi vào CHANGELOG mục "Phản hồi in thử" của phiên bản đó → bản vá PATCH.
+
+## Quy tắc máy
+
+Export/render nặng tuân thủ quy tắc 10% tài nguyên trong CLAUDE.md toàn máy. Không có Blender → không xuất `.blend`.
