@@ -21,19 +21,22 @@ kep = extrude2d([(0.0,-20.5),(0.114,-21.074),(0.439,-21.561),(0.926,-21.886),(1.
 # LUU Y (da bao nguoi dung): ghe 2 do RA ngoai (keo +x tai y=0, thap hon truc 22) tao mo-men theo chieu GAP LEN;
 #   khong co gi chan chieu nay ngoai trong luong tay -> can in thu kiem chung.
 # Kiem tra: mo khe 0.2; xoay xuong 3 do -> cham go; gap 45/90 do khe 0.2.
+# BO VAT THONG NHAT: moi mep tren/duoi cua moi khoi vat 0.8 (nhu ngam); goc dung bo R1.5; goc trong tay-ngam 2 bo R3
+#   (nhu chan ngam); dau tam cat bo tron R2; khop+than hep la 1 bien dang lien (extrude2d) roi vat.
 # IN: bien dang nam tren ban; support duoi tai tren va duoi khop tay.
-_c2 = kep | move(76, 0, 0) | intersect(box(30, 39, 40) | move(91, 5.5, 12.5))
-gia_b = kep
-  | add(box(4, 10, 25) | move(2, 27, 12.5))
-  | add(cyl(10, 8, segs=64) | align_z0(0) | move(9.3, 22, 0))
-  | add(cyl(10, 8, segs=64) | align_z0(17) | move(9.3, 22, 0))
-  | add(cyl(10, 9, segs=72) | align_z0(8) | move(9.3, 22, 0) | intersect(extrude2d([(4,10),(20,10),(20,17.6),(14.6,17.6),(14.6,16.8),(4,16.8)], 7, 18)))
-  | cut(box(10, 30, 40) | move(-5, 22, 12.5))
-  | cut(cyl(1.65, 40, segs=24) | move(9.3, 22, 12.5))
+_r = 0.8
+_ear0 = cyl(10, 8, segs=72) | align_z0(0) | move(9.3, 22, 0) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+_ear1 = cyl(10, 8, segs=72) | align_z0(17) | move(9.3, 22, 0) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+_stop = cyl(10, 9.6, segs=72) | align_z0(7.7) | move(9.3, 22, 0) | intersect(extrude2d([(4,10),(20,10),(20,17.6),(14.6,17.6),(14.6,16.8),(4,16.8)], 7, 18))
+_pl = box(4, 11.5, 25) | move(2, 26.25, 12.5) | bevel(vertical, 1.5, segs=4) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+gia_b = kep | add(_pl) | add(_ear0) | add(_ear1) | add(_stop)
+  | cut(box(10, 30, 40) | move(-5, 22, 12.5)) | cut(cyl(1.65, 40, segs=24) | move(9.3, 22, 12.5))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-tay_b = _c2
-  | add(cyl(5, 8.6, segs=48) | align_z0(8.2) | move(9.3, 22, 0))
-  | add(box(11, 6, 8.6) | move(14.8, 20.8, 12.5))
-  | add(box(60.4, 6, 25) | move(49.8, 20.8, 12.5))
+_kn = extrude2d([(21.0,17.8),(21.0,23.8),(13.965,23.800),(13.709,24.358),(13.386,24.881),(13.002,25.361),(12.562,25.789),(12.073,26.161),(11.542,26.469),(10.977,26.711),(10.386,26.881),(9.780,26.977),(9.166,26.998),(8.554,26.944),(7.953,26.815),(7.373,26.614),(6.821,26.342),(6.308,26.006),(5.839,25.609),(5.423,25.157),(5.065,24.658),(4.771,24.118),(4.545,23.547),(4.391,22.952),(4.312,22.343),(4.307,21.729),(4.378,21.118),(4.524,20.521),(4.741,19.947),(5.027,19.403),(5.378,18.899),(5.788,18.441),(6.251,18.037),(6.760,17.693),(7.307,17.414),(7.884,17.205),(8.483,17.067),(9.094,17.004),(9.708,17.017),(10.316,17.104),(10.909,17.266),(11.477,17.499),(12.013,17.800)], 8.2, 16.8) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+_c2 = kep | move(76, 0, 0) | intersect(box(30, 37.9, 40) | move(91, 5.05, 12.5))
+  | add(cyl(2, 25, segs=32) | align_z0(0) | move(78, -13.9, 0) | bevel(top_rim, _r) | bevel(bottom_rim, _r))
+_bar = box(60.4, 6, 25) | move(49.8, 20.8, 12.5) | bevel(vertical, 1.5, segs=4) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+_fl = extrude2d([(76.1,17.9),(73,17.9),(73.39,17.8),(73.78,17.70),(74.5,17.4),(75.12,16.92),(75.6,16.3),(75.9,15.58),(76.0,14.8),(76.1,14.8)], 0.8, 24.2)
+tay_b = _c2 | add(_kn) | add(_bar) | add(_fl)
   | cut(cyl(1.65, 40, segs=24) | move(9.3, 22, 12.5))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
