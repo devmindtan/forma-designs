@@ -65,7 +65,7 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
    - Ghi bài học mới vào `knowledge/lessons-learned.md`; nếu thành quy tắc chung thì thêm vào skill.
 4. **Commit sau MỖI việc hoàn thành** (quy tắc người dùng 2026-12-05): `git add` + `git commit` với message tiếng Việt
    dạng `<san-pham>: <việc đã làm>` (vd `num-cua-nho: thiết kế bản nháp Ø20`). Phát hành thì gắn tag `<san-pham>/vX.Y.Z`.
-   Push lên `origin main` khi người dùng yêu cầu.
+   Push lên `origin main` khi người dùng yêu cầu, kèm các tag phát hành (`git push origin main --tags`).
 5. **Phản hồi in thử**: ghi vào CHANGELOG mục "Phản hồi in thử" của phiên bản đó → bản vá PATCH.
 
 ## Màu render (đồng nhất, người dùng yêu cầu 2026-12-05)
