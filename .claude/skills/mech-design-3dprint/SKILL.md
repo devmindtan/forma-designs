@@ -96,4 +96,5 @@ Trước khi thiết kế: đọc `knowledge/lessons-learned.md` (bài học the
 - [ ] Góc giữ phù hợp cách mở; có cách nhả nếu 90°
 - [ ] Chân dầm có bo/vát
 - [ ] Khe hở theo bảng; `clearance()` trạng thái đóng = CLEAR
+- [ ] Vát/bo **cùng một kích thước và kiểu** cho mọi cạnh lộ ra (trừ vát chống phình đáy); chi tiết liền mạch dựng từ một biên dạng để đường vát chạy liền
 - [ ] Thành mỏng nhất ≥ 0.8 (chịu lực ≥ 1.2)

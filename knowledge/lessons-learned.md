@@ -14,6 +14,8 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
   chân phải loe cả 2 phương (chóp cụt), đế dày hơn để giảm bong mép keo.
 - Forma: `bevel(sharp, …)` trên khối đã boolean phức tạp → hỏng lưới (non-manifold, tự rollback). Bo cạnh ở **từng khối
   gốc trước khi ghép** (cyl + bevel rim rồi xoay; loft với đa giác bát giác; cut cone để vát miệng lỗ).
+- **Vát phải đều**: chọn 1 kích thước (0.8 × 45°) cho mọi cạnh. Vát từng khối rồi ghép sinh khấc ở chỗ nối →
+  dựng phần liền mạch (vòng + thân) từ **một biên dạng 2D** rồi `extrude2d | bevel(top_rim) | bevel(bottom_rim)`.
 
 ## 2026-12-05 · num-cua-nho v1.0.0
 
