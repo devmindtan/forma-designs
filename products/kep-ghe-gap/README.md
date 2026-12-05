@@ -3,8 +3,8 @@
 Ghế gấp dựng sát tường; ống khung trên cùng ấn vào ngàm chữ C dán VHB trên tường → ghế không đổ ra.
 Rút ghế: kéo thẳng ra (~7 kg lực).
 
-**Phiên bản hiện hành:** _(chưa phát hành — nháp `src/kep_ghe.forma`)_
-**Trạng thái:** chờ duyệt
+**Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-05)
+**Trạng thái:** đã phát hành — chờ in thử
 
 | Thông số | |
 |---|---|

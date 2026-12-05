@@ -3,6 +3,14 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · kep-ghe-gap v1.0.0
+
+- Ngàm chữ C ôm ống: tính **lực rút** P = b t² E ε/(6L), W ≈ 2P(μ+tanα)/(1−μ tanα), không chỉ ε. Bản đầu ε 2.1% nhưng
+  lực rút ~170 N (quá cứng, dễ bong keo) → càng 2.5→2.2, miệng 17.5→19 → ~70 N.
+- Ngàm đối xứng đầu bo tròn: lực ấn vào ≈ lực rút ra.
+- Lỗ ôm ống: khe 0.35/phía (người dùng muốn bù sai số ống + in; 0.2 là chật).
+- Forma: `del()` nhầm phần cần giữ → dựng lại bằng biến đổi ngược từ bản xoay; xoay để render nên tạo part mới rồi xoá.
+
 ## 2026-12-05 · moc-tron-nho v1.0.0
 
 - "Bản nhỏ hơn" = **thiết kế mới**, không phải thu hẹp bản cũ. Khi người dùng nói "phiên bản khác", hỏi kiểu dáng + cỡ trước.

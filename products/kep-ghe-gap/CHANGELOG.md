@@ -2,6 +2,14 @@
 
 ## [Chưa phát hành]
 
+_(trống)_
+
+## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
+
+Ngàm chữ C ống Ø22 (lỗ Ø22.7), miệng 19, càng 2.2, đế VHB 60×25.
+
+Quá trình:
+
 **Đổi** (2026-12-05, v0.2)
 - Lỗ ôm ống Ø22.4 → Ø22.7 (khe 0.35/phía) để bù sai số ống và in. ε 1.34%, lực rút ~72 N.
 
@@ -13,3 +21,5 @@
 | Bản | File | Đặc điểm | Lý do đổi |
 |---|---|---|---|
 | 0.1 | `archive/v0.1_khe-0.2.forma` | Lỗ Ø22.4 | Người dùng muốn thêm 0.2–0.3 tránh sai số |
+
+Phản hồi in thử: _(chờ người dùng in thử)_
