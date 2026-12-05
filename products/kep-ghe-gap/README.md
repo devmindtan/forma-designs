@@ -1,16 +1,23 @@
 # kep-ghe-gap — Kẹp giữ ghế gấp dán tường
 
-Ghế gấp dựng sát tường; ống khung trên cùng ấn vào ngàm chữ C dán VHB trên tường → ghế không đổ ra.
-Rút ghế: kéo thẳng ra (~7 kg lực).
+Ghế gấp dựng sát tường; ống khung ấn vào ngàm chữ C dán VHB → ghế không đổ ra.
 
-**Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-05)
-**Trạng thái:** đã phát hành — chờ in thử
+**Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (ống Ø22, chỉ kẹp đơn)
+**Đang làm:** v2 — ống Ø18, 2 biến thể (chưa phát hành)
 
-| Thông số | |
+## Biến thể
+
+| Biến thể | Mô tả | Mã nguồn | Xuất thử |
+|---|---|---|---|
+| `don` | Kẹp đơn, 1 ghế. Đế 44×25, ~8 g | `src/don/kep_don.forma` | `work/don/` |
+| `doi-ban-le` | Kẹp đôi 2 ghế: giá dán tường + tay bản lề gập, chốt khóa M3; tâm 2 ống cách 76 | `src/doi-ban-le/kep_doi.forma` | `work/doi-ban-le/` |
+
+Dùng chung: `src/gen_profile.py` (biên dạng ngàm; đổi `D` cho ống khác cỡ).
+
+## Thông số chính (v2 nháp)
+
+| | |
 |---|---|
-| Ống khung | Ø22, lỗ Ø22.7 (khe 0.35/phía); ống nhỏ hơn: sửa `D` trong `src/gen_profile.py` |
-| Đế | 60 × 25 × 4, dán VHB |
-| Ngàm | càng dày 2.2, miệng mở 19, ε = 1.34% |
-| Lực rút ghế | ~72 N; lực ấn vào nhỏ hơn (đầu càng bo tròn dẫn hướng) |
-| In | biên dạng nằm trên bàn, không support; PETG khuyến nghị |
-| Nhựa | ~11 g |
+| Ống khung | Ø18, lỗ Ø18.3 (khe 0.15/phía) |
+| Ngàm | miệng 15.5, càng 1.9, ε = 1.53%, lực rút ~77 N |
+| In | PETG; tay `doi-ban-le` cần support dưới khớp |

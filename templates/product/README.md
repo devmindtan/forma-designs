@@ -7,6 +7,12 @@
 - **Mã nguồn đang làm:** [src/<ten>.forma](src/)
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
+## Biến thể (bỏ mục này nếu chỉ có một)
+
+| Biến thể | Mô tả | Mã nguồn |
+|---|---|---|
+| `<bien-the>` | | `src/<bien-the>/` |
+
 ## Thông số chính
 
 | | |

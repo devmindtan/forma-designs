@@ -23,6 +23,23 @@ forma-designs/
         ├── README.md  print/  cad/  images/  source/
 ```
 
+### Sản phẩm có nhiều biến thể (người dùng 2026-12-05)
+
+Một sản phẩm, nhiều biến thể (vd `kep-ghe-gap`: `don`, `doi-ban-le`) — chung một số phiên bản, mỗi biến thể một thư mục con:
+
+```
+products/<san-pham>/
+├── src/<bien-the>/*.forma      mã nguồn từng biến thể; file dùng chung (gen_*.py…) để ở src/
+├── work/<bien-the>/            nháp + xuất thử từng biến thể (STL/3MF/STEP, ảnh)
+└── releases/vX.Y.Z/
+    ├── README.md               chung: bảng biến thể, mỗi biến thể một mục BOM/lắp/thông số
+    ├── <bien-the>/print|cad|images/
+    └── source/<bien-the>/
+```
+
+Tên biến thể kebab-case không dấu. README sản phẩm có bảng "Biến thể". Sản phẩm một biến thể giữ cấu trúc phẳng.
+Chỉ phát hành khi người dùng nói rõ "chốt/phát hành"; "chọn phương án" chưa phải phát hành.
+
 Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file xuất: tiếng Việt không dấu, gạch dưới.
 
 ## Đánh số phiên bản (MAJOR.MINOR.PATCH)
