@@ -4,11 +4,7 @@
 
 ## [Chưa phát hành]
 
-**Thêm** (2026-12-05) — sẽ là v1.1.0
-- **Móc tròn nhỏ** `src/moc_tron.forma` (thay hướng biến thể hẹp theo ý người dùng): đế tròn Ø44, chốt côn nghiêng 45° dài 36, núm cầu Ø13. ~2.7–4.4 MPa ở 1 kg × SF3; keo ~0.27 kg lâu dài.
-- (Hướng cũ, bỏ) biến thể hẹp:
-- Biến thể hẹp `src/moc_treo_hep.forma` (bề ngang 15), **thiết kế lại để bù lực**: cánh dày 12→8.5 (gốc 9→6), uốn R12.5, họng 16.8 (tay đòn ngắn hơn), đế dày 6, bo gốc R8.5/R6. Ứng suất ~4.7 MPa (3 kg × SF3) — ngang bản rộng 30. Keo 1020 mm² → ~0.18 kg lâu dài.
-- Nháp 1 (chỉ thu hẹp, 9.4 MPa) lưu `archive/v1.1-nhap1_hep-cung-bien-dang.forma`.
+_(trống)_ — biến thể hẹp đã bỏ (nháp trong `archive/v1.1-nhap*`); móc tròn nhỏ tách thành sản phẩm riêng `moc-tron-nho`.
 
 ## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
 

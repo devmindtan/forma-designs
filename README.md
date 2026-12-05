@@ -8,5 +8,6 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [num-cua-nho](products/num-cua-nho/) | Núm kéo Ø20 dán băng keo 2 mặt | [v1.0.0](products/num-cua-nho/releases/v1.0.0/) | Đã phát hành |
 | [moc-dan-tuong](products/moc-dan-tuong/) | Móc dán tường/trần có lỗ buộc dây | [v1.0.0](products/moc-dan-tuong/releases/v1.0.0/) | Đã phát hành |
 | [moc-treo-ao](products/moc-treo-ao/) | Móc treo chữ J dán VHB, cánh chịu 3 kg × SF3 | [v1.0.0](products/moc-treo-ao/releases/v1.0.0/) | Đã phát hành |
+| [moc-tron-nho](products/moc-tron-nho/) | Móc tròn nhỏ Ø44 dán VHB, chốt nghiêng 45° núm cầu | _(nháp)_ | Chờ duyệt |
 
 Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)
