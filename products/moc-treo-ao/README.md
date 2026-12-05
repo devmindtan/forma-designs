@@ -11,20 +11,21 @@ Móc treo áo khoác / túi xách ~3 kg, dán VHB + 2 lỗ vít chìm dự phòn
 
 | | |
 |---|---|
-| Kích thước | đế 30 × 90 × 5; móc nhô 30.4; họng móc 20; miệng móc cao 38.5 |
-| Cánh móc | dày 7.5 (gốc) → 5 (đầu), thuôn; bán kính uốn tâm 10 |
-| Gốc móc | 2 bo cong lõm R4 |
+| Kích thước | đế 30 × 100 × 5; móc nhô 31.4; họng móc 20; miệng móc cao 52 |
+| Cánh móc | dày 9 (gốc) → 6 (đầu), thuôn; bán kính uốn tâm 11 |
+| Gốc móc | gờ đỡ bo lõm **R12** bên dưới + bo R5 bên trên → tiết diện gốc ~26 mm |
 | Vát | đều 0.8 × 45° hai mặt |
-| In | **nằm nghiêng** (biên dạng xuống bàn) — ứng suất uốn nằm trong mặt lớp, không cần support; ~26 g PLA |
+| In | **nằm nghiêng** (biên dạng xuống bàn) — ứng suất uốn nằm trong mặt lớp, không cần support; ~32 g PLA (khuyên PETG) |
 
 ## Tính toán (tải 3 kg, hệ số an toàn 3)
 
 | | |
 |---|---|
-| Moment tại gốc | ~1370 N·mm |
-| Ứng suất uốn gốc σ = 6M/(b·t²) | ~4.9 MPa; × hệ số dầm cong ~1.36 → **~6.6 MPa** (PLA in XY: 40–50 MPa) |
-| Ứng suất khi treo thường (không hệ số) | ~2.2 MPa < 10 MPa (ngưỡng chảy dão của PLA khi treo lâu) |
-| Băng keo VHB, đế 2700 mm² | ~0.47 kg treo lâu dài (quy tắc 3M) → **3 kg phải bắt 2 vít M4 đầu chìm** |
+| Moment tại gốc | ~1350 N·mm |
+| Ứng suất tại mặt đế (tiết diện 26 mm) | ~0.4 MPa |
+| Ứng suất đoạn uốn σ = 6M/(b·t²) × hệ số dầm cong 1.42 | **~4.7 MPa** (PLA in XY: 40–50 MPa → dư ~9 lần) |
+| Ứng suất khi treo thường (không hệ số) | ~1.6 MPa < 10 MPa (ngưỡng chảy dão của PLA khi treo lâu) |
+| Băng keo VHB, đế 3000 mm² | ~0.5 kg treo lâu dài (quy tắc 3M) → **3 kg phải bắt 2 vít M4 đầu chìm** |
 
 ## Việc tiếp theo
 

@@ -4,6 +4,11 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-05, v0.2 — gia cố)
+- Gờ đỡ bo lõm R12 dưới cánh móc (trước R4): tiết diện gốc ~26 mm (trước ~16), ứng suất gốc giảm mạnh.
+- Cánh dày 9→6 (trước 7.5→5), uốn R11; ứng suất lớn nhất ~4.7 MPa (trước 6.6) ở tải 3 kg × SF3.
+- Đế cao 100, lỗ vít ở y=65 và 90.
+
 **Thêm** (2026-12-05)
 - Móc chữ J đế 30×90, cánh thuôn 7.5→5, uốn R10, bo gốc R4, vát đều 0.8; 2 lỗ vít chìm M4; in nằm nghiêng.
 
@@ -11,3 +16,4 @@
 
 | Bản | File | Nội dung | Vì sao bỏ |
 |---|---|---|---|
+| 0.1 | `v0.1_canh-7.5-bo-R4.forma` | Cánh 7.5→5, bo gốc R4 | Người dùng muốn gia cố thêm, sợ gãy |

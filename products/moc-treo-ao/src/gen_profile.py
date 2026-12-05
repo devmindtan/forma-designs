@@ -1,16 +1,17 @@
 import math
 # --- params (mm) ---
-PT, PH = 5.0, 90.0          # plate thickness (x), height (y)
+PT, PH = 5.0, 100.0         # plate thickness (x), height (y)
 B = 30.0                     # width (extrusion, z)
-y0, Rc, xa = 14.0, 10.0, 17.5  # arm centreline height, bend radius, bend start x
+y0, Rc, xa = 26.0, 11.0, 17.0  # arm centreline height, bend radius, bend start x
 L3 = 12.0                    # vertical lip length after bend
-t0, t1 = 7.5, 5.0            # thickness root -> tip
-Rf = 4.0                     # root fillets
+t0, t1 = 9.0, 6.0            # thickness root -> tip
+Rf = 5.0                     # top root fillet
+Rb = 12.0                    # bottom root fillet (bracket under arm)
 Rp = 3.0                     # plate corner radius
 # centreline samples
 cl=[]
-for i in range(0,11):        # straight from PT+Rf.. xa
-    x=PT+Rf-1+ (xa-(PT+Rf-1))*i/10; cl.append(((x,y0),(1,0)))
+for i in range(0,11):        # straight from plate .. xa
+    x=PT+0.5+ (xa-(PT+0.5))*i/10; cl.append(((x,y0),(1,0)))
 for i in range(1,25):        # arc -90 -> 0, centre (xa, y0+Rc)
     a=-math.pi/2+ (math.pi/2)*i/24
     cl.append(((xa+Rc*math.cos(a), y0+Rc+Rc*math.sin(a)),(-math.sin(a),math.cos(a))))
@@ -38,8 +39,8 @@ def arc(cx,cy,r,a0,a1,n=6):
 pts=[]
 pts+=arc(Rp,Rp,Rp,math.pi,1.5*math.pi)                # bottom-left plate corner
 pts+=arc(PT-Rp*0.5,Rp*0.5,Rp*0.5,1.5*math.pi,2*math.pi,3)  # bottom-right small round
-pts+=arc(PT+Rf,yb-Rf,Rf,math.pi,0.5*math.pi)          # bottom fillet (concave)
-pts+=[p for p in outer if p[0]>PT+Rf+0.05]
+pts+=arc(PT+Rb,yb-Rb,Rb,math.pi,0.5*math.pi,12)       # bottom bracket fillet (concave)
+pts+=[p for p in outer if p[0]>PT+Rb+0.05]
 pts+=cap
 pts+=[p for p in reversed(inner) if p[0]>PT+Rf+0.05]
 pts+=arc(PT+Rf,yt+Rf,Rf,1.5*math.pi,math.pi)          # top fillet (concave)
@@ -60,6 +61,8 @@ sig=6*M/(B*t0**2)
 sig_nom=sig/SF
 inner_r=Rc-t0/2; Kc=1+ t0/(2*inner_r)*0.6   # rough curved-beam inner-fibre factor
 throat=xa+Rc-t1/2-PT
+# section at bottom fillet: effective depth where fillet meets plate
 print("# yb=%.2f yt=%.2f throat=%.1f tip_y=%.1f"%(yb,yt,throat,ye+h))
 print("# M(SFx3)=%.0f N.mm  sigma_root=%.1f MPa (nominal %.1f)  curved Kc~%.2f -> %.1f MPa"%(M,sig,sig_nom,Kc,sig*Kc))
-open('/tmp/claude-1000/s/963888927635/scratchpad/hook_poly.txt','w').write(poly)
+import sys
+open(sys.argv[1] if len(sys.argv)>1 else 'hook_poly.txt','w').write(poly)
