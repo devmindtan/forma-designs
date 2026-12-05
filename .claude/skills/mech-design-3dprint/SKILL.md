@@ -89,6 +89,15 @@ Lớp đầu (elephant foot) phình ~0.2 → vát 0.4–0.5 mép tiếp xúc bà
 
 Trước khi thiết kế: đọc `knowledge/lessons-learned.md` (bài học theo sản phẩm) và `knowledge/references.md`.
 
+## 8. Chi tiết chịu tải (móc, giá đỡ)
+
+1. **Xác định tải × hệ số an toàn** (giật, va đập: SF ≥ 3).
+2. **Tìm khâu yếu nhất trước** — thường là cách gắn (keo VHB ~0.45 kg / 2580 mm² tải tĩnh lâu dài theo 3M), không phải nhựa.
+3. **Hướng in để ứng suất uốn nằm trong mặt lớp**: biên dạng chịu uốn đặt nằm trên bàn, đùn theo Z.
+4. **Ứng suất uốn σ = 6M/(b·t²)**; dầm cong nhân hệ số thớ trong (~1 + 0.3·t/r_trong). Giữ σ (có SF) ≤ ~15 MPa, σ khi treo thường ≤ ~10 MPa (PLA chảy dão khi treo lâu; PETG tốt hơn).
+5. **Thuôn dầm** từ gốc (dày) ra đầu (mỏng) để ứng suất đều; **bo lõm R ≥ 0.5·t** ở gốc; bán kính uốn trong ≥ ~0.8·t.
+6. Đế cao, tải ở đáy đế → cánh tay đòn chống bong keo lớn.
+
 ## Checklist trước khi xuất
 
 - [ ] Hướng in mỗi phần đã ghi; dầm uốn nằm XY (hoặc đã giảm ε 50%)
