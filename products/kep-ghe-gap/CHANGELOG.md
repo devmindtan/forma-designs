@@ -3,6 +3,7 @@
 ## [Chưa phát hành]
 
 **Đổi** (2026-12-05) — sẽ là **v2.0.0** (không lắp lẫn)
+- `doi-ban-le`: thay vít khóa bằng **lẫy khóa in liền** trên giá (dầm 12.5×1.2, ε 1.6%, cột Ø4.4 cắm vào tay; nhấc đầu lẫy để gập, mở lại tự "tách"). Vật tư chỉ còn 1 vít M3×25 làm trục.
 - Tổ chức lại theo biến thể: `src/don/`, `src/doi-ban-le/`, `work/<bien-the>/`.
 - Ống ghế thực tế Ø18 (v1.0.0 thiết kế cho Ø22). Lỗ Ø18.3 (khe 0.15/phía), miệng 15.5, càng 2.2→1.9 để giữ lực vừa tay: ε 1.53%, lực rút ~77 N.
 - Đế dán ngắn lại 60 → 44 mm (44 × 25, VHB ~1100 mm²).
