@@ -4,7 +4,7 @@
 
 **Đổi** (2026-12-05) — sẽ là **v2.0.0** (không lắp lẫn)
 - `doi-ban-le`: thay vít khóa bằng **lẫy khóa in liền** trên giá (dầm 12.5×1.2, ε 1.6%, cột Ø4.4 cắm vào tay; nhấc đầu lẫy để gập, mở lại tự "tách"). Vật tư chỉ còn 1 vít M3×25 làm trục.
-- `doi-ban-le`: theo người dùng, quay về bản lề gập LÊN (trục 9.3,22) + **gờ chặn bên dưới** tay, không khóa. Gờ chặn làm liền với đĩa tai (viền tròn) thay vì khối vuông. Bo vát thống nhất: mép trên/dưới vát 0.8, góc đứng R1.5, góc trong R3, đầu tấm R2. Bản gập xuống lưu `archive/v1.11_gap-xuong.forma`.
+- `doi-ban-le`: theo người dùng, quay về bản lề gập LÊN (trục 9.3,22) + **gờ chặn bên dưới** tay, không khóa. Gờ chặn làm liền với đĩa tai (viền tròn) thay vì khối vuông. Bo vát thống nhất: mép trên/dưới vát 0.8, góc đứng R1.5, góc trong R3, đầu tấm R2. Trục bản lề dời ra x10.3 để tai không bị cắt phẳng sát tường; viền tai + đế liền một khối, vát đều mặt sau và hai bên. Bản gập xuống lưu `archive/v1.11_gap-xuong.forma`.
 - (trước đó) `doi-ban-le`: bỏ lẫy theo ý người dùng → **bản lề gập xuống + gờ chặn**: trục dời ra ngoài ống 1 (x41, y22); ghế 2 đổ ra ép tay vào gờ chặn, không cần khóa; không dùng thì tay tự rủ xuống ôm dưới ống 1. Bản lẫy lưu `archive/v1.10_lay-khoa.forma`.
 - Tổ chức lại theo biến thể: `src/don/`, `src/doi-ban-le/`, `work/<bien-the>/`.
 - Ống ghế thực tế Ø18 (v1.0.0 thiết kế cho Ø22). Lỗ Ø18.3 (khe 0.15/phía), miệng 15.5, càng 2.2→1.9 để giữ lực vừa tay: ε 1.53%, lực rút ~77 N.
