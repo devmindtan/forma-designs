@@ -3,6 +3,13 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · yoyo-looping (nháp)
+
+- **Linh kiện mua sẵn: tra kích thước chuẩn, không dùng số "approximately" trong hướng dẫn.** PDF ghi vòng bi
+  "13 × 6.1 × 3" — thật là 1/4 × 1/2 × 1/8 in (6.35 × 12.7 × 3.175); thiết kế theo số làm tròn → trụ lắc, kẹp lệch.
+- Yoyo vòng bi: gờ đệm chỉ chạm vòng trong; khoảng giữa 2 gờ = đúng bề dày vòng bi; trụ định tâm khe ~0.025.
+- Chi tiết tháo được: 2 nửa giống nhau + hốc lục giác cho đai ốc / đầu vít trụ (Ø7 vừa lục giác 7.2 AF).
+
 ## 2026-12-05 · kep-ghe-gap v1.0.0
 
 - Ngàm chữ C ôm ống: tính **lực rút** P = b t² E ε/(6L), W ≈ 2P(μ+tanα)/(1−μ tanα), không chỉ ε. Bản đầu ε 2.1% nhưng

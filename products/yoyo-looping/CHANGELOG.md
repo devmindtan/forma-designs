@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-05, v0.4)
+- Đổi sang vòng bi R188 (6.35×12.7×4.762). Sửa lỗi: v0.1–0.3 dùng số làm tròn trong PDF (13×6.1×3) — Size C nửa thật là 6.35×12.7×3.175 → trụ Ø6.0 lắc, khoảng gờ 3.0 kẹp lệch.
+- Trụ định tâm Ø6.30 cao 2.0; gờ đệm r 3.15–4.0 cao 0.3; khoảng gờ 4.762.
+
 **Đổi** (2026-12-05, v0.3)
 - Khoét nhẹ mặt ngoài (vành khuyên sâu 1.0) dồn khối lượng ra vành.
 - Bổ sung mô hình đầy đủ bộ phận: vòng bi (vòng trong/ngoài), vít đầu trụ, đai ốc, dây; bảng bộ phận. Rãnh mặt trong để trang trí, không cần đệm silicone.
@@ -17,5 +21,6 @@
 
 | Bản | File | Đặc điểm | Lý do đổi |
 |---|---|---|---|
+| 0.3 | `archive/v0.3_size-c-nua.forma` | Size C nửa (số PDF sai) | Người dùng dùng R188; sửa kích thước vòng bi |
 | 0.2 | `archive/v0.2_vit-m4.forma` | Vít M4, mặt ngoài phẳng | Khoét mặt ngoài, bổ sung bộ phận |
 | 0.1 | `archive/v0.1_chot-ep.forma` | Chốt ép, profile gãy góc | Quá cơ bản; chỉ dán cứng, không tháo được |

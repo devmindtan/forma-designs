@@ -1,30 +1,32 @@
 units("mm")
-# YOYO LOOPING v0.3 — THAO RA DUOC: 2 nua giong het nhau + vit M4x25 dau tru + 1 dai oc M4 + vong bi Size C nua (13x6.1x3).
-#   Moi nua co hoc luc giac mat ngoai (7.2 AF, sau 5): nua A giu dai oc (khe 0.1/phia, ep nhe, khong xoay),
-#   nua B chua dau vit O7 (vua trong luc giac). Van vit qua lo O4.2 -> mo ra thay day/vong bi.
-# DINH TAM: tru O6.0 cao 1.4 moi nua cam vao lo vong bi O6.1; hai tru cach nhau 0.2 ben trong vong bi.
-# GO DEM r3..4.2 cao 0.7 chi cham VONG TRONG; vit xiet hai nua kep vong trong -> vong ngoai quay tu do.
-# GAP: 3.0 tai vong bi; mat trong phang 4.4 (r 4.2..11) roi loe cong ra vanh -> gap hep, hop looping.
-# RANH TRANG TRI: vanh r7.5..10.5 sau 1.0 tren mat trong (khong can dem; co the dan dem silicone neu muon bat day nhay hon).
-# VANH: bo R3 hai mep, mat trong cong (bezier). Khoi luong don ra vanh: in 4-5 vien + infill thap (15-20%).
-# KIEM TRA (clearance): nua A-B 0.2 (tru), vit-lo 0.09, dai oc-hoc 0.01 (tua go), vong bi cham go dem.
-# KHOET MAT NGOAI (v0.3): vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> bot ~0.9 cm3/nua o giua, don khoi luong ra vanh.
-#   Khi in (mat ngoai up xuong): tran khoet la cau ngang ~11 mm — in tot voi quat lam mat.
-# HUONG IN: up mat ngoai xuong ban; hoc luc giac mo xuong ban (khong can bridge), mat trong ngua len -> khong support.
-nua_a = revolve([(0,0),(20,0),(20.585,0.058),(21.148,0.228),(21.667,0.506),(22.121,0.879),(22.494,1.333),(22.772,1.852),(22.942,2.415),(23.0,3.0),(23,7),(22.934,7.624),(22.741,8.22),(22.427,8.763),(22.007,9.229),(21.5,9.598),(20.927,9.853),(19.761,10.199),(18.633,10.538),(17.544,10.87),(16.494,11.195),(15.482,11.513),(14.508,11.824),(13.573,12.129),(12.677,12.426),(11.819,12.717),(11.0,13.0),(4.2,13.0),(4.2,13.7),(3.0,13.7),(3.0,15.1),(0,15.1)], segs=128)
+# YOYO LOOPING v0.4 — VONG BI R188 (Size C chuan, 1/4 x 1/2 x 3/16 in = 6.35 x 12.7 x 4.762 mm).
+#   (v0.1-0.3 dung so lam tron trong PDF "13 x 6.1 x 3" cho Size C nua — sai: ban that 6.35 x 12.7 x 3.175.)
+# THAO RA DUOC: 2 nua giong het nhau + vit M4x25 dau tru (ISO 4762) + 1 dai oc M4 (ISO 4032).
+#   Hoc luc giac mat ngoai 7.2 AF sau 5: nua A giu dai oc (khe 0.1/phia), nua B chua dau vit O7.
+#   Vit an het 3.2 mm dai oc (dau vit tu z=1.38 < day dai oc 1.78).
+# DINH TAM: tru O6.30 cao 2.0 moi nua cam vao lo vong bi O6.35 (khe 0.025/phia); 2 tru cach nhau 0.76.
+# GO DEM r3.15..4.0 cao 0.3 chi cham VONG TRONG (vong ngoai R188 trong ~O10.6 -> khong cham).
+#   Khoang giua 2 go dem = 4.762 = be day vong bi -> vit xiet kep vong trong.
+# GAP: 4.76 tai vong bi; mat trong phang 5.36 (r 4..11) roi loe cong ra vanh.
+# RANH TRANG TRI: vanh r7.5..10.5 sau 1.0 tren mat trong (khong can dem; dan dem silicone neu muon bat day nhay hon).
+# KHOET MAT NGOAI: vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> don khoi luong ra vanh. Tran khoet in cau ~11 mm.
+# KICH THUOC: O46 x 31.36. In 4-5 vien, infill 15-20%.
+# KIEM TRA (clearance): A-B 0.76; vit-lo 0.09; dau vit-go hoc 0.01; dai oc-hoc 0.01; vong bi cham go dem 2 phia (thiet ke);
+#   day cach mat trong 2.2.
+# HUONG IN: up mat ngoai xuong ban; hoc luc giac mo xuong ban; mat trong ngua len -> khong support.
+nua_a = revolve([(0,0),(20,0),(20.585,0.058),(21.148,0.228),(21.667,0.506),(22.121,0.879),(22.494,1.333),(22.772,1.852),(22.942,2.415),(23.0,3.0),(23,7),(22.934,7.624),(22.741,8.22),(22.427,8.763),(22.007,9.229),(21.5,9.598),(20.927,9.853),(19.761,10.199),(18.633,10.538),(17.544,10.87),(16.494,11.195),(15.482,11.513),(14.508,11.824),(13.573,12.129),(12.677,12.426),(11.819,12.717),(11.0,13.0),(4.0,13.0),(4.0,13.3),(3.15,13.3),(3.15,15.3),(0,15.3)], segs=128)
   | cut(cyl(2.1, 20, segs=40) | align_z0(-1))
   | cut(cyl(4.157, 5, segs=6) | align_z0(-0.01))
   | cut(pipe(10.5, 7.5, 1.2, segs=96) | align_z0(12.0))
   | cut(revolve([(5.5,-0.1),(19,-0.1),(18,1.0),(6.5,1.0)], segs=128))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-nua_b = nua_a | rot(180, 0, 0) | align_z0(15.3)
+nua_b = nua_a | rot(180, 0, 0) | align_z0(16.062)
 # --- BO PHAN MUA SAN (mo hinh minh hoa de kiem tra lap) ---
-vong_bi = pipe(6.5, 5.3, 3, segs=48) | align_z0(13.71)
-  | add(pipe(4.4, 3.05, 3, segs=48) | align_z0(13.71))
-  | add(pipe(5.4, 4.3, 2.4, segs=48) | align_z0(14.01))
+vong_bi = pipe(6.35, 5.3, 4.762, segs=48) | align_z0(13.3)
+  | add(pipe(4.3, 3.175, 4.762, segs=48) | align_z0(13.3))
+  | add(pipe(5.35, 4.25, 3.9, segs=48) | align_z0(13.73))
   | mat("thep", color=(0.6, 0.62, 0.65), metallic=0.8, roughness=0.3)
-vit = cyl(2, 25, segs=32) | align_z0(0.41) | add(cyl(3.5, 4, segs=32) | align_z0(25.42)) | cut(cyl(1.5, 2.6, segs=6) | align_z0(27.0))
+vit = cyl(2, 25, segs=32) | align_z0(1.38) | add(cyl(3.5, 4, segs=32) | align_z0(26.38)) | cut(cyl(1.5, 2.6, segs=6) | align_z0(27.9))
   | mat("thep2", color=(0.3, 0.3, 0.32), metallic=0.8, roughness=0.3)
 dai_oc = cyl(4.04, 3.2, segs=6) | cut(cyl(2, 4, segs=32) | align_z0(-0.4)) | align_z0(1.78) | mat("thep3", color=(0.45, 0.45, 0.48), metallic=0.8, roughness=0.3)
-day = torus(6.9, 0.5) | align(z, center, 15.21) | add(tube([(0,6.9,15.21),(0,40,15.21),(0,80,15.21)], r=0.5)) | mat("day", color=(0.9, 0.9, 0.92), roughness=0.8)
-# KIEM TRA (clearance): A-B 0.20; vit-B 0.01 (tua go); dai oc-A 0.01; day cach mat trong 1.7.
+day = torus(6.85, 0.5) | align(z, center, 15.69) | add(tube([(0,6.85,15.69),(0,40,15.69),(0,80,15.69)], r=0.5)) | mat("day", color=(0.9, 0.9, 0.92), roughness=0.8)
