@@ -1,13 +1,13 @@
 # Sinh bien dang 2D kep ghe gap (mat phang XY; tuong x=0, ong ghe nam doc truc Z).
 import sys
 from math import *
-D   = 22.0          # duong kinh ong khung ghe thiet ke
-ri  = D/2 + 0.15    # lo O22.3 (khe 0.15/phia) — nguoi dung chon
-t   = 2.2           # day cang kep
+D   = 18.0          # duong kinh ong khung ghe (do thuc te)
+ri  = D/2 + 0.15    # lo O18.3 (khe 0.15/phia)
+t   = 1.9           # day cang kep
 ro  = ri + t
 T   = 4.0           # day de dan VHB
 H   = 30.0          # nua chieu cao de
-ao  = asin((9.5+t/2)/(ri+t/2))  # goc dau cang -> mieng mo 19.0
+ao  = asin((D/2-1.25+t/2)/(ri+t/2))  # mieng mo D-2.5 -> moi cang cong 1.25
 Rf  = 3.0           # bo goc noi cang-de
 Rc  = 1.5           # bo goc de
 cx  = T + ri        # tam ong
