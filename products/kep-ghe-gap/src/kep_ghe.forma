@@ -1,7 +1,7 @@
 units("mm")
 # KEP GIU GHE GAP dan tuong (VHB): ghe gap dung sat tuong, ong khung tren cung an vao ngam chu C -> khong do ra.
 # Bien dang sinh tu src/gen_profile.py (sua tham so o do, chay lai, dan vao day).
-# ONG KHUNG thiet ke D=22, ONG O18 (do thuc te) -> lo O18.3 (khe 0.15/phia); mieng 15.5; cang day 1.9. Ong 19-20: mieng 19.0 -> gan nhu KHONG giu, can chinh D trong gen_profile.py.
+# ONG KHUNG O18 (do thuc te) -> lo O18.3 (khe 0.15/phia); mieng 15.5; cang day 1.9. Ong khac co: doi D trong gen_profile.py.
 # CANG KEP: day 2.2, rong 25, dai cung L~15.2. Mieng mo 19.0 -> moi cang cong y=1.5:
 #   eps = 1.5*t*y/L^2 = 1.53% (< 2% cho lap nhieu lan). Luc uon moi cang ~30 N -> luc rut ghe ~77 N (~8 kg),
 #   an vao nhe hon (dau cang bo tron R1.1 = mat dan huong). PETG khuyen nghi (deo, khong gay khi lap nhieu lan).
