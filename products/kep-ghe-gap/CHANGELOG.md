@@ -5,6 +5,7 @@
 **Đổi** (2026-12-05) — sẽ là **v2.0.0** (không lắp lẫn)
 - Ống ghế thực tế Ø18 (v1.0.0 thiết kế cho Ø22). Lỗ Ø18.3 (khe 0.15/phía), miệng 15.5, càng 2.2→1.9 để giữ lực vừa tay: ε 1.53%, lực rút ~77 N.
 - Đế dán ngắn lại 60 → 44 mm (44 × 25, VHB ~1100 mm²).
+- Thêm biến thể **kẹp đôi có bản lề** cho 2 ghế (`src/kep_doi.forma`): giá dán tường có ngàm 1 + tay bản lề có ngàm 2, tâm 2 ống cách 76 (khe 58). Gập tay dọc tường khi chỉ dùng 1 ghế.
 
 ## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
 
