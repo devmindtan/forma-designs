@@ -5,7 +5,8 @@
 ## [Chưa phát hành]
 
 **Thêm** (2026-12-05) — sẽ là v1.1.0
-- Biến thể hẹp `src/moc_treo_hep.forma`: cùng biên dạng, bề ngang 15 (bản gốc 30). Ứng suất uốn gấp đôi (~9.4 MPa ở 3 kg × SF3, vẫn < 15 MPa); keo 1020 mm² → ~0.18 kg treo lâu dài.
+- Biến thể hẹp `src/moc_treo_hep.forma` (bề ngang 15), **thiết kế lại để bù lực**: cánh dày 12→8.5 (gốc 9→6), uốn R12.5, họng 16.8 (tay đòn ngắn hơn), đế dày 6, bo gốc R8.5/R6. Ứng suất ~4.7 MPa (3 kg × SF3) — ngang bản rộng 30. Keo 1020 mm² → ~0.18 kg lâu dài.
+- Nháp 1 (chỉ thu hẹp, 9.4 MPa) lưu `archive/v1.1-nhap1_hep-cung-bien-dang.forma`.
 
 ## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
 
