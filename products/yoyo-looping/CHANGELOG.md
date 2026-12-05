@@ -4,7 +4,7 @@
 
 **Đổi** (2026-12-05, v0.3)
 - Khoét nhẹ mặt ngoài (vành khuyên sâu 1.0) dồn khối lượng ra vành.
-- Bổ sung mô hình đầy đủ bộ phận: vòng bi (vòng trong/ngoài), vít đầu trụ, đai ốc, 2 đệm silicone, dây; bảng bộ phận.
+- Bổ sung mô hình đầy đủ bộ phận: vòng bi (vòng trong/ngoài), vít đầu trụ, đai ốc, dây; bảng bộ phận. Rãnh mặt trong để trang trí, không cần đệm silicone.
 
 **Đổi** (2026-12-05, v0.2)
 - Tháo ra được: vít M4×25 + đai ốc trong hốc lục giác (thay chốt ép/keo).

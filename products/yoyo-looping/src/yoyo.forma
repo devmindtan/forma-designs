@@ -5,7 +5,7 @@ units("mm")
 # DINH TAM: tru O6.0 cao 1.4 moi nua cam vao lo vong bi O6.1; hai tru cach nhau 0.2 ben trong vong bi.
 # GO DEM r3..4.2 cao 0.7 chi cham VONG TRONG; vit xiet hai nua kep vong trong -> vong ngoai quay tu do.
 # GAP: 3.0 tai vong bi; mat trong phang 4.4 (r 4.2..11) roi loe cong ra vanh -> gap hep, hop looping.
-# RANH DEM PHAN HOI: vanh r7.5..10.5 sau 1.0 tren mat trong — dan dem silicone/flowable silicone (tuy chon).
+# RANH TRANG TRI: vanh r7.5..10.5 sau 1.0 tren mat trong (khong can dem; co the dan dem silicone neu muon bat day nhay hon).
 # VANH: bo R3 hai mep, mat trong cong (bezier). Khoi luong don ra vanh: in 4-5 vien + infill thap (15-20%).
 # KIEM TRA (clearance): nua A-B 0.2 (tru), vit-lo 0.09, dai oc-hoc 0.01 (tua go), vong bi cham go dem.
 # KHOET MAT NGOAI (v0.3): vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> bot ~0.9 cm3/nua o giua, don khoi luong ra vanh.
@@ -26,7 +26,5 @@ vong_bi = pipe(6.5, 5.3, 3, segs=48) | align_z0(13.71)
 vit = cyl(2, 25, segs=32) | align_z0(0.41) | add(cyl(3.5, 4, segs=32) | align_z0(25.42)) | cut(cyl(1.5, 2.6, segs=6) | align_z0(27.0))
   | mat("thep2", color=(0.3, 0.3, 0.32), metallic=0.8, roughness=0.3)
 dai_oc = cyl(4.04, 3.2, segs=6) | cut(cyl(2, 4, segs=32) | align_z0(-0.4)) | align_z0(1.78) | mat("thep3", color=(0.45, 0.45, 0.48), metallic=0.8, roughness=0.3)
-dem_a = pipe(10.4, 7.6, 1.0, segs=96) | align_z0(12.01) | mat("silicone", color=(0.15, 0.15, 0.17), roughness=0.9)
-dem_b = pipe(10.4, 7.6, 1.0, segs=96) | align_z0(17.39) | mat("silicone", color=(0.15, 0.15, 0.17), roughness=0.9)
 day = torus(6.9, 0.5) | align(z, center, 15.21) | add(tube([(0,6.9,15.21),(0,40,15.21),(0,80,15.21)], r=0.5)) | mat("day", color=(0.9, 0.9, 0.92), roughness=0.8)
-# KIEM TRA (clearance): A-B 0.20; vit-B 0.01 (tua go); dai oc-A 0.01; dem-ranh 0.01; day cach mat trong 1.7.
+# KIEM TRA (clearance): A-B 0.20; vit-B 0.01 (tua go); dai oc-A 0.01; day cach mat trong 1.7.
