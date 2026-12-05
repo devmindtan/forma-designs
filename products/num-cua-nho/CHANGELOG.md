@@ -4,8 +4,14 @@
 
 ## [Chưa phát hành]
 
-**Thêm** (2026-12-05)
+_(trống)_
+
+## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
+
+**Thêm**
 - Núm tròn tiện (revolve) Ø20 × 18, đế dán Ø26, cổ Ø11, mũ loe 45° in không support.
+
+Phản hồi in thử: _(chưa có)_
 
 ## Các vòng lặp trước phát hành (lưu trong `archive/`)
 

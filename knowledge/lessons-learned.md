@@ -3,6 +3,12 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · num-cua-nho v1.0.0
+
+- Chi tiết đơn giản, không cơ cấu: hỏi 2 điều quyết định (cách gắn, cỡ) rồi làm một lần là đạt — không cần nhiều vòng.
+- Núm dán keo: đế rộng hơn mũ (Ø26 cho mũ Ø20) để tăng diện tích bám; mặt dán phải là mặt tiếp xúc bàn in.
+- Dạng tiện tròn (`revolve`) + mặt dưới mũ loe 45° → in không support.
+
 ## 2026-12-05 · hop-ban-le v0.1 → v1.0.0
 
 ### Quy trình

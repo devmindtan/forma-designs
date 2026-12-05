@@ -1,0 +1,9 @@
+units("mm")
+# Num cua nho dan bang keo 2 mat (VHB). Num O20, cao 18; de O26 (dien tich dan ~530 mm2).
+# Huong in: de up xuong ban -> mat dan phang nhat, KHONG can support:
+#   - vat 0.4 mep de (chong elephant foot)
+#   - mat duoi mu num loe 45 do tu co ra mu (overhang <= 45)
+# Co O11 tao khe ngon tay giua de (z=3) va mu (z~8..12.5).
+# Bang keo goi y: 3M VHB tron O25, day 1.1 mm.
+num = revolve([(0,0),(12.6,0),(13,0.4),(13,2.0),(12,3.0),(7,4.5),(5.5,6),(5.5,8),(10,12.5),(10,15.8),(9,17.2),(6,17.8),(0,18)], segs=64)
+  | mat("pla_num", color=(0.85, 0.82, 0.75), roughness=0.5)

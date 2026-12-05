@@ -2,8 +2,8 @@
 
 Núm kéo Ø20 cho hộp gỗ / tủ mini, gắn bằng băng keo 2 mặt (không khoan).
 
-- **Phiên bản hiện hành:** _(chưa phát hành — bản nháp trong `work/`)_
-- **Trạng thái:** chờ in thử
+- **Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-05)
+- **Trạng thái:** đã phát hành, chờ phản hồi sử dụng
 - **Mã nguồn đang làm:** [src/num_cua.forma](src/num_cua.forma)
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -20,5 +20,5 @@ Núm kéo Ø20 cho hộp gỗ / tủ mini, gắn bằng băng keo 2 mặt (khôn
 
 ## Việc tiếp theo
 
-- [ ] In thử, dán thử → chốt v1.0.0
+- [x] Chốt v1.0.0
 - [ ] (tuỳ chọn) hốc 0.5 mm ở mặt đế để định vị miếng keo
