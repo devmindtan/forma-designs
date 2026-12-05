@@ -3,6 +3,16 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-05 · kep-ghe-gap (nháp v2)
+
+- **"Chọn" ≠ "chốt phát hành"**: chỉ phát hành khi người dùng nói rõ chốt/phát hành.
+
+- **Đo thật trước khi thiết kế:** ống ghế giả định Ø22, thực tế Ø18 → làm lại cả ngàm (MAJOR). Hỏi số đo bằng thước kẹp ngay từ đầu.
+- Ống nhỏ hơn → càng ngắn hơn → cứng hơn nhiều (P ~ 1/L³): giảm dày càng để giữ lực rút như cũ.
+- Tay đòn mang ngàm treo lệch trục bản lề: lực kéo luôn tạo mô-men theo chiều gập → bản lề gập **bắt buộc có khóa**;
+  bản lề trục vuông góc tường thì không cần khóa nhưng gập không gọn. Cân đối gọn/khóa sớm, đưa phương án cho người dùng.
+- Tấm cantilever mỏng mang bản lề: tính ứng suất (4 mm × 38 mm ra ~85 MPa) → làm thân đặc, tai ngắn.
+
 ## 2026-12-05 · yoyo-looping (nháp)
 
 - **Linh kiện mua sẵn: tra kích thước chuẩn, không dùng số "approximately" trong hướng dẫn.** PDF ghi vòng bi

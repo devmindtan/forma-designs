@@ -7,7 +7,7 @@
 - Đế dán ngắn lại 60 → 44 mm (44 × 25, VHB ~1100 mm²).
 - Thêm biến thể **kẹp đôi có bản lề** cho 2 ghế (`src/kep_doi.forma`): giá dán tường có ngàm 1 + tay bản lề có ngàm 2, tâm 2 ống cách 76 (khe 58). Gập tay dọc tường khi chỉ dùng 1 ghế.
 - Gia cố kẹp đôi: giá thân đặc + tai bản lề 5–6 mm (ứng suất ~85 → ~12 MPa), khe bản lề 0.3 → 0.2, gờ chặn vị trí mở, chốt M3×25.
-- Thay bằng 3 phương án thử cho 2 ghế (PA1 kẹp nối rời, PA2 bản lề gập + chốt khóa, PA3 tay trượt rãnh đuôi én) — chưa chọn.
+- Thử 3 phương án cho 2 ghế (PA1 kẹp nối rời, PA2 bản lề gập + chốt khóa, PA3 tay trượt rãnh đuôi én) → **người dùng chọn PA2** (chưa phát hành). `src/kep_doi.forma` chỉ còn PA2; 3 phương án lưu `archive/v1.9_ba-phuong-an.forma`.
 
 ## [1.0.0] — 2026-12-05 — bản phát hành đầu tiên
 
