@@ -11,6 +11,6 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [moc-tron-nho](products/moc-tron-nho/) | Móc tròn nhỏ Ø44 dán VHB, chốt nghiêng 45° núm cầu | [v1.0.0](products/moc-tron-nho/releases/v1.0.0/) | Đã phát hành |
 | [yoyo-looping](products/yoyo-looping/) | Yoyo looping Ø46, vòng bi Size C nửa, chốt ép | _(nháp)_ | Chờ duyệt |
 | [kep-ghe-gap](products/kep-ghe-gap/) | Kẹp giữ ghế gấp dán tường, ngàm C ống Ø18, đơn/đôi 4 biến thể | [v2.0.0](products/kep-ghe-gap/releases/v2.0.0/) | Chờ in thử |
-| [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh rộng 58 | — | Nháp |
+| [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh 58 × 19, trang trí bông tuyết | [v1.0.0](products/gia-remote/releases/v1.0.0/) | Chờ in thử |
 
 Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)

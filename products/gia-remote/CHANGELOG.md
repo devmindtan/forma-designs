@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+## [1.0.0] — 2026-12-06 — bản phát hành đầu tiên
+
+Túi 59 × 21 cho remote 58 × 19, lưng bo cung, trang trí bông tuyết + lỗ tổ ong. Quá trình (v0.1–v0.8) bên dưới.
+
 **Thêm** (2026-12-06, v0.8)
 - Trang trí lưng: lưới lỗ lục giác xuyên (46 lỗ Ø5.2, bước 7) ở phần lưng trong túi, thấy qua chữ U; bông tuyết khắc chìm 1.5 trên cung đỉnh (không khoét xuyên để tâm không rơi ra).
 

@@ -2,7 +2,7 @@
 
 Túi hở trên dán tường: thả remote vào, mặt trước khoét chữ U để thấy nút và rút ra bằng hai ngón.
 
-**Phiên bản hiện hành:** chưa phát hành (nháp v0.3)
+**Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/)
 
 ## Thông số (nháp)
 

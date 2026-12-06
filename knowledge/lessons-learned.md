@@ -3,6 +3,15 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-06 · gia-remote v1.0.0
+
+- Forma: `bevel(top_rim)` trên vật rỗng (box cut box) hay báo tự cắt → vát khối đặc trước rồi mới khoét hốc; vát mép trong bằng `loft` (2 đa giác cùng số điểm).
+- Hai khối ghép có mặt bên trùng nhau + vát riêng → lộ gờ/rãnh ở đường nối. Cho chúng cùng bề rộng (một mặt liền), góc nối làm vuông.
+- Cung bo của tấm lưng phải bắt đầu **đúng** cao độ miệng túi, thấp hơn là lộ mép lưỡi liềm.
+- Khoét xuyên hoa văn có đảo (tâm bông tuyết) → mảnh rời; dùng khắc chìm.
+- Người dùng thích bề mặt "mượt": đầu vát cụt (tam giác nhỏ) chỗ gặp mặt khác bị coi là lỗi → bỏ vát chỗ đó.
+- Forma CLI (`npx forma-3d`, file .forma) nhanh hơn MCP để lặp và xuất hàng loạt; comment dùng `#`, không dùng ký tự `—`.
+
 ## 2026-12-05 · kep-ghe-gap (nháp v2)
 
 - **"Chọn" ≠ "chốt phát hành"**: chỉ phát hành khi người dùng nói rõ chốt/phát hành.
