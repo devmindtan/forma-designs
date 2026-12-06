@@ -1,4 +1,4 @@
-# gia-remote: tui dan tuong giu remote may lanh (nhap v0.7, 2026-12-06)
+# gia-remote: tui dan tuong giu remote may lanh (nhap v0.8, 2026-12-06)
 # Remote rong 58 (nguoi dung do). Day 19 (nguoi dung do).
 # Hoc 59 x 21 (khe 0.5/phia ngang, 1 truoc/sau), sau 59.8 tu day 2.2.
 # Thanh 2.2, tam lung 3 x 63.4, dinh bo cung cao 84. Khong lo (nguoi dung). Dan VHB toan tam lung.
@@ -6,6 +6,7 @@
 # Bien dang sinh tu src/gen_gia_remote.py.
 # In: nam ngua, tam lung up xuong ban, khong support.
 # Trang tri: bong tuyet O18 khac chim 0.6 o hai ben hong tui.
+# Lung: luoi 37 lo luc giac O5.2 xuyen (lop VHB con ~85% dien tich), bong tuyet khac chim 1.5 tren cung.
 units("mm")
 _lw = 63.4
 lung = extrude2d([(_lw/2*cos(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32), 62 + 22*sin(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32) - 62*((abs(a-16)-16)+abs(abs(a-16)-16))/2) for a in range(-1,34)], 0, 3) | bevel(vertical, 4, segs=6) | bevel(top_rim, 0.8, segs=2) | rot(90,0,0) | move(0, 3, 0)
@@ -19,5 +20,7 @@ _arm = box(1.2, 9, _d) | move(0, 4.5, 0) | add(_v | move(0, 4.2, 0)) | add(_v | 
 _fl = _arm | add(_arm | rot(0,0,60)) | add(_arm | rot(0,0,120)) | add(_arm | rot(0,0,180)) | add(_arm | rot(0,0,240)) | add(_arm | rot(0,0,300)) | add(cyl(2.4, _d, segs=6))
 _fl = _fl | cut(cyl(1.1, 2, segs=6))
 gia = gia | cut(_fl | rot(0,90,0) | move(31.7, 13.6, 33)) | cut(_fl | rot(0,90,0) | move(-31.7, 13.6, 33))
+_ong = cyl(2.6, 8, segs=6, axis=y) | move(-21.0, 1, 12.0) | add(cyl(2.6, 8, segs=6, axis=y) | move(-14.0, 1, 12.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-7.0, 1, 12.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(0.0, 1, 12.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(7.0, 1, 12.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(14.0, 1, 12.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(21.0, 1, 12.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-17.5, 1, 18.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-10.5, 1, 18.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-3.5, 1, 18.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(3.5, 1, 18.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(10.5, 1, 18.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(17.5, 1, 18.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-21.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-14.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-7.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(0.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(7.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(14.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(21.0, 1, 24.4)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-17.5, 1, 30.6)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-10.5, 1, 30.6)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-3.5, 1, 30.6)) | add(cyl(2.6, 8, segs=6, axis=y) | move(3.5, 1, 30.6)) | add(cyl(2.6, 8, segs=6, axis=y) | move(10.5, 1, 30.6)) | add(cyl(2.6, 8, segs=6, axis=y) | move(17.5, 1, 30.6)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-21.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-14.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-7.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(0.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(7.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(14.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(21.0, 1, 36.8)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-17.5, 1, 43.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-10.5, 1, 43.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-3.5, 1, 43.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(3.5, 1, 43.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(10.5, 1, 43.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(17.5, 1, 43.0)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-21.0, 1, 49.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-14.0, 1, 49.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(-7.0, 1, 49.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(0.0, 1, 49.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(7.0, 1, 49.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(14.0, 1, 49.2)) | add(cyl(2.6, 8, segs=6, axis=y) | move(21.0, 1, 49.2))
+gia = gia | cut(_ong) | cut(_fl | scale(1,1,2.5) | rot(90,0,0) | move(0, 3, 73))
 del("lung")
 del("vach")

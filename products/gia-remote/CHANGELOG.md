@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+**Thêm** (2026-12-06, v0.8)
+- Trang trí lưng: lưới lỗ lục giác xuyên (37 lỗ Ø5.2, bước 7) ở phần lưng trong túi, thấy qua chữ U; bông tuyết khắc chìm 1.5 trên cung đỉnh (không khoét xuyên để tâm không rơi ra).
+
 **Thêm** (2026-12-06, v0.7)
 - Trang trí: bông tuyết Ø18 khắc chìm 0.6 ở hai bên hông túi (chỗ còn thấy khi remote cắm vào).
 
