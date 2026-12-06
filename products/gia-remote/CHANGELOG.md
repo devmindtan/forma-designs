@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-06, v0.3)
+- Remote dày 19 (người dùng đo): hốc 26 → 21 (khe 1 trước/sau), túi nhô khỏi tường 30.7 → 25.7.
+
 **Đổi** (2026-12-06, v0.2)
 - Bỏ lỗ đáy và lỗ vít theo người dùng. Làm đẹp: tấm lưng đỉnh bo cung, góc túi bo R5, mọi mép (trong, ngoài, chữ U) vát 0.8. Bản cũ lưu `archive/v0.1_tui-co-lo.forma`.
 

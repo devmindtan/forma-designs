@@ -12,7 +12,7 @@ def U(r,zc,top,n=32):
     for i in range(n+1):
         a=-math.pi*i/n; p.append((round(r*math.cos(a),3),round(zc+r*math.sin(a),3)))
     p.append((-r,top)); return p
-b=3;D=26;t=2.2;W=59;H=62;c=0.8
+b=3;D=21;t=2.2;W=59;H=62;c=0.8
 yo=b+D+t-0.5      # mặt trước ngoài
 yi=b+D-0.5        # mặt trong trước
 out=rr(0,yo/2,W+2*t,yo,5)

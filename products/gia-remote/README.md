@@ -2,16 +2,16 @@
 
 Túi hở trên dán tường: thả remote vào, mặt trước khoét chữ U để thấy nút và rút ra bằng hai ngón.
 
-**Phiên bản hiện hành:** chưa phát hành (nháp v0.2)
+**Phiên bản hiện hành:** chưa phát hành (nháp v0.3)
 
 ## Thông số (nháp)
 
 | | |
 |---|---|
-| Remote | rộng **58** (đo), dày **24 (giả định — cần đo)** |
-| Hốc | 59 × 26, sâu ~60 (khe 0.5/phía ngang) |
+| Remote | rộng **58** (đo), dày **19** (đo) |
+| Hốc | 59 × 21, sâu ~60 (khe 0.5/phía ngang) |
 | Thành / đáy / lưng | 2.2 / 2.2 / 3 |
-| Kích thước ngoài | 67.4 × 30.7 × 84, lưng đỉnh bo cung |
+| Kích thước ngoài | 67.4 × 25.7 × 84, lưng đỉnh bo cung |
 | Gắn | VHB toàn tấm lưng (không lỗ) |
 | In | nằm ngửa, lưng úp bàn, không support |
 
