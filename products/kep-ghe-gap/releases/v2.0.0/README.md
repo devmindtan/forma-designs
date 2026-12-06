@@ -9,7 +9,7 @@ Kẹp giữ ghế gấp dán tường, ống khung **Ø18**. Không lắp lẫn 
 | `doi-khop-gai` | 2 ghế, chốt Ø6 in liền giá, tay gài ngang | `gia`, `tay` |
 | `doi-noi` | 2 ghế, ống ghế 2 thả vào nôi | `gia`, `tay`, `chot` |
 
-Mỗi biến thể: `<bien-the>/print` (STL+3MF), `cad` (STEP), `images`; mã nguồn ở `source/<bien-the>/`.
+Mỗi biến thể: `<bien-the>/print` (STL+3MF, đã xoay hướng in), `cad` (STEP từng chi tiết + lắp ráp STEP/GLB/OBJ), `images` (đóng 4 góc, iso, gập, mặt cắt z≈12, hướng in); mã nguồn ở `source/<bien-the>/`.
 
 ## Thông số
 - Ngàm ống: lỗ Ø18.3 (khe 0.15/phía), miệng 15.5, càng 1.9, ε 1.53%, lực rút ~77 N.
@@ -21,7 +21,7 @@ Mỗi biến thể: `<bien-the>/print` (STL+3MF), `cad` (STEP), `images`; mã ng
 ## In
 - PETG khuyên dùng (PLA được), lớp 0.2, 4 vách, infill 40%.
 - Giá/tay: nằm phẳng như file (biên dạng trên bàn, cao 25). Tay `doi-ban-le`/`doi-khop-gai`: cần support dưới khớp.
-- `chot`: nên đặt nằm ngang để gai bền hơn.
+- File in đã xoay đúng hướng (mặt đáy z=0). `chot` in đứng, mũ úp xuống bàn, không cần support (muốn in nằm cho gai bền hơn thì phải tự xoay và thêm support).
 
 ## Lắp & dùng
 1. Dán giá bằng băng VHB (đế 44×25), ép 30 s, chờ 24 h trước khi treo.
