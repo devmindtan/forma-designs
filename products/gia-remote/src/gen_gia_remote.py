@@ -1,7 +1,9 @@
 import math
-def rr(cx,cy,w,h,r,n=8):
+def rr(cx,cy,w,h,r,n=8,rb=None):
     pts=[]
     for (qx,qy,a0) in [(1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)]:
+        if qy<0 and rb==0:
+            pts.append((round(cx+qx*w/2,3),round(cy-h/2,3))); continue
         ox=cx+qx*(w/2-r); oy=cy+qy*(h/2-r)
         for i in range(n+1):
             a=math.radians(a0+90*i/n); pts.append((round(ox+r*math.cos(a),3),round(oy+r*math.sin(a),3)))
@@ -15,12 +17,12 @@ def U(r,zc,top,n=32):
 b=3;D=21;t=2.2;W=59;H=62;c=0.8
 yo=b+D+t-0.5      # mặt trước ngoài
 yi=b+D-0.5        # mặt trong trước
-out=rr(0,yo/2,W+2*t,yo,5)
+out=rr(0,yo/2,W+2*t,yo,5,rb=0)  # góc sau vuông: liền tấm lưng, không rãnh
 inn=rr(0,b+D/2-0.5,W,D,3)
 inn2=rr(0,b+D/2-0.5,W+2*c+0.4,D+2*c+0.4,3+c+0.2)
 L=[]
 L.append('units("mm")')
-L.append(f"_lw = {W+2*t+4}")
+L.append(f"_lw = {W+2*t}")  # lưng bằng bề rộng túi: không gờ thừa
 L.append("lung = extrude2d([(_lw/2*cos(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32), 60 + 24*sin(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32) - 60*((abs(a-16)-16)+abs(abs(a-16)-16))/2) for a in range(-1,34)], 0, 3) | bevel(vertical, 4, segs=6) | bevel(top_rim, 0.8, segs=2) | bevel(bottom_rim, 0.8, segs=2) | rot(90,0,0) | move(0, 3, 0)")
 L.append(f"_hoc = extrude2d({inn}, {t}, {H-c}) | add(loft([({H-c}, {inn}), ({H+0.2}, {inn2})]))")
 # U: loft along z then rotate so z->y (rot(-90,0,0): (x,y,z)->(x,z,-y)) -> profile (x,z') with y=-z... use rot(90): y->z, z->-y

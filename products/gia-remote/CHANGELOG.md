@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+**Sửa** (2026-12-06, v0.4)
+- Tấm lưng rộng hơn túi 2 mm mỗi bên tạo gờ + rãnh vát thừa ở chỗ nối thành bên (người dùng chỉ ra) → lưng bằng đúng bề rộng túi 63.4, góc sau túi vuông liền lưng.
+
 **Đổi** (2026-12-06, v0.3)
 - Remote dày 19 (người dùng đo): hốc 26 → 21 (khe 1 trước/sau), túi nhô khỏi tường 30.7 → 25.7.
 
