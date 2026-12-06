@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+**Sửa** (2026-12-06, v0.5)
+- Cung đỉnh lưng bắt đầu từ z60 (thấp hơn miệng túi z62) để lộ mép lưỡi liềm ở góc → cung bắt đầu đúng z62.
+- Bỏ vát mặt trước tấm lưng (tạo bậc với thành túi), chỉ vát mặt sau. Vát miệng túi không lấn vào lưng nữa.
+
 **Sửa** (2026-12-06, v0.4)
 - Tấm lưng rộng hơn túi 2 mm mỗi bên tạo gờ + rãnh vát thừa ở chỗ nối thành bên (người dùng chỉ ra) → lưng bằng đúng bề rộng túi 63.4, góc sau túi vuông liền lưng.
 

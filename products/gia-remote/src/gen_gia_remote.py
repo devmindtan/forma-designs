@@ -19,11 +19,11 @@ yo=b+D+t-0.5      # mặt trước ngoài
 yi=b+D-0.5        # mặt trong trước
 out=rr(0,yo/2,W+2*t,yo,5,rb=0)  # góc sau vuông: liền tấm lưng, không rãnh
 inn=rr(0,b+D/2-0.5,W,D,3)
-inn2=rr(0,b+D/2-0.5,W+2*c+0.4,D+2*c+0.4,3+c+0.2)
+inn2=rr(0,b+D/2-0.5+(c+0.2)/2,W+2*c+0.4,D+c+0.2,3+c+0.2)  # vát miệng chỉ ra trước/hai bên, không lấn vào lưng
 L=[]
 L.append('units("mm")')
 L.append(f"_lw = {W+2*t}")  # lưng bằng bề rộng túi: không gờ thừa
-L.append("lung = extrude2d([(_lw/2*cos(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32), 60 + 24*sin(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32) - 60*((abs(a-16)-16)+abs(abs(a-16)-16))/2) for a in range(-1,34)], 0, 3) | bevel(vertical, 4, segs=6) | bevel(top_rim, 0.8, segs=2) | bevel(bottom_rim, 0.8, segs=2) | rot(90,0,0) | move(0, 3, 0)")
+L.append("lung = extrude2d([(_lw/2*cos(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32), 62 + 22*sin(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32) - 62*((abs(a-16)-16)+abs(abs(a-16)-16))/2) for a in range(-1,34)], 0, 3) | bevel(vertical, 4, segs=6) | bevel(top_rim, 0.8, segs=2) | rot(90,0,0) | move(0, 3, 0)")
 L.append(f"_hoc = extrude2d({inn}, {t}, {H-c}) | add(loft([({H-c}, {inn}), ({H+0.2}, {inn2})]))")
 # U: loft along z then rotate so z->y (rot(-90,0,0): (x,y,z)->(x,z,-y)) -> profile (x,z') with y=-z... use rot(90): y->z, z->-y
 # build profile in (x, y_local=z_world); loft along local z = -y_world after rot(90,0,0)? rot(90,0,0): (x,y,z)->(x,-z,y)
