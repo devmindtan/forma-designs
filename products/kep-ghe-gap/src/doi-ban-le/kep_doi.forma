@@ -14,7 +14,7 @@ kep = extrude2d([(0.0,-20.5),(0.114,-21.074),(0.439,-21.561),(0.926,-21.886),(1.
 
 # ===== KEP DOI (2 GHE) — BAN LE GAP LEN + GO CHAN DUOI (theo y nguoi dung, khong khoa) =====
 # Ong O18; khe 2 ong 58 -> tam cach 76 (ong 1 x=13.15 sat tuong, ong 2 x=89.15).
-# Truc ban le // ong tai (10.3, 22), chot in lien (khop gai, khong vit). Tay gap LEN 90 do doc tuong.
+# Truc ban le // ong tai (10.3, 22), vit M3x25 + dai oc. Tay gap LEN 90 do doc tuong.
 # GO CHAN DUOI: dia r10 cua tai keo lien qua khe giua (z 8..17), cat phang y<=16.8 (duoi khop) / y<=17.6 (x>=14.6, do mat duoi tay y17.8, khe 0.2)
 #   -> lien khoi voi 2 tai, vien tron theo tai.
 #   Chiu ghe de xuong: 4 N.m / ~7.5 mm -> ~530 N tren ~40 mm2 -> ~13 MPa. Cach cang tren ngam 1 >= 1.28 (cang uon 1.25).
@@ -23,10 +23,6 @@ kep = extrude2d([(0.0,-20.5),(0.114,-21.074),(0.439,-21.561),(0.926,-21.886),(1.
 # Kiem tra: mo khe 0.2; xoay xuong 3 do -> cham go; gap 45/90 do khe 0.2.
 # BO VAT THONG NHAT: moi mep tren/duoi cua moi khoi vat 0.8 (nhu ngam); goc dung bo R1.5; goc trong tay-ngam 2 bo R3
 #   (nhu chan ngam); dau tam cat bo tron R2; khop+than hep la 1 bien dang lien (extrude2d) roi vat.
-# KHOP GAI (thay vit M3): chot Ø6 in lien giua 2 tai (z7.8..17.2); khop tay lo Ø6.4 (khe 0.2/phia, xoay),
-#   ho mieng phia +y rong 5.7 (< Ø6 -> giu 0.3), loe vat mieng 7.2 de an vao. Ep tay theo -y vao chot -> tach.
-#   Cang C trai: t=1.8, L~6.4, y=0.3 -> eps = 1.5*1.8*0.3/6.4^2 = 2.0% (cang nam XY, dat gioi han).
-#   Mieng huong +y: tai keo ra (+x) va trong luong (z) khong day khop ra mieng; chi luc doc tuong (+y) moi go ra.
 # TAI BAN LE: truc x10.3 (tai r10 cham tuong x0.3 -> khong bi cat phang); vien tai = bao loi(tron r10 + de dai
 #   dau R2) nen mat sau/hai ben lien mach, vat 0.8 deu. De noi dai y18..32 dau bo R2.
 # IN: bien dang nam tren ban; support duoi tai tren va duoi khop tay.
@@ -36,8 +32,8 @@ _ear0 = extrude2d(_E, 0, 8) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
 _ear1 = extrude2d(_E, 17, 25) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
 _pl = extrude2d([(0.000,18.000),(4.000,18.000),(4.000,30.000),(3.932,30.518),(3.732,31.000),(3.414,31.414),(3.000,31.732),(2.518,31.932),(2.000,32.000),(1.482,31.932),(1.000,31.732),(0.586,31.414),(0.268,31.000),(0.068,30.518),(0.000,30.000)], 0, 25) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
 _stop = cyl(10, 9.6, segs=72) | align_z0(7.7) | move(10.3, 22, 0) | intersect(extrude2d([(4,10),(21,10),(21,17.6),(15.6,17.6),(15.6,16.8),(4,16.8)], 7, 18))
-_pin = cyl(3, 9.4, segs=48) | align_z0(7.8) | move(10.3, 22, 0)
-gia_b = kep | add(_pl) | add(_ear0) | add(_ear1) | add(_stop) | add(_pin)
+gia_b = kep | add(_pl) | add(_ear0) | add(_ear1) | add(_stop)
+  | cut(cyl(1.65, 40, segs=24) | move(10.3, 22, 12.5))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 _kn = extrude2d([(22.000,17.800),(22.000,23.800),(14.965,23.800),(14.709,24.358),(14.386,24.881),(14.002,25.361),(13.562,25.789),(13.073,26.161),(12.542,26.469),(11.977,26.711),(11.386,26.881),(10.780,26.977),(10.166,26.998),(9.554,26.944),(8.953,26.815),(8.373,26.614),(7.821,26.342),(7.308,26.006),(6.839,25.609),(6.423,25.157),(6.065,24.658),(5.771,24.118),(5.545,23.547),(5.391,22.952),(5.312,22.343),(5.307,21.729),(5.378,21.118),(5.524,20.521),(5.741,19.947),(6.027,19.403),(6.378,18.899),(6.788,18.441),(7.251,18.037),(7.760,17.693),(8.307,17.414),(8.884,17.205),(9.483,17.067),(10.094,17.004),(10.708,17.017),(11.316,17.104),(11.909,17.266),(12.477,17.499),(13.013,17.800)], 8.2, 16.8) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
 _c2 = kep | move(76, 0, 0) | intersect(box(30, 37.9, 40) | move(91, 5.05, 12.5))
@@ -45,6 +41,18 @@ _c2 = kep | move(76, 0, 0) | intersect(box(30, 37.9, 40) | move(91, 5.05, 12.5))
 _bar = box(59.4, 6, 25) | move(50.3, 20.8, 12.5) | bevel(vertical, 1.5, segs=4) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
 _fl = extrude2d([(76.1,17.9),(73,17.9),(73.39,17.8),(73.78,17.70),(74.5,17.4),(75.12,16.92),(75.6,16.3),(75.9,15.58),(76.0,14.8),(76.1,14.8)], 0.8, 24.2)
 tay_b = _c2 | add(_kn) | add(_bar) | add(_fl)
-  | cut(cyl(3.2, 40, segs=48) | move(10.3, 22, 12.5))
-  | cut(extrude2d([(7.45,24.0),(13.15,24.0),(13.15,25.0),(13.9,27.5),(6.7,27.5),(7.45,25.0)], -1, 26))
+  | cut(cyl(1.65, 40, segs=24) | move(10.3, 22, 12.5))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+
+# ===== CHOT TRU (thay vit M3x25) — chi tiet rieng, lap vao lo O3.3 san co =====
+# Than O3.0 (khe 0.15/phia trong lo O3.3), dai 25 qua 2 tai + khop tay. Mu O6 x 1.6 tua mat tren tai (z25).
+# Dau duoi: xe ranh 1.0 sau 8 -> 2 nganh, gai O3.8 vuot qua lo roi bung ra giu duoi tai (z0).
+#   Nganh t~1.0, L=8, y=0.25 -> eps = 1.5*1.0*0.25/64 = 0.6% (lap/thao nhieu lan duoc). Mat giu gai 45 do: rut ra duoc bang tay.
+# IN: nam ngang, ranh xe dung dung (nganh uon trong mat ban), mat phang 0.3 o day; hoac in dung neu chi lap 1 lan.
+_ax = 10.3
+_ay = 22
+chot = cyl(1.5, 25.2, segs=32) | align_z0(-0.2) | move(_ax, _ay, 0)
+  | add(cyl(3, 1.6, segs=48) | align_z0(25) | move(_ax, _ay, 0) | bevel(top_rim, 0.5))
+  | add(revolve([(0,-2.6),(1.5,-2.6),(1.9,-1.4),(1.9,-1.0),(1.5,-0.6),(1.5,-0.2),(0,-0.2)], segs=32) | move(_ax, _ay, 0))
+  | cut(box(1.0, 8, 8.4) | move(_ax, _ay, 1.2))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
