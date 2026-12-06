@@ -10,7 +10,7 @@ Ghế gấp dựng sát tường; ống khung ấn vào ngàm chữ C dán VHB �
 | Biến thể | Mô tả | Mã nguồn | Xuất thử |
 |---|---|---|---|
 | `don` | Kẹp đơn, 1 ghế. Đế 44×25, ~8 g | `src/don/kep_don.forma` | `work/don/` |
-| `doi-ban-le` | Kẹp đôi 2 ghế: giá dán tường + tay bản lề gập lên + gờ chặn bên dưới, không khóa (trục: chốt trụ in rời có gai bung, thay vít M3); tâm 2 ống cách 76 | `src/doi-ban-le/kep_doi.forma` | `work/doi-ban-le/` |
+| `doi-ban-le` | Kẹp đôi 2 ghế: giá dán tường + tay bản lề gập lên + gờ chặn bên dưới, không khóa (trục: chốt trụ Ø5 in rời có gai bung, lỗ Ø5.4); tâm 2 ống cách 76 | `src/doi-ban-le/kep_doi.forma` | `work/doi-ban-le/` |
 | `doi-khop-gai` | Như `doi-ban-le` nhưng chốt Ø6 in liền trên giá, tay có miệng hở gài ngang vào chốt (không chi tiết rời) | `src/doi-khop-gai/kep_doi_khop_gai.forma` | `work/doi-khop-gai/` |
 
 Dùng chung: `src/gen_profile.py` (biên dạng ngàm; đổi `D` cho ống khác cỡ).
