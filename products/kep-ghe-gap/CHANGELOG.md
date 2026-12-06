@@ -1,8 +1,8 @@
 # CHANGELOG — kep-ghe-gap
 
-## [Chưa phát hành]
+## [2.0.0] — 2026-12-06 — ống Ø18, 4 biến thể
 
-**Đổi** (2026-12-05) — sẽ là **v2.0.0** (không lắp lẫn)
+**Đổi** (2026-12-05) — không lắp lẫn v1
 - `doi-ban-le`: thay vít khóa bằng **lẫy khóa in liền** trên giá (dầm 12.5×1.2, ε 1.6%, cột Ø4.4 cắm vào tay; nhấc đầu lẫy để gập, mở lại tự "tách"). Vật tư chỉ còn 1 vít M3×25 làm trục.
 - `doi-ban-le`: theo người dùng, quay về bản lề gập LÊN (trục 9.3,22) + **gờ chặn bên dưới** tay, không khóa. Gờ chặn làm liền với đĩa tai (viền tròn) thay vì khối vuông. Bo vát thống nhất: mép trên/dưới vát 0.8, góc đứng R1.5, góc trong R3, đầu tấm R2. Trục bản lề dời ra x10.3 để tai không bị cắt phẳng sát tường; viền tai + đế liền một khối, vát đều mặt sau và hai bên. Biến thể mới `doi-khop-gai`: chốt Ø6 in liền giữa hai tai, khớp tay hở miệng 5.7 ép ngang vào chốt (ε 2%). `doi-ban-le` giữ hình học cũ (đã in thử), thêm chi tiết `chot` thay vít M3: trụ Ø5 mũ Ø9, đầu dưới xẻ rãnh có gai Ø5.8 bung giữ dưới tai (ε 0.54%); lỗ trục tai + khớp tay nới Ø3.3 → Ø5.4 cho chốt to chịu lực ngang (không lắp lẫn bản đã in: khoan lỗ cũ lên Ø5.4 thì dùng được). Biến thể mới `doi-noi`: ngàm ghế 2 mở miệng lên trên (nôi, ăn khớp 0.5/phía, ε 0.73%) để lực ấn/trọng lượng ép tay xuống gờ chặn. Doi-noi: tay lượn chữ S thuôn liền vào nôi, miệng nôi quay về phía xa bản lề. Mọi biến thể kẹp đôi: tâm 2 ống 76 → 86 mm (người dùng +1 cm). Bản gập xuống lưu `archive/v1.11_gap-xuong.forma`.
 - (trước đó) `doi-ban-le`: bỏ lẫy theo ý người dùng → **bản lề gập xuống + gờ chặn**: trục dời ra ngoài ống 1 (x41, y22); ghế 2 đổ ra ép tay vào gờ chặn, không cần khóa; không dùng thì tay tự rủ xuống ôm dưới ống 1. Bản lẫy lưu `archive/v1.10_lay-khoa.forma`.

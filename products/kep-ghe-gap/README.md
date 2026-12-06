@@ -2,8 +2,7 @@
 
 Ghế gấp dựng sát tường; ống khung ấn vào ngàm chữ C dán VHB → ghế không đổ ra.
 
-**Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (ống Ø22, chỉ kẹp đơn)
-**Đang làm:** v2 — ống Ø18, 2 biến thể (chưa phát hành)
+**Phiên bản hiện hành:** [v2.0.0](releases/v2.0.0/) (ống Ø18, 4 biến thể)
 
 ## Biến thể
 
