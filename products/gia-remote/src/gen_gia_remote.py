@@ -32,5 +32,7 @@ u0=U(18,24,H+5); u1=U(18+c+0.2,24,H+5)
 L.append(f"_u = extrude2d({u0}, {-(yo-c)}, {-(yi-1)}) | add(loft([({-(yo+0.2)}, {u1}), ({-(yo-c)}, {u0})])) | rot(90,0,0)")
 L.append(f"vach = extrude2d({out}, 0, {H}) | bevel(top_rim, {c}, segs=2) | bevel(bottom_rim, {c}, segs=2) | cut(_hoc) | cut(_u)")
 L.append('gia = lung | add(vach) | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)')
+# trang trí: bông tuyết khắc chìm 0.6 hai bên hông
+L.append("_d = 1.2\n_v = box(0.9, 4, _d) | rot(0,0,-55) | move(1.64, 1.15, 0) | add(box(0.9, 4, _d) | rot(0,0,55) | move(-1.64, 1.15, 0))\n_arm = box(1.2, 9, _d) | move(0, 4.5, 0) | add(_v | move(0, 4.2, 0)) | add(_v | scale(0.6,0.6,1) | move(0, 7, 0))\n_fl = _arm | add(_arm | rot(0,0,60)) | add(_arm | rot(0,0,120)) | add(_arm | rot(0,0,180)) | add(_arm | rot(0,0,240)) | add(_arm | rot(0,0,300)) | add(cyl(2.4, _d, segs=6))\n_fl = _fl | cut(cyl(1.1, 2, segs=6))\ngia = gia | cut(_fl | rot(0,90,0) | move(31.7, 13.6, 33)) | cut(_fl | rot(0,90,0) | move(-31.7, 13.6, 33))")
 L.append('del("lung")\ndel("vach")')
 print("\n".join(L))

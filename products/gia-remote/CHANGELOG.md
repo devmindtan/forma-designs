@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+**Thêm** (2026-12-06, v0.7)
+- Trang trí: bông tuyết Ø18 khắc chìm 0.6 ở hai bên hông túi (chỗ còn thấy khi remote cắm vào).
+
 **Đổi** (2026-12-06, v0.6)
 - Bỏ vát mép trong miệng túi (người dùng: để mượt, không cần đầu vát tam giác chỗ gặp lưng). Mép ngoài và chữ U vẫn vát 0.8.
 
