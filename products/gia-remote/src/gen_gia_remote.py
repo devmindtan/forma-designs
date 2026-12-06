@@ -24,7 +24,7 @@ L=[]
 L.append('units("mm")')
 L.append(f"_lw = {W+2*t}")  # lưng bằng bề rộng túi: không gờ thừa
 L.append("lung = extrude2d([(_lw/2*cos(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32), 62 + 22*sin(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32) - 62*((abs(a-16)-16)+abs(abs(a-16)-16))/2) for a in range(-1,34)], 0, 3) | bevel(vertical, 4, segs=6) | bevel(top_rim, 0.8, segs=2) | rot(90,0,0) | move(0, 3, 0)")
-L.append(f"_hoc = extrude2d({inn}, {t}, {H-c}) | add(loft([({H-c}, {inn}), ({H+0.2}, {inn2})]))")
+L.append(f"_hoc = extrude2d({inn}, {t}, {H+1})")  # miệng trong không vát (người dùng: để mượt, bỏ đầu vát tam giác)
 # U: loft along z then rotate so z->y (rot(-90,0,0): (x,y,z)->(x,z,-y)) -> profile (x,z') with y=-z... use rot(90): y->z, z->-y
 # build profile in (x, y_local=z_world); loft along local z = -y_world after rot(90,0,0)? rot(90,0,0): (x,y,z)->(x,-z,y)
 # so local y -> world z, local z -> world -y. Want world y from yi-1 (inside) to yo+0.2: local z from -(yo+0.2) to -(yi-1)

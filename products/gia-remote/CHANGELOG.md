@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-06, v0.6)
+- Bỏ vát mép trong miệng túi (người dùng: để mượt, không cần đầu vát tam giác chỗ gặp lưng). Mép ngoài và chữ U vẫn vát 0.8.
+
 **Sửa** (2026-12-06, v0.5)
 - Cung đỉnh lưng bắt đầu từ z60 (thấp hơn miệng túi z62) để lộ mép lưỡi liềm ở góc → cung bắt đầu đúng z62.
 - Bỏ vát mặt trước tấm lưng (tạo bậc với thành túi), chỉ vát mặt sau. Vát miệng túi không lấn vào lưng nữa.
