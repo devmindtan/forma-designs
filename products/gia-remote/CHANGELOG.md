@@ -2,5 +2,8 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-06, v0.2)
+- Bỏ lỗ đáy và lỗ vít theo người dùng. Làm đẹp: tấm lưng đỉnh bo cung, góc túi bo R5, mọi mép (trong, ngoài, chữ U) vát 0.8. Bản cũ lưu `archive/v0.1_tui-co-lo.forma`.
+
 **Thêm** (2026-12-06, v0.1)
 - Bản nháp đầu: túi 59 × 26 sâu 60 cho remote rộng 58 (dày giả định 24), khoét U mặt trước, lỗ đáy, tấm lưng dán VHB / vít.
