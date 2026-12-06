@@ -3,6 +3,7 @@
 Túi hở trên dán tường: thả remote vào, mặt trước khoét chữ U để thấy nút và rút ra bằng hai ngón.
 
 **Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/)
+**Đang làm:** v1.1 — bỏ bông tuyết, 7 lỗ lục giác to (chưa phát hành)
 
 ## Thông số (nháp)
 

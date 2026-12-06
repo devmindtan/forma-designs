@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+**Đổi** (2026-12-07) — sẽ là **v1.1.0** (hình dạng lắp không đổi)
+- Bỏ mọi bông tuyết (hai hông + cung lưng) theo người dùng.
+- Lỗ lưng to hơn, ít hơn: 46 lỗ Ø5.2 → 7 lỗ lục giác Ø9.2, nằm gọn trong khe chữ U (không lỗ nào bị thành che nửa).
+
 ## [1.0.0] — 2026-12-06 — bản phát hành đầu tiên
 
 Túi 59 × 21 cho remote 58 × 19, lưng bo cung, trang trí bông tuyết + lỗ tổ ong. Quá trình (v0.1–v0.8) bên dưới.
