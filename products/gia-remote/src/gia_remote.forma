@@ -1,0 +1,24 @@
+# gia-remote — túi dán tường giữ remote máy lạnh (nháp v0.1, 2026-12-06)
+# Remote: rộng 58 (người dùng đo). Dày GIẢ ĐỊNH 24 — chờ người dùng đo.
+# Hốc 59 × 26 (khe 0.5/phía ngang, ~1 trước/sau), sâu 60 (remote ~150 nhô trên ~90).
+# Thành 2.2, đáy 2.2, tấm lưng 3 × 67.4 × 92 (dán VHB ~ 67×92, hoặc 1 vít Ø4 đầu côn ở z80).
+# Mặt trước khoét chữ U rộng 36 (đáy R18 ở z22) để nhìn/bấm và rút remote bằng 2 ngón.
+# Đáy có lỗ 32×16 thoát bụi / đẩy remote từ dưới lên.
+# In: nằm ngửa, tấm lưng úp xuống bàn (mọi thành thẳng đứng, không cần support). PLA/PETG, 3 vách.
+units("mm")
+_W = 59
+_D = 26
+_t = 2.2
+_H = 62
+_b = 3
+_yf = _b + _D - 0.5 + _t/2
+_bk = box(_W+2*_t+4, _b, 92) | move(0, _b/2, 46) | bevel(vertical, 3, segs=6)
+_tui = box(_W+2*_t, _D+_t, _H) | move(0, _b+(_D+_t)/2-0.01, _H/2) | bevel(vertical, 3, segs=6)
+_hoc = box(_W, _D, _H) | move(0, _b+_D/2-0.5, _t+_H/2) | bevel(vertical, 1.5, segs=4)
+gia = _bk | add(_tui) | cut(_hoc)
+  | cut(box(36, 8, 50) | move(0, _yf, 47))
+  | cut(cyl(18, 8, segs=64, axis=y) | move(0, _yf, 22))
+  | cut(box(32, 16, 6) | move(0, _b+_D/2-0.5, 0) | bevel(vertical, 3, segs=4))
+  | cut(cyl(2.2, 10, segs=32, axis=y) | move(0, 0, 80))
+  | cut(cone(2.2, 4.4, 2.2, segs=32) | rot(-90,0,0) | move(0, 0.8, 80))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
