@@ -6,7 +6,7 @@
 # Bien dang sinh tu src/gen_gia_remote.py.
 # In: nam ngua, tam lung up xuong ban, khong support.
 # Trang tri: bong tuyet O18 khac chim 0.6 o hai ben hong tui.
-# Lung: luoi 37 lo luc giac O5.2 xuyen (lop VHB con ~85% dien tich), bong tuyet khac chim 1.5 tren cung.
+# Lung: luoi 46 lo luc giac O5.2 xuyen (lop VHB con ~85% dien tich), bong tuyet khac chim 1.5 tren cung.
 units("mm")
 _lw = 63.4
 lung = extrude2d([(_lw/2*cos(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32), 62 + 22*sin(pi*(a - ((abs(a-16)-16)+abs(abs(a-16)-16))/2*(a-16)/17)/32) - 62*((abs(a-16)-16)+abs(abs(a-16)-16))/2) for a in range(-1,34)], 0, 3) | bevel(vertical, 4, segs=6) | bevel(top_rim, 0.8, segs=2) | rot(90,0,0) | move(0, 3, 0)
