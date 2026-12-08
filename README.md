@@ -12,5 +12,6 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [yoyo-looping](products/yoyo-looping/) | Yoyo looping Ø46, vòng bi Size C nửa, chốt ép | _(nháp)_ | Chờ duyệt |
 | [kep-ghe-gap](products/kep-ghe-gap/) | Kẹp giữ ghế gấp dán tường, ngàm C ống Ø18, đơn/đôi 4 biến thể | [v2.0.0](products/kep-ghe-gap/releases/v2.0.0/) | Chờ in thử |
 | [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh 58 × 19, trang trí bông tuyết | [v1.0.0](products/gia-remote/releases/v1.0.0/) | Chờ in thử |
+| [moc-treo-gio-meo](products/moc-treo-gio-meo/) | Móc treo giỏ bắt vít hình đầu mèo, móc J dẹt có gân | _(nháp v0.2)_ | Chờ khách duyệt |
 
 Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)

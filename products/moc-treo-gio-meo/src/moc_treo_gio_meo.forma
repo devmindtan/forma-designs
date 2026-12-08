@@ -1,0 +1,20 @@
+units("mm")
+# Moc treo gio hinh meo v2 (gia co) - mat tuong o y=0, mat meo huong -y
+# Moc: profile chu J (y,z) day 12, rong 14, co gan tam giac o goc; in nam nghieng de cac lop chay doc theo moc
+_ear = extrude2d([(-29,58),(-25,88),(-6,77)], 0, 6) | rot(90,0,0)
+plate = cyl(30, 6, segs=64, axis=y) | move(0,-3,50) | add(_ear) | add(_ear | rot(0,0,180) | move(0,-6,0))
+  | cut(cyl(2.2, 20, axis=y), at=[(0,-3,68),(-17,-3,30),(17,-3,30)])
+  | cut(cyl(4.5, 3, axis=y), at=[(0,-6.5,68),(-17,-6.5,30),(17,-6.5,30)])
+  | mat("pastel_cream", color=(1.0,0.9,0.75), roughness=0.7)
+hook = extrude2d([(0,20),(-34,20),(-40,23),(-43,29),(-43,46),(-41,49.5),(-37,50.5),(-34,49),(-33,46),(-33,35),(-30,32),(-12,32),(0,38)], -7, 7)
+  | rot(0,90,0) | rot(90,0,0)
+  | mat("pastel_cream", color=(1.0,0.9,0.75), roughness=0.7)
+eyes = sphere(3.5) | scale(1,0.5,1.2) | move(-11,-6.5,53) | add(sphere(3.5) | scale(1,0.5,1.2) | move(11,-6.5,53))
+  | mat("dark", color=(0.15,0.12,0.12), roughness=0.4)
+shine = sphere(1.1) | move(-9.8,-8.3,55) | add(sphere(1.1) | move(12.2,-8.3,55)) | mat("white", color=(1,1,1))
+nose = sphere(2.5) | scale(1.3,0.6,1) | move(0,-6.5,45) | mat("pink", color=(0.95,0.5,0.6))
+cheeks = cyl(4.5, 1, axis=y) | move(-19,-6.3,44) | add(cyl(4.5,1,axis=y) | move(19,-6.3,44)) | mat("blush", color=(1.0,0.7,0.75))
+_ein = extrude2d([(-24,63),(-22,80),(-11,74)], 5.6, 7) | rot(90,0,0)
+ears_in = _ein | add(_ein | rot(0,0,180) | move(0,-12.6,0)) | mat("blush2", color=(1.0,0.72,0.78))
+# Ban in 1 mau, nam nghieng (canh dau meo xuong ban in, can support + brim):
+# print_one = plate | add(hook) | add(eyes) | add(nose) | add(cheeks) | add(ears_in) | rot(0,-90,0) | align_z0(0)
