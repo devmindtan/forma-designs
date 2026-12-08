@@ -2,8 +2,8 @@
 
 Móc treo giỏ bắt vít tường, mặt hình đầu mèo (mắt, mũi, má, lòng tai nổi), móc chữ J dẹt có gân gốc.
 
-- **Phiên bản hiện hành:** _(chưa phát hành)_ — nháp v0.3
-- **Trạng thái:** đang thiết kế, chờ khách duyệt
+- **Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-09)
+- **Trạng thái:** đã phát hành, chờ in thử
 - **Mã nguồn đang làm:** [src/moc_treo_gio_meo.forma](src/moc_treo_gio_meo.forma) · sinh bởi [src/gen_profile.py](src/gen_profile.py) (sửa tham số ở đó, chạy `python3 -I src/gen_profile.py`)
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -30,4 +30,5 @@ Móc treo giỏ bắt vít tường, mặt hình đầu mèo (mắt, mũi, má, 
 
 - [ ] Khách xác nhận: chỗ treo, khối lượng giỏ, cỡ quai, con vật/màu
 - [x] Bo lõm gốc móc R7 ≥ 0.5·t, vát đều 0.8, tính σ ghi vào comment (v0.3)
-- [ ] In thử + treo thử; chốt thì phát hành v1.0.0
+- [x] Phát hành v1.0.0
+- [ ] In thử + treo thử → ghi phản hồi vào CHANGELOG

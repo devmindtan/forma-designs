@@ -4,10 +4,20 @@
 
 ## [Chưa phát hành]
 
+_(trống)_
+
+## [1.0.0] — 2026-12-09 — bản phát hành đầu tiên
+
+Móc treo giỏ bắt vít hình đầu mèo: mặt 60 × 68 × 6, móc J dẹt 14 × 12 bo lõm gốc R7, vát đều 0.8, 3 lỗ vít chìm; in nằm nghiêng. σ lớn nhất 7.4 MPa ở 5 kg × SF3.
+
+Quá trình phát triển trước phát hành:
 - v0.3 (đang làm, `src/`): **Thêm** bo lõm gốc móc R7, bo trong R4, bo ngoài R8, vát đều 0.8 mọi cạnh;
   mặt mèo dựng từ một biên dạng (đầu + tai) để đường vát liền; biên dạng sinh bằng `src/gen_profile.py`; σ = 7.4 MPa ghi trong comment.
 - v0.2: **Đổi** móc tròn Ø10 → biên dạng J dẹt 14 × 12 có gân gốc; mặt dày 5 → 6; in nằm nghiêng.
   **Thêm** ảnh render xám (`work/meo_xam_*.png`).
+
+
+Phản hồi in thử: _(chưa có)_
 
 ## Các vòng lặp trước phát hành (lưu trong `archive/`)
 
