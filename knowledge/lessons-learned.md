@@ -3,6 +3,13 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-08 · moc-treo-gio-meo (nháp v0.3)
+
+- **Bắt đầu phiên ở ~ thì CLAUDE.md của repo không tự nạp** → đã đặt nhầm sản phẩm ra ngoài `products/`. Luôn `cd` vào repo và đọc CLAUDE.md trước.
+- Biên dạng sinh bằng Python: điểm đầu trùng điểm cuối hoặc 2 điểm sát nhau (< 0.3 mm) → `bevel` báo tự cắt hoặc tự thu vát về ~0; lọc điểm sát nhau trước khi dán.
+- Bo lõm trong một góc lõm: tâm cung nằm **trong vùng trống** (vd góc trong (y_in, z) → tâm (y_in + R, z + R)); đặt tâm sai bên thì cung khoét vào vật liệu và vát bị thu nhỏ.
+- Mặt phẳng lớn có nhiều đỉnh trên viền bị bóng loang tam giác khi render → `| flat()`.
+
 ## 2026-12-06 · gia-remote v1.0.0
 
 - Forma: `bevel(top_rim)` trên vật rỗng (box cut box) hay báo tự cắt → vát khối đặc trước rồi mới khoét hốc; vát mép trong bằng `loft` (2 đa giác cùng số điểm).

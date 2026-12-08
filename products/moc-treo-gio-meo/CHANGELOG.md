@@ -4,11 +4,14 @@
 
 ## [Chưa phát hành]
 
-- v0.2 (đang làm, `src/`): **Đổi** móc tròn Ø10 → biên dạng J dẹt 14 × 12 có gân gốc; mặt dày 5 → 6; in nằm nghiêng.
+- v0.3 (đang làm, `src/`): **Thêm** bo lõm gốc móc R7, bo trong R4, bo ngoài R8, vát đều 0.8 mọi cạnh;
+  mặt mèo dựng từ một biên dạng (đầu + tai) để đường vát liền; biên dạng sinh bằng `src/gen_profile.py`; σ = 7.4 MPa ghi trong comment.
+- v0.2: **Đổi** móc tròn Ø10 → biên dạng J dẹt 14 × 12 có gân gốc; mặt dày 5 → 6; in nằm nghiêng.
   **Thêm** ảnh render xám (`work/meo_xam_*.png`).
 
 ## Các vòng lặp trước phát hành (lưu trong `archive/`)
 
 | Bản | File | Nội dung | Vì sao bỏ |
 |---|---|---|---|
+| v0.2 | `v0.2_moc-j-det-gan-tam-giac.forma` | Móc J dẹt 14 × 12, gân tam giác gốc | Gốc góc nhọn, chưa vát đều, chưa tính σ |
 | v0.1 | `v0.1_moc-tron-d10.forma` | Móc tròn Ø10 + bi đầu, in nằm ngửa | Lớp in cắt ngang móc, gốc vuông → ước tính gãy ~5 kg, an toàn ~2 kg |
