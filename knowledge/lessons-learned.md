@@ -4,6 +4,13 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## 2026-12-10 · ke-camera-ban v1.0.0
+
+- **Camera mua sẵn: tra ren gắn trước** (Rapoo không công bố; review ghi 1/4"-20) → ghi rõ trong README là chưa xác nhận, bảo người dùng thử ốc chân máy ảnh.
+- Chỉnh cao: người dùng chọn **ống lồng + núm** thay cột ghép đoạn (phải tháo vít). Tiết diện vuông → không tự xoay, khỏi cần then.
+- zsh không tách từ biến `$P` trong `for p in $P` → chạy vòng lặp xuất file bằng `bash -c`.
+- Chi tiết xoay quanh trục: quét góc bằng `move(-trục) | rot | move(+trục)`; sai tâm cho kết quả va chạm ảo.
+
 ## 2026-12-09 · kep-ghe-gap doi-khop-gai (nháp v3)
 
 - **Mỗi lần sửa hình học phải render lại ảnh**, không chỉ xuất lại STL/3MF: người dùng nhận ra ảnh cũ (lỗ trục chưa thu nhỏ). Xuất file in và render ảnh luôn đi cùng một bước.

@@ -1,0 +1,65 @@
+units("mm")
+# KE CAMERA BAN — nhap v0.2 (ong long) (2026-12-10). Webcam Rapoo (ren 1/4"-20 duoi day, chua xac nhan chinh thuc).
+# Cac chi tiet ve o HUONG IN (mat day z=0). Lap rap: xem work/lap.forma.
+# 1 kep: bien dang C nam tren ban (x ngang, y len khi lap), dun 30. Ban day 19: ngam tren y 0..12 tren mat ban,
+#   ngam duoi y -43..-31; khe duoi mat ban 12 -> ban 10..27 mm (dem 5). Bu long M8x40 dung tai x 30, tan M8 (13 AF) nhot o ngam duoi.
+#   Ngam 12 x 30: luc siet 300 N tai x 30 -> M 9000 N.mm, sigma = 6M/(b t2) = 12.5 MPa (siet tay, ngan han).
+#   O cam cot vuong 14.4 sau 15 (khe 0.2), vit M3x25 + nylock ngang tai do sau 7.5.
+# 2 ong (ong lom ngoai): 24x24 dai 150, lo vuong 16.4 sau 140, chuoi 14x14 cam vao kep. In nam, vau siet huong len.
+#   Vau siet: tan M6 (10 AF) nhot ngang, bu long M6x25 + num6 ep vao thanh trong. 7 thanh: 16x16 dai 140 (khe 0.2/phia),
+#   chuoi 14 tren cam vao dau. Thanh lo ra 10..100 (giu >= 40 trong ong) -> tam camera cao ~25..34 cm tren mat ban.
+# 3 dau: o cam day + 2 tai nghieng (khe 10), truc nghieng M3x30 + nylock + 2 long den (giu bang ma sat).
+# 4 de_cam: luoi 9.6 day (truc cach tam 13) + tam 55 x 30 x 5, lo 1/4" O6.8 tai x 28 -> vit 1/4"-20 x 3/8" tu duoi len (an ren ~4.5).
+# 5 num: num van O38 om dau bu long M8 (luc giac 13.2 AF), 6 kia. 6 dem: dem O24 o dau bu long.
+_r = 0.8
+_pk = [(-12,-43),(45,-43),(45,-31),(5,-31),(3.06,-30.62),(1.46,-29.54),(0.38,-27.94),(0,-26),(0,0),(45,0),(45,12),(12,12),(12,32),(-12,32)]
+kep = extrude2d(_pk, 0, 30)
+  | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+  | cut(box(14.4, 20, 14.4) | move(0, 25, 15))
+  | cut(cyl(1.7, 40, segs=32) | move(0, 24.5, 15))
+  | cut(cyl(4.25, 20, segs=48) | rot(90,0,0) | move(30, -37, 15))
+  | cut(box(17, 7, 13.4) | move(38.5, -37, 15))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+ong = box(150, 24, 24) | move(75, 0, 12) | bevel(vertical, 1.5, segs=4) | bevel(top_rim, _r) | bevel(bottom_rim, _r)
+  | add(box(15.5, 14, 14) | move(157.25, 0, 12) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.6))
+  | add(box(16, 16, 10.5) | move(10, 0, 28.75) | bevel(top_rim, _r))
+  | cut(box(141, 16.4, 16.4) | move(70, 0, 12))
+  | cut(cyl(3.2, 30, segs=32) | move(10, 0, 30))
+  | cut(box(10.2, 10, 5.4) | move(10, 4, 29.5))
+  | cut(cyl(1.7, 30, segs=32) | rot(90,0,0) | move(157.5, 0, 12))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+thanh = box(140, 16, 16) | move(70, 0, 8) | bevel(vertical, 1, segs=4) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.6)
+  | add(box(15.5, 14, 14) | move(-7.25, 0, 8) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.6))
+  | cut(cyl(1.7, 30, segs=32) | rot(90,0,0) | move(-7.5, 0, 8))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+num6 = cyl(12.5, 10, segs=96) | align_z0(0)
+  | cut(cyl(3, 12, segs=24) | move(12.5, 0, 5)) | cut(cyl(3, 12, segs=24) | move(-12.5, 0, 5))
+  | cut(cyl(3, 12, segs=24) | move(6.25, 10.83, 5)) | cut(cyl(3, 12, segs=24) | move(-6.25, 10.83, 5))
+  | cut(cyl(3, 12, segs=24) | move(6.25, -10.83, 5)) | cut(cyl(3, 12, segs=24) | move(-6.25, -10.83, 5))
+  | bevel(top_rim, _r)
+  | cut(cyl(5.89, 4.4, segs=6) | align_z0(5.8))
+  | cut(cyl(3.2, 20, segs=32))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+_tai = box(20, 5, 17) | move(0, 0, 33.5) | add(cyl(10, 5, segs=64) | rot(90,0,0) | move(0, 0, 42))
+dau = box(20, 20, 25) | move(0, 0, 12.5) | bevel(vertical, 1.5, segs=4)
+  | add(_tai | move(0, 7.5, 0)) | add(_tai | move(0, -7.5, 0))
+  | cut(box(14.4, 14.4, 16) | move(0, 0, 7.5))
+  | cut(cyl(1.7, 30, segs=32) | rot(90,0,0) | move(0, 0, 7.5))
+  | cut(cyl(1.7, 30, segs=32) | rot(90,0,0) | move(0, 0, 42))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+de_cam = box(55, 30, 5) | move(17.5, 0, 2.5) | bevel(vertical, 3, segs=6) | bevel(top_rim, _r)
+  | add(box(20, 9.6, 13) | move(0, 0, 11.5)) | add(cyl(10, 9.6, segs=64) | rot(90,0,0) | move(0, 0, 18))
+  | cut(cyl(1.7, 30, segs=32) | rot(90,0,0) | move(0, 0, 18))
+  | cut(cyl(3.4, 20, segs=48) | move(28, 0, 2.5))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+num = cyl(19, 12, segs=96) | align_z0(0)
+  | cut(cyl(4, 14, segs=24) | move(19, 0, 6)) | cut(cyl(4, 14, segs=24) | move(-19, 0, 6))
+  | cut(cyl(4, 14, segs=24) | move(9.5, 16.45, 6)) | cut(cyl(4, 14, segs=24) | move(-9.5, 16.45, 6))
+  | cut(cyl(4, 14, segs=24) | move(9.5, -16.45, 6)) | cut(cyl(4, 14, segs=24) | move(-9.5, -16.45, 6))
+  | bevel(top_rim, _r)
+  | cut(cyl(7.62, 5.6, segs=6) | align_z0(6.5))
+  | cut(cyl(4.25, 20, segs=48))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+dem = cyl(12, 5, segs=96) | align_z0(0) | bevel(top_rim, _r)
+  | cut(cyl(4.2, 3.1, segs=48) | align_z0(2))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)

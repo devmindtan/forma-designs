@@ -2,6 +2,13 @@
 
 ## [Chưa phát hành]
 
+_(trống)_
+
+## [1.0.0] — 2026-12-10 — phát hành đầu (ống lồng)
+Như nháp 0.2. Đã quét nghiêng ±90° và 3 mức cao: không chạm.
+
+### Các bản nháp
+
 ### 0.2 — 2026-12-10 — ống lồng
 Người dùng chọn chỉnh cao liên tục: bỏ cột ghép đoạn, thay bằng ống ngoài 24×24 (150) + thanh trong 16×16 (140), siết bằng bu lông M6 + núm, tán M6 nhốt ngang trong vấu.
 Cao tấm camera ~25–34 cm. Lint 0 ở 3 mức thấp / giữa / cao. Bản trước: `archive/v0.1_cot-ghep-doan.forma`.

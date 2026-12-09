@@ -2,7 +2,7 @@
 
 Kê webcam (Rapoo, ren 1/4"-20 dưới đáy) kẹp mép bàn để quan sát máy in 3D. Cột ghép từng đoạn để chọn chiều cao, đầu nghiêng ±90°.
 
-**Trạng thái:** nháp v0.2 (ống lồng) — chưa phát hành, chưa in thử.
+**Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) — chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL |
