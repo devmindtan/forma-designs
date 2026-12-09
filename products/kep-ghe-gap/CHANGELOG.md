@@ -2,6 +2,7 @@
 
 ## [Chưa phát hành]
 
+- `doi-khop-gai` (2026-12-09, người dùng có sẵn ốc): lỗ trục bản lề Ø5.4 → **Ø3.3** cho vít M3×25 + tán như bản cũ.
 - `doi-khop-gai` nháp v3.1 (2026-12-09, người dùng: ghế nặng, tay phải chịu kéo xuống): thân tay 6 → **12 mm** (σ 7.6 MPa ở 100 N);
   gờ chặn kéo dài tới x 64 + **thanh chống tam giác** liền giá (khoét lòng); tấm đế dài 44 → 96 với **2 lỗ vít bắt tường** Ø4 đầu bằng
   (y +16, −68) — VHB không chịu tải treo lâu dài. Gờ chặn hạ 0.6 mm đoạn sát trục → tay chỉ tì đoạn x 54–64 (lực chốt ~200 N thay vì tới ~1080 N). Bản trước: `archive/v3.0_moc-j_tay-6.forma`.

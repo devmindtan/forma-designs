@@ -15,10 +15,10 @@ units("mm")
 #   BAT VIT TUONG (bat buoc, VHB khong chiu tai treo lau dai): 2 vit go O4 dau bang (lo 4.5, loe O8.8) tai y +16 va y -68 + tac ke.
 #   Mo-men 100 N x 110 mm = 11 N.m -> vit tren keo ~120 N.
 # DIEM TI: go chan ha 0.6 mm doan x 41..53 -> tay chi ti doan x 54..64 (tam ~59, don bay 25 tu truc):
-#   phan luc ~300 N, chot ~200 N (ep mat khop 8.2 x 5.4: 4.5 MPa). Neu ti sat truc (x41) se len ~1080 N -> tranh.
+#   phan luc ~300 N, chot ~200 N (ep mat khop 8.2 x 3.3: 7.4 MPa; M3 cat ~14 MPa). Neu ti sat truc (x41) se len ~1080 N -> tranh.
 #   Than tay tai x54: M = 100*55.5 = 5550 N.mm -> sigma 9.3 MPa (<10).
 # GO CHAN: mat tren y -10.2 tu x 54 toi 64 (than tay y -10..2, khe 0.2).
-# TRUC: bu-long M5x30 + tan nylock; lo O5.4 qua 2 tai (z 0..8, 17..25) va khop tay (z 8.4..16.6, khe 0.4).
+# TRUC: vit M3x25 + tan (nguoi dung da co oc, nhu ban doi-ban-le cu); lo O3.3 qua 2 tai (z 0..8, 17..25) va khop tay (z 8.4..16.6, khe 0.4).
 # IN: bien dang nam tren ban (dun 25 theo z), khong support (tru lo truc ngang -> khong, lo song song z: tu nhien).
 _r = 0.8
 # ---- GIA dan tuong ----
@@ -31,7 +31,7 @@ gia = _plate | add(_cup1) | add(_hub) | add(_ledge)
   | cut(cyl(9.5, 40, segs=96) | move(13.5, 0, 12.5))
   | cut(box(19, 20, 40) | move(13.5, 10, 12.5))
   | cut(box(18, 22, 8.4) | move(35.4, 0, 12.5))
-  | cut(cyl(2.7, 40, segs=40) | move(34, 0, 12.5))
+  | cut(cyl(1.65, 40, segs=32) | move(34, 0, 12.5))
   | cut(cyl(2.25, 20, segs=32) | rot(0,90,0) | move(0, 16, 12.5)) | cut(cone(4.4, 2.2, 2.2, segs=32) | rot(0,90,0) | move(3.0, 16, 12.5))
   | cut(cyl(2.25, 20, segs=32) | rot(0,90,0) | move(0, -68, 12.5)) | cut(cone(4.4, 2.2, 2.2, segs=32) | rot(0,90,0) | move(3.0, -68, 12.5))
   | bevel(top_rim, _r) | bevel(bottom_rim, _r)
@@ -46,6 +46,6 @@ _cup2 = box(27, 12.5, 25) | move(109.5, -6.25, 12.5)
 tay = _kn | add(_bar) | add(_cup2)
   | cut(cyl(9.5, 40, segs=96) | move(109.5, 0, 12.5))
   | cut(box(19, 20, 40) | move(109.5, 10, 12.5))
-  | cut(cyl(2.7, 40, segs=40) | move(34, 0, 12.5))
+  | cut(cyl(1.65, 40, segs=32) | move(34, 0, 12.5))
   | bevel(top_rim, _r) | bevel(bottom_rim, _r)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
