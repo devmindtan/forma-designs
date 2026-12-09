@@ -2,6 +2,15 @@
 
 ## [Chưa phát hành]
 
+_(trống)_
+
+## [3.0.0] — 2026-12-09 — doi-khop-gai làm lại (không lắp lẫn v2)
+
+`doi-khop-gai`: ghế trong ngàm C (Ø18.5, càng 2.5) đẩy ngang, ghế ngoài móc J (Ø19) thả từ trên; bản lề M3 phía trên ngàm 1, tay nằm trên kệ đỡ liền giá; tâm 2 ống 96; dán VHB đế 66 × 25. Biến thể khác không đổi.
+
+Phản hồi v2.0.0 (người dùng): ngàm C càng 1.9 có dấu hiệu lỏng; muốn tay dài thêm 1 cm.
+
+Quá trình (mới nhất ở trên):
 - `doi-khop-gai` (người dùng: dán, không khoan): bỏ 2 lỗ vít tường, gắn bằng VHB; đế rút 84 → **66 mm** (y −22..44, vừa ngàm C + tai bản lề).
 - `doi-khop-gai` **nháp v4** (2026-12-09, người dùng: ghế trong bị kẹt với 2 móc J; "ghế trong ngàm cũ, ghế ngoài J"):
   ngàm 1 = **ngàm C** (Ø18.5, càng 2.5, đẩy ngang) — đường đẩy ngang trống tới chân móc 2; ngàm 2 = **móc J** (Ø19, thả từ trên).
@@ -25,6 +34,8 @@
   tâm 2 ống 86 → **96 mm**. Lỗ trục tay cắt segs 64 (48 lỗi non-manifold). Bản cũ: `archive/v2.0.0_khop-gai_cang-1.9.forma`.
   Vòng 2 (người dùng): lỗ ngàm Ø18.3 → **Ø18.5** (khe 0.25/phía), càng 2.3 → **2.5 mm** (ε 2.03 %, lực rút ~177 N). `gen_profile.py` nhận tham số `t` và khe.
   Kiểm tra: lint mở/gập 45°/90° không chạm; xoay xuống 3° chạm gờ chặn (đúng).
+
+Phản hồi in thử: _(chưa có)_
 
 ## [2.0.0] — 2026-12-06 — ống Ø18, 4 biến thể
 
