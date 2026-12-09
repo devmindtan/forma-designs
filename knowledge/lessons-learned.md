@@ -3,6 +3,10 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+
+## 2026-12-09 · kep-ghe-gap doi-khop-gai (nháp v3)
+
+- **Mỗi lần sửa hình học phải render lại ảnh**, không chỉ xuất lại STL/3MF: người dùng nhận ra ảnh cũ (lỗ trục chưa thu nhỏ). Xuất file in và render ảnh luôn đi cùng một bước.
 ## 2026-12-09 · ke-ban-nghieng (nháp v0.2)
 
 - **Chi tiết xoay: kiểm tra cả hành trình, không chỉ các nấc dừng.** Quét góc tương đối (chân chống so với mặt) rộng hơn dải làm việc ±15–20° bằng script lint; bản đầu chỉ dư 6° ở nấc 20°. Lưu script quét trong `src/` để chạy lại mỗi lần sửa.
