@@ -9,14 +9,19 @@ Kê bàn đặt lên bàn thấp, mặt viết A4 nghiêng 10° / 15° / 20° đ
 
 ## Chi tiết (14 cái in)
 
-| Chi tiết | SL | Kích thước in | Ghi chú |
-|---|---|---|---|
-| Mảnh mặt trước trái / phải | 2 | 168 × 133 × 20 | mộng đuôi én; úp mặt viết xuống bàn in (mặt nhẵn) |
-| Mảnh mặt sau trái / phải | 2 | 168 × 125 × 20 | |
-| Gờ chặn giấy + máng bút trái / phải | 2 | 160 × 24 × 20 | gờ cao 4 bo tròn; máng bút thấp hơn mặt viết 2 mm; in không support |
-| Ray đế trái / giữa / phải | 3 | 207 × 14 × 26 | ray trái/phải **ngang bằng mép mặt**; tai bản lề trước + 3 hốc chân chống |
-| Chân chống | 3 | 70 × 12 × 8 | in 3 lần cùng một file |
-| Thanh giằng sau trái / phải | 2 | 171 / 148 × 11 × 6 | có hốc đai ốc M4; chia đôi ở ray giữa |
+Số thứ tự khớp ảnh tách rời `work/tach_roi.png`. File in: `work/in/stl/` và `work/in/3mf/` (nguồn từng chi tiết: `work/in/forma/`).
+
+| Số | Chi tiết (file) | SL in | Kích thước in | Ghi chú |
+|---|---|---|---|---|
+| 1 / 2 | Mảnh mặt trước trái / phải (`manh_truoc_trai`, `manh_truoc_phai`) | 1 + 1 | 168 × 133 × 20 | mộng đuôi én; úp mặt viết xuống bàn in |
+| 3 / 4 | Mảnh mặt sau trái / phải (`manh_sau_trai`, `manh_sau_phai`) | 1 + 1 | 168 × 125 × 20 | |
+| 5 / 6 | Gờ chặn giấy + máng bút trái / phải (`go_trai`, `go_phai`) | 1 + 1 | 160 × 24 × 20 | gờ cao 4 bo tròn; in không support |
+| 7 / 8 | Thanh giằng sau trái / phải (`giang_trai`, `giang_phai`) | 1 + 1 | 171 / 148 × 11 × 6 | có hốc đai ốc M4 |
+| 9 / 10 / 11 | Ray đế trái / giữa / phải (`ray_trai`, `ray_giua`, `ray_phai`) | 1 + 1 + 1 | 207 × 14 × 26 | ray trái/phải ngang bằng mép mặt |
+| 12–14 | Chân chống (`chan_chong`) | **3** | 70 × 12 × 8 | in 3 lần cùng một file |
+
+Xuất lại file in (sau khi chạy `gen_ke_ban.py`):
+`cd work/in && for f in forma/*.forma; do n=$(basename $f .forma); npx -y forma-3d eval --strict --out stl/$n.stl $f; npx -y forma-3d eval --strict --out 3mf/$n.3mf $f; done`
 
 Vật tư: 6 bu-long M5 (4 × M5×20 đầu dù cho hai mép, 2 × M5×30 cho ray giữa qua 2 gân ghép) + đai ốc khóa; 12 bu-long M4 × 16/25 + đai ốc (8 ghép mảnh, 4 thanh giằng); 4 vít M3 × 10 + đai ốc (gờ). 6 miếng cao su dán đáy ray.
 Nhựa: thể tích đặc ~600 cm³ → ~480–580 g PETG.

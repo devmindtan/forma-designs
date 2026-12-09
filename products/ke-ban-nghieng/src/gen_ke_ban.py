@@ -336,9 +336,10 @@ def write():
     lines.append("chot = " + pins[0] + "".join("\n  | add(%s)" % p for p in pins[1:]) + "\n  | %s | %s" % (STEEL, board_pose(ANG_ASM)))
     open(os.path.join(here, "ke_ban_nghieng.forma"), "w").write("\n".join(lines) + "\n")
 
-    d = os.path.join(prod, "work", "in")
+    # work/in/forma/*.forma (nguon xuat) -> work/in/stl/, work/in/3mf/ (xuat bang lenh trong README)
+    d = os.path.join(prod, "work", "in", "forma")
     os.makedirs(d, exist_ok=True)
-    for old in os.listdir(d):                      # chi xoa .forma cu; giu STL/3MF da xuat
+    for old in os.listdir(d):                      # chi xoa .forma cu; STL/3MF nam o thu muc rieng
         if old.endswith(".forma"):
             os.remove(os.path.join(d, old))
     prints = {"manh_truoc_trai": "rot(180,0,0)", "manh_truoc_phai": "rot(180,0,0)",
@@ -350,6 +351,26 @@ def write():
         code = names["chan_chong_phai" if n == "chan_chong" else n][0]
         src = 'units("mm")\n%s = %s\n  | %s | %s | align_z0(0)\n' % (n, code, GRAY, pose)
         open(os.path.join(d, n + ".forma"), "w").write(src)
+
+    # anh tach roi: xep luoi theo nhom, moi chi tiet mot so (khop bang trong README)
+    pal = {"manh": (0.78, 0.79, 0.81), "go": (0.95, 0.75, 0.45), "ray": (0.45, 0.6, 0.85),
+           "chan": (0.9, 0.5, 0.45), "giang": (0.55, 0.75, 0.55)}
+    layout = [  # (ten, dat nam theo x?, x, y)   hang tren -> duoi
+        ("manh_truoc_trai", 0, 0, 0), ("manh_truoc_phai", 0, 190, 0), ("manh_sau_trai", 0, 370, 0), ("manh_sau_phai", 0, 560, 0),
+        ("go_trai", 0, 0, -70), ("go_phai", 0, 190, -70), ("giang_trai", 0, 370, -70), ("giang_phai", 0, 560, -70),
+        ("ray_trai", 1, 0, -145), ("ray_giua", 1, 240, -145), ("ray_phai", 1, 480, -145),
+        ("chan_chong_trai", 0, 0, -190), ("chan_chong_giua", 0, 240, -190), ("chan_chong_phai", 0, 480, -190),
+    ]
+    poses = dict(prints, chan_chong_trai="rot(0,90,0)", chan_chong_giua="rot(0,90,0)", chan_chong_phai="rot(0,90,0)")
+    lines = ['units("mm")']
+    for k, (n, turn, x, y) in enumerate(layout, 1):
+        col = pal[[g for g in pal if n.startswith(g)][0]]
+        rz = " | rot(0,0,90) | rot(-90,0,0) | align_z0(0)" if turn else ""   # ray: nam nghieng de thay bien dang
+        lines.append('%s = %s\n  | mat("%s", color=(%g,%g,%g), roughness=0.5) | %s | align_z0(0)%s | align(x, min, %s) | align(y, min, %s)'
+                     % (n, names[n][0], n, col[0], col[1], col[2], poses[n], rz, f(x), f(y)))
+        lines.append('so_%d = text3d("%d", height=14, depth=1.5) | mat("so", color=(0.15,0.15,0.18)) | align_z0(0) | align(x, max, %s) | align(y, min, %s)'
+                     % (k, k, f(x - 6), f(y)))
+    open(os.path.join(prod, "work", "tach_roi.forma"), "w").write("\n".join(lines) + "\n")
     print("\n".join(c))
 
 
