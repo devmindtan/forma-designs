@@ -2,7 +2,7 @@
 
 Vỏ in bọc ngoài hộp nhôm Pi 4 có sẵn 2 quạt: chống bụi, giấu dây quạt bên trong, nhìn như một chiếc mini PC.
 
-**Trạng thái:** nháp v0.1 — chưa phát hành, chưa in thử.
+**Trạng thái:** nháp v0.2 — chưa phát hành, chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL |
@@ -16,7 +16,7 @@ File in: `work/in/stl|3mf/`. Nắp in úp mái xuống bàn.
 - Hộp nhôm (đo): 88 × 56 × 24, 2 quạt Ø24 trên mặt. Khoảng trống 8 mm trên hộp cho dây quạt cắm GPIO.
 - Cửa cổng theo bố trí chuẩn Pi 4 (USB/LAN cả đầu, micro HDMI/USB-C/audio cạnh dài, thẻ SD đầu kia) — **chưa đo thực tế**, cửa làm rộng.
 - Mái: 18 khe 2 × 40; cạnh GPIO: 15 khe 2 × 10 hút gió. Khe hẹp 2 mm hạn chế bụi.
-- Nắp giữ bằng gai 0.3 trên gờ đế + rãnh trong nắp (ấn là khớp).
+- **Lẫy cài:** 2 gai dài 40 trên gờ đế (cạnh dài) cài rãnh trong nắp, ăn khớp 0.8. Góc vào 30° (ấn xuống dễ), góc giữ ~60° (kéo tay mạnh mới ra). Thành nắp uốn ε 0.25 %.
 
 ## Vật tư
 - 4 vít M2.5 đầu bằng, dài hơn vít gốc của hộp ~3 mm (xuyên đế 3 mm).
