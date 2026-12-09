@@ -2,8 +2,8 @@
 
 Kê bàn đặt lên bàn thấp, mặt viết A4 nghiêng 10° / 15° / 20° để đỡ cúi cổ. Mặt viết **phẳng hoàn toàn** (chỉ có gờ chặn giấy 4 mm bo tròn ở mép dưới), mọi chân đỡ nằm bên dưới. Mặt chia 4 mảnh để in trên Ender-3 V3 SE (220 × 220), ráp bằng mộng đuôi én + bu-long.
 
-- **Phiên bản hiện hành:** _(chưa phát hành)_ — nháp v0.4
-- **Trạng thái:** đang thiết kế
+- **Phiên bản hiện hành:** [v1.0.0](releases/v1.0.0/) (2026-12-09)
+- **Trạng thái:** đã phát hành, chờ in thử
 - **Mã nguồn đang làm:** [src/ke_ban_nghieng.forma](src/ke_ban_nghieng.forma) · sinh bởi [src/gen_ke_ban.py](src/gen_ke_ban.py) (`python3 -I src/gen_ke_ban.py [góc]`, ghi luôn `work/in/*.forma` từng chi tiết ở tư thế in)
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -52,5 +52,6 @@ Nhựa: thể tích đặc ~600 cm³ → ~480–580 g PETG.
 
 ## Việc tiếp theo
 
-- [ ] In thử 1 mảnh mặt trước + 1 ray + 1 chân chống: thử khớp đuôi én, bản lề, hốc chân chống
+- [x] Phát hành v1.0.0
+- [ ] In thử 1 mảnh mặt sau + 1 ray + 1 chân chống: thử khớp đuôi én, bản lề, hốc chân chống → ghi phản hồi vào CHANGELOG
 - [ ] Đo chiều cao bàn/ghế thực tế nếu cần góc khác
