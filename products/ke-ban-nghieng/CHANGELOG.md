@@ -7,6 +7,7 @@
 - v0.4 (đang làm, `src/`): **Đổi** ray giữa về đúng tâm x = 0 (người dùng: ray giữa lệch 11 mm, 2 thanh giằng dài khác nhau).
   Khoét gân ghép quanh chốt giữa, **thêm** 2 vấu dày 5 kẹp tai ray / chân chống giữa (chốt M5 chịu cắt 2 mặt).
   Thanh giằng thành 2 thanh giống hệt 160 mm (1 file, in 2 lần). Bu-long ghép gân mảnh sau dời s 155 → 180 tránh hốc vấu.
+  **Sửa** hốc vấu chân chống giữa nới ra trước 6 mm: quét xoay (`src/kiem_tra_xoay.py`) cho dư ≥ 21° phía trước, ~12° phía sau so với 3 nấc.
 - v0.3: **Đổi** chân đế ra ngang bằng mép mặt (người dùng: đè một bên bị hổng vì mặt chìa 80 ngoài ray).
   Ray trái/phải bắt vào gân hông (dày 3 → 5), **thêm** ray + chân chống giữa bắt qua 2 gân ghép x = 0; thanh giằng chia 2 thanh.
   Nhịp ~159, không còn công-xon: σ 6.1 → 3.0 MPa, võng mép 0.4 → ~0 mm.

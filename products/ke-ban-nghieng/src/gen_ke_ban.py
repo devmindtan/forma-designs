@@ -145,7 +145,7 @@ def tile(side, row):
         holes.append("cyl(%s, 30, axis=y), at=(%s,%s,%s)" % (f(M4_HOLE / 2), f(xb), f(ssm), f(T_BOLT)))
     sp = S_HINGE if row == "truoc" else S_PROP
     # vau giua: khoet gan ghep quanh chot (cho tai ray giua / chan chong giua lot vao), dap vau day 5 ngay ben canh
-    s_lo, s_hi = (sp - 8, sp + 10) if row == "truoc" else (sp - 8, sp + 25)
+    s_lo, s_hi = (sp - 8, sp + 10) if row == "truoc" else (sp - 14, sp + 25)
     vau_in = PROP_T / 2 + GAP / 2 + 0.05
     code += "\n  | cut(box(%s, %s, %s), at=(%s,%s,%s))" % (f(vau_in + 0.1), f(s_hi - s_lo), f(hr + 0.2), f(sg * (vau_in - 0.05) / 2), f((s_lo + s_hi) / 2), f(tr - 0.1))
     code += "\n  | add(box(5, %s, %s), at=(%s,%s,%s))" % (f(s_hi - s_lo), f(hr), f(sg * (vau_in + 2.5)), f((s_lo + s_hi) / 2), f(tr))

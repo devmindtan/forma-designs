@@ -5,6 +5,8 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 ## 2026-12-09 · ke-ban-nghieng (nháp v0.2)
 
+- **Chi tiết xoay: kiểm tra cả hành trình, không chỉ các nấc dừng.** Quét góc tương đối (chân chống so với mặt) rộng hơn dải làm việc ±15–20° bằng script lint; bản đầu chỉ dư 6° ở nấc 20°. Lưu script quét trong `src/` để chạy lại mỗi lần sửa.
+
 - **Người dùng muốn đối xứng**: chi tiết lệch tâm (ray giữa lệch 11 mm, 2 thanh giằng khác nhau) bị coi là lỗi. Điểm đỡ ở đường ghép giữa: khoét gân ghép + 2 vấu kẹp hai bên tai (chốt cắt 2 mặt) để tai nằm đúng tâm; chi tiết đối xứng → một file in nhiều lần.
 
 - Ảnh tách rời: chỉ đẩy chi tiết lên theo Z thì tấm mặt che hết chân đế ở góc iso → dời nhóm chân đế ra hẳn phía trước (−y) và tô màu theo nhóm chi tiết.
