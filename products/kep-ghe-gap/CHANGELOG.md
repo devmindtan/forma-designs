@@ -2,6 +2,11 @@
 
 ## [Chưa phát hành]
 
+- `doi-khop-gai` **nháp v3** (2026-12-09, người dùng chọn): bỏ ngàm chữ C (giữ bằng lực uốn → lỏng dần) → **cả 2 ngàm là móc chữ J mở lên**,
+  lòng Ø19, mép móc cao 6 trên tâm ống, dày 4–5 (σ ~9 MPa ở 100 N). Thả ống từ trên xuống, nhấc lên là ra; đổ ra phải nâng ghế ~15 mm.
+  Bản lề dời ra trước ngàm 1, **trục ngang tâm ống** (34, 0): lực ghế 2 kéo ra ép tay xuống gờ chặn; tay gập lên dọc tường không che ngàm 1.
+  Trục: bu-long M5×30 + nylock. Tâm 2 ống 96. Bản ngàm C lưu `archive/v2.1_khop-gai_ngam-c-2.5.forma`. File in nháp: `work/doi-khop-gai/in/{stl,3mf,step}/`.
+
 - `doi-khop-gai` (nháp, 2026-12-09; người dùng: ngàm có dấu hiệu lỏng, tay dài thêm 1 cm):
   càng ngàm (cả giá lẫn tay) 1.9 → **2.3 mm** (ε 1.92 % < 2 %, lực rút ~77 → **~145 N**);
   tâm 2 ống 86 → **96 mm**. Lỗ trục tay cắt segs 64 (48 lỗi non-manifold). Bản cũ: `archive/v2.0.0_khop-gai_cang-1.9.forma`.
