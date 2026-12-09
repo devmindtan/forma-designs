@@ -2,6 +2,8 @@
 
 ## [Chưa phát hành]
 
+- `doi-khop-gai` hoàn thiện (2026-12-09): miệng 2 móc vát loe 1.5 × 45°; lấp khe giữa mép móc 1 và tai bản lề;
+  **cột chặn gập**: tay gập tới 93° tựa vào cột, tự đứng (không che đường thả ống 1). Bản trước: `archive/v3.1_moc-j_truoc-hoan-thien.forma`.
 - `doi-khop-gai` (2026-12-09, người dùng có sẵn ốc): lỗ trục bản lề Ø5.4 → **Ø3.3** cho vít M3×25 + tán như bản cũ.
 - `doi-khop-gai` nháp v3.1 (2026-12-09, người dùng: ghế nặng, tay phải chịu kéo xuống): thân tay 6 → **12 mm** (σ 7.6 MPa ở 100 N);
   gờ chặn kéo dài tới x 64 + **thanh chống tam giác** liền giá (khoét lòng); tấm đế dài 44 → 96 với **2 lỗ vít bắt tường** Ø4 đầu bằng
