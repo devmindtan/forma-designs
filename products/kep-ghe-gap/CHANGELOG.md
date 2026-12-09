@@ -2,6 +2,12 @@
 
 ## [Chưa phát hành]
 
+- `doi-khop-gai` **nháp v4** (2026-12-09, người dùng: ghế trong bị kẹt với 2 móc J; "ghế trong ngàm cũ, ghế ngoài J"):
+  ngàm 1 = **ngàm C** (Ø18.5, càng 2.5, đẩy ngang) — đường đẩy ngang trống tới chân móc 2; ngàm 2 = **móc J** (Ø19, thả từ trên).
+  Bản lề + tay dời **lên trên** ngàm 1 (trục (12, 36.2), M3 + nylock), tay nằm trên kệ đỡ liền giá (dày 17 ở gốc),
+  chân tay thả xuống làm thành sau móc J. Chịu 100 N kéo xuống: tay 9.0 MPa, kệ 9.2 MPa, chốt 166 N. 2 vít tường (y 47, −26).
+  Tay gập lên dọc tường, giữ bằng ma sát nylock. Bản 2 móc J: `archive/v3.2_hai-moc-j.forma`.
+
 - `doi-khop-gai` hoàn thiện (2026-12-09): miệng 2 móc vát loe 1.5 × 45°; lấp khe giữa mép móc 1 và tai bản lề;
   **cột chặn gập**: tay gập tới 93° tựa vào cột, tự đứng (không che đường thả ống 1). Bản trước: `archive/v3.1_moc-j_truoc-hoan-thien.forma`.
 - `doi-khop-gai` (2026-12-09, người dùng có sẵn ốc): lỗ trục bản lề Ø5.4 → **Ø3.3** cho vít M3×25 + tán như bản cũ.
