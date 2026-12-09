@@ -54,11 +54,14 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
 1. **Thiết kế/sửa**: nạp skill `mech-design-3dprint`, đọc `knowledge/lessons-learned.md`. Sửa `src/*.forma`;
    ghi số tính toán (ε, khe hở, hướng in) vào comment đầu file. Render/kiểm tra xuất vào `work/`.
    Forma không nạp file trực tiếp: dán nội dung `.forma` vào `eval`. Biến `_tmp` không giữ giữa các lần eval.
+   **Sản phẩm có từ 2 chi tiết trở lên** (người dùng 2026-12-09): mỗi lần gửi bản nháp/phát hành phải kèm **ảnh tách rời
+   (exploded view)** — các chi tiết dời ra xa nhau theo hướng lắp, đủ khe để thấy từng cái, giữ màu phân biệt; lưu
+   `work/tach_roi.png` (nháp) và `images/0x_tach_roi.png` (phát hành).
 2. **Kiểm tra trước phát hành**: checklist trong skill + `clearance()` trạng thái đóng và mở + mặt cắt qua
    chi tiết lắp ghép + `inspect(lint=true)`.
 3. **Phát hành** (chỉ khi người dùng chốt):
    - Tạo `releases/vX.Y.Z/` với `print/` (STL + 3MF, đã xoay hướng in), `cad/` (STEP từng chi tiết + lắp ráp
-     STEP/GLB/OBJ), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in), `source/` (bản sao `.forma`), `README.md`
+     STEP/GLB/OBJ), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in, **ảnh tách rời** nếu nhiều chi tiết), `source/` (bản sao `.forma`), `README.md`
      (BOM, thông số in, lắp ráp, sử dụng, thông số kỹ thuật, bảng tinh chỉnh, giới hạn đã biết).
    - Ngoại lệ bất biến: **render lại ảnh** (màu, góc nhìn) không đổi hình học → được ghi đè ảnh trong `images/`, không tính phiên bản (người dùng 2026-12-05).
    - Thêm mục vào `CHANGELOG.md`, cập nhật phiên bản hiện hành ở README sản phẩm và README gốc.
