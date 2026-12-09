@@ -14,7 +14,10 @@ units("mm")
 #   Phan luc go chan ~ 100*75.5/30 ~ 250 N, chot M5 ~150 N (2 tai 8 x 5: ~2 MPa).
 #   BAT VIT TUONG (bat buoc, VHB khong chiu tai treo lau dai): 2 vit go O4 dau bang (lo 4.5, loe O8.8) tai y +16 va y -68 + tac ke.
 #   Mo-men 100 N x 110 mm = 11 N.m -> vit tren keo ~120 N.
-# GO CHAN: mat tren y -10.2 tu x 41 toi 64 (than tay y -10..2, khe 0.2).
+# DIEM TI: go chan ha 0.6 mm doan x 41..53 -> tay chi ti doan x 54..64 (tam ~59, don bay 25 tu truc):
+#   phan luc ~300 N, chot ~200 N (ep mat khop 8.2 x 5.4: 4.5 MPa). Neu ti sat truc (x41) se len ~1080 N -> tranh.
+#   Than tay tai x54: M = 100*55.5 = 5550 N.mm -> sigma 9.3 MPa (<10).
+# GO CHAN: mat tren y -10.2 tu x 54 toi 64 (than tay y -10..2, khe 0.2).
 # TRUC: bu-long M5x30 + tan nylock; lo O5.4 qua 2 tai (z 0..8, 17..25) va khop tay (z 8.4..16.6, khe 0.4).
 # IN: bien dang nam tren ban (dun 25 theo z), khong support (tru lo truc ngang -> khong, lo song song z: tu nhien).
 _r = 0.8
@@ -22,7 +25,7 @@ _r = 0.8
 _plate = box(4, 96, 25) | move(2, -26, 12.5) | bevel(vertical, 1.5, segs=4)
 _cup1 = box(22, 12.5, 25) | move(15, -6.25, 12.5) | add(box(5, 6, 25) | move(25.5, 3, 12.5) | bevel(vertical, 1.4, segs=4))
 _hub = box(18, 12.5, 25) | move(32, -6.25, 12.5) | add(cyl(7, 25, segs=64) | align_z0(0) | move(34, 0, 0))
-_ledge = extrude2d([(4,-62),(12,-62),(64,-17),(64,-11.7),(63.3,-10.6),(62.2,-10.2),(41,-10.2),(41,-12.5),(4,-12.5)], 0, 25)
+_ledge = extrude2d([(4,-62),(12,-62),(64,-17),(64,-11.7),(63.3,-10.6),(62.2,-10.2),(54,-10.2),(53,-10.8),(41,-10.8),(41,-12.5),(4,-12.5)], 0, 25)
   | cut(extrude2d([(16,-50),(19,-50),(44,-28.5),(44,-20),(16,-20)], -1, 26) | bevel(vertical, 2, segs=4))
 gia = _plate | add(_cup1) | add(_hub) | add(_ledge)
   | cut(cyl(9.5, 40, segs=96) | move(13.5, 0, 12.5))
