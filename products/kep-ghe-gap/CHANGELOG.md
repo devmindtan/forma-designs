@@ -2,6 +2,7 @@
 
 ## [Chưa phát hành]
 
+- `doi-khop-gai` (người dùng: dán, không khoan): bỏ 2 lỗ vít tường, gắn bằng VHB 84 × 25.
 - `doi-khop-gai` **nháp v4** (2026-12-09, người dùng: ghế trong bị kẹt với 2 móc J; "ghế trong ngàm cũ, ghế ngoài J"):
   ngàm 1 = **ngàm C** (Ø18.5, càng 2.5, đẩy ngang) — đường đẩy ngang trống tới chân móc 2; ngàm 2 = **móc J** (Ø19, thả từ trên).
   Bản lề + tay dời **lên trên** ngàm 1 (trục (12, 36.2), M3 + nylock), tay nằm trên kệ đỡ liền giá (dày 17 ở gốc),
