@@ -5,6 +5,7 @@
 - `doi-khop-gai` (nháp, 2026-12-09; người dùng: ngàm có dấu hiệu lỏng, tay dài thêm 1 cm):
   càng ngàm (cả giá lẫn tay) 1.9 → **2.3 mm** (ε 1.92 % < 2 %, lực rút ~77 → **~145 N**);
   tâm 2 ống 86 → **96 mm**. Lỗ trục tay cắt segs 64 (48 lỗi non-manifold). Bản cũ: `archive/v2.0.0_khop-gai_cang-1.9.forma`.
+  Vòng 2 (người dùng): lỗ ngàm Ø18.3 → **Ø18.5** (khe 0.25/phía), càng 2.3 → **2.5 mm** (ε 2.03 %, lực rút ~177 N). `gen_profile.py` nhận tham số `t` và khe.
   Kiểm tra: lint mở/gập 45°/90° không chạm; xoay xuống 3° chạm gờ chặn (đúng).
 
 ## [2.0.0] — 2026-12-06 — ống Ø18, 4 biến thể

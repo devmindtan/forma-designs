@@ -2,7 +2,7 @@
 import sys
 from math import *
 D   = 18.0          # duong kinh ong khung ghe (do thuc te)
-ri  = D/2 + 0.15    # lo O18.3 (khe 0.15/phia)
+ri  = D/2 + (float(sys.argv[3]) if len(sys.argv) > 3 else 0.15)    # lo O18.3 (khe 0.15/phia); doi-khop-gai: 0.25 (O18.5)
 t   = float(sys.argv[2]) if len(sys.argv) > 2 else 1.9   # day cang kep (doi-khop-gai v2.1: 2.5)
 ro  = ri + t
 T   = 4.0           # day de dan VHB
