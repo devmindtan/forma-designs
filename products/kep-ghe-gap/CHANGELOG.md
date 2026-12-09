@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+- `doi-khop-gai` nháp v3.1 (2026-12-09, người dùng: ghế nặng, tay phải chịu kéo xuống): thân tay 6 → **12 mm** (σ 7.6 MPa ở 100 N);
+  gờ chặn kéo dài tới x 64 + **thanh chống tam giác** liền giá (khoét lòng); tấm đế dài 44 → 96 với **2 lỗ vít bắt tường** Ø4 đầu bằng
+  (y +16, −68) — VHB không chịu tải treo lâu dài. Bản trước: `archive/v3.0_moc-j_tay-6.forma`.
 - `doi-khop-gai` **nháp v3** (2026-12-09, người dùng chọn): bỏ ngàm chữ C (giữ bằng lực uốn → lỏng dần) → **cả 2 ngàm là móc chữ J mở lên**,
   lòng Ø19, mép móc cao 6 trên tâm ống, dày 4–5 (σ ~9 MPa ở 100 N). Thả ống từ trên xuống, nhấc lên là ra; đổ ra phải nâng ghế ~15 mm.
   Bản lề dời ra trước ngàm 1, **trục ngang tâm ống** (34, 0): lực ghế 2 kéo ra ép tay xuống gờ chặn; tay gập lên dọc tường không che ngàm 1.
