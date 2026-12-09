@@ -1,12 +1,16 @@
-"""Sinh ma nguon Forma cho ke-ban-nghieng (ke ban viet nghieng, mat A4, 3 nac goc).
+"""Sinh ma nguon Forma cho ke-ban-nghieng v0.2 (ke ban viet nghieng, mat A4, 3 nac goc).
+
+v0.2: mat viet KHONG co gi nho len (tru go chan giay 4 mm bo tron); toan bo chan nam DUOI mat:
+  2 ray de (ban le truoc) + 2 chan chong (ban le duoi mat, dau chan tua vao 3 hoc tren ray) + thanh giang sau.
+  Hai diem do o x = +-80 -> nhip giua 160 + cong-xon 80 moi ben (v0.1: nhip 329).
 
 Chay tu thu muc san pham:  python3 -I src/gen_ke_ban.py [goc_lap_rap]
 Ghi:
   src/ke_ban_nghieng.forma        lap rap (goc mac dinh 15 do) - nguon chinh
   work/in/<chi_tiet>.forma        tung chi tiet o tu the in (de xuat STL/3MF)
 
-He toa do mat ke (cuc bo): x ngang (-160..160), s doc theo doc (0 = mep truoc, 250 = mep sau),
-t phap tuyen (mat viet t=0, gan duoi t<0). Gia do: y ra sau, z len, ban dat z=0.
+Toa do mat ke (cuc bo): x ngang (-160..160), s doc theo doc (0 = mep truoc, 250 = mep sau),
+t phap tuyen (mat viet t=0, gan duoi t<0). The gioi: y ra sau, z len, ban dat z=0.
 """
 import math, os, sys
 
@@ -14,21 +18,26 @@ import math, os, sys
 W, D = 320.0, 250.0            # mat ke rong x sau
 TP = 3.0                       # day tam mat
 HR = 20.0                      # sau gan (tinh tu mat viet)
-SX, SS = 0.0, 125.0            # duong ghep: x=0, s=125  -> 4 manh 160 x 125
-R_SEAM, R_SIDE, R_EDGE, R_IN = 4.0, 5.0, 3.0, 2.4   # be day gan: duong ghep / hong / truoc-sau / trong
-CH = 0.8                       # vat mat viet
+SX, SS = 0.0, 125.0            # duong ghep: x=0, s=125 -> 4 manh 160 x 125
+R_SEAM, R_SIDE, R_EDGE, R_IN, R_BEAM = 4.0, 3.0, 3.0, 2.4, 5.0   # gan: ghep / hong / truoc-sau / trong / dam chiu luc
+X_BEAM = 80.0                  # dam chiu luc (ban le + chan chong) tai x = +-80
+CH = 0.8                       # vat
 
 TAB_N, TAB_H, TAB_L, CL = 10.0, 16.0, 8.0, 0.2       # moc duoi en: co, dau, dai, khe ho moi phia
 
-S_PEG_F, D_PEG = 12.0, 165.0   # chot truoc tai s=12; chot sau cach 185
-T_PEG = -10.0                  # truc chot o giua gan
-H0 = 18.0                      # do cao truc chot truoc so voi mat ban
+S_HINGE, S_PROP = 12.0, 147.0  # ban le truoc / ban le chan chong (theo s); tranh gan ngang s=125 va 187.5
+T_PIN = -10.0                  # truc chot o giua gan
+H0 = 20.0                      # do cao truc ban le truoc so voi mat ban
 ANGLES = [10.0, 15.0, 20.0]
-PEG_D, PEG_SLOT = 5.0, 5.8     # bu-long M5, khe truot 0.4 moi phia
-BRK_T, BRK_GAP = 8.0, 0.5      # day gia do, khe gia - gan hong
-SLOT_ANG, SLOT_L = 25.0, 16.0  # ranh sau: nghieng 25 do len phia truoc
-FACE_OFF = 10.0               # mat truoc cot sau cach day ranh 10 (theo y)
-FRONT_TRAVEL = 16.0            # chot truoc truot ra truoc toi 16 de dua chot sau vao/ra ranh
+LP = 58.0                      # chan chong: tam chot -> tam dau chan
+PROP_W, PROP_T = 12.0, 8.0     # chan chong rong / day
+ZF = 10.0                      # tam dau chan khi nam trong hoc
+GAP = 0.5                      # khe giua chi tiet xoay va gan dam
+RAIL_W, RAIL_Y0, RAIL_Y1 = 14.0, -7.0, 200.0
+EAR_R = 6.5                    # tai ban le: duoi mat tam (t=-3) o cach chot 7
+RAIL_H_FRONT, RAIL_H_REAR = 4.0, 16.0
+TIE_T, TIE_Y = 6.0, (189.0, 200.0)     # thanh giang sau: day, khoang y
+NUT_AF, NUT_H = 7.2, 3.4               # oc M4
 
 M4_HOLE, M3_HOLE, M5_HOLE = 4.4, 3.4, 5.4
 T_BOLT = -13.0                 # do cao bu-long ghep gan
@@ -38,6 +47,7 @@ ANG_ASM = float(sys.argv[1]) if len(sys.argv) > 1 else 15.0
 GRAY = 'mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
 DARK = 'mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)'
 STEEL = 'mat("thep", color=(0.35, 0.36, 0.38), metallic=0.8, roughness=0.35)'
+YZ = "rot(0,90,0) | rot(90,0,0)"   # extrude2d (px,py) -> (y,z), dun theo x
 
 
 def f(v):
@@ -55,39 +65,46 @@ def poly(pts):
     return "[" + ",".join("(%s,%s)" % (f(a), f(b)) for a, b in out) + "]"
 
 
+def arc(cx, cy, r, a0, a1, n=8):
+    return [(cx + r * math.cos(a0 + (a1 - a0) * i / n), cy + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+
+
+def stadium(p, q, r, n=8):
+    (x1, y1), (x2, y2) = p, q
+    ang = math.atan2(y2 - y1, x2 - x1)
+    return arc(x2, y2, r, ang - math.pi / 2, ang + math.pi / 2, n) + arc(x1, y1, r, ang + math.pi / 2, ang + 1.5 * math.pi, n)
+
+
+def circle(c, r, n=16):
+    return arc(c[0], c[1], r, 0, 2 * math.pi * (n - 1) / n, n - 1)
+
+
 # ---------------- manh mat ke ----------------
-# moc duoi en: tren duong ghep x=0 manh TRAI co moc sang PHAI; tren duong ghep s=125 manh TRUOC co moc ra SAU.
-TABS_X = {"truoc": [35.0, 90.0], "sau": [160.0, 215.0]}         # vi tri s cua moc tren ghep x
-TABS_S = {"trai": [-120.0, -40.0], "phai": [40.0, 120.0]}        # vi tri x cua moc tren ghep s
+TABS_X = {"truoc": [35.0, 90.0], "sau": [160.0, 215.0]}
+TABS_S = {"trai": [-120.0, -40.0], "phai": [40.0, 120.0]}
 
 
 def dovetail(along, out_sign, grow):
-    """Hinh thang moc (toa do dọc canh, ra ngoai). grow = khe ho cho lo."""
     n, h, l = TAB_N / 2 + grow, TAB_H / 2 + grow, TAB_L + grow
     return [(along - n, 0.0), (along - h, out_sign * l), (along + h, out_sign * l), (along + n, 0.0)]
 
 
 def tile_outline(side, row):
-    """Duong bao tam mat (x,s) co moc / lo duoi en, nguoc chieu kim dong ho."""
     x0, x1 = (-W / 2, SX) if side == "trai" else (SX, W / 2)
     s0, s1 = (0.0, SS) if row == "truoc" else (SS, D)
     pts = [(x0, s0)]
-    # canh duoi s=s0 (trai->phai). Manh SAU: lo cho moc cua manh truoc (lom vao +s)
     if row == "sau":
         for xa in TABS_S[side]:
             pts += [(a, s0 + b) for a, b in dovetail(xa, 1, CL)]
     pts.append((x1, s0))
-    # canh phai x=x1 (len). Manh TRAI: moc nho ra +x
     if side == "trai":
         for sa in TABS_X[row]:
             pts += [(x1 + b, a) for a, b in dovetail(sa, 1, 0.0)]
     pts.append((x1, s1))
-    # canh tren s=s1 (phai->trai). Manh TRUOC: moc nho ra +s
     if row == "truoc":
         for xa in reversed(TABS_S[side]):
             pts += [(a, s1 + b) for a, b in reversed(dovetail(xa, 1, 0.0))]
     pts.append((x0, s1))
-    # canh trai x=x0 (xuong). Manh PHAI: lo cho moc cua manh trai (lom vao +x)
     if side == "phai":
         for sa in reversed(TABS_X[row]):
             pts += [(x0 + b, a) for a, b in reversed(dovetail(sa, 1, CL))]
@@ -99,22 +116,19 @@ def tile(side, row):
     s0, s1 = (0.0, SS) if row == "truoc" else (SS, D)
     cx, cs = (x0 + x1) / 2, (s0 + s1) / 2
     lx, ls = x1 - x0, s1 - s0
-    tr = -TP - (HR - TP) / 2          # tam gan theo t
-    hr = HR - TP
+    tr, hr = -TP - (HR - TP) / 2, HR - TP
     ribs = []
 
-    def rib_s(xc, w):                  # gan chay doc s
-        ribs.append("box(%s, %s, %s)" % (f(w), f(ls), f(hr)) + ", at=(%s,%s,%s)" % (f(xc), f(cs), f(tr)))
+    def rib_s(xc, w):
+        ribs.append("box(%s, %s, %s), at=(%s,%s,%s)" % (f(w), f(ls), f(hr), f(xc), f(cs), f(tr)))
 
-    def rib_x(sc, w):                  # gan chay doc x
-        ribs.append("box(%s, %s, %s)" % (f(lx), f(w), f(hr)) + ", at=(%s,%s,%s)" % (f(cx), f(sc), f(tr)))
+    def rib_x(sc, w):
+        ribs.append("box(%s, %s, %s), at=(%s,%s,%s)" % (f(lx), f(w), f(hr), f(cx), f(sc), f(tr)))
 
-    # hong ngoai (dau chot), duong ghep x
-    if side == "trai":
-        rib_s(x0 + R_SIDE / 2, R_SIDE); rib_s(x1 - R_SEAM / 2, R_SEAM)
-    else:
-        rib_s(x1 - R_SIDE / 2, R_SIDE); rib_s(x0 + R_SEAM / 2, R_SEAM)
-    rib_s(cx, R_IN)
+    sg = -1 if side == "trai" else 1
+    rib_s(sg * (W / 2 - R_SIDE / 2), R_SIDE)
+    rib_s(sg * R_SEAM / 2, R_SEAM)
+    rib_s(sg * X_BEAM, R_BEAM)                       # dam chiu luc
     if row == "truoc":
         rib_x(s0 + R_EDGE / 2, R_EDGE); rib_x(s1 - R_SEAM / 2, R_SEAM)
     else:
@@ -124,130 +138,137 @@ def tile(side, row):
     code = "extrude2d(%s, %s, 0) | bevel(top_rim, %s) | flat()" % (poly(tile_outline(side, row)), f(-TP), CH)
     for r in ribs:
         code += "\n  | add(%s)" % r
-    # lo bu-long M4 ghep gan (truc ngang)
     holes = []
-    xs_seam = SX + (-R_SEAM / 2 if side == "trai" else R_SEAM / 2)
     for sb in ([30.0, 95.0] if row == "truoc" else [155.0, 220.0]):
-        holes.append("cut(cyl(%s, 30, axis=x), at=(%s,%s,%s))" % (f(M4_HOLE / 2), f(xs_seam), f(sb), f(T_BOLT)))
-    ss_seam = SS + (-R_SEAM / 2 if row == "truoc" else R_SEAM / 2)
+        holes.append("cyl(%s, 30, axis=x), at=(%s,%s,%s)" % (f(M4_HOLE / 2), f(sg * R_SEAM / 2), f(sb), f(T_BOLT)))
+    ssm = SS - R_SEAM / 2 if row == "truoc" else SS + R_SEAM / 2
     for xb in ([-120.0, -40.0] if side == "trai" else [40.0, 120.0]):
-        holes.append("cut(cyl(%s, 30, axis=y), at=(%s,%s,%s))" % (f(M4_HOLE / 2), f(xb), f(ss_seam), f(T_BOLT)))
-    # lo chot M5 tren hong
-    xside = x0 + R_SIDE / 2 if side == "trai" else x1 - R_SIDE / 2
-    speg = S_PEG_F if row == "truoc" else S_PEG_F + D_PEG
-    holes.append("cut(cyl(%s, 30, axis=x), at=(%s,%s,%s))" % (f(M5_HOLE / 2), f(xside), f(speg), f(T_PEG)))
-    # lo M3 bat go truoc
+        holes.append("cyl(%s, 30, axis=y), at=(%s,%s,%s)" % (f(M4_HOLE / 2), f(xb), f(ssm), f(T_BOLT)))
+    sp = S_HINGE if row == "truoc" else S_PROP
+    holes.append("cyl(%s, 30, axis=x), at=(%s,%s,%s)" % (f(M5_HOLE / 2), f(sg * X_BEAM), f(sp), f(T_PIN)))
     if row == "truoc":
         for xb in ([-120.0, -40.0] if side == "trai" else [40.0, 120.0]):
-            holes.append("cut(cyl(%s, 20, axis=y), at=(%s,%s,%s))" % (f(M3_HOLE / 2), f(xb), f(R_EDGE / 2), -13))
+            holes.append("cyl(%s, 20, axis=y), at=(%s,%s,-13)" % (f(M3_HOLE / 2), f(xb), f(R_EDGE / 2)))
     for h in holes:
-        code += "\n  | " + h
+        code += "\n  | cut(%s)" % h
     return code
 
 
-# ---------------- go chan giay + ranh but ----------------
-LEDGE = [(0, -20), (0, 12), (-4, 12), (-4, 2), (-12, 2), (-19, 9), (-22, 9), (-22, -1), (-4, -1), (-4, -20)]   # (s,t): mep chan cao 12 + mang but, vach trong 45 do (in khong support)
-PEN_R, PEN_S = 6.5, -12.0
+# ---------------- go chan giay (4 mm, bo tron) + mang but THAP hon mat viet ----------------
+LEDGE = [(0, -20), (0, 3), (-1, 4), (-3, 4), (-4, 3), (-4, -9), (-10, -9), (-17, -2), (-20, -2), (-20, -12),
+         (-4, -12), (-4, -20)]          # (s,t); mang but rong 13, sau ~7, mieng thap hon mat viet 2 mm
 
 
 def ledge(side):
     x0, x1 = (-W / 2, SX) if side == "trai" else (SX, W / 2)
-    xs = [-120.0, -40.0] if side == "trai" else [40.0, 120.0]
-    code = ("extrude2d(%s, %s, %s) | bevel(top_rim, %s) | bevel(bottom_rim, %s) | rot(0,90,0) | rot(90,0,0)"
-            % (poly(LEDGE), f(-(x1 - x0) / 2 + 0.25), f((x1 - x0) / 2 - 0.25), CH, CH))
-    code += " | move(%s,0,0)" % f((x0 + x1) / 2)
-    for xb in xs:
+    code = ("extrude2d(%s, %s, %s) | %s | move(%s,0,0)"
+            % (poly(LEDGE), f(-(x1 - x0) / 2 + 0.25), f((x1 - x0) / 2 - 0.25), YZ, f((x0 + x1) / 2)))
+    for xb in ([-120.0, -40.0] if side == "trai" else [40.0, 120.0]):
         code += "\n  | cut(cyl(%s, 20, axis=y), at=(%s,-2,-13))" % (f(M3_HOLE / 2), f(xb))
     return code
 
 
-# ---------------- gia do (2 cai, doi xung) ----------------
-def peg_rear(a):
+# ---------------- hinh hoc ban le / chan chong ----------------
+D_HP = S_PROP - S_HINGE
+
+
+def prop_top(a):
     r = math.radians(a)
-    return (D_PEG * math.cos(r), H0 + D_PEG * math.sin(r))
+    return (D_HP * math.cos(r), H0 + D_HP * math.sin(r))
 
 
-REAR = [peg_rear(a) for a in ANGLES]
+def prop_foot(a):
+    py, pz = prop_top(a)
+    return (py + math.sqrt(LP ** 2 - (pz - ZF) ** 2), ZF)
 
 
-def stadium(p, q, r, n=8):
-    """Khe tron hai dau tu p toi q, ban kinh r."""
-    (x1, y1), (x2, y2) = p, q
-    ang = math.atan2(y2 - y1, x2 - x1)
-    pts = [(x2 + r * math.cos(ang - math.pi / 2 + math.pi * i / n), y2 + r * math.sin(ang - math.pi / 2 + math.pi * i / n)) for i in range(n + 1)]
-    pts += [(x1 + r * math.cos(ang + math.pi / 2 + math.pi * i / n), y1 + r * math.sin(ang + math.pi / 2 + math.pi * i / n)) for i in range(n + 1)]
-    return pts
+FEET = [prop_foot(a) for a in ANGLES]
+X_ROT = X_BEAM + R_BEAM / 2 + GAP          # mat trong cua tai ban le / chan chong
+X_RAIL = X_ROT + RAIL_W / 2                # tam ray
 
 
-def bracket_profile():
-    """Duong bao gia do trong mat (y,z) va lo giam nhua. Mat truoc cot sau nghieng theo 3 day ranh."""
-    y_rear = max(p[0] for p in REAR) + PEG_SLOT / 2 + 8
-    z_top = max(p[1] for p in REAR) + PEG_SLOT / 2 + 10
-    (ya, za), (yb, zb) = REAR[0], REAR[-1]
-    def face(z):                                  # mat truoc cot: cach day ranh FACE_OFF
-        return (ya - FACE_OFF) + (z - za) * ((yb - ya) / (zb - za))
-    z_low = 38.0
-    y_front = -FRONT_TRAVEL - PEG_SLOT / 2 - 5
-    outer = [(y_front, 0), (y_rear, 0), (y_rear, z_top), (face(z_top), z_top), (face(z_low), z_low),
-             (14, 30), (y_front, 30)]
-    hole = [(24, 9), (face(z_low) - 10, 9), (face(z_low) - 10, 27), (24, 22)]
-    return outer, hole, y_rear, z_top
+def rail(sign):
+    """Ray de (y,z): thap o truoc (duoi mat), cao o sau (3 hoc chan chong); tai ban le phia trong."""
+    y_step = min(p[0] for p in FEET) - 25
+    prof = [(RAIL_Y0, 0), (RAIL_Y1, 0), (RAIL_Y1, RAIL_H_REAR), (y_step, RAIL_H_REAR),
+            (y_step - 20, RAIL_H_FRONT), (RAIL_Y0, RAIL_H_FRONT)]
+    x_in = -sign * (RAIL_W / 2 - PROP_T / 2)     # tam phan tai / hoc, lech ve phia trong
+    code = "extrude2d(%s, %s, %s) | bevel(top_rim, %s) | bevel(bottom_rim, %s) | %s" % (
+        poly(prof), f(-RAIL_W / 2), f(RAIL_W / 2), CH, CH, YZ)
+    ear = [(1, 0), (14, 0)] + arc(0, H0, EAR_R, math.radians(-20), math.pi, 14)   # chan tai lui ra sau, tranh gan truoc khi nghieng 20
+    code += "\n  | add(extrude2d(%s, %s, %s, holes=[%s]) | %s | move(%s,0,0))" % (
+        poly(ear), f(-PROP_T / 2), f(PROP_T / 2), poly(circle((0, H0), M5_HOLE / 2)), YZ, f(x_in))
+    for a, (yf, zf) in zip(ANGLES, FEET):
+        py, pz = prop_top(a)
+        L = math.hypot(py - yf, pz - zf)
+        tip = (yf + (py - yf) * 30 / L, zf + (pz - zf) * 30 / L)     # hoc theo huong chan chong
+        code += "\n  | cut(extrude2d(%s, %s, %s) | %s | move(%s,0,0))" % (
+            poly(stadium((yf, zf), tip, 6.3)), f(-PROP_T / 2 - 0.3), f(PROP_T / 2 + 0.3), YZ, f(x_in))
+    code += "\n  | cut(box(%s, %s, %s), at=(0,%s,0))" % (f(RAIL_W + 2), f(TIE_Y[1] - TIE_Y[0] + 0.4), f(TIE_T * 2), f(sum(TIE_Y) / 2))
+    code += "\n  | cut(cyl(%s, 60), at=(0,%s,10))" % (f(M4_HOLE / 2), f(sum(TIE_Y) / 2))
+    code += "\n  | move(%s,0,0)" % f(sign * X_RAIL)
+    return code
 
 
-def bracket(sign):
-    outer, hole, _, _ = bracket_profile()
-    code = ("extrude2d(%s, %s, %s, holes=[%s]) | bevel(top_rim, %s) | bevel(bottom_rim, %s) | flat()"
-            % (poly(outer), f(-BRK_T / 2), f(BRK_T / 2), poly(hole), CH, CH))
-    code += " | rot(0,90,0) | rot(90,0,0)"
-    # ranh chot truoc: chu U mo len, dai FRONT_TRAVEL
-    code += "\n  | cut(extrude2d(%s, -10, 10) | rot(0,90,0) | rot(90,0,0))" % poly(
-        stadium((-FRONT_TRAVEL, H0), (0.0, H0), PEG_SLOT / 2) )
-    code += "\n  | cut(box(20, %s, %s), at=(0,%s,%s))" % (f(FRONT_TRAVEL), f(40), f(-FRONT_TRAVEL / 2), f(H0 + 20))
-    code += "\n  | cut(box(20, %s, %s), at=(0,%s,%s))" % (f(PEG_SLOT), f(40), f(0), f(H0 + 20))
-    code += "\n  | cut(box(20, %s, %s), at=(0,%s,%s))" % (f(PEG_SLOT), f(40), f(-FRONT_TRAVEL), f(H0 + 20))
-    # 3 ranh sau nghieng SLOT_ANG len phia truoc
-    sa = math.radians(SLOT_ANG)
-    for (y, z) in REAR:
-        mouth = (y - SLOT_L * math.cos(sa), z + SLOT_L * math.sin(sa))
-        code += "\n  | cut(extrude2d(%s, -10, 10) | rot(0,90,0) | rot(90,0,0))" % poly(
-            stadium(mouth, (y, z), PEG_SLOT / 2))
-    xc = sign * (W / 2 + BRK_GAP + BRK_T / 2)
-    code += "\n  | move(%s,0,0)" % f(xc)
+def prop_local():
+    """Chan chong: chot tai (0,0), dau chan tai (0,-LP) trong mat (y,z)."""
+    return "extrude2d(%s, %s, %s, holes=[%s]) | bevel(top_rim, %s) | bevel(bottom_rim, %s) | %s" % (
+        poly(stadium((0, 0), (0, -LP), PROP_W / 2)), f(-PROP_T / 2), f(PROP_T / 2),
+        poly(circle((0, 0), M5_HOLE / 2)), CH, CH, YZ)
+
+
+def prop_pose(a, sign):
+    (py, pz), (fy, fz) = prop_top(a), prop_foot(a)
+    ang = math.degrees(math.atan2(fz - pz, fy - py)) + 90.0     # (0,-1) -> huong chan
+    return "rot(%s,0,0) | move(%s,%s,%s)" % (f(ang), f(sign * (X_ROT + PROP_T / 2)), f(py), f(pz))
+
+
+def tie():
+    L = 2 * (X_RAIL + RAIL_W / 2)
+    yc = sum(TIE_Y) / 2
+    code = "box(%s, %s, %s) | align_z0(0) | move(0,%s,0) | bevel(vertical, 3, segs=3)" % (
+        f(L), f(TIE_Y[1] - TIE_Y[0]), f(TIE_T), f(yc))
+    for sg in (-1, 1):
+        x = sg * X_RAIL
+        code += "\n  | cut(cyl(%s, 20), at=(%s,%s,0))" % (f(M4_HOLE / 2), f(x), f(yc))
+        code += "\n  | cut(cyl(%s, %s, segs=6), at=(%s,%s,0))" % (f(NUT_AF / math.sqrt(3)), f(NUT_H * 2), f(x), f(yc))
     return code
 
 
 # ---------------- tinh toan ----------------
 def calc():
-    E = 2000.0
-    F = 100.0                                   # ty tay + vat nang, dat giua nhip
-    L = W + BRK_GAP * 2 + BRK_T                 # khoang cach 2 gia ~ 329
-    # tiet dien chiu uon theo x: tam 250 x TP + cac gan chay doc x
+    E, F = 2000.0, 150.0
     hr = HR - TP
-    parts = [(D * TP, -TP / 2)]
-    for w in [R_EDGE, R_EDGE, R_SEAM, R_SEAM, R_IN, R_IN]:
-        parts.append((w * hr, -TP - hr / 2))
-    A = sum(a for a, _ in parts)
-    yc = sum(a * y for a, y in parts) / A
-    I = D * TP ** 3 / 12 + D * TP * (-TP / 2 - yc) ** 2
     wsum = 2 * R_EDGE + 2 * R_SEAM + 2 * R_IN
-    I += wsum * hr ** 3 / 12 + wsum * hr * (-TP - hr / 2 - yc) ** 2
-    M = F * L / 4
-    sig = M * abs(-HR - yc) / I
-    defl = F * L ** 3 / (48 * E * I)
-    lever = abs(T_BOLT - (-TP / 2))
-    t_bolt = M / lever / 4
-    return [
-        "TAI: 100 N (ty tay + sach) giua nhip, hai gia cach %.0f" % L,
-        "Tiet dien: I=%.0f mm4, truc trung hoa t=%.1f -> sigma day gan %.1f MPa (<10 MPa treo lau: DAT)" % (I, yc, sig),
-        "Vong giua nhip: %.2f mm (E=2000 MPa PETG)" % defl,
-        "Duong ghep x=0 o giua nhip: M=%.0f N.mm, canh tay don %.1f -> 4 bu-long M4 moi con %.0f N keo" % (M, lever, t_bolt),
-        "Chot sau / goc: " + ", ".join("%g deg -> y=%.1f z=%.1f" % (a, y, z) for a, (y, z) in zip(ANGLES, REAR)),
+    yc = (D * TP * (-TP / 2) + wsum * hr * (-TP - hr / 2)) / (D * TP + wsum * hr)
+    I = D * TP ** 3 / 12 + D * TP * (-TP / 2 - yc) ** 2 + wsum * hr ** 3 / 12 + wsum * hr * (-TP - hr / 2 - yc) ** 2
+    span, cant = 2 * X_BEAM, W / 2 - X_BEAM
+    M_mid, M_cant = F * span / 4, F * cant
+    sig = max(M_mid, M_cant) * abs(-HR - yc) / I
+    d_mid = F * span ** 3 / (48 * E * I)
+    d_cant = F * cant ** 3 / (3 * E * I)
+    out = [
+        "TAI THIET KE: 150 N (ty ca hai tay + an but), dat o cho xau nhat",
+        "Mat: I=%.0f mm4; giua nhip %g M=%.0f; mep ngoai cong-xon %g M=%.0f N.mm" % (I, span, M_mid, cant, M_cant),
+        "sigma lon nhat %.1f MPa (<10 MPa: DAT); vong giua %.2f mm, mep ngoai %.2f mm" % (sig, d_mid, d_cant),
+        "Bu-long M4 duong ghep giua: %.0f N keo moi con" % (M_mid / abs(T_BOLT + TP / 2) / 4),
     ]
+    for a, (fy, fz) in zip(ANGLES, FEET):
+        py, pz = prop_top(a)
+        r = math.radians(a)
+        lever_load = (125 - S_HINGE) * math.cos(r)          # tai dat giua mat
+        L = math.hypot(py - fy, pz - fz)
+        ux, uz = (py - fy) / L, (pz - fz) / L                # don vi tu chan -> dinh
+        arm = abs(py * uz - (pz - H0) * ux)
+        N = F * lever_load / arm / 2
+        out.append("%g deg: dau chan y=%.1f; luc chan chong %.0f N/chan (nen %.1f MPa), day ngang hoc %.0f N"
+                   % (a, fy, N, N / (PROP_W * PROP_T), N * abs(ux)))
+    return out
 
 
 # ---------------- ghi file ----------------
 def board_pose(a):
-    return "move(0,%s,%s) | rot(%s,0,0) | move(0,0,%s)" % (f(-S_PEG_F), f(-T_PEG), f(a), f(H0))
+    return "move(0,%s,%s) | rot(%s,0,0) | move(0,0,%s)" % (f(-S_HINGE), f(-T_PIN), f(a), f(H0))
 
 
 def write():
@@ -255,50 +276,55 @@ def write():
     prod = os.path.dirname(here)
     c = calc()
     head = ['units("mm")',
-            "# Ke ban viet nghieng A4 (320 x 250), 3 nac goc 10/15/20 do. Sinh tu src/gen_ke_ban.py - sua tham so o do.",
-            "# May in Ender-3 V3 SE (220 x 220): mat chia 4 manh 160 x 125 ghep moc duoi en + bu-long M4; gia do 2 cai.",
-            "# HUONG IN: manh mat UP mat viet xuong ban (mat nhan, gan huong len, khong support);",
-            "#   gia do nam phang; go chan giay nam ngua theo chieu dai.",
-            "# KHE HO: moc duoi en %g moi phia; ranh chot M5 %g (truot %g moi phia)." % (CL, PEG_SLOT, (PEG_SLOT - PEG_D) / 2),
-            "# VAT: %g mat viet / go / gia do." % CH]
+            "# Ke ban viet nghieng A4 (320 x 250) v0.2, 3 nac 10/15/20 do. Sinh tu src/gen_ke_ban.py - sua tham so o do.",
+            "# Mat viet phang hoan toan (chi go chan giay 4 mm bo tron); ray, ban le, chan chong nam DUOI mat.",
+            "# Ender-3 V3 SE (220 x 220): mat 4 manh 160 x 125 (moc duoi en + M4); ray 215; thanh giang 210.",
+            "# HUONG IN: manh mat up mat viet xuong ban; go up mat sau xuong ban; ray, chan chong, giang nam phang.",
+            "# KHE HO: duoi en %g/phia; chi tiet xoay - dam %g; hoc chan chong 0.3/phia." % (CL, GAP),
+            "# VAT: %g." % CH]
     head += ["# " + x for x in c]
-    body = []
     names = {}
     for side in ["trai", "phai"]:
         for row in ["truoc", "sau"]:
-            n = "manh_%s_%s" % (row, side)
-            names[n] = tile(side, row)
+            names["manh_%s_%s" % (row, side)] = (tile(side, row), GRAY, "board")
     for side in ["trai", "phai"]:
-        names["go_%s" % side] = ledge(side)
-    names["gia_trai"] = bracket(-1)
-    names["gia_phai"] = bracket(1)
-    # lap rap
-    lines = list(head)
-    lines.append("# ---- lap rap o goc %g do ----" % ANG_ASM)
-    for n, code in names.items():
-        mat = DARK if n.startswith("gia") else GRAY
-        pose = (" | " + board_pose(ANG_ASM)) if not n.startswith("gia") else ""
+        names["go_%s" % side] = (ledge(side), GRAY, "board")
+    names["ray_trai"] = (rail(-1), DARK, "world")
+    names["ray_phai"] = (rail(1), DARK, "world")
+    names["chan_chong_trai"] = (prop_local(), DARK, -1)
+    names["chan_chong_phai"] = (prop_local(), DARK, 1)
+    names["thanh_giang"] = (tie(), DARK, "world")
+
+    lines = list(head) + ["# ---- lap rap o goc %g do ----" % ANG_ASM]
+    for n, (code, mat, kind) in names.items():
+        if kind == "board":
+            pose = " | " + board_pose(ANG_ASM)
+        elif kind == "world":
+            pose = ""
+        else:
+            pose = " | " + prop_pose(ANG_ASM, kind)
         lines.append("%s = %s\n  | %s%s" % (n, code, mat, pose))
-    # bu-long chot (minh hoa)
-    pegs = []
-    for sx in (-1, 1):
-        x = sx * (W / 2 + BRK_GAP + BRK_T / 2 - 2)
-        pegs.append("cyl(%s, 22, axis=x) | move(%s,%s,%s)" % (f(PEG_D / 2), f(x), f(S_PEG_F), f(T_PEG)))
-        pegs.append("cyl(%s, 22, axis=x) | move(%s,%s,%s)" % (f(PEG_D / 2), f(x), f(S_PEG_F + D_PEG), f(T_PEG)))
-    lines.append("chot = " + pegs[0] + "".join("\n  | add(%s)" % p for p in pegs[1:]) + "\n  | %s | %s" % (STEEL, board_pose(ANG_ASM)))
+    pins = []
+    for sg in (-1, 1):
+        x = sg * (X_BEAM + 4)
+        pins.append("cyl(2.5, 24, axis=x) | move(%s,%s,%s)" % (f(x), f(S_HINGE), f(T_PIN)))
+        pins.append("cyl(2.5, 24, axis=x) | move(%s,%s,%s)" % (f(x), f(S_PROP), f(T_PIN)))
+    lines.append("chot = " + pins[0] + "".join("\n  | add(%s)" % p for p in pins[1:]) + "\n  | %s | %s" % (STEEL, board_pose(ANG_ASM)))
     open(os.path.join(here, "ke_ban_nghieng.forma"), "w").write("\n".join(lines) + "\n")
 
-    # tung chi tiet o tu the in
-    os.makedirs(os.path.join(prod, "work", "in"), exist_ok=True)
-    for n, code in names.items():
-        if n.startswith("manh"):
-            pose = "rot(180,0,0) | align_z0(0)"          # mat viet xuong ban
-        elif n.startswith("go"):
-            pose = "rot(-90,0,0) | align_z0(0)"          # mat ap vao gan truoc up xuong ban
-        else:
-            pose = "rot(0,90,0) | align_z0(0)"           # gia nam phang
-        src = 'units("mm")\n%s = %s\n  | %s | %s\n' % (n, code, GRAY, pose)
-        open(os.path.join(prod, "work", "in", n + ".forma"), "w").write(src)
+    d = os.path.join(prod, "work", "in")
+    os.makedirs(d, exist_ok=True)
+    for old in os.listdir(d):
+        os.remove(os.path.join(d, old))
+    prints = {"manh_truoc_trai": "rot(180,0,0)", "manh_truoc_phai": "rot(180,0,0)",
+              "manh_sau_trai": "rot(180,0,0)", "manh_sau_phai": "rot(180,0,0)",
+              "go_trai": "rot(-90,0,0)", "go_phai": "rot(-90,0,0)",
+              "ray_trai": "rot(0,0,0)", "ray_phai": "rot(0,0,0)",
+              "chan_chong": "rot(0,90,0)", "thanh_giang": "rot(0,0,0)"}
+    for n, pose in prints.items():
+        code = names["chan_chong_phai" if n == "chan_chong" else n][0]
+        src = 'units("mm")\n%s = %s\n  | %s | %s | align_z0(0)\n' % (n, code, GRAY, pose)
+        open(os.path.join(d, n + ".forma"), "w").write(src)
     print("\n".join(c))
 
 
