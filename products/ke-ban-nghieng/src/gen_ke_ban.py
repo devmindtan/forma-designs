@@ -338,8 +338,9 @@ def write():
 
     d = os.path.join(prod, "work", "in")
     os.makedirs(d, exist_ok=True)
-    for old in os.listdir(d):
-        os.remove(os.path.join(d, old))
+    for old in os.listdir(d):                      # chi xoa .forma cu; giu STL/3MF da xuat
+        if old.endswith(".forma"):
+            os.remove(os.path.join(d, old))
     prints = {"manh_truoc_trai": "rot(180,0,0)", "manh_truoc_phai": "rot(180,0,0)",
               "manh_sau_trai": "rot(180,0,0)", "manh_sau_phai": "rot(180,0,0)",
               "go_trai": "rot(-90,0,0)", "go_phai": "rot(-90,0,0)",

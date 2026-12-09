@@ -5,6 +5,8 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 ## 2026-12-09 · ke-ban-nghieng (nháp v0.2)
 
+- Script sinh mã **không được xoá cả thư mục xuất** (`work/in/`): chạy lại để xem số liệu đã xoá mất STL/3MF. Chỉ xoá đúng loại file nó tự sinh (`.forma`); luôn xuất file in là bước CUỐI và `ls` kiểm tra trước khi báo xong.
+
 - **Đồ dùng để viết: không được có gì nhô lên mặt viết** ngoài gờ chặn thấp bo tròn (≤ 4 mm); giá/cột ở hai bên hông và gờ cao 12 mm bị người dùng chê vướng. Đặt chân đỡ, bản lề, chân chống hết dưới mặt.
 - Tấm rộng: ~~đỡ ở x = ±W/4~~ → người dùng chê "đè một bên bị hổng" (chìa W/4 ngoài chân). Đồ tì tay: **chân đế phải ngang bằng mép mặt**; thiếu cứng thì thêm điểm đỡ giữa (3 ray), không dời chân vào trong.
 - Hốc chân chống phải cắt **theo hướng chân chống** ở từng góc (không cắt thẳng đứng), nếu không thân chân chống đâm vào ray ở góc thoải.
