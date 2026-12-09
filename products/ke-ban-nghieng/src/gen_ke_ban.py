@@ -138,13 +138,18 @@ def tile(side, row):
     for r in ribs:
         code += "\n  | add(%s)" % r
     holes = []
-    for sb in ([30.0, 95.0] if row == "truoc" else [155.0, 220.0]):
+    for sb in ([30.0, 95.0] if row == "truoc" else [180.0, 220.0]):          # 180: tranh hoc vau chot chan chong (s 139..172)
         holes.append("cyl(%s, 30, axis=x), at=(%s,%s,%s)" % (f(M4_HOLE / 2), f(sg * R_SEAM / 2), f(sb), f(T_BOLT)))
     ssm = SS - R_SEAM / 2 if row == "truoc" else SS + R_SEAM / 2
     for xb in ([-120.0, -40.0] if side == "trai" else [40.0, 120.0]):
         holes.append("cyl(%s, 30, axis=y), at=(%s,%s,%s)" % (f(M4_HOLE / 2), f(xb), f(ssm), f(T_BOLT)))
     sp = S_HINGE if row == "truoc" else S_PROP
-    for xh in (sg * (W / 2 - R_SIDE / 2), sg * R_SEAM / 2):          # chot M5 qua gan hong + gan ghep giua
+    # vau giua: khoet gan ghep quanh chot (cho tai ray giua / chan chong giua lot vao), dap vau day 5 ngay ben canh
+    s_lo, s_hi = (sp - 8, sp + 10) if row == "truoc" else (sp - 8, sp + 25)
+    vau_in = PROP_T / 2 + GAP / 2 + 0.05
+    code += "\n  | cut(box(%s, %s, %s), at=(%s,%s,%s))" % (f(vau_in + 0.1), f(s_hi - s_lo), f(hr + 0.2), f(sg * (vau_in - 0.05) / 2), f((s_lo + s_hi) / 2), f(tr - 0.1))
+    code += "\n  | add(box(5, %s, %s), at=(%s,%s,%s))" % (f(s_hi - s_lo), f(hr), f(sg * (vau_in + 2.5)), f((s_lo + s_hi) / 2), f(tr))
+    for xh in (sg * (W / 2 - R_SIDE / 2), sg * (vau_in + 2.5)):          # chot M5 qua gan hong + vau giua
         holes.append("cyl(%s, 30, axis=x), at=(%s,%s,%s)" % (f(M5_HOLE / 2), f(xh), f(sp), f(T_PIN)))
     if row == "truoc":
         for xb in ([-120.0, -40.0] if side == "trai" else [40.0, 120.0]):
@@ -187,7 +192,7 @@ FEET = [prop_foot(a) for a in ANGLES]
 _xs = W / 2 - R_SIDE                       # mat trong gan hong
 SUPPORTS = [
     ("trai", -_xs, 1, -W / 2, -_xs + GAP + PROP_T),
-    ("giua", R_SEAM, 1, R_SEAM + GAP, R_SEAM + GAP + RAIL_W),
+    ("giua", 0.0, 0, -RAIL_W / 2, RAIL_W / 2),          # ray giua DOI XUNG quanh x=0; tai nam giua 2 vau (chac 2 mat cat)
     ("phai", _xs, -1, _xs - GAP - PROP_T, W / 2),
 ]
 
@@ -195,6 +200,8 @@ SUPPORTS = [
 def ear_x(sup):
     """Tam theo x cua tai ban le / chan chong."""
     _, xf, d, _, _ = sup
+    if d == 0:
+        return 0.0
     return xf + d * (GAP + PROP_T / 2)
 
 
@@ -228,7 +235,7 @@ def tie_hole_x(sup, part=None):
     xc = (sup[3] + sup[4]) / 2
     if sup[0] != "giua" or part is None:
         return xc
-    return xc - 4 if part == "trai" else xc + 4
+    return xc - 3.5 if part == "trai" else xc + 3.5
 
 
 def prop_local():
@@ -346,9 +353,9 @@ def write():
               "manh_sau_trai": "rot(180,0,0)", "manh_sau_phai": "rot(180,0,0)",
               "go_trai": "rot(-90,0,0)", "go_phai": "rot(-90,0,0)",
               "ray_trai": "rot(0,0,0)", "ray_giua": "rot(0,0,0)", "ray_phai": "rot(0,0,0)",
-              "chan_chong": "rot(0,90,0)", "giang_trai": "rot(0,0,0)", "giang_phai": "rot(0,0,0)"}
+              "chan_chong": "rot(0,90,0)", "giang": "rot(0,0,0)"}   # giang: 2 thanh giong het nhau (doi xung) -> in 2 lan
     for n, pose in prints.items():
-        code = names["chan_chong_phai" if n == "chan_chong" else n][0]
+        code = names[{"chan_chong": "chan_chong_phai", "giang": "giang_phai"}.get(n, n)][0]
         src = 'units("mm")\n%s = %s\n  | %s | %s | align_z0(0)\n' % (n, code, GRAY, pose)
         open(os.path.join(d, n + ".forma"), "w").write(src)
 
@@ -361,7 +368,7 @@ def write():
         ("ray_trai", 1, 0, -145), ("ray_giua", 1, 240, -145), ("ray_phai", 1, 480, -145),
         ("chan_chong_trai", 0, 0, -190), ("chan_chong_giua", 0, 240, -190), ("chan_chong_phai", 0, 480, -190),
     ]
-    poses = dict(prints, chan_chong_trai="rot(0,90,0)", chan_chong_giua="rot(0,90,0)", chan_chong_phai="rot(0,90,0)")
+    poses = dict(prints, giang_trai="rot(0,0,0)", giang_phai="rot(0,0,0)", chan_chong_trai="rot(0,90,0)", chan_chong_giua="rot(0,90,0)", chan_chong_phai="rot(0,90,0)")
     lines = ['units("mm")']
     for k, (n, turn, x, y) in enumerate(layout, 1):
         col = pal[[g for g in pal if n.startswith(g)][0]]
