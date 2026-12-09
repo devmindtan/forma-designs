@@ -3,7 +3,7 @@ import sys
 from math import *
 D   = 18.0          # duong kinh ong khung ghe (do thuc te)
 ri  = D/2 + 0.15    # lo O18.3 (khe 0.15/phia)
-t   = 1.9           # day cang kep
+t   = float(sys.argv[2]) if len(sys.argv) > 2 else 1.9   # day cang kep (doi-khop-gai v2.1: 2.5)
 ro  = ri + t
 T   = 4.0           # day de dan VHB
 H   = 22.0          # nua chieu cao de (de dai 44; v1 60)

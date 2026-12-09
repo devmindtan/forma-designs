@@ -1,5 +1,12 @@
 # CHANGELOG — kep-ghe-gap
 
+## [Chưa phát hành]
+
+- `doi-khop-gai` (nháp, 2026-12-09; người dùng: ngàm có dấu hiệu lỏng, tay dài thêm 1 cm):
+  càng ngàm (cả giá lẫn tay) 1.9 → **2.3 mm** (ε 1.92 % < 2 %, lực rút ~77 → **~145 N**);
+  tâm 2 ống 86 → **96 mm**. Lỗ trục tay cắt segs 64 (48 lỗi non-manifold). Bản cũ: `archive/v2.0.0_khop-gai_cang-1.9.forma`.
+  Kiểm tra: lint mở/gập 45°/90° không chạm; xoay xuống 3° chạm gờ chặn (đúng).
+
 ## [2.0.0] — 2026-12-06 — ống Ø18, 4 biến thể
 
 **Đổi** (2026-12-05) — không lắp lẫn v1
