@@ -4,6 +4,12 @@
 
 _(trống)_
 
+## [4.0.0] — 2026-12-10 — doi-khop-gai theo khoảng cách thực tế (không lắp lẫn v3)
+
+Người dùng đo: mép ống ghế trong cách tường **40 mm**, ghế ngoài **115 mm** (tâm 49 / 124, cách 75; v3: 13.25 / 109.25).
+Ngàm C dời ra, đỡ bằng cột liền đế (khoét cửa sổ 20 × 20); bản lề (47.75, 36.2), kệ đỡ và móc J dời theo; tay ngắn đi 21 mm.
+Chịu 100 N: kệ ~209 N, chốt ~109 N, gốc kệ ~8 MPa; mô-men bật VHB +14 %. Bản trước: `archive/v3.3_truoc-doi-khoang-cach.forma`.
+
 ## [3.0.0] — 2026-12-09 — doi-khop-gai làm lại (không lắp lẫn v2)
 
 `doi-khop-gai`: ghế trong ngàm C (Ø18.5, càng 2.5) đẩy ngang, ghế ngoài móc J (Ø19) thả từ trên; bản lề M3 phía trên ngàm 1, tay nằm trên kệ đỡ liền giá; tâm 2 ống 96; dán VHB đế 66 × 25. Biến thể khác không đổi.
