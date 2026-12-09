@@ -3,6 +3,13 @@
 Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài học · cách áp dụng.
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
+## 2026-12-09 · ke-ban-nghieng (nháp v0.1)
+
+- Chi tiết lớn hơn bàn in: tấm 160 × 250 **không** xoay chéo được trên bàn 220 (cần w·cosθ + h·sinθ ≤ 220 cả hai chiều) → chia lưới 2 × 2.
+- Cơ cấu nấc góc với chốt cố định quanh một trục **không** vào được rãnh ngang: chốt chỉ đi theo cung tròn. Cho chốt trước trượt trong rãnh dài (16) để mặt dịch ra trước rồi thả chốt sau vào rãnh nghiêng; kiểm tra đường đi bằng script (khe hở nhỏ nhất với mặt cột).
+- Lỗ chốt xuyên gân hông phải tránh gân ngang bên trong (đầu bu-long M5 Ø8.5) → chọn khoảng cách chốt cho lệch gân.
+- Gờ/máng in nằm: vách trong nghiêng 45° thay vì nhô ngang để không cần support.
+
 ## 2026-12-08 · moc-treo-gio-meo (nháp v0.3)
 
 - **Bắt đầu phiên ở ~ thì CLAUDE.md của repo không tự nạp** → đã đặt nhầm sản phẩm ra ngoài `products/`. Luôn `cd` vào repo và đọc CLAUDE.md trước.
