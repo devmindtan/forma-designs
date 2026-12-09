@@ -6,7 +6,7 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 ## 2026-12-09 · ke-ban-nghieng (nháp v0.2)
 
 - **Đồ dùng để viết: không được có gì nhô lên mặt viết** ngoài gờ chặn thấp bo tròn (≤ 4 mm); giá/cột ở hai bên hông và gờ cao 12 mm bị người dùng chê vướng. Đặt chân đỡ, bản lề, chân chống hết dưới mặt.
-- Tấm rộng: đặt điểm đỡ vào ~1/4 bề ngang (x = ±W/4) → nhịp giữa = W/2 và chìa W/4, mô-men lớn nhất giảm hẳn so với đỡ ở hai mép.
+- Tấm rộng: ~~đỡ ở x = ±W/4~~ → người dùng chê "đè một bên bị hổng" (chìa W/4 ngoài chân). Đồ tì tay: **chân đế phải ngang bằng mép mặt**; thiếu cứng thì thêm điểm đỡ giữa (3 ray), không dời chân vào trong.
 - Hốc chân chống phải cắt **theo hướng chân chống** ở từng góc (không cắt thẳng đứng), nếu không thân chân chống đâm vào ray ở góc thoải.
 - Tai bản lề cạnh mép trước: khi nghiêng nhiều, gân mép trước quét xuống sát tai → cho chân tai lùi ra sau, kiểm tra ở góc lớn nhất.
 

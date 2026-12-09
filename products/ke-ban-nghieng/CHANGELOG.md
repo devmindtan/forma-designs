@@ -4,7 +4,10 @@
 
 ## [Chưa phát hành]
 
-- v0.2 (đang làm, `src/`): **Đổi** toàn bộ chân đỡ xuống DƯỚI mặt viết (người dùng: giá hai bên + gờ 12 mm vướng khi viết vở; cần chắc khi tì).
+- v0.3 (đang làm, `src/`): **Đổi** chân đế ra ngang bằng mép mặt (người dùng: đè một bên bị hổng vì mặt chìa 80 ngoài ray).
+  Ray trái/phải bắt vào gân hông (dày 3 → 5), **thêm** ray + chân chống giữa bắt qua 2 gân ghép x = 0; thanh giằng chia 2 thanh.
+  Nhịp ~159, không còn công-xon: σ 6.1 → 3.0 MPa, võng mép 0.4 → ~0 mm.
+- v0.2: **Đổi** toàn bộ chân đỡ xuống DƯỚI mặt viết (người dùng: giá hai bên + gờ 12 mm vướng khi viết vở; cần chắc khi tì).
   **Bỏ** 2 giá đỡ hông có cột nấc nhô cao. **Thêm** 2 ray đế + bản lề trước, 2 chân chống + 3 hốc trên ray, thanh giằng sau, dầm chịu lực 5 mm tại x = ±80.
   **Đổi** gờ chặn giấy 12 → 4 mm bo tròn, máng bút hạ thấp hơn mặt viết 2 mm. Nhịp đỡ 329 → 160 (+ chìa 80): σ 6.1 MPa ở 150 N, võng 0.2–0.4 mm.
 - v0.1: **Thêm** mặt A4 320 × 250 chia 4 mảnh (mộng đuôi én + M4), 2 giá đỡ 3 nấc 10/15/20° chốt M5, gờ chặn giấy + máng bút 2 nửa bắt M3. Người dùng chọn: A4, chỉnh 3 nấc, đuôi én + vít, gờ + rãnh bút.
@@ -13,4 +16,5 @@
 
 | Bản | File | Nội dung | Vì sao bỏ |
 |---|---|---|---|
+| v0.2 | `v0.2_chan-x80.forma` (+ `v0.2_gen_ke_ban.py`) | 2 ray + chân chống tại x = ±90 dưới mặt | Mặt chìa 80 ngoài ray, đè mép bị hổng |
 | v0.1 | `v0.1_gia-hong-3-nac.forma` (+ `v0.1_gen_ke_ban.py`) | Giá hai bên hông có cột 3 rãnh nấc, gờ 12 mm + máng bút | Cột giá nhô cao hai bên + gờ cao vướng khi viết; nhịp 329 không đỡ giữa |
