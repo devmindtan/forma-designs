@@ -3,6 +3,7 @@
 ## Nháp v1.12 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-ti-kin)
 
 - Lỗ trục 3 bánh tì (Ø2.8) trước xuyên lố vào lòng thân, lộ khe ở chân thành sát sàn. Nay lỗ kín phía trong: y 25.6..32.6 (vít cắt 33, đầu vít ~25.98).
+- Bánh tì sau (x 39) nằm trong hốc đầu to motor nên lỗ vẫn lộ ở mặt hốc → lỗ này y 26.9..32.6, **vít bánh tì x 39 cắt còn 31.5**.
 
 ## Nháp v1.11 — 2026-12-11 (nhánh xe-tang-robot/khoi-giua-thap)
 
