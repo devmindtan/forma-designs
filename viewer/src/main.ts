@@ -414,6 +414,12 @@ async function openInfo() {
   if (tabs.length) show(0);
 }
 $("#btn-info").onclick = openInfo;
+$("#btn-print").onclick = async () => {
+  if (!currentScene) return;
+  const r = await fetch(`/api/open-print?path=${encodeURIComponent(currentScene.path)}`, { method: "POST" });
+  const j = await r.json().catch(() => ({}));
+  statusEl.textContent = r.ok ? `Đã mở thư mục: ${j.dir}` : "Chưa có thư mục file in cho cảnh này";
+};
 
 // ---------- tu tai lai khi .forma doi ----------
 if (import.meta.hot) {

@@ -6,6 +6,18 @@ import { spawn } from "node:child_process";
 import type { Plugin, ViteDevServer } from "vite";
 import { REPO, scanAll, safePath } from "./repo";
 
+/** Thu muc file in ung voi mot canh: ban phat hanh -> releases/vX/[bien-the/]print, nhap -> work/in. */
+export function printDir(scene: string): string | null {
+  const abs = safePath(scene);
+  if (!abs) return null;
+  const m = abs.match(/^(.*\/products\/[^/]+)\/releases\/(v[^/]+)\/source\/(?:([^/]+)\/)?[^/]+$/);
+  const cands = m
+    ? [m[3] && `${m[1]}/releases/${m[2]}/${m[3]}/print`, `${m[1]}/releases/${m[2]}/print`, `${m[1]}/releases/${m[2]}`]
+    : (() => { const pm = abs.match(/^(.*\/products\/[^/]+)\/(?:src|work)\/(?:([^/]+)\/)?/); if (!pm) return [];
+        return [pm[2] && `${pm[1]}/work/${pm[2]}/in`, `${pm[1]}/work/in`, pm[2] && `${pm[1]}/work/${pm[2]}`, `${pm[1]}/work`]; })();
+  return (cands.filter(Boolean) as string[]).find((d) => fs.existsSync(d)) ?? null;
+}
+
 const CACHE = path.resolve(import.meta.dirname, "../.cache/models");
 fs.mkdirSync(CACHE, { recursive: true });
 
@@ -84,6 +96,12 @@ export function formaPlugin(): Plugin {
             const r = await exportForma(abs);
             if (!r.ok || !r.out) return send(res, 500, JSON.stringify({ error: "xuat loi", log: r.log }));
             return send(res, 200, fs.readFileSync(r.out), MIME[".glb"]);
+          }
+          if (url.pathname === "/api/open-print" && req.method === "POST") {
+            const dir = printDir(url.searchParams.get("path") ?? "");
+            if (!dir) return send(res, 404, '{"error":"chua co thu muc file in"}');
+            spawn("xdg-open", [dir], { detached: true, stdio: "ignore" }).unref();
+            return send(res, 200, JSON.stringify({ dir: path.relative(REPO, dir) }));
           }
           if (url.pathname.startsWith("/repo/")) {
             const abs = safePath(decodeURIComponent(url.pathname.slice(6)));
