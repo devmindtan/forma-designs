@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { marked } from "marked";
 import { englishName, groupName } from "./names";
+import { thumbnail } from "./thumb";
 
 // ---------- kieu du lieu tu /api/manifest (xem server/repo.ts) ----------
 interface FileRef { label: string; path: string }
@@ -430,6 +431,7 @@ $("#btn-info").onclick = openInfo;
 interface PrintFile { path: string; size: number }
 const exDlg = $<HTMLDialogElement>("#export");
 let exFiles: PrintFile[] = [];
+let exDir = "";
 const exType = () => (document.querySelector('input[name="ex-type"]:checked') as HTMLInputElement).value;
 /** Doan ten tieng Anh tu ten file (kep_doi_khop_gai_tay -> thu duoi "tay" -> "Arm"). */
 function fileLabel(stem: string) {
@@ -450,11 +452,24 @@ function renderExport() {
   for (const f of list) {
     const stem = f.path.split("/").pop()!.replace(/\.[^.]+$/, "");
     const li = document.createElement("li");
-    li.innerHTML = `<label><input type="checkbox" checked value="${f.path}"/> <span class="nm">${fileLabel(stem)} <small>${f.path} · ${(f.size / 1024).toFixed(0)} KB</small></span></label>`;
+    li.innerHTML = `<label><input type="checkbox" checked value="${f.path}"/><img class="th" alt=""/> <span class="nm">${fileLabel(stem)} <small>${f.path} · ${(f.size / 1024).toFixed(0)} KB</small></span></label>`;
     ul.append(li);
+    const url = `/repo/${exDir}/${f.path}`;
+    const img = li.querySelector<HTMLImageElement>("img.th")!;
+    thumbnail(url, 160).then((d) => (img.src = d)).catch(() => img.classList.add("none"));
+    li.onmouseenter = () => showPreview(url, fileLabel(stem));
   }
   ul.querySelectorAll("input").forEach((c) => (c.onchange = exSum));
+  const first = list[0];
+  if (first) showPreview(`/repo/${exDir}/${first.path}`, fileLabel(first.path.split("/").pop()!.replace(/\.[^.]+$/, "")));
+  else { $<HTMLImageElement>("#ex-big").removeAttribute("src"); $("#ex-cap").textContent = ""; }
   exSum();
+}
+let previewTok = 0;
+function showPreview(url: string, label: string) {
+  const tok = ++previewTok;
+  $("#ex-cap").textContent = label;
+  thumbnail(url, 520).then((d) => { if (tok === previewTok) $<HTMLImageElement>("#ex-big").src = d; }).catch(() => {});
 }
 function exChecked() { return [...document.querySelectorAll<HTMLInputElement>("#ex-list input:checked")].map((c) => c.value); }
 function exSum() {
@@ -466,6 +481,7 @@ $("#btn-export").onclick = async () => {
   if (!currentScene) return;
   const j = await (await fetch(`/api/print-files?path=${encodeURIComponent(currentScene.path)}`)).json();
   exFiles = j.files;
+  exDir = j.dir ?? "";
   $("#ex-dir").textContent = j.dir ? `Thư mục: ${j.dir}` : "Cảnh này chưa có thư mục file in";
   // mac dinh chon loai file co san
   if (!exFiles.some((f) => f.path.endsWith(".stl")) && exFiles.some((f) => f.path.endsWith(".3mf")))

@@ -79,3 +79,11 @@ dialog { border-radius:14px; box-shadow: 0 20px 60px #000a; }
 .ex-foot { margin-top:12px; } button.primary { background:var(--acc); color:#06121f; border-color:var(--acc); font-weight:600; }
 button.primary:disabled { opacity:.4; cursor:default; }
 #topbar button { white-space:nowrap; } #status { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+#export { width:min(860px,94vw); }
+.ex-grid { display:grid; grid-template-columns: 1fr 300px; gap:12px; }
+#ex-preview { margin:0; background:radial-gradient(ellipse at 50% 40%, #2a303b, #14171c); border:1px solid var(--line); border-radius:10px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:300px; }
+#ex-big { width:100%; aspect-ratio:1; object-fit:contain; } #ex-big:not([src]) { visibility:hidden; }
+#ex-cap { font-weight:600; padding:6px 0 10px; }
+#ex-list img.th { width:44px; height:44px; border-radius:6px; background:#0e1014; flex:none; } #ex-list img.th:not([src]) { opacity:.3; }
+#ex-list li:hover { background:#232832; }
