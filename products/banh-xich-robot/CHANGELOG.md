@@ -1,9 +1,5 @@
 # CHANGELOG — banh-xich-robot
 
-## Nháp v0.6 — 2026-12-10
-
-- Bánh sao: thêm hốc đầu vít Ø4.5 sâu 22.2 từ mặt ngoài, đáy 1.5 có lỗ Ø2.4; lỗ trục D chỉ từ z 23.7 → dùng vít **M2 × 8** (trước cần ~M2 × 30).
-
 ## [Chưa phát hành]
 
 ### 0.5 — 2026-12-10 — bản không camera
