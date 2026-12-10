@@ -63,7 +63,7 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
   | add(cone(9.7, 13.4, 3.7, segs=96) | align_z0(22.5))
   | add(cyl(4, 28.8, segs=48) | align_z0(0))
   | cut(cyl(1.65, 40, segs=32))
-  | cut(cyl(1.95, 5, segs=32) | align_z0(24.8))
+  | cut(cyl(4.3, 6, segs=48) | align_z0(24.7))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # ================= THAN XE KIEU XE TANG (nhap v0.3) =================
 # Toa do xe: x doc (banh sao x 0 cao 31; 3 banh ti x 32/65/98 cao 19.5 (mat bich R13.4, khong cham banh sao/dan); banh dan x 128.35 cao 35 -> xich truoc doc len, de leo).
@@ -73,7 +73,10 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
 # MOTOR TT (gia dinh, CHUA DO): 70 x 22.5 x 18.8, truc cach dau hop so ~11, giua chieu cao -> 2 ngan 20.5, day len san z 19.75.
 #   Lo truc O8 + hoc O14 sau 2.3 o mat ngoai (moay-o banh sao lot vao -> truc an 6.5 mm).
 # TRUC BANH (v1.2): vit M3 x 40 ren lung (doan tron 25, ren 15). Lo moay-o O3.3 tren doan tron z 0..24.8 (dau vit o mat ngoai z 0),
-#   z 24.8..28.8 mo O3.9 -> banh chi tua doan tron, khong cham ren. Ren an vao thanh 4.3; vit 40 lo ~7 vao trong than -> CAT vit con 33.
+#   BANH TI: vit KHOA vao than bang tan M3 (dem vao vau 1.48 nho ra mat ngoai than) -> dau vit KHONG ep banh, banh quay tu do.
+#   Tu dau vit: moay-o z 0..24.7 (doan tron 25), khe 0.3, tan z 25..27.4 nam trong hoc O8.6 phia trong banh, vau than.
+#   Lap: van vit vao than toi khi banh con ro doc ~0.3, roi siet tan ap vau (+keo khoa ren). Vit cat con 33.
+#   BANH DAN: giu lo O3.9 o z 24.8..28.8 (vit qua ranh cang); khoa bang tan thu 2 phia trong than.
 # BANH TI: vit M3 x 35 bat ren thang vao lo O2.8 trong vau thanh (khoa ren). BANH DAN: ranh cang +-4, tan M3 truot ranh lom mat ngoai.
 # L298N (43 x 43) nam trong than phia truoc tren 4 tru cao 3 (lo cach 37 x 37 — GIA DINH).
 # In: khung dung (san tren ban; vau banh ti cat bang day), nap up (gan ep motor huong len), thap dung (khong support).
@@ -85,11 +88,17 @@ khung = extrude2d(_tc, -26.3, 26.3) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(extrude2d(_tt, -22, 22) | rot(90,0,0))
   | add(box(73, 3, 22.5) | move(22.5, 0, 31))
   | add(cyl(5.5, 4.3, segs=40) | rot(90,0,0) | move(32, 24.15, 19.5))
+  | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(32, 27.04, 19.5))
   | add(cyl(5.5, 4.3, segs=40) | rot(90,0,0) | move(32, -24.15, 19.5))
+  | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(32, -27.04, 19.5))
   | add(cyl(5.5, 4.3, segs=40) | rot(90,0,0) | move(65, 24.15, 19.5))
+  | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(65, 27.04, 19.5))
   | add(cyl(5.5, 4.3, segs=40) | rot(90,0,0) | move(65, -24.15, 19.5))
+  | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(65, -27.04, 19.5))
   | add(cyl(5.5, 4.3, segs=40) | rot(90,0,0) | move(98, 24.15, 19.5))
+  | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(98, 27.04, 19.5))
   | add(cyl(5.5, 4.3, segs=40) | rot(90,0,0) | move(98, -24.15, 19.5))
+  | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(98, -27.04, 19.5))
   | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(65, 18.5, 0)) | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(102, 18.5, 0))
   | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(65, -18.5, 0)) | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(102, -18.5, 0))
   | cut(cyl(1.25, 10, segs=20) | align_z0(19) | move(65, 18.5, 0)) | cut(cyl(1.25, 10, segs=20) | align_z0(19) | move(102, 18.5, 0))
