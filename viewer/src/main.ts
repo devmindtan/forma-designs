@@ -175,7 +175,17 @@ function showDims() {
 }
 
 // ---------- danh sach chi tiet ----------
+const groupBoxes: { cb: HTMLInputElement; parts: Part[] }[] = [];
+/** Cap nhat o tick cua nhom theo chi tiet con: het hien -> bo tick, mot phan -> gach ngang. */
+function syncGroups() {
+  for (const g of groupBoxes) {
+    const n = g.parts.filter((p) => p.node.visible).length;
+    g.cb.checked = n === g.parts.length;
+    g.cb.indeterminate = n > 0 && n < g.parts.length;
+  }
+}
 function buildPartList() {
+  groupBoxes.length = 0;
   const ul = $("#parts");
   ul.innerHTML = "";
   // gom nhom ten co duoi so (pm0, pm1, ... -> pm*) khi nhom co tu 3 chi tiet
@@ -193,22 +203,24 @@ function buildPartList() {
     const sub = document.createElement("ul");
     sub.className = "sub"; sub.hidden = true;
     g.forEach((p) => sub.append(partItem(p)));
-    cb.onchange = () => g.forEach((p) => { p.node.visible = cb.checked; p.li!.querySelector("input")!.checked = cb.checked; });
+    cb.onchange = () => { g.forEach((p) => { p.node.visible = cb.checked; p.li!.querySelector("input")!.checked = cb.checked; }); syncGroups(); };
+    groupBoxes.push({ cb, parts: g });
     const tg = li.querySelector<HTMLButtonElement>(".tg")!;
     tg.onclick = (e) => { e.stopPropagation(); sub.hidden = !sub.hidden; tg.textContent = sub.hidden ? "▸" : "▾"; };
     ul.append(li, sub);
   }
+  syncGroups();
 }
 function partItem(p: Part) {
   const li = document.createElement("li");
   li.innerHTML = `<input type="checkbox" ${p.node.visible ? "checked" : ""}/><span class="sw" style="background:${p.color}"></span><span class="nm">${englishName(currentProduct?.id ?? "", p.name)} <small>${p.name}</small></span>`;
   const cb = li.querySelector("input")!;
-  cb.onchange = () => { p.node.visible = cb.checked; };
+  cb.onchange = () => { p.node.visible = cb.checked; syncGroups(); };
   li.onclick = (e) => { if (e.target !== cb) flash(p); };
   p.li = li;
   return li;
 }
-function setAll(v: boolean) { parts.forEach((p) => { p.node.visible = v; p.li!.querySelector("input")!.checked = v; }); }
+function setAll(v: boolean) { parts.forEach((p) => { p.node.visible = v; p.li!.querySelector("input")!.checked = v; }); syncGroups(); }
 $("#all-on").onclick = () => setAll(true);
 $("#all-off").onclick = () => setAll(false);
 
