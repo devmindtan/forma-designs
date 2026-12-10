@@ -3,8 +3,6 @@ units("mm")
 # MAT XICH: buoc 10, rong 20, chot filament 1.75. Gai bam cao 2.5 (leo dia hinh). IN NAM NGHIENG (truc chot = Z): lo chot dung -> tron, dung kich thuoc;
 #   luc keo xich nam trong mat lop. Khop: 2 tai ngoai (z 0..5, 15..20) lo O1.95 (om chat filament), tai giua (z 5.3..14.7) lo O2.2 (xoay).
 #   Tai O5 tam cach mat lung 4.5 (lung day 2.5, chan tai dac) -> tam o giua 2 tai xich nam xa truc 2 mm: rang sao cao toi R 17; gai bam 2 x 1.5. Khe tai 0.3/phia theo truc.
-#   NAP CHOT (v0.7): 2 mat ngoai tai ngoai khoet hoc O3.6 sau 0.65; nap_chot O3.3 x 0.6 dan keo 502 bit dau chot (phang mat, khong vuong mat bich banh,
-#   khe mat bich 0.5/phia). Chot filament cat 18.7 (= 20 - 2 x 0.65), khong can ho dau. 72 chot -> 144 nap (+ du).
 # BANH SAO: 10 rang, R buoc 16.18 (D 32.4), hom rang om tai xich O5 (r 2.75). Moay-o lo truc TT: O5.45 cat det 3.8 (z 23.7..dinh), vit M2 x 8 doc truc:
 #   hoc dau vit O4.5 tu mat ngoai sau 22.2, day 1.5 (lo O2.4) -> vit an ~5.5 vao lo tam truc (dau truc z ~24.7, v0.6).
 # BANH DAN: vanh R 13.68 lan tren tai xich, mat bich 2 ben R 19.7 giu xich khong truot ngang; truc vit M3 (lo 3.3).
@@ -22,10 +20,7 @@ mat_xich = _pl1 | add(_pl2) | add(_pl3)
   | add(box(4.2, 2.5, 20) | move(5, 1.25, 10))
   | cut(cyl(0.975, 30, segs=24) | move(0, 4.5, 10))
   | cut(cyl(1.1, 30, segs=24) | move(10, 4.5, 10))
-  | cut(cyl(1.8, 0.65, segs=48) | align_z0(-0.001) | move(0, 4.5, 0))
-  | cut(cyl(1.8, 0.65, segs=48) | align_z0(19.351) | move(0, 4.5, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-nap_chot = cyl(1.65, 0.6, segs=48) | align_z0(0) | bevel(top_rim, 0.15) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 banh_sao = cyl(17.0, 21, segs=120) | align_z0(1.5) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.6)
   | cut(cyl(2.75, 30, segs=40) | move(16.180, 0.000, 10))
   | cut(cyl(2.75, 30, segs=40) | move(18.180, 0.000, 10))

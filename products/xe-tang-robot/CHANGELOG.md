@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.1 — 2026-12-11 (nhánh xe-tang-robot/bo-nap-chot)
+
+- Bỏ nắp bịt chốt và hốc Ø3.6 trên mắt xích (người dùng: chưa cần che). Mắt xích quay về như v0.6; chốt filament 20 mm hơ bè 2 đầu. Bản v1.0.0 đã phát hành giữ nguyên.
+
 ## Đổi tên — 2026-12-10
 
 - `banh-xich-robot` → `xe-tang-robot` (thư mục sản phẩm + firmware). Nội dung bản phát hành v1.0.0 giữ nguyên (bất biến), chỉ đổi đường dẫn.
