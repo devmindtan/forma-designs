@@ -1,5 +1,11 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.6 — 2026-12-11 (nhánh xe-tang-robot/khac-duoi-motor)
+
+- Sửa hướng motor: **đầu to 22.5 (khấc 2.5) nằm ở phía lon motor**, không phải đầu có trục. Hốc lõm ở thành dời sang x 30.2..59.3; đoạn có trục dày 18.8 áp sát thành.
+- Trục ló 8 tính từ mặt thân 18.8. Bánh sao: moay-ơ dài 33.68, lỗ D + hốc vít M2 dời lại → trục ăn ~7.5, vít M2 × 8 ăn ~5.5.
+- Khối giữa thu 11.4 → 7.7 để không chạm khấc phía trong. Trục trong chồng nhau ~4 → cắt mỗi trục trong ≥ 2.5 mm.
+
 ## Nháp v1.5 — 2026-12-11 (nhánh xe-tang-robot/truc-8)
 
 - Sửa chiều dài trục motor: trục ló **8 tính từ đỉnh khấc** (khấc lún vào hốc thành nên không mất 2.5), tức 10.5 từ mặt hộp số. Trước đó (v1.3) mô hình chỉ cho 8 từ mặt hộp số.
