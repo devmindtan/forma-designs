@@ -1,8 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
-## Nháp v1.1 — 2026-12-10 (nhánh xe-tang-robot/vat-duoi)
+## Nháp v1.1 — 2026-12-11
 
 - Thân: vát góc dưới phía sau 5 × 5 (45°) tránh chạm đường khi lên dốc; thành vát song song dày 2.5.
+- Bỏ nắp bịt chốt và hốc Ø3.6 trên mắt xích (người dùng: chưa cần che). Mắt xích quay về như v0.6; chốt filament 20 mm hơ bè 2 đầu. Bản v1.0.0 đã phát hành giữ nguyên.
 
 ## Đổi tên — 2026-12-10
 
