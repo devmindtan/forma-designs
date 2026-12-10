@@ -4,7 +4,7 @@ units("mm")
 #   luc keo xich nam trong mat lop. Khop: 2 tai ngoai (z 0..5, 15..20) lo O1.95 (om chat filament), tai giua (z 5.3..14.7) lo O2.2 (xoay).
 #   Tai O5 tam cach mat lung 4.5 (lung day 2.5, chan tai dac) -> tam o giua 2 tai xich nam xa truc 2 mm: rang sao cao toi R 17; gai bam 2 x 1.5. Khe tai 0.3/phia theo truc.
 # BANH SAO: 10 rang, R buoc 16.18 (D 32.4), hom rang om tai xich O5 (r 2.75). Moay-o lo truc TT: O5.45 cat det 3.8 (z 23.7..dinh), vit M2 x 8 doc truc:
-#   hoc dau vit O4.5 tu mat ngoai sau 23.68, day 1.5 (lo O2.4) -> vit an ~5.5 vao lo tam truc (dau truc z ~26.18, v1.6).
+#   hoc dau vit O4.5 tu mat ngoai sau 23.18, day 1.5 (lo O2.4) -> vit an ~5.0 vao lo tam truc (dau truc z ~26.18; lo D du 1.5 phong truc dai hon 1, v1.8).
 #   Moay-o O12 dai 33.68 lot qua lo O14 cua thanh toi cach mat hop so 0.5 -> truc an ~7.5.
 # BANH DAN: vanh R 13.68 lan tren tai xich, mat bich 2 ben R 19.7 giu xich khong truot ngang; truc vit M3 (lo 3.3).
 # Mat bich tren vat con 45 do (in khong support, mat bich duoi nam tren ban). Than banh rong 21 (xich 20 + khe 0.5 moi ben), mat bich day 1.5.
@@ -46,9 +46,9 @@ banh_sao = cyl(17.0, 21, segs=120) | align_z0(1.5) | bevel(top_rim, 0.6) | bevel
   | add(cyl(19.68, 1.5, segs=120) | align_z0(0) | bevel(bottom_rim, 0.4))
   | add(cone(17.0, 19.68, 2.68, segs=120) | align_z0(22.5))
   | add(cyl(6, 8.5, segs=64) | align_z0(25.18))
-  | cut(cyl(2.725, 40, segs=48) | intersect(box(3.8, 10, 40)) | align_z0(25.18))
+  | cut(cyl(2.725, 40, segs=48) | intersect(box(3.8, 10, 40)) | align_z0(24.68))
   | cut(cyl(1.2, 40, segs=24) | align_z0(-1))
-  | cut(cyl(2.25, 24.68, segs=32) | align_z0(-1))
+  | cut(cyl(2.25, 24.18, segs=32) | align_z0(-1))
   | cut(cyl(2.3, 13, segs=32) | align_z0(0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 banh_dan = cyl(13.38, 21, segs=120) | align_z0(1.5)
@@ -72,9 +72,9 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
 # Than rong 60.2 (thanh 5.0, long 50.2; v1.3), dai x -17..138, nam GON trong vong xich (xich dai -22..150). Mui vat tren 18 do + vat duoi.
 #   DUOI: bo vat goc duoi sau (v1.4, nguoi dung: duoi la cho motor, chi vat dau xe — mui da vat tren 18 do + vat duoi x 110..138).
 # MOTOR TT (DO THAT 2026-12-11, v1.7 theo anh mat motor): dai 70, cao 22.5. Khoi hop so (dau co truc) day 18.8 la mat EP VACH;
-#   tren mat co cac khac/vau nho nho 2.5 (do ngang 2 dinh khac ~22.5) o doan dau dai 28.5 (x -11..17.5). Lon motor phia sau mong hon.
+#   nguoi dung CAT BO cac vau nho thua; doan dau dai 28.5 (x -11..17.5) con cao hon mat co truc 1.0 moi ben (v1.8). Lon motor mong hon.
 #   2 truc ra 8 tu mat hop so 18.8, truc cach dau hop so 11, giua chieu cao; 2 lo M3 cach 17.5, cach truc 21 (x 21, z 22.25/39.75).
-#   Motor ap thanh (khe 0.3), mat trong y +-6. Thanh day 5: hoc 29.1 x 23.1 sau 2.35 o doan dau (x -11.3..17.8) cho khac lun vao,
+#   Motor ap thanh (khe 0.3), mat trong y +-6. Thanh day 5: hoc 29.1 x 23.1 sau 1.3 o doan dau (x -11.3..17.8) cho khac lun vao,
 #   lo O14 xuyen cho moay-o banh sao (moay-o toi cach mat hop so 0.5 -> truc an ~7.5). VIT M3 x 29: tu mat ngoai thanh (y 30.1)
 #   qua motor, tan M3 ap mat trong motor (y 6..3.6), dau vit y ~1.1. San co ranh 8 x 12.6 sau 1 duoi tan lo duoi.
 #   Khoi giua x 25..57 day 11.4. TRUC TRONG: dau truc y -2 -> 2 truc chong 4: CAT truc trong moi motor >= 2.5 mm.
@@ -112,7 +112,7 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(cyl(1.25, 10, segs=20) | align_z0(19) | move(65, -18.5, 0)) | cut(cyl(1.25, 10, segs=20) | align_z0(19) | move(102, -18.5, 0))
   | cut(box(200, 80, 5) | move(60, 0, 14.25))
   | cut(box(8, 80, 3.4) | move(128, 0, 36)) | cut(cyl(1.7, 80, segs=24) | rot(90,0,0) | move(124, 0, 36)) | cut(cyl(1.7, 80, segs=24) | rot(90,0,0) | move(132, 0, 36))
-  | cut(box(29.1, 2.5, 23.1) | move(3.25, 26.2, 31.3))
+  | cut(box(29.1, 1.45, 23.1) | move(3.25, 25.675, 31.3))
   | cut(cyl(7, 8, segs=48) | rot(90,0,0) | move(0, 27.6, 31))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, 27.6, 22.25))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, 27.6, 39.75))
@@ -123,7 +123,7 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(cyl(1.4, 12, segs=20) | move(-8, 27.6, 42))
   | cut(cyl(1.4, 12, segs=20) | move(50, 27.6, 42))
   | cut(cyl(1.4, 12, segs=20) | move(104, 27.6, 42))
-  | cut(box(29.1, 2.5, 23.1) | move(3.25, -26.2, 31.3))
+  | cut(box(29.1, 1.45, 23.1) | move(3.25, -25.675, 31.3))
   | cut(cyl(7, 8, segs=48) | rot(90,0,0) | move(0, -27.6, 31))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, -27.6, 22.25))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, -27.6, 39.75))
