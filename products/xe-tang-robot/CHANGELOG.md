@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.2 — 2026-12-11 (nhánh xe-tang-robot/vit-m3x40)
+
+- Trục bánh tì/bánh dẫn: vít M3 × 40 ren lửng (trơn 25, ren 15) người dùng đã mua. Lỗ moay-ơ Ø3.3 ôm đoạn trơn, 4 mm cuối mở Ø3.9 để bánh không chạm ren. Vít cắt còn 33 để không lọt vào ngăn motor.
+
 ## Nháp v1.1 — 2026-12-11
 
 - Thân: vát góc dưới phía sau 5 × 5 (45°) tránh chạm đường khi lên dốc; thành vát song song dày 2.5.

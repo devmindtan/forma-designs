@@ -56,12 +56,14 @@ banh_dan = cyl(13.38, 21, segs=120) | align_z0(1.5)
   | cut(cyl(10.18, 17, segs=96) | align_z0(3.5))
   | add(cyl(4, 28.8, segs=48) | align_z0(0))
   | cut(cyl(1.65, 40, segs=32))
+  | cut(cyl(1.95, 5, segs=32) | align_z0(24.8))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
   | add(cyl(13.4, 1.5, segs=96) | align_z0(0) | bevel(bottom_rim, 0.4))
   | add(cone(9.7, 13.4, 3.7, segs=96) | align_z0(22.5))
   | add(cyl(4, 28.8, segs=48) | align_z0(0))
   | cut(cyl(1.65, 40, segs=32))
+  | cut(cyl(1.95, 5, segs=32) | align_z0(24.8))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # ================= THAN XE KIEU XE TANG (nhap v0.3) =================
 # Toa do xe: x doc (banh sao x 0 cao 31; 3 banh ti x 32/65/98 cao 19.5 (mat bich R13.4, khong cham banh sao/dan); banh dan x 128.35 cao 35 -> xich truoc doc len, de leo).
@@ -70,6 +72,8 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
 #   DUOI (v1.1): vat goc duoi sau 5 x 5 (45 do) tranh cham duong khi len doc; thanh vat song song day 2.5 (goc motor gia dinh x -11 con khe 0.3).
 # MOTOR TT (gia dinh, CHUA DO): 70 x 22.5 x 18.8, truc cach dau hop so ~11, giua chieu cao -> 2 ngan 20.5, day len san z 19.75.
 #   Lo truc O8 + hoc O14 sau 2.3 o mat ngoai (moay-o banh sao lot vao -> truc an 6.5 mm).
+# TRUC BANH (v1.2): vit M3 x 40 ren lung (doan tron 25, ren 15). Lo moay-o O3.3 tren doan tron z 0..24.8 (dau vit o mat ngoai z 0),
+#   z 24.8..28.8 mo O3.9 -> banh chi tua doan tron, khong cham ren. Ren an vao thanh 4.3; vit 40 lo ~7 vao trong than -> CAT vit con 33.
 # BANH TI: vit M3 x 35 bat ren thang vao lo O2.8 trong vau thanh (khoa ren). BANH DAN: ranh cang +-4, tan M3 truot ranh lom mat ngoai.
 # L298N (43 x 43) nam trong than phia truoc tren 4 tru cao 3 (lo cach 37 x 37 — GIA DINH).
 # In: khung dung (san tren ban; vau banh ti cat bang day), nap up (gan ep motor huong len), thap dung (khong support).
