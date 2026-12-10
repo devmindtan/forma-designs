@@ -1,5 +1,10 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.9 — 2026-12-11 (nhánh xe-tang-robot/hoc-dau-lon)
+
+- Sửa chỗ khoét: phần to hơn 1 mm là **đầu phía lon motor** (x 30.5..59), không phải đoạn có trục. Hốc lõm thành sâu 1.3 dời sang x 30.2..59.3; đoạn có trục áp thẳng vách.
+- Khối giữa 11.4 → 9.4 (khe 0.3 tới đầu to phía trong).
+
 ## Nháp v1.8 — 2026-12-11 (nhánh xe-tang-robot/khac-1mm)
 
 - Người dùng cắt bỏ các vấu nhỏ thừa trên mặt hộp số; đoạn đầu 28.5 chỉ còn cao hơn mặt có trục 1 mm mỗi bên. Hốc lõm thành nông lại 2.35 → 1.3 (thành ở đó dày 3.7).
