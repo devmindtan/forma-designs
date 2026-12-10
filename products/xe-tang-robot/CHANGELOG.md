@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.1 — 2026-12-10 (nhánh xe-tang-robot/vat-duoi)
+
+- Thân: vát góc dưới phía sau 5 × 5 (45°) tránh chạm đường khi lên dốc; thành vát song song dày 2.5.
+
 ## Đổi tên — 2026-12-10
 
 - `banh-xich-robot` → `xe-tang-robot` (thư mục sản phẩm + firmware). Nội dung bản phát hành v1.0.0 giữ nguyên (bất biến), chỉ đổi đường dẫn.
