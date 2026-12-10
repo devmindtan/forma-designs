@@ -117,12 +117,21 @@ export function formaPlugin(): Plugin {
             if (!r.ok || !r.out) return send(res, 500, JSON.stringify({ error: "xuat loi", log: r.log }));
             return send(res, 200, fs.readFileSync(r.out), MIME[".glb"]);
           }
+          if (url.pathname === "/api/print-files") {
+            const dir = printDir(url.searchParams.get("path") ?? "");
+            if (!dir) return send(res, 200, JSON.stringify({ dir: null, files: [] }));
+            const files = walkFiles(dir).filter((f) => /\.(stl|3mf)$/i.test(f))
+              .map((f) => ({ path: path.relative(dir, f).split(path.sep).join("/"), size: fs.statSync(f).size })).sort((a, b) => a.path.localeCompare(b.path));
+            return send(res, 200, JSON.stringify({ dir: path.relative(REPO, dir), files }));
+          }
           if (url.pathname === "/api/zip") {
             const scene = url.searchParams.get("path") ?? "";
             const type = url.searchParams.get("type") === "3mf" ? "3mf" : "stl";
             const dir = printDir(scene);
             if (!dir) return send(res, 404, '{"error":"chua co thu muc file in"}');
-            const files = walkFiles(dir).filter((f) => f.toLowerCase().endsWith(`.${type}`));
+            const pick = url.searchParams.get("files")?.split(",").filter(Boolean);
+            const files = walkFiles(dir).filter((f) => f.toLowerCase().endsWith(`.${type}`)
+              && (!pick || pick.includes(path.relative(dir, f).split(path.sep).join("/"))));
             if (!files.length) return send(res, 404, JSON.stringify({ error: `khong co file .${type}` }));
             const m = scene.match(/products\/([^/]+)\/(?:releases\/(v[^/]+))?/);
             const name = `${m?.[1] ?? "forma"}_${m?.[2] ?? "nhap"}_${type}.zip`;

@@ -67,3 +67,15 @@ button:hover, select:hover { border-color:#3d4554; background:var(--panel2); }
 input[type=range] { accent-color: var(--acc); } input[type=checkbox], input[type=radio] { accent-color: var(--acc); }
 dialog { border-radius:14px; box-shadow: 0 20px 60px #000a; }
 #info-tabs button.on { border-color:var(--acc); color:var(--acc); }
+/* hop thoai xuat file in */
+#export { width:min(560px,92vw); } .ex-body { padding:16px 18px; } .ex-body h3 { margin:0 0 4px; }
+.mute { color:var(--mute); font-size:12px; } .spacer { flex:1; }
+.ex-type { margin:12px 0 8px; } .pill { border:1px solid var(--line); border-radius:20px; padding:4px 12px; cursor:pointer; }
+.pill:has(input:checked) { border-color:var(--acc); color:var(--acc); }
+#ex-list { list-style:none; padding:0; margin:0; max-height:50vh; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+#ex-list li { padding:7px 10px; border-bottom:1px solid var(--line); } #ex-list li:last-child { border-bottom:0; }
+#ex-list label { display:flex; gap:10px; align-items:center; cursor:pointer; margin:0; }
+#ex-list .nm { display:flex; flex-direction:column; } #ex-list small { color:var(--mute); font-family:ui-monospace,monospace; font-size:11px; }
+.ex-foot { margin-top:12px; } button.primary { background:var(--acc); color:#06121f; border-color:var(--acc); font-weight:600; }
+button.primary:disabled { opacity:.4; cursor:default; }
+#topbar button { white-space:nowrap; } #status { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }

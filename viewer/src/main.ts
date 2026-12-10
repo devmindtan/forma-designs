@@ -426,12 +426,63 @@ async function openInfo() {
   if (tabs.length) show(0);
 }
 $("#btn-info").onclick = openInfo;
-for (const t of ["stl", "3mf"]) $(`#btn-zip-${t}`).onclick = async () => {
+// ---------- xuat file in (chon chi tiet + loai file) ----------
+interface PrintFile { path: string; size: number }
+const exDlg = $<HTMLDialogElement>("#export");
+let exFiles: PrintFile[] = [];
+const exType = () => (document.querySelector('input[name="ex-type"]:checked') as HTMLInputElement).value;
+/** Doan ten tieng Anh tu ten file (kep_doi_khop_gai_tay -> thu duoi "tay" -> "Arm"). */
+function fileLabel(stem: string) {
+  const pid = currentProduct?.id ?? "";
+  const parts = stem.split("_");
+  for (let i = 0; i < parts.length; i++) {
+    const k = parts.slice(i).join("_");
+    const n = englishName(pid, k);
+    if (n !== k) return n;
+  }
+  return stem;
+}
+function renderExport() {
+  const t = exType();
+  const list = exFiles.filter((f) => f.path.toLowerCase().endsWith(`.${t}`));
+  const ul = $("#ex-list");
+  ul.innerHTML = list.length ? "" : `<li class="mute">Không có file .${t} cho cảnh này</li>`;
+  for (const f of list) {
+    const stem = f.path.split("/").pop()!.replace(/\.[^.]+$/, "");
+    const li = document.createElement("li");
+    li.innerHTML = `<label><input type="checkbox" checked value="${f.path}"/> <span class="nm">${fileLabel(stem)} <small>${f.path} · ${(f.size / 1024).toFixed(0)} KB</small></span></label>`;
+    ul.append(li);
+  }
+  ul.querySelectorAll("input").forEach((c) => (c.onchange = exSum));
+  exSum();
+}
+function exChecked() { return [...document.querySelectorAll<HTMLInputElement>("#ex-list input:checked")].map((c) => c.value); }
+function exSum() {
+  const n = exChecked().length;
+  $("#ex-sum").textContent = `Đã chọn ${n} file`;
+  $<HTMLButtonElement>("#ex-go").disabled = n === 0;
+}
+$("#btn-export").onclick = async () => {
   if (!currentScene) return;
-  const url = `/api/zip?type=${t}&path=${encodeURIComponent(currentScene.path)}`;
-  const r = await fetch(url, { method: "HEAD" }).catch(() => null);
-  if (r && !r.ok) { statusEl.textContent = `Không có file .${t} cho cảnh này`; return; }
-  const a = document.createElement("a"); a.href = url; a.click();
+  const j = await (await fetch(`/api/print-files?path=${encodeURIComponent(currentScene.path)}`)).json();
+  exFiles = j.files;
+  $("#ex-dir").textContent = j.dir ? `Thư mục: ${j.dir}` : "Cảnh này chưa có thư mục file in";
+  // mac dinh chon loai file co san
+  if (!exFiles.some((f) => f.path.endsWith(".stl")) && exFiles.some((f) => f.path.endsWith(".3mf")))
+    (document.querySelector('input[name="ex-type"][value="3mf"]') as HTMLInputElement).checked = true;
+  renderExport();
+  exDlg.showModal();
+};
+document.querySelectorAll<HTMLInputElement>('input[name="ex-type"]').forEach((r) => (r.onchange = renderExport));
+const exSet = (v: boolean) => { document.querySelectorAll<HTMLInputElement>("#ex-list input").forEach((c) => (c.checked = v)); exSum(); };
+$("#ex-all").onclick = () => exSet(true);
+$("#ex-none").onclick = () => exSet(false);
+$("#ex-go").onclick = () => {
+  if (!currentScene) return;
+  const a = document.createElement("a");
+  a.href = `/api/zip?type=${exType()}&path=${encodeURIComponent(currentScene.path)}&files=${encodeURIComponent(exChecked().join(","))}`;
+  a.click();
+  exDlg.close();
 };
 $("#btn-print").onclick = async () => {
   if (!currentScene) return;
