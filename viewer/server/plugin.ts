@@ -7,6 +7,26 @@ import type { Plugin, ViteDevServer } from "vite";
 import { REPO, scanAll, safePath } from "./repo";
 
 /** Thu muc file in ung voi mot canh: ban phat hanh -> releases/vX/[bien-the/]print, nhap -> work/in. */
+function walkFiles(d: string): string[] {
+  return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(d, e.name);
+    return e.isDirectory() ? walkFiles(p) : [p];
+  });
+}
+
+/** Nen file thanh zip (giu duong dan tuong doi so voi base) bang python zipfile. */
+function zipFiles(base: string, files: string[]): Promise<Buffer> {
+  const py = "import sys,zipfile,io,os\nb=sys.argv[1];buf=io.BytesIO()\nwith zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:\n  for f in sys.argv[2:]: z.write(f, os.path.relpath(f,b))\nsys.stdout.buffer.write(buf.getvalue())";
+  return new Promise((resolve, reject) => {
+    const p = spawn("python3", ["-I", "-c", py, base, ...files]);
+    const out: Buffer[] = [];
+    let err = "";
+    p.stdout.on("data", (d) => out.push(d));
+    p.stderr.on("data", (d) => (err += d));
+    p.on("close", (c) => (c === 0 ? resolve(Buffer.concat(out)) : reject(new Error(err))));
+  });
+}
+
 export function printDir(scene: string): string | null {
   const abs = safePath(scene);
   if (!abs) return null;
@@ -96,6 +116,19 @@ export function formaPlugin(): Plugin {
             const r = await exportForma(abs);
             if (!r.ok || !r.out) return send(res, 500, JSON.stringify({ error: "xuat loi", log: r.log }));
             return send(res, 200, fs.readFileSync(r.out), MIME[".glb"]);
+          }
+          if (url.pathname === "/api/zip") {
+            const scene = url.searchParams.get("path") ?? "";
+            const type = url.searchParams.get("type") === "3mf" ? "3mf" : "stl";
+            const dir = printDir(scene);
+            if (!dir) return send(res, 404, '{"error":"chua co thu muc file in"}');
+            const files = walkFiles(dir).filter((f) => f.toLowerCase().endsWith(`.${type}`));
+            if (!files.length) return send(res, 404, JSON.stringify({ error: `khong co file .${type}` }));
+            const m = scene.match(/products\/([^/]+)\/(?:releases\/(v[^/]+))?/);
+            const name = `${m?.[1] ?? "forma"}_${m?.[2] ?? "nhap"}_${type}.zip`;
+            const zip = await zipFiles(dir, files);
+            res.setHeader("Content-Disposition", `attachment; filename="${name}"`);
+            return send(res, 200, zip, "application/zip");
           }
           if (url.pathname === "/api/open-print" && req.method === "POST") {
             const dir = printDir(url.searchParams.get("path") ?? "");

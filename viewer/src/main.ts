@@ -414,6 +414,13 @@ async function openInfo() {
   if (tabs.length) show(0);
 }
 $("#btn-info").onclick = openInfo;
+for (const t of ["stl", "3mf"]) $(`#btn-zip-${t}`).onclick = async () => {
+  if (!currentScene) return;
+  const url = `/api/zip?type=${t}&path=${encodeURIComponent(currentScene.path)}`;
+  const r = await fetch(url, { method: "HEAD" }).catch(() => null);
+  if (r && !r.ok) { statusEl.textContent = `Không có file .${t} cho cảnh này`; return; }
+  const a = document.createElement("a"); a.href = url; a.click();
+};
 $("#btn-print").onclick = async () => {
   if (!currentScene) return;
   const r = await fetch(`/api/open-print?path=${encodeURIComponent(currentScene.path)}`, { method: "POST" });
