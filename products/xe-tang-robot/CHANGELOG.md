@@ -1,5 +1,11 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.13 — 2026-12-11 (nhánh xe-tang-robot/mo-phong-truc-banh)
+
+- Mô phỏng lắp ráp thêm vít + tán trục 6 bánh tì và 2 bánh dẫn (trước chỉ có bánh).
+- **Sửa lỗi lộ ra nhờ mô phỏng:** lỗ Ø3.3 của bánh tì/bánh dẫn chỉ khoan tới z 20, không xuyên hết moay-ơ 28.8 → vít không xỏ qua được. Nay xuyên hết.
+- **Sửa:** rãnh căng bánh dẫn ở z 36, lệch 1 mm so với tâm bánh (z 35) → vít kẹt mép rãnh. Hạ rãnh + hốc tán về z 35.
+
 ## Nháp v1.12 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-ti-kin)
 
 - Lỗ trục 3 bánh tì (Ø2.8) trước xuyên lố vào lòng thân, lộ khe ở chân thành sát sàn. Nay lỗ kín phía trong: y 25.6..32.6 (vít cắt 33, đầu vít ~25.98).
