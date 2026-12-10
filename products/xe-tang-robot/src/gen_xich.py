@@ -3,7 +3,7 @@ Chot nam tren bao loi cac vong tron (tam banh, ban kinh = khoang cach tam banh -
 Dung: python3 gen_xich.py --ti 38 66 98 --off 58.18 [--dan 128.35 | tu giai cho kin vong]"""
 import math, argparse
 
-P = 10.0           # buoc xich
+P = 10.0           # buoc xich (ghi de bang --buoc)
 N = 36             # so mat/ben
 R_SAO = 16.18      # tam sao -> tam chot (buoc / (2 sin 18))
 R_DAN = 16.18
@@ -53,7 +53,7 @@ def gen(ti, dan_x):
     pins = walk(pts, (ti[-1], 7.0), N)
     return pins, math.dist(pins[-1], pins[0]) - P
 
-def solve(ti, lo=118, hi=140):
+def solve(ti, lo=124, hi=140):
     f = lambda x: gen(ti, x)[1]
     flo = f(lo)
     for _ in range(50):
@@ -85,8 +85,8 @@ def tail(ti, dan_x, off, pins):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--ti", type=float, nargs=3, default=[32, 65, 98])
-    ap.add_argument("--dan", type=float); ap.add_argument("--off", default="55.18"); ap.add_argument("--check", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--dan", type=float); ap.add_argument("--buoc", type=float, default=10.0); ap.add_argument("--off", default="55.18"); ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(); P = a.buoc
     dan = a.dan if a.dan else solve(a.ti)
     pins, err = gen(a.ti, dan)
     if a.check:

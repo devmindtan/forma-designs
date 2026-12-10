@@ -1,5 +1,10 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.14 — 2026-12-11 (nhánh xe-tang-robot/banh-dan-co-dinh)
+
+- Bánh dẫn **cố định** (người dùng: rãnh căng sẽ trượt dần khi chạy): bỏ rãnh, lỗ tròn Ø3.4 tại x 129.18, z 35. Vị trí tính cho bước xích 10.04 (khe chốt ~0.2/khớp → xích vừa căng, còn dư chùng ~5 mm vòng). `src/gen_xich.py --buoc`.
+- Hốc lục giác ngoài giữ tán không xoay; khoét Ø7.6 phía trong cho tán thứ 2 khỏi chạm trần mũi.
+
 ## Nháp v1.13 — 2026-12-11 (nhánh xe-tang-robot/mo-phong-truc-banh)
 
 - Mô phỏng lắp ráp thêm vít + tán trục 6 bánh tì và 2 bánh dẫn (trước chỉ có bánh).
