@@ -134,7 +134,18 @@ export function formaPlugin(): Plugin {
               && (!pick || pick.includes(path.relative(dir, f).split(path.sep).join("/"))));
             if (!files.length) return send(res, 404, JSON.stringify({ error: `khong co file .${type}` }));
             const m = scene.match(/products\/([^/]+)\/(?:releases\/(v[^/]+))?/);
-            const name = `${m?.[1] ?? "forma"}_${m?.[2] ?? "nhap"}_${type}.zip`;
+            const all = walkFiles(dir).filter((f) => f.toLowerCase().endsWith(`.${type}`)).length;
+            // 1 file: tai thang file do, giu ten goc.
+            if (files.length === 1) {
+              res.setHeader("Content-Disposition", `attachment; filename="${path.basename(files[0])}"`);
+              return send(res, 200, fs.readFileSync(files[0]), MIME[`.${type}`]);
+            }
+            const head = `${m?.[1] ?? "forma"}_${m?.[2] ?? "nhap"}`;
+            // ca bo: nhu cu; mot phan: ghep ten chi tiet (<= 3), nhieu hon thi ghi so chi tiet.
+            const stems = files.map((f) => path.basename(f).replace(/\.[^.]+$/, ""));
+            const name = files.length === all ? `${head}_${type}.zip`
+              : files.length <= 3 ? `${head}_${stems.join("+")}_${type}.zip`
+              : `${head}_${files.length}-chi-tiet_${type}.zip`;
             const zip = await zipFiles(dir, files);
             res.setHeader("Content-Disposition", `attachment; filename="${name}"`);
             return send(res, 200, zip, "application/zip");

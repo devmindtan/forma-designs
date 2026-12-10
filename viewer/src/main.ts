@@ -476,6 +476,7 @@ function exSum() {
   const n = exChecked().length;
   $("#ex-sum").textContent = `Đã chọn ${n} file`;
   $<HTMLButtonElement>("#ex-go").disabled = n === 0;
+  $("#ex-go").textContent = n === 1 ? `⬇ Tải file .${exType()}` : "⬇ Tải zip";
 }
 $("#btn-export").onclick = async () => {
   if (!currentScene) return;
