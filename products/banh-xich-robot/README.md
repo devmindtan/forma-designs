@@ -37,3 +37,7 @@ File in: `work/in/stl|3mf/`.
 
 ## Camera (để sau)
 ESP32-C3 không đọc được camera OV2640/OV5640 (không có cổng DVP, không PSRAM). Khi làm camera: thêm ESP32-CAM (khuyên dùng) gắn trên đầu xoay 2 servo, C3 vẫn lái motor.
+
+## Firmware & điều khiển
+Mã nguồn tách repo riêng: `~/Documents/code/banh-xich-robot-firmware` (GitHub: `devmindtan/banh-xich-robot-firmware`, khi đã đẩy lên).
+ESP32-C3 + L298N, điều khiển bằng trình duyệt điện thoại qua Wi-Fi (http://192.168.4.1). Bảng đấu dây ở README repo đó.
