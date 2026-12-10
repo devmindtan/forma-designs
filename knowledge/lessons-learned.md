@@ -4,6 +4,13 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## 2026-12-10 · banh-xich-robot (nháp v0.1)
+
+- **Xích kiểu chốt quấn bánh sao:** giữa 2 chốt, lưng mắt xích nằm ở bán kính R·cos(180°/N) + h (h = khoảng từ tâm chốt ra lưng) → răng sao phải thấp hơn đó. Tai đặt sát lưng (h = 0) thì răng chỉ ăn ~1.7 mm; đẩy tai vào trong 2 mm (chân tai đặc) → ăn ~3.3.
+- Lắp vòng xích kiểm tra: đặt chốt theo **dây cung** đúng bước (góc 360/N trên cung bánh), đoạn thẳng là bội số bước; đặt theo chiều dài cung làm lệch dần.
+- Forma `mirror(y)` **thêm** bản đối xứng (hợp với bản gốc), không chỉ lật → dùng `rot(0,0,180)` + `move`.
+- Mặt bích trên của bánh in đứng: vát côn 45° thay vì đĩa phẳng nhô ra (khỏi support).
+
 ## 2026-12-10 · ke-camera-ban v1.0.0
 
 - **Camera mua sẵn: tra ren gắn trước** (Rapoo không công bố; review ghi 1/4"-20) → ghi rõ trong README là chưa xác nhận, bảo người dùng thử ốc chân máy ảnh.
