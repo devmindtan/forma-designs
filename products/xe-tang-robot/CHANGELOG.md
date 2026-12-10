@@ -2,7 +2,7 @@
 
 ## Nháp v1.11 — 2026-12-11 (nhánh xe-tang-robot/khoi-giua-thap)
 
-- Khối chặn giữa 2 motor hạ thấp: cao 22.5 → 13 (z 19.75..32.75), chừa ~9.5 phía trên cho dây điện đi qua.
+- Khối chặn giữa 2 motor rút ngắn chiều dài: x 25..57 → x 25..41 (giữ cao 22.5), chừa đoạn x 41..59 phía lon motor cho dây điện.
 
 ## Nháp v1.10 — 2026-12-11 (nhánh xe-tang-robot/doi-vit-nap)
 
