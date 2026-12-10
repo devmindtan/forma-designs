@@ -1,0 +1,99 @@
+// Quet repo forma-designs: san pham, canh (.forma), ban phat hanh, anh, file tai ve.
+import fs from "node:fs";
+import path from "node:path";
+
+export const REPO = path.resolve(import.meta.dirname, "../..");
+const PRODUCTS = path.join(REPO, "products");
+
+export type SceneKind = "nhap" | "lap-rap" | "phat-hanh";
+export interface Scene { id: string; label: string; kind: SceneKind; version?: string; path: string }
+export interface FileRef { label: string; path: string }
+export interface Release { version: string; images: FileRef[]; downloads: FileRef[]; readme?: string }
+export interface Product {
+  id: string; title: string; status: string; current?: string;
+  readme?: string; changelog?: string;
+  scenes: Scene[]; releases: Release[]; draftImages: FileRef[]; draftDownloads: FileRef[];
+}
+
+const rel = (p: string) => path.relative(REPO, p).split(path.sep).join("/");
+const exists = (p: string) => fs.existsSync(p);
+const ls = (d: string) => (exists(d) ? fs.readdirSync(d, { withFileTypes: true }) : []);
+
+function walk(dir: string, pred: (f: string) => boolean, depth = 4): string[] {
+  if (depth < 0) return [];
+  const out: string[] = [];
+  for (const e of ls(dir)) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p, pred, depth - 1));
+    else if (pred(p)) out.push(p);
+  }
+  return out.sort();
+}
+
+const isImg = (f: string) => /\.(png|jpe?g|svg|webp)$/i.test(f);
+const isDl = (f: string) => /\.(stl|3mf|step|glb|obj)$/i.test(f);
+const verKey = (v: string) => v.replace(/^v/, "").split(".").map((n) => n.padStart(4, "0")).join(".");
+
+/** Canh lap rap trong work/: file .forma co ten goi y lap rap (lap, xe, tach_doc...), bo file tach roi va file in. */
+function isAssembly(f: string) {
+  const b = path.basename(f);
+  return /^(lap|xe|tach_doc|cat|mat_cat)/.test(b) && !f.includes(`${path.sep}in${path.sep}`);
+}
+
+export function scanProduct(id: string): Product | null {
+  const dir = path.join(PRODUCTS, id);
+  if (!exists(dir)) return null;
+  const readmeP = path.join(dir, "README.md");
+  const readme = exists(readmeP) ? fs.readFileSync(readmeP, "utf8") : "";
+  const title = (readme.match(/^#\s+(.+)$/m)?.[1] ?? id).trim();
+  const status = (readme.match(/\*\*(Trạng thái|Phiên bản hiện hành):\*\*\s*(.+)$/m)?.[2] ?? "").trim();
+
+  const scenes: Scene[] = [];
+  for (const f of walk(path.join(dir, "src"), (f) => f.endsWith(".forma"))) {
+    const r = rel(f);
+    scenes.push({ id: r, label: `Nháp · ${path.relative(path.join(dir, "src"), f)}`, kind: "nhap", path: r });
+  }
+  for (const f of walk(path.join(dir, "work"), (f) => f.endsWith(".forma") && isAssembly(f), 2)) {
+    const r = rel(f);
+    scenes.push({ id: r, label: `Lắp ráp · ${path.relative(path.join(dir, "work"), f)}`, kind: "lap-rap", path: r });
+  }
+
+  const releases: Release[] = [];
+  const relDirs = ls(path.join(dir, "releases")).filter((e) => e.isDirectory() && /^v\d/.test(e.name))
+    .map((e) => e.name).sort((a, b) => (verKey(a) < verKey(b) ? 1 : -1));
+  for (const v of relDirs) {
+    const rd = path.join(dir, "releases", v);
+    for (const f of walk(path.join(rd, "source"), (f) => f.endsWith(".forma"))) {
+      const r = rel(f);
+      scenes.push({ id: r, label: `${v} · ${path.relative(path.join(rd, "source"), f)}`, kind: "phat-hanh", version: v, path: r });
+    }
+    releases.push({
+      version: v,
+      images: walk(rd, isImg).map((f) => ({ label: path.relative(rd, f), path: rel(f) })),
+      downloads: walk(rd, isDl).map((f) => ({ label: path.relative(rd, f), path: rel(f) })),
+      readme: exists(path.join(rd, "README.md")) ? rel(path.join(rd, "README.md")) : undefined,
+    });
+  }
+  const work = path.join(dir, "work");
+  return {
+    id, title, status,
+    current: relDirs[0],
+    readme: exists(readmeP) ? rel(readmeP) : undefined,
+    changelog: exists(path.join(dir, "CHANGELOG.md")) ? rel(path.join(dir, "CHANGELOG.md")) : undefined,
+    scenes, releases,
+    draftImages: walk(work, isImg, 2).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
+    draftDownloads: walk(path.join(work, "in"), isDl, 3).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
+  };
+}
+
+export function scanAll(): Product[] {
+  return ls(PRODUCTS).filter((e) => e.isDirectory()).map((e) => scanProduct(e.name))
+    .filter((p): p is Product => !!p).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** Duong dan an toan trong repo (chi products/). Tra null neu ra ngoai. */
+export function safePath(p: string): string | null {
+  const abs = path.resolve(REPO, p);
+  if (!abs.startsWith(PRODUCTS + path.sep)) return null;
+  return abs;
+}

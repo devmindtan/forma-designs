@@ -13,6 +13,7 @@ forma-designs/
 │   ├── lessons-learned.md     nhật ký bài học (mới nhất ở trên), gắn sản phẩm + phiên bản
 │   └── references.md          nguồn tham khảo đã đọc (repo, hướng dẫn) + điều rút ra
 ├── templates/product/         khung README/CHANGELOG cho sản phẩm mới
+├── viewer/                    web xem 3D (Vite + three.js, chạy local: `cd viewer && npm run dev`)
 └── products/<ten-san-pham>/
     ├── README.md              mô tả, trạng thái, phiên bản hiện hành, thông số chính
     ├── CHANGELOG.md           lịch sử phiên bản (mới nhất ở trên)
@@ -72,6 +73,11 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
    dạng `<san-pham>: <việc đã làm>` (vd `num-cua-nho: thiết kế bản nháp Ø20`). Phát hành thì gắn tag `<san-pham>/vX.Y.Z`.
    Push lên `origin main` khi người dùng yêu cầu, kèm các tag phát hành (`git push origin main --tags`).
 5. **Phản hồi in thử**: ghi vào CHANGELOG mục "Phản hồi in thử" của phiên bản đó → bản vá PATCH.
+
+## Web xem 3D (viewer/)
+
+Cảnh lắp ráp đặt tên `work/lap*.forma` / `work/xe*.forma` để viewer tự nhận. Tên chi tiết có đuôi số được gom nhóm.
+Không đưa `viewer/node_modules`, `viewer/.cache` lên git.
 
 ## Màu render (đồng nhất, người dùng yêu cầu 2026-12-05)
 

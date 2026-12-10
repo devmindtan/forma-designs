@@ -1,0 +1,22 @@
+{
+  "name": "forma-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Web xem mo hinh 3D cua repo forma-designs (chay local)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "marked": "^17.0.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.186.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

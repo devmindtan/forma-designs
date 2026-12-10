@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forma Viewer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%222%22 y=%222%22 width=%2212%22 height=%2212%22 rx=%223%22 fill=%22%234da3ff%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <header><h1>Forma Viewer</h1><input id="search" placeholder="Tìm sản phẩm…" /></header>
+    <ul id="products"></ul>
+  </aside>
+  <main id="main">
+    <div id="topbar">
+      <select id="scene"></select>
+      <span id="status"></span>
+      <div class="spacer"></div>
+      <button id="btn-fit" title="Vừa khung (F)">⤢ Vừa khung</button>
+      <button id="btn-measure" title="Đo khoảng cách (M)">📏 Đo</button>
+      <button id="btn-info" title="Thông tin sản phẩm">ℹ Thông tin</button>
+    </div>
+    <div id="viewport"><canvas id="c"></canvas>
+      <div id="dims"></div><div id="measure-out"></div><div id="loading" hidden>Đang xuất mô hình…</div>
+    </div>
+  </main>
+  <aside id="panel">
+    <section>
+      <h2>Chi tiết</h2>
+      <div class="row"><button id="all-on">Hiện tất cả</button><button id="all-off">Ẩn tất cả</button></div>
+      <ul id="parts"></ul>
+    </section>
+    <section>
+      <h2>Tách rời</h2>
+      <input id="explode" type="range" min="0" max="1.5" step="0.01" value="0" />
+    </section>
+    <section>
+      <h2>Mặt cắt</h2>
+      <div class="row">
+        <label><input type="radio" name="cut" value="off" checked /> Tắt</label>
+        <label><input type="radio" name="cut" value="x" /> X</label>
+        <label><input type="radio" name="cut" value="y" /> Y</label>
+        <label><input type="radio" name="cut" value="z" /> Z</label>
+        <label><input id="cut-flip" type="checkbox" /> Lật</label>
+      </div>
+      <input id="cut-pos" type="range" min="0" max="1" step="0.001" value="0.5" disabled />
+    </section>
+    <section>
+      <h2>Hiển thị</h2>
+      <label><input id="opt-grid" type="checkbox" checked /> Lưới nền</label>
+      <label><input id="opt-edges" type="checkbox" /> Viền cạnh</label>
+    </section>
+  </aside>
+  <dialog id="info"><form method="dialog"><button class="close">✕</button></form>
+    <nav id="info-tabs"></nav><div id="info-body"></div></dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

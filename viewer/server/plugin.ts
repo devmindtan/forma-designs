@@ -1,0 +1,118 @@
+// Vite plugin: API danh muc, xuat .forma -> .glb (hang doi 1 viec), phuc vu file repo, theo doi thay doi .forma.
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { spawn } from "node:child_process";
+import type { Plugin, ViteDevServer } from "vite";
+import { REPO, scanAll, safePath } from "./repo";
+
+const CACHE = path.resolve(import.meta.dirname, "../.cache/models");
+fs.mkdirSync(CACHE, { recursive: true });
+
+const MIME: Record<string, string> = {
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp",
+  ".md": "text/markdown; charset=utf-8", ".glb": "model/gltf-binary", ".stl": "model/stl", ".3mf": "model/3mf",
+  ".step": "application/step", ".obj": "text/plain", ".forma": "text/plain; charset=utf-8",
+};
+
+const LIMITED = path.join(process.env.HOME ?? "", ".local/bin/limited");
+
+interface Job { file: string; out: string; resolve: (r: ExportResult) => void }
+export interface ExportResult { ok: boolean; out?: string; log: string; ms: number }
+
+// Hang doi: moi lan chi 1 tien trinh forma-3d (quy tac may: mot viec nang mot luc).
+const queue: Job[] = [];
+const pending = new Map<string, Promise<ExportResult>>();
+let busy = false;
+
+function cacheFile(abs: string) {
+  const st = fs.statSync(abs);
+  const h = crypto.createHash("sha1").update(`${abs}|${st.mtimeMs}|${st.size}`).digest("hex").slice(0, 16);
+  return path.join(CACHE, `${h}.glb`);
+}
+
+function runNext() {
+  if (busy || !queue.length) return;
+  busy = true;
+  const job = queue.shift()!;
+  const t0 = Date.now();
+  const tmp = `${job.out}.tmp.glb`;
+  const args = ["-y", "forma-3d", "eval", "--scene", "--out", tmp, job.file];
+  const useLimited = fs.existsSync(LIMITED);
+  const p = useLimited ? spawn(LIMITED, ["npx", ...args], { cwd: REPO }) : spawn("npx", args, { cwd: REPO });
+  let log = "";
+  p.stdout.on("data", (d) => (log += d));
+  p.stderr.on("data", (d) => (log += d));
+  p.on("close", () => {
+    const ok = fs.existsSync(tmp) && !/^ERR/m.test(log);
+    if (ok) fs.renameSync(tmp, job.out); else fs.rmSync(tmp, { force: true });
+    job.resolve({ ok, out: ok ? job.out : undefined, log: log.trim(), ms: Date.now() - t0 });
+    busy = false;
+    runNext();
+  });
+}
+
+export function exportForma(abs: string): Promise<ExportResult> {
+  const out = cacheFile(abs);
+  if (fs.existsSync(out)) return Promise.resolve({ ok: true, out, log: "cache", ms: 0 });
+  const running = pending.get(out);
+  if (running) return running;
+  const pr = new Promise<ExportResult>((resolve) => { queue.push({ file: abs, out, resolve }); runNext(); });
+  pending.set(out, pr);
+  pr.finally(() => pending.delete(out));
+  return pr;
+}
+
+function send(res: import("node:http").ServerResponse, code: number, body: string | Buffer, type = "application/json") {
+  res.statusCode = code;
+  res.setHeader("Content-Type", type);
+  res.setHeader("Cache-Control", "no-store");
+  res.end(body);
+}
+
+export function formaPlugin(): Plugin {
+  return {
+    name: "forma-repo",
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url ?? "/", "http://x");
+        try {
+          if (url.pathname === "/api/manifest") return send(res, 200, JSON.stringify(scanAll()));
+          if (url.pathname === "/api/model") {
+            const abs = safePath(url.searchParams.get("path") ?? "");
+            if (!abs || !abs.endsWith(".forma") || !fs.existsSync(abs)) return send(res, 404, '{"error":"khong tim thay"}');
+            const r = await exportForma(abs);
+            if (!r.ok || !r.out) return send(res, 500, JSON.stringify({ error: "xuat loi", log: r.log }));
+            return send(res, 200, fs.readFileSync(r.out), MIME[".glb"]);
+          }
+          if (url.pathname.startsWith("/repo/")) {
+            const abs = safePath(decodeURIComponent(url.pathname.slice(6)));
+            if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) return send(res, 404, "khong tim thay", "text/plain");
+            const type = MIME[path.extname(abs).toLowerCase()] ?? "application/octet-stream";
+            if (url.searchParams.has("tai")) res.setHeader("Content-Disposition", `attachment; filename="${path.basename(abs)}"`);
+            return send(res, 200, fs.readFileSync(abs), type);
+          }
+        } catch (e) {
+          return send(res, 500, JSON.stringify({ error: String(e) }));
+        }
+        next();
+      });
+
+      // Theo doi .forma va anh trong products/: bao client tai lai.
+      const products = path.join(REPO, "products");
+      server.watcher.add(products);
+      const onChange = (f: string) => {
+        if (!f.startsWith(products)) return;
+        const r = path.relative(REPO, f).split(path.sep).join("/");
+        if (f.endsWith(".forma")) {
+          // Xuat truoc de client tai ve nhanh; gui su kien khi xong.
+          exportForma(f).then((x) => server.ws.send({ type: "custom", event: "forma:changed", data: { path: r, ok: x.ok, log: x.ok ? "" : x.log } }));
+        } else if (/\.(md|png|jpe?g|svg|stl|3mf)$/i.test(f)) {
+          server.ws.send({ type: "custom", event: "repo:changed", data: { path: r } });
+        }
+      };
+      server.watcher.on("change", onChange);
+      server.watcher.on("add", onChange);
+    },
+  };
+}

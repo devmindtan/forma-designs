@@ -19,3 +19,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [ke-ban-nghieng](products/ke-ban-nghieng/) | Kê bàn viết nghiêng A4, 3 nấc 10/15/20°, mặt phẳng, 3 ray đế ngang mép, đối xứng | [v1.0.0](products/ke-ban-nghieng/releases/v1.0.0/) | Chờ in thử |
 
 Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)
+
+## Xem 3D trên web
+
+`cd viewer && npm install && npm run dev` → http://127.0.0.1:5180 (chi tiết: `viewer/README.md`).
