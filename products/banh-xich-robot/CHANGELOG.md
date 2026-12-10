@@ -1,5 +1,9 @@
 # CHANGELOG — banh-xich-robot
 
+## v1.0.0 — 2026-12-10 (phát hành)
+
+- Phát hành bản nháp v0.7: xe xích 36 mắt/bên, bánh sao vít M2 × 8, chốt filament 18.7 + nắp bịt dán keo, thân/nắp/tháp cho ESP32-C3 mini + L298N + 2 × 18650. Chưa in thử.
+
 ## Nháp v0.7 — 2026-12-10
 
 - Mắt xích: khoét hốc Ø3.6 sâu 0.65 ở 2 mặt ngoài tai ngoài; thêm chi tiết **nắp bịt chốt** `nap_chot` Ø3.3 × 0.6 dán keo bịt 2 đầu chốt filament (chốt cắt 18.7, không hơ đầu). Nắp nằm phẳng mặt → khe mặt bích bánh vẫn 0.5/phía.

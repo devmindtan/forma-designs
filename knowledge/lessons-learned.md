@@ -4,6 +4,11 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## banh-xich-robot v1.0.0 — 2026-12-10
+- Vít giữ bánh vào trục motor: tính chiều dài vít từ mặt ngoài tới đầu trục + ~5 ăn ren. Lỗ trục sâu quá để trống → vít dài bất thường (M2 × 30). Khoét hốc đầu vít tới sát đầu trục, để đáy 1.5 → dùng được vít chuẩn M2 × 8.
+- Nắp/chi tiết dán thêm lên mặt bên của xích phải nằm **chìm trong hốc** — khe mặt bích bánh chỉ 0.5/phía, thêm bề dày là kẹt.
+- Ảnh mặt cắt lắp ráp: chi tiết nằm hẳn ở nửa bị cắt (cut ra rỗng) phải bỏ khỏi cảnh, nếu không Forma báo "empty result".
+
 ## 2026-12-10 · banh-xich-robot (nháp v0.1)
 
 - **Xích kiểu chốt quấn bánh sao:** giữa 2 chốt, lưng mắt xích nằm ở bán kính R·cos(180°/N) + h (h = khoảng từ tâm chốt ra lưng) → răng sao phải thấp hơn đó. Tai đặt sát lưng (h = 0) thì răng chỉ ăn ~1.7 mm; đẩy tai vào trong 2 mm (chân tai đặc) → ăn ~3.3.

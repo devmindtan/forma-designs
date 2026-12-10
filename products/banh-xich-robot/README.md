@@ -2,7 +2,7 @@
 
 Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, kéo bằng motor TT vàng.
 
-**Trạng thái:** nháp v0.7 (xe tăng leo địa hình, **chưa có camera**; đầu camera để dành ở `archive/v0.4_dau-camera-2-truc.forma`) — chưa phát hành, chưa in thử.
+**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |
