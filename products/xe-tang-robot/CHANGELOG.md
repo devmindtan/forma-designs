@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.10 — 2026-12-11 (nhánh xe-tang-robot/doi-vit-nap)
+
+- Hốc lõm đầu to motor (x 30.2..59.3) phá vào lỗ vít nắp giữa (x 50) → dời 2 vít nắp giữa sang x 66 (thân + nắp).
+
 ## Nháp v1.9 — 2026-12-11 (nhánh xe-tang-robot/hoc-dau-lon)
 
 - Sửa chỗ khoét: phần to hơn 1 mm là **đầu phía lon motor** (x 30.5..59), không phải đoạn có trục. Hốc lõm thành sâu 1.3 dời sang x 30.2..59.3; đoạn có trục áp thẳng vách.
