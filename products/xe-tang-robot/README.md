@@ -4,7 +4,7 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 
 Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 
-**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.12 — vít bánh tì sau (gần bánh sao) cắt 31.5, các vít trục khác 33;  nháp v1.9 (cắt vấu thừa, đầu phía lon motor to hơn 1 mm → hốc 1.3 ở đó, bỏ vát đuôi — chỉ vát mũi, bỏ nắp bịt chốt, trục bánh vít M3 × 40 khoá tán, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2). Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
+**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.17 — 4 trục thanh ren M3 xuyên thân, bánh dẫn cố định, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, vát đuôi mặt ngoài. Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |
@@ -22,7 +22,7 @@ File in: `work/in/stl|3mf/`.
 ## Vật tư
 - Filament 1.75 làm chốt: 72 đoạn × 20 mm, hơ bè 2 đầu (bỏ nắp bịt từ nháp v1.1).
 - 2 motor TT vàng 1:48 hai trục (**cắt bớt trục phía trong ≥ 2.5 mm**); 4 vít M3 × 29 + 4 tán M3 giữ motor vào thành; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
-- 8 vít **M3 × 40 ren lửng (đoạn trơn 25, ren 15)** làm trục, **cắt còn 33 mm** (vặn tán qua chỗ cắt để sửa ren). Bánh chỉ tựa lên đoạn trơn.
+- 4 **thanh ren M3 dài 130 mm** làm trục xuyên thân (3 cặp bánh tì + 1 cặp bánh dẫn) + 16 tán M3 (mỗi đầu: tán + tán khoá).
 - 8 tán M3 **khoá vít vào thân** (6 bánh tì + 2 bánh dẫn) — đầu vít không ép bánh nên bánh quay tự do; + 2 tán + long đền cho rãnh căng bánh dẫn.
 - 6 vít M3 × 8 (nắp), 2 vít M3 × 10 (tháp, từ dưới nắp lên), 4 vít M2.5 × 6 (L298N).
 - Hộp pin 2 × 18650, L298N, ESP32-C3 mini.
@@ -36,7 +36,7 @@ File in: `work/in/stl|3mf/`.
 - **Giả định chưa đo:** lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
 
 ## Bánh quay tự do
-Chỉ bánh sao gắn chặt trục motor. Bánh dẫn (2) và bánh tì (6) quay tự do trên **đoạn trơn** của vít M3 × 40 ren lửng (nháp v1.2). Vít được **khoá vào thân bằng tán** (bánh tì: tán ép lên vấu 1.48 ngoài thân, nằm trong hốc Ø8.6 phía trong bánh; bánh dẫn: tán thứ 2 phía trong thân) → đầu vít không ép bánh. Lắp: vặn vít tới khi bánh còn rơ dọc ~0.3, giữ vít, siết tán + keo khoá ren. Nếu sau này muốn trơn hơn: vòng bi MR63.
+Chỉ bánh sao gắn chặt trục motor. 6 bánh tì và 2 bánh dẫn quay tự do trên **4 thanh ren M3 xuyên ngang thân** (nháp v1.17), mỗi thanh mang 1 bánh mỗi bên. Phía trong: moay-ơ bánh tì tỳ vào vấu ngoài thân, bánh dẫn tỳ vào thành. Phía ngoài: tán + tán khoá, chừa rơ dọc ~0.3 → bánh không bị ép. Bánh dẫn **cố định** (không có rãnh căng), vị trí tính cho bước xích 10.04. Nếu sau này muốn trơn hơn: vòng bi MR63.
 
 ## In
 - PETG/PLA, lớp 0.2, 3–4 vách. Mắt xích in đứng. Thân in đứng (sàn trên bàn). Nắp in úp. Tháp in đứng, không support.

@@ -8,7 +8,7 @@ N = 36             # so mat/ben
 R_SAO = 16.18      # tam sao -> tam chot (buoc / (2 sin 18))
 R_DAN = 16.18
 R_TI = 12.5        # tam banh ti (z 19.5) -> tam chot (z 7)
-SAO = (0.0, 31.0); DAN_Z = 35.0; TI_Z = 19.5
+SAO = (0.0, 31.0); DAN_Z = 35.0; TI_Z = 19.5  # ghi de bang --ti_z
 
 def hull_path(ti, dan_x):
     C = [((x, TI_Z), R_TI) for x in ti] + [((dan_x, DAN_Z), R_DAN), (SAO, R_SAO)]
@@ -75,18 +75,18 @@ def tail(ti, dan_x, off, pins):
     ph = math.degrees(math.atan2(sp[0][1] - SAO[1], sp[0][0] - SAO[0])) % 36
     L.append(f"pw0 = banh_sao | rot(0,0,{ph + 108:.3f}) | move(0, 31, 0) | rot(90,0,0) | move(0, {off}, 0)")
     for k, x in enumerate(ti, 1):
-        L.append(f"pw{k} = banh_do | move({x}, 19.5, 0) | rot(90,0,0) | move(0, {off}, 0)")
+        L.append(f"pw{k} = banh_do | move({x}, {TI_Z}, 0) | rot(90,0,0) | move(0, {off}, 0)")
     L.append(f"pw4 = banh_dan | move({dan_x:.2f}, 35, 0) | rot(90,0,0) | move(0, {off}, 0)")
     L.append(f"tw0 = banh_sao | rot(0,0,{180 - (ph + 108):.3f}) | move(0, 31, 0) | rot(90,0,0) | rot(0,0,180) | move(0, -{off}, 0)")
     for k, x in enumerate(ti, 1):
-        L.append(f"tw{k} = banh_do | move({-x}, 19.5, 0) | rot(90,0,0) | rot(0,0,180) | move(0, -{off}, 0)")
+        L.append(f"tw{k} = banh_do | move({-x}, {TI_Z}, 0) | rot(90,0,0) | rot(0,0,180) | move(0, -{off}, 0)")
     L.append(f"tw4 = banh_dan | move({-dan_x:.2f}, 35, 0) | rot(90,0,0) | rot(0,0,180) | move(0, -{off}, 0)")
     return "\n".join(L)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--ti", type=float, nargs=3, default=[32, 65, 98])
-    ap.add_argument("--dan", type=float); ap.add_argument("--buoc", type=float, default=10.0); ap.add_argument("--off", default="55.18"); ap.add_argument("--check", action="store_true")
-    a = ap.parse_args(); P = a.buoc
+    ap.add_argument("--dan", type=float); ap.add_argument("--buoc", type=float, default=10.0); ap.add_argument("--ti_z", type=float, default=19.5); ap.add_argument("--off", default="55.18"); ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(); P = a.buoc; TI_Z = a.ti_z
     dan = a.dan if a.dan else solve(a.ti)
     pins, err = gen(a.ti, dan)
     if a.check:

@@ -1,5 +1,12 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.17 — 2026-12-11 (nhánh xe-tang-robot/truc-xuyen-m3)
+
+- **Trục xuyên** (người dùng): 4 thanh ren M3 dài 130 xuyên ngang thân, mỗi thanh mang 1 cặp bánh (3 cặp bánh tì, 1 cặp bánh dẫn). Bỏ vít M3 × 40 từng bánh, lỗ ren mù, hốc tán.
+- Bánh tì hạ 19.5 → 17.5 để trục x 39 đi dưới motor; đáy thân 16.75 → 14.5 (sàn dày 5.25, trục cách mặt sàn 0.55).
+- Bánh tì: bỏ hốc tán trong moay-ơ, moay-ơ 27.1 (khe 0.3 tới vấu). Bánh dẫn: moay-ơ 28.5 (khe 0.4 tới thành).
+- Vòng xích tính lại (bước 10.04, bánh tì z 17.5): bánh dẫn x 128.57. Ngoài mỗi bánh: tán + tán khoá.
+
 ## Nháp v1.16 — 2026-12-11 (nhánh xe-tang-robot/khe-banh-dan)
 
 - Bánh dẫn sát thân chỉ 0.08 mm (mặt bích trong + đầu moay-ơ) → không quay được khi in thật. Mặt bích trong R 19.68 → 18.88 (cao 6.3 → 5.5, vẫn 45°), moay-ơ 28.8 → 28: khe tới thân 0.8.
