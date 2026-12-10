@@ -247,7 +247,11 @@ function applySelection() {
     p.node.traverse((m) => {
       const mm = (m as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
       if (!mm) return;
-      for (const x of Array.isArray(mm) ? mm : [mm]) { x.clippingPlanes = planes; x.needsUpdate = true; }
+      for (const x of Array.isArray(mm) ? mm : [mm]) {
+        x.clippingPlanes = planes; x.needsUpdate = true;
+        // to sang chi tiet dang chon, giu den khi bo chon
+        (x as THREE.MeshStandardMaterial).emissive?.setHex(selected.has(p) ? 0x1f5fa8 : 0x000000);
+      }
     });
   }
   const n = selected.size;
@@ -258,15 +262,7 @@ function applySelection() {
   applyClip();
 }
 
-let flashTimer = 0;
-function flash(p: Part) {
-  parts.forEach((q) => q.li?.classList.toggle("hl", q === p));
-  const mats: THREE.MeshStandardMaterial[] = [];
-  p.node.traverse((m) => { if ((m as THREE.Mesh).isMesh) mats.push((m as THREE.Mesh).material as THREE.MeshStandardMaterial); });
-  mats.forEach((m) => m.emissive?.setHex(0x1f5fa8));
-  clearTimeout(flashTimer);
-  flashTimer = window.setTimeout(() => mats.forEach((m) => m.emissive?.setHex(0x000000)), 900);
-}
+function flash(_p: Part) { /* to sang giu nguyen theo lua chon: xem applySelection */ }
 
 // ---------- tach roi ----------
 const explodeEl = $<HTMLInputElement>("#explode");
