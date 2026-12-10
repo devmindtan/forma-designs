@@ -106,19 +106,30 @@ function setModel(obj: THREE.Object3D, keepView: boolean) {
   parts = nodes.map((node) => {
     const b = new THREE.Box3().setFromObject(node);
     let color = "#999";
+    const capList: THREE.Mesh[] = [];
     node.traverse((m) => {
-      if ((m as THREE.Mesh).isMesh) {
+      if ((m as THREE.Mesh).isMesh && !m.userData.cap) {
         const mesh = m as THREE.Mesh;
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         mesh.material = mats.map((mt) => {
           const c = (mt as THREE.MeshStandardMaterial).clone();
-          c.side = THREE.DoubleSide;
+          c.side = THREE.FrontSide;
           c.clippingPlanes = [clipPlane];
           c.clipShadows = true;
           if (c.color) color = `#${c.color.getHexString()}`;
           return c;
         }) as unknown as THREE.Material;
         if (mats.length === 1) mesh.material = (mesh.material as unknown as THREE.Material[])[0];
+        // Mat cat: ve mat trong (BackSide) bang mau phang -> nhin nhu mat cat dac, khong bi soc xam.
+        if (!mesh.userData.cap) {
+          const base = (mats[0] as THREE.MeshStandardMaterial).color?.clone() ?? new THREE.Color(0x999999);
+          const cap = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({
+            color: base.multiplyScalar(0.72), side: THREE.BackSide, clippingPlanes: [clipPlane], polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+          cap.userData.cap = true;
+          cap.raycast = () => {};
+          capList.push(cap);
+          mesh.add(cap);
+        }
       }
     });
     node.visible = prevVisible.get(node.name) ?? true;
@@ -254,7 +265,7 @@ function applyEdges() {
   const on = $<HTMLInputElement>("#opt-edges").checked;
   root.traverse((m) => {
     const mesh = m as THREE.Mesh;
-    if (!mesh.isMesh) return;
+    if (!mesh.isMesh || mesh.userData.cap) return;
     let ln = mesh.children.find((c) => c.userData.edges) as THREE.LineSegments | undefined;
     if (on && !ln) {
       ln = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30),
