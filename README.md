@@ -13,7 +13,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [kep-ghe-gap](products/kep-ghe-gap/) | Kẹp giữ ghế gấp dán tường, ngàm C ống Ø18, đơn/đôi 4 biến thể | [v4.0.0](products/kep-ghe-gap/releases/v4.0.0/) | Chờ in thử |
 | [ke-camera-ban](products/ke-camera-ban/) | Kê webcam kẹp mép bàn, ống lồng chỉnh cao, đầu nghiêng | [v1.0.0](products/ke-camera-ban/releases/v1.0.0/) | Chờ in thử |
 | [vo-pi4-nhom](products/vo-pi4-nhom/) | Vỏ mini PC bọc hộp nhôm Pi 4 (2 quạt), chống bụi | — | Nháp v0.2 |
-| [banh-xich-robot](products/banh-xich-robot/) | Xe tăng robot ~17 cm leo địa hình: xích mắt rời, 2 motor TT, ESP32-C3 + L298N (camera để sau) | [v1.0.0](products/banh-xich-robot/releases/v1.0.0/) | Đã phát hành |
+| [xe-tang-robot](products/xe-tang-robot/) | Xe tăng robot ~17 cm leo địa hình: xích mắt rời, 2 motor TT, ESP32-C3 + L298N (camera để sau) | [v1.0.0](products/xe-tang-robot/releases/v1.0.0/) | Đã phát hành |
 | [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh 58 × 19, trang trí bông tuyết | [v1.0.0](products/gia-remote/releases/v1.0.0/) | Chờ in thử |
 | [moc-treo-gio-meo](products/moc-treo-gio-meo/) | Móc treo giỏ bắt vít hình đầu mèo, móc J dẹt bo lõm gốc, 5 kg | [v1.0.0](products/moc-treo-gio-meo/releases/v1.0.0/) | Chờ in thử |
 | [ke-ban-nghieng](products/ke-ban-nghieng/) | Kê bàn viết nghiêng A4, 3 nấc 10/15/20°, mặt phẳng, 3 ray đế ngang mép, đối xứng | [v1.0.0](products/ke-ban-nghieng/releases/v1.0.0/) | Chờ in thử |

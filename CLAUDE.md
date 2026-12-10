@@ -73,7 +73,7 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
    dạng `<san-pham>: <việc đã làm>` (vd `num-cua-nho: thiết kế bản nháp Ø20`). Phát hành thì gắn tag `<san-pham>/vX.Y.Z`.
    Commit xong thì **push luôn** lên `origin main` kèm tag (`git push origin main --tags`) — người dùng 2026-12-10.
 5. **Nhánh riêng cho thay đổi đang làm** (người dùng 2026-12-10): mỗi việc sửa thiết kế làm trên nhánh `<san-pham>/<viec>`
-   (vd `banh-xich-robot/vit-m2x8`), commit + push nhánh đó. Chỉ gộp (`git merge --no-ff`) vào `main` khi người dùng
+   (vd `xe-tang-robot/vit-m2x8`), commit + push nhánh đó. Chỉ gộp (`git merge --no-ff`) vào `main` khi người dùng
    xác nhận xong. Kèm ảnh render cận cảnh chỗ vừa sửa (mặt cắt nếu là chi tiết bên trong).
 6. **Phản hồi in thử**: ghi vào CHANGELOG mục "Phản hồi in thử" của phiên bản đó → bản vá PATCH.
 

@@ -18,7 +18,7 @@ const COMMON: Record<string, string> = {
   nua_a: "Half A", nua_b: "Half B", vong_bi: "Ball bearing (bought)", day: "String",
   // moc-treo-gio-meo
   plate: "Back plate", hook: "Hook", ears_in: "Inner ears", eyes: "Eyes", nose: "Nose", cheeks: "Cheeks", shine: "Eye shine",
-  // banh-xich-robot
+  // xe-tang-robot
   mat_xich: "Track link", banh_sao: "Drive sprocket", banh_dan: "Idler wheel", banh_do: "Road wheel",
   khung: "Hull", mat_tren: "Top deck", thap: "Turret",
   esp: "ESP32-C3 mini (reference)", l298: "L298N driver (reference)", pin: "2×18650 battery (reference)",
@@ -31,7 +31,7 @@ const PER_PRODUCT: Record<string, Record<string, string>> = {
   "ke-camera-ban": { k: "Clamp", o: "Outer tube", t: "Inner sliding bar", d: "Tilt head", p: "Camera plate",
     m: "Clamp pad", n: "M8 knob", n6: "M6 lock knob", vit: "M6 bolt (bought)" },
   "vo-pi4-nhom": { n: "Lid (lifted)", x: "Section" },
-  "banh-xich-robot": { k: "Hull", n: "Top deck", mo1: "Right TT motor (reference)", mo2: "Left TT motor (reference)" },
+  "xe-tang-robot": { k: "Hull", n: "Top deck", mo1: "Right TT motor (reference)", mo2: "Left TT motor (reference)" },
   "gia-remote": { gia: "Remote holder" },
   "moc-treo-ao": { moc: "Coat hook" },
   "moc-dan-tuong": { moc: "Adhesive wall hook" },

@@ -1,4 +1,8 @@
-# CHANGELOG — banh-xich-robot
+# CHANGELOG — xe-tang-robot
+
+## Đổi tên — 2026-12-10
+
+- `banh-xich-robot` → `xe-tang-robot` (thư mục sản phẩm + firmware). Nội dung bản phát hành v1.0.0 giữ nguyên (bất biến), chỉ đổi đường dẫn.
 
 ## v1.0.0 — 2026-12-10 (phát hành)
 
