@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.15 — 2026-12-11 (nhánh xe-tang-robot/vat-duoi-ngoai)
+
+- Trả lại vát góc dưới phía sau nhưng **chỉ mặt ngoài**, 4 × 4 (45°); lòng thân giữ vuông, không lấn chỗ motor (góc mỏng nhất ~1.4).
+
 ## Nháp v1.14 — 2026-12-11 (nhánh xe-tang-robot/banh-dan-co-dinh)
 
 - Bánh dẫn **cố định** (người dùng: rãnh căng sẽ trượt dần khi chạy): bỏ rãnh, lỗ tròn Ø3.4 tại x 129.18, z 35. Vị trí tính cho bước xích 10.04 (khe chốt ~0.2/khớp → xích vừa căng, còn dư chùng ~5 mm vòng). `src/gen_xich.py --buoc`.
