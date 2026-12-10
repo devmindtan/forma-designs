@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.12 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-ti-kin)
+
+- Lỗ trục 3 bánh tì (Ø2.8) trước xuyên lố vào lòng thân, lộ khe ở chân thành sát sàn. Nay lỗ kín phía trong: y 25.6..32.6 (vít cắt 33, đầu vít ~25.98).
+
 ## Nháp v1.11 — 2026-12-11 (nhánh xe-tang-robot/khoi-giua-thap)
 
 - Khối chặn giữa 2 motor rút ngắn chiều dài: x 25..57 → x 25..41 (giữ cao 22.5), chừa đoạn x 41..59 phía lon motor cho dây điện.

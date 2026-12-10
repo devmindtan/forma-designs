@@ -80,6 +80,7 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
 #   Khoi giua x 25..41 day 9.4 (khe 0.3 toi dau to), cao 22.5; v1.11 rut ngan tu x 57 -> 41 chua cho day dien o duoi motor (x 41..59).
 #   Vit nap giua doi x 50 -> 66 (hoc dau to x 30.2..59.3 pha vao lo vit cu, v1.10). TRUC TRONG: dau truc y -2 -> 2 truc chong 4: CAT truc trong moi motor >= 2.5 mm.
 #   Banh ti 1 doi x 32 -> 39 tranh dau vit duoi (x 21, r 2.75); banh ti giua 65 -> 68.5.
+#   Lo truc banh ti O2.8 KIN phia trong: y 25.6..32.6 (vit cat 33 -> dau vit y ~25.98), khong lo ra san (v1.12).
 # TRUC BANH (v1.2): vit M3 x 40 ren lung (doan tron 25, ren 15). Lo moay-o O3.3 tren doan tron z 0..24.8 (dau vit o mat ngoai z 0),
 #   BANH TI: vit KHOA vao than bang tan M3 (dem vao vau 1.48 nho ra mat ngoai than) -> dau vit KHONG ep banh, banh quay tu do.
 #   Tu dau vit: moay-o z 0..24.7 (doan tron 25), khe 0.3, tan z 25..27.4 nam trong hoc O8.6 phia trong banh, vau than.
@@ -117,9 +118,9 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(cyl(7, 8, segs=48) | rot(90,0,0) | move(0, 27.6, 31))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, 27.6, 22.25))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, 27.6, 39.75))
-  | cut(cyl(1.4, 10, segs=24) | rot(90,0,0) | move(39, 27.6, 19.5))
-  | cut(cyl(1.4, 10, segs=24) | rot(90,0,0) | move(68.5, 27.6, 19.5))
-  | cut(cyl(1.4, 10, segs=24) | rot(90,0,0) | move(98, 27.6, 19.5))
+  | cut(cyl(1.4, 7, segs=24) | rot(90,0,0) | move(39, 29.1, 19.5))
+  | cut(cyl(1.4, 7, segs=24) | rot(90,0,0) | move(68.5, 29.1, 19.5))
+  | cut(cyl(1.4, 7, segs=24) | rot(90,0,0) | move(98, 29.1, 19.5))
   | cut(box(14.4, 2.6, 5.7) | move(128, 28.8, 36))
   | cut(cyl(1.4, 12, segs=20) | move(-8, 27.6, 42))
   | cut(cyl(1.4, 12, segs=20) | move(66, 27.6, 42))
@@ -128,9 +129,9 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(cyl(7, 8, segs=48) | rot(90,0,0) | move(0, -27.6, 31))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, -27.6, 22.25))
   | cut(cyl(1.7, 8, segs=24) | rot(90,0,0) | move(21, -27.6, 39.75))
-  | cut(cyl(1.4, 10, segs=24) | rot(90,0,0) | move(39, -27.6, 19.5))
-  | cut(cyl(1.4, 10, segs=24) | rot(90,0,0) | move(68.5, -27.6, 19.5))
-  | cut(cyl(1.4, 10, segs=24) | rot(90,0,0) | move(98, -27.6, 19.5))
+  | cut(cyl(1.4, 7, segs=24) | rot(90,0,0) | move(39, -29.1, 19.5))
+  | cut(cyl(1.4, 7, segs=24) | rot(90,0,0) | move(68.5, -29.1, 19.5))
+  | cut(cyl(1.4, 7, segs=24) | rot(90,0,0) | move(98, -29.1, 19.5))
   | cut(box(14.4, 2.6, 5.7) | move(128, -28.8, 36))
   | cut(cyl(1.4, 12, segs=20) | move(-8, -27.6, 42))
   | cut(cyl(1.4, 12, segs=20) | move(66, -27.6, 42))
