@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.4 — 2026-12-11 (nhánh xe-tang-robot/bo-vat-duoi)
+
+- Bỏ vát góc dưới phía sau (v1.1): đuôi là chỗ đặt motor, vát ở đó chỉ ăn vào ngăn motor. Chỉ đầu xe vát (mũi vát trên 18° + vát dưới x 110..138, có từ v0.3).
+
 ## Nháp v1.3 — 2026-12-11 (nhánh xe-tang-robot/kich-thuoc-motor)
 
 - Motor TT đo thật (ảnh người dùng): dài 70, cao 22.5, thân 18.8; hộp số 17.5 + khấc 2.5 mỗi mặt ở đoạn đầu dài 28.5; 2 trục, trục ra 8; 2 lỗ M3 cách nhau 17.5, cách trục 21.
