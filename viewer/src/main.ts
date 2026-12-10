@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { marked } from "marked";
+import { englishName, groupName } from "./names";
 
 // ---------- kieu du lieu tu /api/manifest (xem server/repo.ts) ----------
 interface FileRef { label: string; path: string }
@@ -10,7 +11,7 @@ interface Scene { id: string; label: string; kind: "nhap" | "lap-rap" | "phat-ha
 interface Release { version: string; images: FileRef[]; downloads: FileRef[]; readme?: string }
 interface Product {
   id: string; title: string; status: string; current?: string; readme?: string; changelog?: string;
-  scenes: Scene[]; releases: Release[]; draftImages: FileRef[]; draftDownloads: FileRef[];
+  updated: number; scenes: Scene[]; releases: Release[]; draftImages: FileRef[]; draftDownloads: FileRef[];
 }
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -176,7 +177,7 @@ function buildPartList() {
     if (g.length < 3) { g.forEach((p) => ul.append(partItem(p))); continue; }
     const li = document.createElement("li");
     li.className = "grp";
-    li.innerHTML = `<input type="checkbox" ${g.some((p) => p.node.visible) ? "checked" : ""}/><span class="sw" style="background:${g[0].color}"></span><span>${k}* <small>(${g.length})</small></span><button class="tg">▸</button>`;
+    li.innerHTML = `<input type="checkbox" ${g.some((p) => p.node.visible) ? "checked" : ""}/><span class="sw" style="background:${g[0].color}"></span><span class="nm">${groupName(currentProduct?.id ?? "", k)} <small>${k}* · ${g.length}</small></span><button class="tg">▸</button>`;
     const cb = li.querySelector("input")!;
     const sub = document.createElement("ul");
     sub.className = "sub"; sub.hidden = true;
@@ -189,7 +190,7 @@ function buildPartList() {
 }
 function partItem(p: Part) {
   const li = document.createElement("li");
-  li.innerHTML = `<input type="checkbox" ${p.node.visible ? "checked" : ""}/><span class="sw" style="background:${p.color}"></span><span>${p.name}</span>`;
+  li.innerHTML = `<input type="checkbox" ${p.node.visible ? "checked" : ""}/><span class="sw" style="background:${p.color}"></span><span class="nm">${englishName(currentProduct?.id ?? "", p.name)} <small>${p.name}</small></span>`;
   const cb = li.querySelector("input")!;
   cb.onchange = () => { p.node.visible = cb.checked; };
   li.onclick = (e) => { if (e.target !== cb) flash(p); };
@@ -327,7 +328,7 @@ $("#btn-fit").onclick = fitView;
 // ---------- danh muc san pham ----------
 let products: Product[] = [];
 async function loadManifest() {
-  products = await (await fetch("/api/manifest")).json();
+  products = (await (await fetch("/api/manifest")).json() as Product[]).sort((a, b) => b.updated - a.updated);
   renderProducts();
 }
 function renderProducts() {
@@ -337,12 +338,19 @@ function renderProducts() {
   for (const p of products.filter((p) => !q || (p.id + p.title).toLowerCase().includes(q))) {
     const li = document.createElement("li");
     li.className = p.id === currentProduct?.id ? "on" : "";
-    li.innerHTML = `<div class="t">${p.id}</div><div class="s">${p.current ?? "chưa phát hành"} · ${p.scenes.length} cảnh</div>`;
+    li.innerHTML = `<div class="t">${p.id}</div><div class="s"><span class="badge ${p.current ? "rel" : "draft"}">${p.current ?? "nháp"}</span> ${p.scenes.length} cảnh · ${ago(p.updated)}</div>`;
     li.onclick = () => selectProduct(p);
     ul.append(li);
   }
 }
 $<HTMLInputElement>("#search").oninput = renderProducts;
+function ago(t: number) {
+  const d = (Date.now() / 1000 - t) / 86400;
+  if (d < 1) return "hôm nay";
+  if (d < 2) return "hôm qua";
+  if (d < 31) return `${Math.floor(d)} ngày trước`;
+  return new Date(t * 1000).toLocaleDateString("vi-VN");
+}
 
 const KIND_ORDER = { "lap-rap": 0, nhap: 1, "phat-hanh": 2 };
 function selectProduct(p: Product, scenePath?: string) {

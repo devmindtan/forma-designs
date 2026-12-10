@@ -1,6 +1,7 @@
 // Quet repo forma-designs: san pham, canh (.forma), ban phat hanh, anh, file tai ve.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 export const REPO = path.resolve(import.meta.dirname, "../..");
 const PRODUCTS = path.join(REPO, "products");
@@ -10,7 +11,7 @@ export interface Scene { id: string; label: string; kind: SceneKind; version?: s
 export interface FileRef { label: string; path: string }
 export interface Release { version: string; images: FileRef[]; downloads: FileRef[]; readme?: string }
 export interface Product {
-  id: string; title: string; status: string; current?: string;
+  id: string; title: string; status: string; current?: string; updated: number;
   readme?: string; changelog?: string;
   scenes: Scene[]; releases: Release[]; draftImages: FileRef[]; draftDownloads: FileRef[];
 }
@@ -76,7 +77,7 @@ export function scanProduct(id: string): Product | null {
   }
   const work = path.join(dir, "work");
   return {
-    id, title, status,
+    id, title, status, updated: lastChange(dir),
     current: relDirs[0],
     readme: exists(readmeP) ? rel(readmeP) : undefined,
     changelog: exists(path.join(dir, "CHANGELOG.md")) ? rel(path.join(dir, "CHANGELOG.md")) : undefined,
@@ -84,6 +85,15 @@ export function scanProduct(id: string): Product | null {
     draftImages: walk(work, isImg, 2).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
     draftDownloads: walk(path.join(work, "in"), isDl, 3).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
   };
+}
+
+/** Thoi diem sua gan nhat (giay): max(commit git cuoi, mtime file trong src/ va work/). */
+function lastChange(dir: string): number {
+  let t = 0;
+  try { t = Number(execFileSync("git", ["log", "-1", "--format=%ct", "--", dir], { cwd: REPO }).toString().trim()) || 0; } catch {}
+  for (const f of [...walk(path.join(dir, "src"), () => true, 2), ...walk(path.join(dir, "work"), (f) => f.endsWith(".forma"), 1)])
+    t = Math.max(t, Math.floor(fs.statSync(f).mtimeMs / 1000));
+  return t;
 }
 
 export function scanAll(): Product[] {

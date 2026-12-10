@@ -35,3 +35,35 @@ dialog::backdrop { background:#0008; } dialog .close { position:absolute; right:
 #loading[hidden] { display:none; }
 #parts ul.sub { list-style:none; padding-left:18px; margin:0; }
 #parts li.grp small { color:var(--mute); } #parts .tg { margin-left:auto; padding:0 6px; border:0; background:none; }
+
+/* ---- giao dien v2 ---- */
+:root { --bg:#101216; --panel:#171a20; --panel2:#1d2129; --line:#262b34; --fg:#e8eaee; --mute:#8b93a0; --acc:#5aa9ff; --acc2:#7c6cff;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+body { grid-template-columns: 270px 1fr 290px; }
+* { scrollbar-width: thin; scrollbar-color: #3a4150 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333a47; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #4d5668; background-clip: padding-box; }
+h1 { font-size:17px; background: linear-gradient(90deg, var(--acc), var(--acc2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#sidebar header { border-bottom:1px solid var(--line); z-index:1; }
+input#search { padding:8px 10px; border-radius:8px; transition:border-color .15s; } input#search:focus { outline:none; border-color:var(--acc); }
+#products { padding:6px; } #products li { margin:2px 0; border-radius:8px; border-left:0; transition:background .12s; }
+#products li.on { background:linear-gradient(90deg, #233149, #1d2533); box-shadow: inset 3px 0 0 var(--acc); }
+#products .s { margin-top:3px; display:flex; gap:6px; align-items:center; }
+.badge { font-size:10px; font-weight:600; padding:1px 6px; border-radius:10px; }
+.badge.rel { background:#1d3b2a; color:#6fdc9a; } .badge.draft { background:#3b321b; color:#f0c45c; }
+#topbar { padding:8px 12px; gap:10px; }
+select, button { border-radius:8px; padding:6px 11px; transition: border-color .15s, background .15s; }
+button:hover, select:hover { border-color:#3d4554; background:var(--panel2); }
+#viewport { background: radial-gradient(ellipse at 50% 35%, #232833 0%, #121418 75%); }
+#dims, #measure-out { background:#0b0d10cc; backdrop-filter: blur(6px); border:1px solid var(--line); padding:5px 10px; border-radius:8px; }
+#panel section { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:4px 10px 10px; margin-bottom:10px; }
+#panel h2 { margin:8px 0; }
+#parts { max-height:42vh; overflow:auto; margin-right:-6px; padding-right:4px; }
+#parts li { padding:4px 4px; border-radius:6px; } #parts li:hover { background:#252a34; }
+#parts .nm { display:flex; flex-direction:column; line-height:1.2; min-width:0; }
+#parts .nm small { color:var(--mute); font-size:10.5px; font-family: ui-monospace, monospace; }
+input[type=range] { accent-color: var(--acc); } input[type=checkbox], input[type=radio] { accent-color: var(--acc); }
+dialog { border-radius:14px; box-shadow: 0 20px 60px #000a; }
+#info-tabs button.on { border-color:var(--acc); color:var(--acc); }
