@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.11 — 2026-12-11 (nhánh xe-tang-robot/khoi-giua-thap)
+
+- Khối chặn giữa 2 motor hạ thấp: cao 22.5 → 13 (z 19.75..32.75), chừa ~9.5 phía trên cho dây điện đi qua.
+
 ## Nháp v1.10 — 2026-12-11 (nhánh xe-tang-robot/doi-vit-nap)
 
 - Hốc lõm đầu to motor (x 30.2..59.3) phá vào lỗ vít nắp giữa (x 50) → dời 2 vít nắp giữa sang x 66 (thân + nắp).
