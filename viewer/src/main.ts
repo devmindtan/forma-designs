@@ -136,9 +136,10 @@ function setModel(obj: THREE.Object3D, keepView: boolean) {
     node.visible = prevVisible.get(node.name) ?? true;
     return { node, name: node.name || "(không tên)", base: node.position.clone(), center: b.getCenter(new THREE.Vector3()), color };
   });
+  selected.clear();
   buildPartList();
   applyExplode();
-  applyClip();
+  applySelection();
   applyEdges();
   updateGrid();
   showDims();
@@ -217,13 +218,45 @@ function partItem(p: Part) {
   li.innerHTML = `<input type="checkbox" ${p.node.visible ? "checked" : ""}/><span class="sw" style="background:${p.color}"></span><span class="nm">${englishName(currentProduct?.id ?? "", p.name)} <small>${p.name}</small></span>`;
   const cb = li.querySelector("input")!;
   cb.onchange = () => { p.node.visible = cb.checked; syncGroups(); };
-  li.onclick = (e) => { if (e.target !== cb) flash(p); };
+  li.onclick = (e) => { if (e.target !== cb) { flash(p); toggleSelect(p, e.ctrlKey || e.metaKey || e.shiftKey); } };
   p.li = li;
   return li;
 }
 function setAll(v: boolean) { parts.forEach((p) => { p.node.visible = v; p.li!.querySelector("input")!.checked = v; }); syncGroups(); }
 $("#all-on").onclick = () => setAll(true);
 $("#all-off").onclick = () => setAll(false);
+
+// ---------- chon chi tiet (mat cat chi ap vao chi tiet dang chon) ----------
+const selected = new Set<Part>();
+function partOf(o: THREE.Object3D | null): Part | undefined {
+  while (o) { const p = parts.find((q) => q.node === o); if (p) return p; o = o.parent; }
+  return undefined;
+}
+const isClipped = (p: Part) => selected.size === 0 || selected.has(p);
+/** Bam: chon rieng chi tiet (bam lai de bo). Ctrl/Shift: them/bot vao nhom chon. */
+function toggleSelect(p: Part, multi: boolean) {
+  if (multi) { if (selected.has(p)) selected.delete(p); else selected.add(p); }
+  else if (selected.has(p) && selected.size === 1) selected.clear();
+  else { selected.clear(); selected.add(p); }
+  applySelection();
+}
+function applySelection() {
+  for (const p of parts) {
+    p.li?.classList.toggle("sel", selected.has(p));
+    const planes = isClipped(p) ? [clipPlane] : [];
+    p.node.traverse((m) => {
+      const mm = (m as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      if (!mm) return;
+      for (const x of Array.isArray(mm) ? mm : [mm]) { x.clippingPlanes = planes; x.needsUpdate = true; }
+    });
+  }
+  const n = selected.size;
+  $("#cut-target").innerHTML = n === 0 ? "Cắt: <b>tất cả</b> (bấm chi tiết để chỉ cắt chi tiết đó, Ctrl+bấm để chọn thêm)"
+    : `Cắt: <b>${n} chi tiết đã chọn</b> <button id="cut-clear">Bỏ chọn</button>`;
+  const btn = document.querySelector<HTMLButtonElement>("#cut-clear");
+  if (btn) btn.onclick = () => { selected.clear(); applySelection(); };
+  applyClip();
+}
 
 let flashTimer = 0;
 function flash(p: Part) {
@@ -263,7 +296,9 @@ function applyClip() {
   if (!clipOn) { clipPlane.set(new THREE.Vector3(0, -1, 0), 1e9); return; }
   // truc Forma -> truc glTF: X->x, Y->-z, Z->y
   const axis = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 0, -1), z: new THREE.Vector3(0, 1, 0) }[mode as "x" | "y" | "z"];
-  const lo = modelBox.min.dot(axis), hi = modelBox.max.dot(axis);
+  let box = modelBox;
+  if (selected.size) { box = new THREE.Box3(); selected.forEach((p) => box.expandByObject(p.node)); }
+  const lo = box.min.dot(axis), hi = box.max.dot(axis);
   const [a, b] = lo < hi ? [lo, hi] : [hi, lo];
   const t = a + (b - a) * Number(cutPos.value);
   const n = axis.clone().multiplyScalar(-flip);
@@ -289,7 +324,7 @@ function applyEdges() {
     if (ln) ln.visible = on;
   });
 }
-$<HTMLInputElement>("#opt-edges").onchange = applyEdges;
+$<HTMLInputElement>("#opt-edges").onchange = () => { applyEdges(); applySelection(); };
 $<HTMLInputElement>("#opt-grid").onchange = updateGrid;
 
 // ---------- do khoang cach ----------
@@ -311,7 +346,8 @@ function pick(ev: PointerEvent) {
     if (!(h.object as THREE.Mesh).isMesh || h.object.userData.edges) return false;
     let o: THREE.Object3D | null = h.object;
     while (o) { if (!o.visible) return false; o = o.parent; }
-    return !clipOn || clipPlane.distanceToPoint(h.point) >= 0;
+    const pp = partOf(h.object);
+    return !clipOn || !pp || !isClipped(pp) || clipPlane.distanceToPoint(h.point) >= 0;
   });
   return hits[0];
 }
@@ -321,10 +357,10 @@ canvas.addEventListener("pointerdown", (e) => (downAt = { x: e.clientX, y: e.cli
 canvas.addEventListener("pointerup", (e) => {
   if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return; // keo xoay, khong phai bam
   const h = pick(e);
-  if (!h) return;
+  if (!h) { if (!measuring && selected.size) { selected.clear(); applySelection(); } return; }
   if (!measuring) {
     const p = parts.find((q) => { let o: THREE.Object3D | null = h.object; while (o) { if (o === q.node) return true; o = o.parent; } return false; });
-    if (p) { const sub = p.li?.closest<HTMLElement>("ul.sub"); if (sub) sub.hidden = false; flash(p); p.li?.scrollIntoView({ block: "nearest" }); }
+    if (p) { const sub = p.li?.closest<HTMLElement>("ul.sub"); if (sub) sub.hidden = false; flash(p); toggleSelect(p, e.ctrlKey || e.metaKey || e.shiftKey); p.li?.scrollIntoView({ block: "nearest" }); }
     return;
   }
   if (pts.length === 2) clearMeasure();

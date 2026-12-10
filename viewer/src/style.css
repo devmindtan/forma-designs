@@ -87,3 +87,5 @@ button.primary:disabled { opacity:.4; cursor:default; }
 #ex-cap { font-weight:600; padding:6px 0 10px; }
 #ex-list img.th { width:44px; height:44px; border-radius:6px; background:#0e1014; flex:none; } #ex-list img.th:not([src]) { opacity:.3; }
 #ex-list li:hover { background:#232832; }
+#parts li.sel { background:#1f3150; box-shadow: inset 3px 0 0 var(--acc); } #parts li.sel .nm { color:#cfe4ff; }
+#cut-target { margin:6px 0; line-height:1.4; } #cut-target b { color:var(--fg); } #cut-target button { padding:1px 8px; font-size:12px; margin-left:4px; }
