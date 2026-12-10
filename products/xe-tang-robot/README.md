@@ -4,7 +4,7 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 
 Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 
-**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.6 (đầu to motor ở phía lon, bỏ vát đuôi — chỉ vát mũi, bỏ nắp bịt chốt, trục bánh vít M3 × 40 khoá tán, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2). Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
+**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.7 (mặt hộp số ép vách, hốc cho khấc ở đầu có trục, bỏ vát đuôi — chỉ vát mũi, bỏ nắp bịt chốt, trục bánh vít M3 × 40 khoá tán, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2). Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |
@@ -32,7 +32,7 @@ File in: `work/in/stl|3mf/`.
 - **Leo địa hình:** bánh dẫn trước cao hơn bánh tì 15.5 mm → xích trước dốc lên; gầm thân 16.75 mm; gai bám 2.5.
 - Vòng xích 36 mắt/bên, đã kiểm bằng dây cung bước 10; căng bằng rãnh ±4 ở bánh dẫn.
 - Lắp cả xe (xích 2 bên, 10 bánh, thân, nắp, tháp + khối giả motor/pin/mạch): lint 0.
-- Motor TT **đã đo** (2026-12-11): 70 × 18.8 × 22.5, đầu to 22.5 dài 28.5 ở phía lon motor, trục ra 8 từ mặt thân, lỗ M3 cách 17.5 / cách trục 21.
+- Motor TT **đã đo** (2026-12-11): 70 × 18.8 × 22.5, mặt hộp số 18.8 có khấc nhô 2.5 ở đoạn đầu 28.5, trục ra 8 từ mặt hộp số, lỗ M3 cách 17.5 / cách trục 21.
 - **Giả định chưa đo:** lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
 
 ## Bánh quay tự do

@@ -1,5 +1,10 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.7 — 2026-12-11 (nhánh xe-tang-robot/khac-mat-motor)
+
+- Sửa lại theo ảnh mặt motor: khối hộp số (đầu có trục) dày 18.8 là mặt ép vách; trên mặt có các khấc/vấu nhỏ nhô 2.5 ở đoạn đầu 28.5. Hốc lõm thành quay về đoạn đầu (x −11.3..17.8, sâu 2.35) — v1.6 đặt nhầm sang phía lon motor.
+- Giữ trục ló 8 từ mặt hộp số và bánh sao của v1.6 (trục ăn ~7.5). Khối giữa trở lại 11.4.
+
 ## Nháp v1.6 — 2026-12-11 (nhánh xe-tang-robot/khac-duoi-motor)
 
 - Sửa hướng motor: **đầu to 22.5 (khấc 2.5) nằm ở phía lon motor**, không phải đầu có trục. Hốc lõm ở thành dời sang x 30.2..59.3; đoạn có trục dày 18.8 áp sát thành.
