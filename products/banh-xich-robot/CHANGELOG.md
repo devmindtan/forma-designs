@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+### 0.5 — 2026-12-10 — bản không camera
+Người dùng: làm bản không camera trước, vẫn ESP32-C3 mini (C3 không đọc được OV2640). Quay về thân/tháp của 0.3 (không súng); đầu camera 2 trục lưu `archive/v0.4_dau-camera-2-truc.forma`.
+
 ### 0.4 — 2026-12-10 — đầu camera xoay 2 trục
 Bỏ nòng súng. Thêm hộp servo SG90 trên nóc tháp (trục x 88), `xoay_ngang` (mâm + tấm đứng mang servo nghiêng + tấm chốt M3), `dau_cam` (hộp OV2640/OV5640, cáp dẹt).
 Khay ESP32 dời ra sau nóc. Quét nghiêng ±60°: không chạm. Bản trước: `archive/v0.3_thap-sung.forma`.
