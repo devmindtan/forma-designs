@@ -34,6 +34,13 @@ File in: `work/in/stl|3mf/`.
 - Lắp cả xe (xích 2 bên, 10 bánh, thân, nắp, tháp + khối giả motor/pin/mạch): lint 0.
 - **Giả định chưa đo:** motor TT 70 × 22.5 × 18.8 (trục cách đầu hộp số ~11, giữa chiều cao); lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
 
+## Lưu ý — bánh quay tự do (chưa xử lý)
+Chỉ bánh sao gắn chặt trục motor. Bánh dẫn (2) và bánh tì (6) **quay tự do** quanh vít M3 × 35 cố định (lỗ Ø3.3, khe ~0.15/phía), xích kéo chúng quay.
+Hiện bánh quay trực tiếp trên **phần ren** của vít → lâu ngày mòn lỗ, rít. Phương án (sẽ tính sau):
+1. Vít M3 **ren lửng**, đoạn trơn nằm đúng chỗ bánh — không sửa thiết kế (khuyên dùng).
+2. Lót **ống đồng Ø3/Ø4** — mở lỗ bánh lên Ø4.1.
+3. **Vòng bi MR63** (3 × 6 × 2.5) 1–2 cái/bánh — sửa moay-ơ bánh.
+
 ## In
 - PETG/PLA, lớp 0.2, 3–4 vách. Mắt xích in đứng. Thân in đứng (sàn trên bàn). Nắp in úp. Tháp in đứng, không support.
 
