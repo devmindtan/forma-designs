@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.16 — 2026-12-11 (nhánh xe-tang-robot/khe-banh-dan)
+
+- Bánh dẫn sát thân chỉ 0.08 mm (mặt bích trong + đầu moay-ơ) → không quay được khi in thật. Mặt bích trong R 19.68 → 18.88 (cao 6.3 → 5.5, vẫn 45°), moay-ơ 28.8 → 28: khe tới thân 0.8.
+
 ## Nháp v1.15 — 2026-12-11 (nhánh xe-tang-robot/vat-duoi-ngoai)
 
 - Trả lại vát góc dưới phía sau nhưng **chỉ mặt ngoài**, 4 × 4 (45°); lòng thân giữ vuông, không lấn chỗ motor (góc mỏng nhất ~1.4).
