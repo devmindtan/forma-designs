@@ -2,7 +2,7 @@
 
 Vỏ in bọc ngoài hộp nhôm Pi 4 có sẵn 2 quạt: chống bụi, giấu dây quạt bên trong, nhìn như một chiếc mini PC.
 
-**Trạng thái:** nháp v0.2 — chưa phát hành, chưa in thử.
+**Trạng thái:** nháp v0.3 — chưa phát hành, chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL |

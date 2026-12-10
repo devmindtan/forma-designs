@@ -1,5 +1,9 @@
 # CHANGELOG — vo-pi4-nhom
 
+## Nháp v0.3 — 2026-12-10
+
+- 4 lỗ vít đáy dời theo số đo thật: tâm lỗ cách mép đầu thẻ SD 3 và 61 (cách 58), hộp nhôm dài ~87 → lỗ đế x 7.5 / 65.5 (trước 9 / 67, lệch ~1.5 về phía USB). Rãnh ±0.75 phủ cả khoảng xê dịch của hộp trong gờ.
+
 ## [Chưa phát hành]
 
 ### 0.2 — 2026-12-10 — lẫy cài chắc hơn
