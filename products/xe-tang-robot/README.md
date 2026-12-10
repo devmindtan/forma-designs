@@ -4,7 +4,7 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 
 Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 
-**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.4 (bỏ vát đuôi — chỉ vát mũi, bỏ nắp bịt chốt, trục bánh vít M3 × 40 khoá tán, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2). Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
+**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.5 (trục motor 8 sau khấc, bỏ vát đuôi — chỉ vát mũi, bỏ nắp bịt chốt, trục bánh vít M3 × 40 khoá tán, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2). Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |
@@ -21,7 +21,7 @@ File in: `work/in/stl|3mf/`.
 
 ## Vật tư
 - Filament 1.75 làm chốt: 72 đoạn × 20 mm, hơ bè 2 đầu (bỏ nắp bịt từ nháp v1.1).
-- 2 motor TT vàng 1:48 hai trục (**cắt bớt trục phía trong ≥ 2 mm**); 4 vít M3 × 29 + 4 tán M3 giữ motor vào thành; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
+- 2 motor TT vàng 1:48 hai trục (**cắt bớt trục phía trong ≥ 4.5 mm**); 4 vít M3 × 29 + 4 tán M3 giữ motor vào thành; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
 - 8 vít **M3 × 40 ren lửng (đoạn trơn 25, ren 15)** làm trục, **cắt còn 33 mm** (vặn tán qua chỗ cắt để sửa ren). Bánh chỉ tựa lên đoạn trơn.
 - 8 tán M3 **khoá vít vào thân** (6 bánh tì + 2 bánh dẫn) — đầu vít không ép bánh nên bánh quay tự do; + 2 tán + long đền cho rãnh căng bánh dẫn.
 - 6 vít M3 × 8 (nắp), 2 vít M3 × 10 (tháp, từ dưới nắp lên), 4 vít M2.5 × 6 (L298N).
@@ -32,7 +32,7 @@ File in: `work/in/stl|3mf/`.
 - **Leo địa hình:** bánh dẫn trước cao hơn bánh tì 15.5 mm → xích trước dốc lên; gầm thân 16.75 mm; gai bám 2.5.
 - Vòng xích 36 mắt/bên, đã kiểm bằng dây cung bước 10; căng bằng rãnh ±4 ở bánh dẫn.
 - Lắp cả xe (xích 2 bên, 10 bánh, thân, nắp, tháp + khối giả motor/pin/mạch): lint 0.
-- Motor TT **đã đo** (2026-12-11): 70 × 18.8 × 22.5, khấc 2.5/mặt ở đoạn đầu 28.5, trục ra 8, lỗ M3 cách 17.5 / cách trục 21.
+- Motor TT **đã đo** (2026-12-11): 70 × 18.8 × 22.5, khấc 2.5/mặt ở đoạn đầu 28.5, trục ra 8 tính từ đỉnh khấc, lỗ M3 cách 17.5 / cách trục 21.
 - **Giả định chưa đo:** lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
 
 ## Bánh quay tự do
