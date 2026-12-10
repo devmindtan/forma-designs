@@ -2,7 +2,7 @@
 
 Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, kéo bằng motor TT vàng.
 
-**Trạng thái:** nháp v0.6 (xe tăng leo địa hình, **chưa có camera**; đầu camera để dành ở `archive/v0.4_dau-camera-2-truc.forma`) — chưa phát hành, chưa in thử.
+**Trạng thái:** nháp v0.7 (xe tăng leo địa hình, **chưa có camera**; đầu camera để dành ở `archive/v0.4_dau-camera-2-truc.forma`) — chưa phát hành, chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |
@@ -18,7 +18,8 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 File in: `work/in/stl|3mf/`.
 
 ## Vật tư
-- Filament 1.75 làm chốt: 72 đoạn × 20 mm, hơ 2 đầu.
+- Filament 1.75 làm chốt: 72 đoạn × **18.7 mm** (cắt bằng, không hơ đầu).
+- 144 nắp bịt chốt `nap_chot` Ø3.3 × 0.6 (in sẵn 156 cái trên 1 tấm, `work/in/stl/nap_chot.stl`), dán keo 502 vào hốc Ø3.6 hai mặt ngoài mắt xích — nằm phẳng mặt, không vướng mặt bích bánh.
 - 2 motor TT vàng 1:48 hai trục; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
 - 6 vít M3 × 35 làm trục bánh tì (bắt ren thẳng vào thân, nhỏ keo khoá ren); 2 bộ M3 × 35 + tán + long đền cho bánh dẫn.
 - 6 vít M3 × 8 (nắp), 2 vít M3 × 10 (tháp, từ dưới nắp lên), 4 vít M2.5 × 6 (L298N).

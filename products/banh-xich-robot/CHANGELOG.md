@@ -1,5 +1,9 @@
 # CHANGELOG — banh-xich-robot
 
+## Nháp v0.7 — 2026-12-10
+
+- Mắt xích: khoét hốc Ø3.6 sâu 0.65 ở 2 mặt ngoài tai ngoài; thêm chi tiết **nắp bịt chốt** `nap_chot` Ø3.3 × 0.6 dán keo bịt 2 đầu chốt filament (chốt cắt 18.7, không hơ đầu). Nắp nằm phẳng mặt → khe mặt bích bánh vẫn 0.5/phía.
+
 ## Nháp v0.6 — 2026-12-10
 
 - Bánh sao: thêm hốc đầu vít Ø4.5 sâu 22.2 từ mặt ngoài, đáy 1.5 có lỗ Ø2.4; lỗ trục D chỉ từ z 23.7 → dùng vít **M2 × 8** (trước cần ~M2 × 30).
