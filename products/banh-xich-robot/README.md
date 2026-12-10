@@ -13,7 +13,7 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 | 4 | `banh_do` — bánh tì dưới gầm | 6 |
 | 5 | `khung` — thân xe: 2 ngăn motor, L298N phía trước, mũi vát | 1 |
 | 6 | `mat_tren` — nắp thân, gân ép motor | 1 |
-| 7 | `thap` — tháp pháo chụp hộp pin, khay ESP32-C3 mini trên nóc | 1 |
+| 7 | `thap` — tháp pháo chụp hộp pin, khay ESP32-C3 mini trên nóc (bỏ nòng súng) | 1 |
 
 File in: `work/in/stl|3mf/`.
 
@@ -32,4 +32,4 @@ File in: `work/in/stl|3mf/`.
 - **Giả định chưa đo:** motor TT 70 × 22.5 × 18.8 (trục cách đầu hộp số ~11, giữa chiều cao); lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
 
 ## In
-- PETG/PLA, lớp 0.2, 3–4 vách. Mắt xích in đứng. Thân in đứng (sàn trên bàn). Nắp in úp. Tháp in đứng — **support dưới nòng súng**.
+- PETG/PLA, lớp 0.2, 3–4 vách. Mắt xích in đứng. Thân in đứng (sàn trên bàn). Nắp in úp. Tháp in đứng, không support.
