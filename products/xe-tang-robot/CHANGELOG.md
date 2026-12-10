@@ -1,5 +1,14 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.3 — 2026-12-11 (nhánh xe-tang-robot/kich-thuoc-motor)
+
+- Motor TT đo thật (ảnh người dùng): dài 70, cao 22.5, thân 18.8; hộp số 17.5 + khấc 2.5 mỗi mặt ở đoạn đầu dài 28.5; 2 trục, trục ra 8; 2 lỗ M3 cách nhau 17.5, cách trục 21.
+- **Cố định motor bằng vít M3 × 29** (trước đây chỉ có gân nắp ép): vít từ mặt ngoài thành qua motor, tán M3 áp mặt trong motor; 2 đầu vít đối diện cách nhau 2.2. Sàn có rãnh dưới tán lỗ dưới.
+- Thân rộng 52.6 → 60.2 (thành 4.3 → 5.0), xe rộng ~110 → ~118. Thành có hốc sâu 1.85 cho đoạn đầu hộp số (có khấc) lún vào, lỗ Ø14 xuyên cho moay-ơ bánh sao. Gân giữa 3 mm → khối giữa 11.4 (x 25..57). Nắp rộng theo.
+- Bánh sao: moay-ơ dài thêm 0.35, lỗ D + hốc vít M2 dời sâu 2.13 (trục lọt ~4.7, vít M2 × 8 vẫn ăn ~5.5).
+- Bánh tì 1 dời x 32 → 39 (tránh đầu vít dưới), bánh tì giữa 65 → 68.5; bánh dẫn 128.35 → 128.43 (tính lại vòng xích 36 mắt, `src/gen_xich.py`).
+- **Trục phía trong 2 motor chồng nhau ~2.7 mm → cắt trục trong mỗi motor ≥ 2 mm** khi lắp.
+
 ## Nháp v1.2 — 2026-12-11 (nhánh xe-tang-robot/vit-m3x40)
 
 - Trục bánh tì/bánh dẫn: vít M3 × 40 ren lửng (trơn 25, ren 15) người dùng đã mua. Lỗ moay-ơ Ø3.3 ôm đoạn trơn, 4 mm cuối mở Ø3.9 để bánh không chạm ren. Vít cắt còn 33 để không lọt vào ngăn motor.
