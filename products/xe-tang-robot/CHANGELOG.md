@@ -3,6 +3,7 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- Công tắc gắn chìm: bỏ hộp vuông bên trong, thân công tắc áp mặt trong vách đuôi (hốc định vị 12.4 sâu 1.5 + rãnh chân phía dưới), chỉ nút đỏ lộ ra qua lỗ Ø7.4 (y 11.5, z 10.5); dán keo nóng/502.
 - Bản lề bám chắc vào hộp: 2 khớp thân cũ nằm ở góc bo tròn nên gần như không dính vách → đổi thành 1 khớp thân giữa dài 18 liền khối vai đặc trên phần vách đuôi phẳng, 2 khớp nắp dài 7.5 hai bên.
 - Giá ESP32-CAM làm lại: bỏ 4 gân mảnh treo từ nóc (đoạn gân dưới bị cắt rời thành mảnh thừa), thay bằng 2 khối đặc bám vách bên có rãnh 1.9 × 1 kẹp 2 mép mạch; khoét hở mép trước phía flash.
 - Công tắc hạ xuống z 8.5 (xa bản lề). Thêm 2 lỗ đi dây trên nắp thân: sau mạch cam (16 × 8, x 88) và cạnh trụ đuôi (6 × 9). Khe thoát nhiệt dời ra khỏi khối giá.
