@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.20 — 2026-12-11 (nhánh xe-tang-robot/num-nho)
+
+- Núm `nap_truc` nhỏ và gọn hơn: Ø9 × 5 → **Ø6.5 × 4.2**, đầu bo tròn R1.6, vát mép dưới 0.3; lỗ Ø3.1 sâu 3. Trục cắt 124.5.
+
 ## Nháp v1.19 — 2026-12-11 (nhánh xe-tang-robot/truc-tron-nap)
 
 - Trục là **thép tròn trơn Ø3** (không ren), dài 126.5. Lỗ thân Ø3.1 → Ø3.2 cho dễ xỏ; lỗ bánh giữ Ø3.5.

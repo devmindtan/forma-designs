@@ -66,8 +66,8 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
   | add(cyl(4, 27.1, segs=48) | align_z0(0))
   | cut(cyl(1.75, 40, segs=32) | align_z0(-1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-nap_truc = cyl(4.5, 5, segs=48) | align_z0(0) | bevel(top_rim, 1.5, segs=4)
-  | cut(cyl(1.55, 4, segs=24) | align_z0(-0.01))
+nap_truc = cyl(3.25, 4.2, segs=64) | align_z0(0) | bevel(top_rim, 1.6, segs=8) | bevel(bottom_rim, 0.3)
+  | cut(cyl(1.55, 3, segs=32) | align_z0(-0.01))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # ================= THAN XE KIEU XE TANG (nhap v0.3) =================
 # Toa do xe: x doc (banh sao x 0 cao 31; 3 banh ti x 32/65/98 cao 19.5 (mat bich R13.4, khong cham banh sao/dan); banh dan x 128.35 cao 35 -> xich truoc doc len, de leo).
@@ -90,8 +90,8 @@ nap_truc = cyl(4.5, 5, segs=48) | align_z0(0) | bevel(top_rim, 1.5, segs=4)
 #     day 14.5..19.75 -> da 0.55 tren truc). Day than 16.75 -> 14.5. Banh quay tren thanh ren, ngoai banh: tan + tan khoa (ro ~0.3);
 #     phia trong: moay-o banh ti ty vao vau 1.48 (khe 0.3), banh dan ty vao thanh (khe 0.4). Thanh ren cat 130.
 #     Vong xich tinh lai (buoc 10.04, banh ti z 17.5) -> banh dan x 128.57.
-#     v1.19: TRUC THEP TRON O3 (khong ren), dai 126.5. Lo than O3.2 (vua khit, xo duoc); lo banh O3.5 (quay nhe).
-#     Giu 2 dau bang NAP TRUC in (nap_truc): O9 x 5, lo mu O3.1 sau 4 (in ra ~O3.0) ep chat vao truc, them keo 502 neu long, mat phang cach banh 0.3.
+#     v1.19: TRUC THEP TRON O3 (khong ren), dai 124.5. Lo than O3.2 (vua khit, xo duoc); lo banh O3.5 (quay nhe).
+#     Giu 2 dau bang NAP TRUC in (nap_truc, v1.20): O6.5 x 4.2 dau bo tron R1.6, lo mu O3.1 sau 3 (in ra ~O3.0) ep chat vao truc, them keo 502 neu long, mat phang cach banh 0.3.
 #   v1.14: BANH DAN CO DINH (nguoi dung): bo ranh cang; lo O3.4 tai x 129.18 z 35, tinh cho buoc xich 10.04 (khe chot ~0.2/khop -> xich
 #     vua cang, con du chung ~5 mm vong). Hoc luc giac 6.5 sau 2.6 mat ngoai giu tan khong xoay; tan thu 2 phia trong.
 #   v1.13: lo truc O3.3 banh ti/dan XUYEN HET moay-o (truoc chi toi z 20); ranh cang banh dan ha z 36 -> 35 trung tam banh.
