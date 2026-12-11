@@ -116,7 +116,8 @@ nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom
 #   phan cam x 76..110 cao 44. ESP32-CAM (27 x 40.5) DUNG tren mat nap, kep 2 mep giua 2 cap gan (x 98.6/101.8, y +-14.25, an 1);
 #   chan dupont 2 hang doc o y +-12.2 cam thang ra sau ~22 (toi x ~77), khong vuong tru y 0. Vach truoc kin, chi khoet cam 10 x 10
 #   (cach mep trai mach 10, mep tren cach dinh mach 5) va flash 4.5 x 4.5 (flash 3 x 3 sat mep phai, mep duoi cach day 9; gan truoc cat ho).
-#   Lay pin: thao 2 vit M3 x 25 tu noc (tru x -6.5 / 79.5, lo O3.4, hoc dau O6.2 - tru truoc sau 24 -> tua vit dai) -> tan M3 trong hoc luc giac duoi nap.
+#   NAP PIN (nap_pin) ban le o duoi thap: 3 khop O5, chot = doan filament 1.75 dai 47 (lo O2.0), mo lat ve sau; dong: mep truoc lot
+#   duoi go O1.6 tren vach phan cam (an 0.4), khuyet ngon tay R5 o mep truoc. Lay pin: mo nap, nhac pin. Thao thap (it khi): 2 vit M3 x 25 (tru x -6.5 / 79.5, lo O3.4, hoc dau O6.2 - tru truoc sau 24 -> tua vit dai) -> tan M3 trong hoc luc giac duoi nap.
 #   Cong tac nguon vuong 12 x 12 cao 6.5: o tren vach DUOI thap (y 14, z 11.5), bam tu phia sau qua lo O8.5. 3 khe thoat nhiet moi ben canh mach.
 #   In: thap nam nghieng (mat ben xuong ban), khong support.
 _tc = [(-17,18.5),(-13,14.5),(110,14.5),(138,30),(138,38),(110,47),(-17,47)]
@@ -173,10 +174,11 @@ mat_tren = box(124, 60.2, 3) | move(48, 0, 1.5) | bevel(vertical, 3, segs=6) | b
   | cut(box(4, 8, 10) | bevel(vertical, 1.5, segs=4) | move(-12, 0, 1.5))
   | cut(box(10, 16, 10) | bevel(vertical, 2, segs=4) | move(58, 0, 1.5))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6) | bevel(top_rim, 4, segs=3)
+thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6)
   | add(box(34, 47, 44) | move(93, 0, 22) | bevel(vertical, 6, segs=6) | bevel(top_rim, 4, segs=3))
-  | cut(box(117, 43, 22) | bevel(vertical, 4, segs=6) | move(48.5, 0, 10)) | cut(box(28, 43, 43) | move(93, 0, 20.5))
-  | add(cyl(4, 23, segs=32) | align_z0(0) | move(-6.5, 0, 0)) | add(cyl(4, 44, segs=32) | align_z0(0) | move(79.5, 0, 0))
+  | cut(box(117, 43, 23) | bevel(vertical, 4, segs=6) | move(48.5, 0, 10.5))
+  | cut(box(96, 60, 10) | move(28, 0, 26)) | cut(box(28, 43, 43) | move(93, 0, 20.5))
+  | add(cyl(4, 21, segs=32) | align_z0(0) | move(-6.5, 0, 0)) | add(cyl(4, 44, segs=32) | align_z0(0) | move(79.5, 0, 0))
   | cut(cyl(1.7, 100, segs=20) | move(-6.5, 0, 0)) | cut(cyl(1.7, 100, segs=20) | move(79.5, 0, 0))
   | cut(cyl(3.1, 30, segs=32) | align_z0(20) | move(-6.5, 0, 0)) | cut(cyl(3.1, 30, segs=32) | align_z0(20) | move(79.5, 0, 0))
   | add(box(1.5, 3.5, 42) | move(98.6, 14.25, 21)) | add(box(1.5, 3.5, 42) | move(101.8, 14.25, 21))
@@ -186,4 +188,15 @@ thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6) | bev
   | cut(box(14, 60, 2) | move(92, 0, 26)) | cut(box(14, 60, 2) | move(92, 0, 30)) | cut(box(14, 60, 2) | move(92, 0, 34))
   | add(box(6.5, 14.7, 14.7) | move(-6.75, 14, 11.5)) | cut(box(7, 12.3, 12.3) | move(-6.5, 14, 11.5))
   | cut(cyl(4.25, 10, segs=32) | rot(0, 90, 0) | move(-11.5, 14, 11.5))
+  | add(cyl(2.5, 8, segs=32) | rot(90,0,0) | move(-14.5, 19.5, 21.5)) | add(box(2, 8, 3) | move(-13.5, 19.5, 20))
+  | add(cyl(2.5, 8, segs=32) | rot(90,0,0) | move(-14.5, -19.5, 21.5)) | add(box(2, 8, 3) | move(-13.5, -19.5, 20))
+  | cut(cyl(1.0, 60, segs=16) | rot(90,0,0) | move(-14.5, 0, 21.5))
+  | cut(cyl(2.9, 31, segs=32) | rot(90,0,0) | move(-14.5, 0, 21.5))
+  | add(cyl(0.8, 20, segs=16) | rot(90,0,0) | move(76, 0, 23.8))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+nap_pin = box(88.6, 47, 2) | move(31.3, 0, 22) | bevel(vertical, 6, segs=6) | bevel(top_rim, 1.2, segs=3)
+  | add(cyl(2.5, 30, segs=32) | rot(90,0,0) | move(-14.5, 0, 21.5))
+  | cut(cyl(1.0, 60, segs=16) | rot(90,0,0) | move(-14.5, 0, 21.5))
+  | cut(cyl(2.9, 9, segs=32) | rot(90,0,0) | move(-14.5, 19.5, 21.5)) | cut(cyl(2.9, 9, segs=32) | rot(90,0,0) | move(-14.5, -19.5, 21.5))
+  | cut(cyl(5, 10, segs=32) | move(75.6, 0, 22))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)

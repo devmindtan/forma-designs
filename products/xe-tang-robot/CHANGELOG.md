@@ -3,6 +3,7 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- **Nắp hộp pin bản lề** (`nap_pin`, chi tiết mới): phần pin của tháp hở nóc, nắp lật ra sau trên 3 khớp Ø5, chốt bằng đoạn filament 1.75 dài 47 (lỗ Ø2.0); đóng thì mép trước lọt dưới gờ trên vách phần cam, khuyết ngón tay ở mép trước. Lấy pin không cần tháo vít.
 - **Tháp 2 bậc, nằm trọn trên nắp** (người dùng: hổng dưới chỗ cam, dư trên pin): phần pin cao 23, phần cam (x 76..110) cao 44; mạch cam đứng trên mặt nắp, không còn chìa ra ngoài mũi. Trụ vít x −6.5 / 79.5, vít M3 × 25. Công tắc dời ra vách đuôi tháp (bấm từ sau). Tháp in nằm nghiêng.
 - Lỗ D bánh sao thu lại 0.1 mỗi chiều: 5.7 × 4.0 (in thử lần 2: 5.8 × 4.1 hơi rộng).
 - ESP32-CAM dựng **đứng** (cạnh 40.5 thẳng đứng), vách trước kín chỉ khoét lỗ cam 10 × 10 và lỗ flash 4.5 × 4.5 theo số đo người dùng (cam cách mép trái 10, mép trên cách đỉnh mạch 5; flash 3 × 3 sát mép phải, cách đáy mạch 9). Tháp cao 44 (vít M3 × 30 nằm sâu trong hốc Ø6.2), 3 khe thoát nhiệt mỗi bên.
