@@ -3,6 +3,9 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- Bánh sao ăn xích: in thử chỉ khớp đúng 3 nấc, nấc thứ 4 lệch (bước xích in thực tế > 10) → R bước 16.18 → 16.425 (bước 10.15), hõm răng r 2.75 → 2.9.
+- Bản lề gọn lại: khớp Ø6 vát mép, vai đỡ vát xiên; nắp dày 3.
+- File in `truc_noi` bị xuất trùng 2 khối chồng nhau → chỉ còn 1.
 - **Khớp nối trục** (`truc_noi`, chi tiết mới, 2 cái): dán cứng lên trục D motor (lỗ D 5.7 × 4.0 sâu 7.5), ngoài 2 mặt vát Ø8.5/7 cài vào ổ Ø8.8/7.3 trong moay-ơ bánh sao, đầu ngoài lỗ mồi Ø2.5 cho **vít M3 × 8** (thay M2 × 8). Bánh sao: hốc đầu vít Ø6.2, lỗ Ø3.4. `nap_sao` chốt Ø6.15.
 - Bản lề + nắp pin chắc hơn: nắp dày 3.5, khớp Ø7 (khớp nắp dài 24, 2 khớp thân dài 11 có vai đỡ).
 - **Nắp hộp pin bản lề** (`nap_pin`, chi tiết mới): phần pin của tháp hở nóc, nắp lật ra sau trên 3 khớp Ø5, chốt bằng đoạn filament 1.75 dài 47 (lỗ Ø2.0); đóng thì mép trước lọt dưới gờ trên vách phần cam, khuyết ngón tay ở mép trước. Lấy pin không cần tháo vít.
