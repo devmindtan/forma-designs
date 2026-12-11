@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
+
+- Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+
 ## v1.1.0 — 2026-12-11 (phát hành)
 
 - Phát hành gộp các nháp v1.1–v1.22 dưới đây: motor TT đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, 4 trục thép Ø3 xuyên thân, bánh dẫn cố định, núm `nap_truc`/`nap_sao`, bỏ nắp bịt chốt, vát đuôi mặt ngoài. Chưa in thử.
