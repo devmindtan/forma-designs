@@ -71,6 +71,12 @@ nap_truc = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(botto
   | add(cyl(4.4, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
   | cut(cyl(1.55, 3, segs=32) | align_z0(-0.01))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# NAP BANH SAO (nap_sao, v1.22): cung kieu nap_truc, chot O4.45 dai 3 ep vao hoc vit M2 O4.6 o mat ngoai banh sao (che vit, nay ra de thao).
+nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.3)
+  | add(cone(2.6, 0.9, 2, segs=6) | align_z0(2.8))
+  | add(cyl(4.4, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
+  | add(cyl(2.225, 3.3, segs=32) | align_z0(-3.3) | bevel(bottom_rim, 0.3))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # ================= THAN XE KIEU XE TANG (nhap v0.3) =================
 # Toa do xe: x doc (banh sao x 0 cao 31; 3 banh ti x 32/65/98 cao 19.5 (mat bich R13.4, khong cham banh sao/dan); banh dan x 128.35 cao 35 -> xich truoc doc len, de leo).
 #   Vong xich 36 mat/ben (kiem bang day cung buoc 10). Gai 2.5 -> tam chot cach dat 7. Gam than 16.75.

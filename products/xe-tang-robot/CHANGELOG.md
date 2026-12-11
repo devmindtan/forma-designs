@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.22 — 2026-12-11 (nhánh xe-tang-robot/num-banh-sao)
+
+- Thêm chi tiết in **`nap_sao`** (2 cái): núm cùng kiểu `nap_truc` (đầu lục giác + chóp) có chốt Ø4.45 dài 3.3 ép vào hốc vít M2 ở mặt ngoài bánh sao — che vít, cạy ra được khi cần tháo.
+
 ## Nháp v1.21 — 2026-12-11 (nhánh xe-tang-robot/num-hung-ho)
 
 - Núm `nap_truc` kiểu hầm hố: đầu bu-lông lục giác 8 × 2.8 vát cạnh + chóp nhọn lục giác + vành răng 12 cạnh Ø8.8 ở chân; cao 4.8, lỗ Ø3.1 sâu 3 (không đổi lắp ráp).
