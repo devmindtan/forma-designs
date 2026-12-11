@@ -14,7 +14,7 @@ Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` gi�
 | 3 | `banh_dan` — bánh dẫn hướng trước (nâng cao), căng xích | 2 |
 | 4 | `banh_do` — bánh tì dưới gầm | 6 |
 | 5 | `khung` — thân xe: 2 ngăn motor, L298N phía trước, mũi vát | 1 |
-| 8 | `nap_truc` — núm giữ đầu trục Ø6.5 × 4.2 bo tròn, lỗ Ø3.1 | 8 |
+| 8 | `nap_truc` — núm giữ đầu trục kiểu đầu bu-lông lục giác + chóp, lỗ Ø3.1 | 8 |
 | 6 | `mat_tren` — nắp thân, gân ép motor | 1 |
 | 7 | `thap` — tháp chụp hộp pin, khay ESP32-C3 mini trên nóc | 1 |
 

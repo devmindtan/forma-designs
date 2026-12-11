@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.21 — 2026-12-11 (nhánh xe-tang-robot/num-hung-ho)
+
+- Núm `nap_truc` kiểu hầm hố: đầu bu-lông lục giác 8 × 2.8 vát cạnh + chóp nhọn lục giác + vành răng 12 cạnh Ø8.8 ở chân; cao 4.8, lỗ Ø3.1 sâu 3 (không đổi lắp ráp).
+
 ## Nháp v1.20 — 2026-12-11 (nhánh xe-tang-robot/num-nho)
 
 - Núm `nap_truc` nhỏ và gọn hơn: Ø9 × 5 → **Ø6.5 × 4.2**, đầu bo tròn R1.6, vát mép dưới 0.3; lỗ Ø3.1 sâu 3. Trục cắt 124.5.
