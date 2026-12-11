@@ -4,6 +4,14 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-robot v1.1.0 — 2026-12-11
+- **Mô phỏng phải có đủ phần cứng** (vít, tán, trục, khối giả motor có trục 2 bên): chỉ khi thêm vít/trục vào cảnh mới lộ lỗi lỗ bánh không xuyên hết moay-ơ, rãnh căng lệch tâm 1 mm, trục trong 2 motor đâm nhau.
+- Lint **NEAR_GAP < 0.5** giữa chi tiết quay và thân = lỗi (FDM dính/cọ), không phải "ổn". Khe quay tối thiểu 0.3–0.5.
+- Khoét hốc/làm dày thành → rà lại mọi lỗ gần đó (lỗ vít nắp, lỗ trục mù) — lint không bắt lỗ thủng ra mặt hốc trên cùng chi tiết.
+- Motor TT thật: mặt hộp số 18.8, đầu phía lon to hơn 1 mm/mặt (sau khi cắt vấu), trục ra 8, 2 lỗ M3 cách 17.5 / cách trục 21. Hỏi ảnh + số đo trước khi dựng ngăn motor.
+- Bánh dẫn cố định: tính vị trí theo bước hiệu dụng = bước + ~1/4 khe chốt (10.04 cho khe 0.2/khớp).
+- Trục chung xuyên thân (thép Ø3, lỗ thân Ø3.2, lỗ bánh Ø3.5, núm ép Ø3.1) gọn và chắc hơn vít đơn từng bánh.
+
 ## banh-xich-robot v1.0.0 — 2026-12-10
 - Vít giữ bánh vào trục motor: tính chiều dài vít từ mặt ngoài tới đầu trục + ~5 ăn ren. Lỗ trục sâu quá để trống → vít dài bất thường (M2 × 30). Khoét hốc đầu vít tới sát đầu trục, để đáy 1.5 → dùng được vít chuẩn M2 × 8.
 - Nắp/chi tiết dán thêm lên mặt bên của xích phải nằm **chìm trong hốc** — khe mặt bích bánh chỉ 0.5/phía, thêm bề dày là kẹt.

@@ -1,5 +1,10 @@
 # CHANGELOG — xe-tang-robot
 
+## v1.1.0 — 2026-12-11 (phát hành)
+
+- Phát hành gộp các nháp v1.1–v1.22 dưới đây: motor TT đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, 4 trục thép Ø3 xuyên thân, bánh dẫn cố định, núm `nap_truc`/`nap_sao`, bỏ nắp bịt chốt, vát đuôi mặt ngoài. Chưa in thử.
+- (Theo quy tắc đánh số mới: thay đổi cơ cấu nhưng người dùng không yêu cầu MAJOR → MINOR.)
+
 ## Nháp v1.22 — 2026-12-11 (nhánh xe-tang-robot/num-banh-sao)
 
 - Thêm chi tiết in **`nap_sao`** (2 cái): núm cùng kiểu `nap_truc` (đầu lục giác + chóp) có chốt Ø4.45 dài 3.3 ép vào hốc vít M2 ở mặt ngoài bánh sao — che vít, cạy ra được khi cần tháo.

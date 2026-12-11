@@ -4,7 +4,7 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 
 Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 
-**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.19 — 4 trục thép Ø3 xuyên thân + núm in giữ đầu, bánh dẫn cố định, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, vát đuôi mặt ngoài. Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
+**Phiên bản hiện hành:** v1.1.0 (2026-12-11) — `releases/v1.1.0/`. Xe tăng leo địa hình, 4 trục thép xuyên thân, bánh dẫn cố định, **chưa có camera**; chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |

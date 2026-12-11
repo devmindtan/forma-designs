@@ -45,10 +45,12 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
 
 ## Đánh số phiên bản (MAJOR.MINOR.PATCH)
 
-- **PATCH** (1.0.1): chỉnh dung sai/khe hở sau in thử, sửa lỗi nhỏ; chi tiết vẫn lắp lẫn với bản cũ.
-- **MINOR** (1.1.0): thêm tính năng tương thích (vách ngăn, chữ, lỗ treo…).
-- **MAJOR** (2.0.0): đổi cơ cấu/kích thước, không lắp lẫn với bản cũ (vd đổi kiểu lẫy).
-- **0.x**: các vòng lặp trước bản phát hành đầu tiên — lưu ở `archive/`, ghi trong CHANGELOG.
+**Tăng từng bậc nhỏ** (người dùng 2026-12-11 — trước đó nhảy v1 → v2 → v4 quá nhanh):
+- **PATCH** (1.0.1): mặc định cho sửa dung sai/khe hở, sửa lỗi, chỉnh nhỏ sau in thử.
+- **MINOR** (1.1.0): thêm/đổi tính năng, chi tiết mới, đổi cơ cấu — kể cả khi không lắp lẫn với bản cũ (ghi rõ "không lắp lẫn" trong README/CHANGELOG).
+- **MAJOR** (2.0.0): **chỉ khi người dùng nói rõ** (thiết kế lại hoàn toàn / thế hệ mới).
+- Mỗi lần chốt chỉ tăng **một bậc** so với bản phát hành trước, dù nháp có nhiều thay đổi.
+- **Nháp** không mang số phiên bản riêng: gọi "nháp sau vX.Y.Z", CHANGELOG ghi mục "Nháp — ngày (nhánh …)". Bản .forma trung gian vẫn lưu `archive/`.
 
 ## Quy trình làm việc
 
@@ -64,7 +66,7 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
    chi tiết lắp ghép + `inspect(lint=true)`.
 3. **Phát hành** (chỉ khi người dùng chốt):
    - Tạo `releases/vX.Y.Z/` với `print/stl/` và `print/3mf/` (tách theo loại file, đã xoay hướng in; người dùng 2026-12-09), `cad/` (STEP từng chi tiết + lắp ráp
-     STEP/GLB/OBJ), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in, **ảnh tách rời** nếu nhiều chi tiết), `source/` (bản sao `.forma`), `README.md`
+     STEP/GLB/OBJ — GLB lắp ráp tên `*_lap_rap.glb`, web dùng file này để hiện phiên bản ở trạng thái lắp ráp), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in, **ảnh tách rời** nếu nhiều chi tiết), `source/` (bản sao `.forma` + cảnh lắp ráp `lap_rap.forma` nếu có), `README.md`
      (BOM, thông số in, lắp ráp, sử dụng, thông số kỹ thuật, bảng tinh chỉnh, giới hạn đã biết).
    - Ngoại lệ bất biến: **render lại ảnh** (màu, góc nhìn) không đổi hình học → được ghi đè ảnh trong `images/`, không tính phiên bản (người dùng 2026-12-05).
    - Thêm mục vào `CHANGELOG.md`, cập nhật phiên bản hiện hành ở README sản phẩm và README gốc.
@@ -79,8 +81,11 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
 
 ## Web xem 3D (viewer/)
 
-Cảnh lắp ráp đặt tên `work/lap*.forma` / `work/xe*.forma` để viewer tự nhận. Tên chi tiết có đuôi số được gom nhóm.
-Không đưa `viewer/node_modules`, `viewer/.cache` lên git.
+Mọi phiên bản hiện ở **trạng thái lắp ráp** (người dùng 2026-12-11), mặc định mở bản mới nhất:
+- **Phát hành**: GLB lắp ráp trong `releases/vX/[bien-the/]cad/` (ưu tiên `*_lap_rap.glb`).
+- **Nháp**: chỉ hiện khi hình học `src/` khác nguồn bản phát hành mới nhất (đổi màu/comment không tính). Cảnh nháp =
+  `work/[bien-the/](lap|xe)*.forma`, không có thì file `src`. Chốt xong → nháp tự biến mất; sửa tiếp → nháp hiện lại.
+Tên chi tiết có đuôi số được gom nhóm. Không đưa `viewer/node_modules`, `viewer/.cache` lên git.
 
 ## Màu render (đồng nhất, người dùng yêu cầu 2026-12-05)
 
