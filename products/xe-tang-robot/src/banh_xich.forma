@@ -114,7 +114,7 @@ nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom
 # NAP (mat_tren): phu x -14..110, gan ep motor (thay thanh de), 6 vit M3. THAP (thap): chup hop pin 2 x 18650 (77 x 41 x 20) tren nap,
 #   ESP32-CAM (AI Thinker 27 x 40.5) DUNG (40.5 thang dung) sat vach truoc, kep 2 mep giua 2 cap gan (x 118.6/121.8, y +-14.25, an 1).
 #   Vach truoc kin, chi khoet: cam 10 x 10 (mep tren cam cach dinh mach 5, cach mep trai 10 nhin tu truoc) va flash 4.5 x 4.5
-#   (flash 3 x 3, mep duoi cach day mach 9, cach mep trai 10). Day dupont cam thang phia sau (~22). Thap x 4..130, cao 44; pin x 13..90.
+#   (flash 3 x 3 sat mep PHAI mach, mep duoi cach day mach 9; gan truoc phia flash cat ho z 7..14). Day dupont cam thang phia sau (~22). Thap x 4..130, cao 44; pin x 13..90.
 #   Lay pin: thao 2 vit M3 x 30 tu noc (tru x 8 / 94.5, lo O3.4, hoc dau O6.2 sau 14 -> dung tua vit dai) -> tan M3 trong hoc luc giac duoi nap. 2 khe thoat nhiet.
 #   Cong tac nguon vuong 12 x 12 cao 6.5: o treo duoi noc (long 12.3, sau 6.5) tai x 22, nut nhan qua lo O8.5 tren noc; chan cach dinh pin 15.5.
 _tc = [(-17,18.5),(-13,14.5),(110,14.5),(138,30),(138,38),(110,47),(-17,47)]
@@ -178,7 +178,8 @@ thap = box(126, 47, 44) | move(67, 0, 22) | bevel(vertical, 6, segs=6) | bevel(t
   | cut(cyl(3.1, 20, segs=32) | align_z0(30) | move(8, 0, 0)) | cut(cyl(3.1, 20, segs=32) | align_z0(30) | move(94.5, 0, 0))
   | add(box(1.5, 3.5, 42) | move(118.6, 14.25, 21)) | add(box(1.5, 3.5, 42) | move(121.8, 14.25, 21))
   | add(box(1.5, 3.5, 42) | move(118.6, -14.25, 21)) | add(box(1.5, 3.5, 42) | move(121.8, -14.25, 21))
-  | cut(box(10, 10, 10) | move(128.5, 0.75, 31.25)) | cut(box(10, 4.5, 4.5) | move(128.5, -2, 10.5))
+  | cut(box(10, 10, 10) | move(128.5, 0.75, 31.25)) | cut(box(10, 4.5, 4.5) | move(128.5, 12, 10.5))
+  | cut(box(2, 4, 7) | move(121.8, 14.25, 10.5))
   | cut(box(14, 60, 2) | move(110, 0, 26)) | cut(box(14, 60, 2) | move(110, 0, 30)) | cut(box(14, 60, 2) | move(110, 0, 34))
   | add(box(14.7, 14.7, 6.5) | move(22, 0, 38.75)) | cut(box(12.3, 12.3, 7) | move(22, 0, 38.5)) | cut(cyl(4.25, 10, segs=32) | move(22, 0, 42))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)

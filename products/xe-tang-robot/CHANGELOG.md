@@ -3,7 +3,7 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
-- ESP32-CAM dựng **đứng** (cạnh 40.5 thẳng đứng), vách trước kín chỉ khoét lỗ cam 10 × 10 và lỗ flash 4.5 × 4.5 theo số đo người dùng (flash 3 × 3 cách đáy mạch 9; mép trên cam cách đỉnh mạch 5; cách mép trái 10). Tháp cao 44 (vít M3 × 30 nằm sâu trong hốc Ø6.2), 3 khe thoát nhiệt mỗi bên.
+- ESP32-CAM dựng **đứng** (cạnh 40.5 thẳng đứng), vách trước kín chỉ khoét lỗ cam 10 × 10 và lỗ flash 4.5 × 4.5 theo số đo người dùng (cam cách mép trái 10, mép trên cách đỉnh mạch 5; flash 3 × 3 sát mép phải, cách đáy mạch 9). Tháp cao 44 (vít M3 × 30 nằm sâu trong hốc Ø6.2), 3 khe thoát nhiệt mỗi bên.
 - Chỗ gắn công tắc nguồn vuông 12 × 12 cao 6.5: ổ treo dưới nóc tháp (lòng 12.3, sâu 6.5) ở đuôi tháp x 22, bấm nút qua lỗ Ø8.5 trên nóc.
 - **Đổi sang ESP32-CAM (AI Thinker), nằm TRONG tháp**: mạch dựng đứng sát vách trước, cài vào khe giữa 2 cặp gân, camera cố định + đèn flash nhìn ra cửa sổ 32 × 16; chừa ~22 phía sau cho dây dupont cắm thẳng; 2 khe thoát nhiệt mỗi bên. Tháp dài ra 126 (x 4..130, chìa 20 qua mũi nắp), cao 33; bỏ khay ESP32-C3 trên nóc. Tháp in úp (nóc xuống bàn). Trụ vít dời x 8 / 94.5, vít M3 × 30, pin dời x 13..90.
 - Lấy pin ra sạc không cần mở nắp thân: 2 trụ tháp cao suốt, vít **M3 × 25 bắt từ nóc tháp** (lỗ Ø3.4, hốc đầu Ø6.2 sâu 3), tán M3 nằm trong hốc lục giác dưới nắp (lắp một lần). Thay 2 vít M3 × 10 từ dưới lên.
