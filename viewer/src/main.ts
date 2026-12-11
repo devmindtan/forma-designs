@@ -394,7 +394,7 @@ function renderProducts() {
   for (const p of products.filter((p) => !q || (p.id + p.title).toLowerCase().includes(q))) {
     const li = document.createElement("li");
     li.className = p.id === currentProduct?.id ? "on" : "";
-    li.innerHTML = `<div class="t">${p.id}</div><div class="s"><span class="badge ${p.current ? "rel" : "draft"}">${p.current ?? "nháp"}</span> ${p.scenes.length} cảnh · ${ago(p.updated)}</div>`;
+    li.innerHTML = `<div class="t">${p.id}</div><div class="s"><span class="badge ${p.current ? "rel" : "draft"}">${p.current ?? "nháp"}</span>${p.current && p.scenes.some((s) => s.kind === "nhap") ? ` <span class="badge draft">nháp</span>` : ""} ${p.scenes.length} cảnh · ${ago(p.updated)}</div>`;
     li.onclick = () => selectProduct(p);
     ul.append(li);
   }
@@ -408,7 +408,7 @@ function ago(t: number) {
   return new Date(t * 1000).toLocaleDateString("vi-VN");
 }
 
-const KIND_ORDER = { "lap-rap": 0, nhap: 1, "phat-hanh": 2 };
+const KIND_ORDER = { nhap: 0, "lap-rap": 1, "phat-hanh": 2 };
 function selectProduct(p: Product, scenePath?: string) {
   currentProduct = p;
   renderProducts();

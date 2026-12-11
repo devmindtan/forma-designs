@@ -41,6 +41,10 @@ function isAssembly(f: string) {
   return /^(lap|xe|tach_doc|cat|mat_cat)/.test(b) && !f.includes(`${path.sep}in${path.sep}`);
 }
 
+/** Chi phan hinh hoc: bo comment, mau/do nham (doi mau khong tinh la ban moi). */
+const geom = (t: string) => t.split("\n").filter((l) => !l.trim().startsWith("#"))
+  .join("\n").replace(/color=\([^)]*\)/g, "").replace(/roughness=[0-9.]+/g, "").replace(/\s+/g, " ").trim();
+
 export function scanProduct(id: string): Product | null {
   const dir = path.join(PRODUCTS, id);
   if (!exists(dir)) return null;
@@ -50,21 +54,52 @@ export function scanProduct(id: string): Product | null {
   const status = (readme.match(/\*\*(Trạng thái|Phiên bản hiện hành):\*\*\s*(.+)$/m)?.[2] ?? "").trim();
 
   const scenes: Scene[] = [];
-  for (const f of walk(path.join(dir, "src"), (f) => f.endsWith(".forma"))) {
-    const r = rel(f);
-    scenes.push({ id: r, label: `Nháp · ${path.relative(path.join(dir, "src"), f)}`, kind: "nhap", path: r });
-  }
-  for (const f of walk(path.join(dir, "work"), (f) => f.endsWith(".forma") && isAssembly(f), 2)) {
-    const r = rel(f);
-    scenes.push({ id: r, label: `Lắp ráp · ${path.relative(path.join(dir, "work"), f)}`, kind: "lap-rap", path: r });
-  }
-
   const releases: Release[] = [];
   const relDirs = ls(path.join(dir, "releases")).filter((e) => e.isDirectory() && /^v\d/.test(e.name))
     .map((e) => e.name).sort((a, b) => (verKey(a) < verKey(b) ? 1 : -1));
+
+  // Ban nhap: chi khi src/ khac nguon cua ban phat hanh moi nhat (hoac chua phat hanh). Hien dang LAP RAP:
+  // work/[bien-the/](lap|xe)*.forma neu co, khong thi chinh file src.
+  const srcFiles = walk(path.join(dir, "src"), (f) => f.endsWith(".forma"));
+  const latestSrc = relDirs[0] ? path.join(dir, "releases", relDirs[0], "source") : "";
+  const changed = !relDirs[0] || srcFiles.some((f) => {
+    const twin = path.join(latestSrc, path.relative(path.join(dir, "src"), f));
+    return !exists(twin) || geom(fs.readFileSync(twin, "utf8")) !== geom(fs.readFileSync(f, "utf8"));
+  });
+  if (changed) {
+    const after = relDirs[0] ? ` (sau ${relDirs[0]})` : "";
+    const variants = new Map<string, string>(); // bien the -> canh
+    for (const f of srcFiles) {
+      const sub = path.relative(path.join(dir, "src"), path.dirname(f));
+      const key = sub || "";
+      if (variants.has(key)) continue;
+      const wdir = path.join(dir, "work", sub);
+      const asm = ls(wdir).filter((e) => e.isFile() && /^(lap|xe)[^/]*\.forma$/.test(e.name)).map((e) => e.name)
+        .sort((a, b) => a.length - b.length || a.localeCompare(b))[0];
+      variants.set(key, asm ? path.join(wdir, asm) : f);
+    }
+    for (const [v, f] of variants) {
+      const r = rel(f);
+      scenes.push({ id: r, label: `Nháp${after}${v ? ` · ${v}` : ""}`, kind: "nhap", path: r });
+    }
+  }
+
+  // Ban phat hanh: canh lap rap = GLB trong cad/ (hoac <bien-the>/cad/); thieu thi dung nguon .forma.
   for (const v of relDirs) {
     const rd = path.join(dir, "releases", v);
-    for (const f of walk(path.join(rd, "source"), (f) => f.endsWith(".forma"))) {
+    const glbs = walk(rd, (f) => f.endsWith(".glb") && path.basename(path.dirname(f)) === "cad", 2);
+    const pick = new Map<string, string>();
+    for (const g of glbs) {
+      const sub = path.relative(rd, path.dirname(path.dirname(g)));
+      const cur = pick.get(sub);
+      const score = (x: string) => (/lap_rap/.test(path.basename(x)) ? 0 : 1);
+      if (!cur || score(g) < score(cur)) pick.set(sub, g);
+    }
+    if (pick.size) for (const [sub, g] of pick) {
+      const r = rel(g);
+      scenes.push({ id: r, label: `${v}${sub ? ` · ${sub}` : ""}`, kind: "phat-hanh", version: v, path: r });
+    }
+    else for (const f of walk(path.join(rd, "source"), (f) => f.endsWith(".forma"))) {
       const r = rel(f);
       scenes.push({ id: r, label: `${v} · ${path.relative(path.join(rd, "source"), f)}`, kind: "phat-hanh", version: v, path: r });
     }

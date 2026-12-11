@@ -30,11 +30,14 @@ function zipFiles(base: string, files: string[]): Promise<Buffer> {
 export function printDir(scene: string): string | null {
   const abs = safePath(scene);
   if (!abs) return null;
-  const m = abs.match(/^(.*\/products\/[^/]+)\/releases\/(v[^/]+)\/source\/(?:([^/]+)\/)?[^/]+$/);
+  const m = abs.match(/^(.*\/products\/[^/]+)\/releases\/(v[^/]+)\/(.*)$/);
+  const parts = m ? m[3].split("/") : [];
+  const variant = !m ? undefined : ["source", "cad"].includes(parts[0]) ? (parts.length > 2 ? parts[1] : undefined) : parts[0];
   const cands = m
-    ? [m[3] && `${m[1]}/releases/${m[2]}/${m[3]}/print`, `${m[1]}/releases/${m[2]}/print`, `${m[1]}/releases/${m[2]}`]
+    ? [variant && `${m[1]}/releases/${m[2]}/${variant}/print`, `${m[1]}/releases/${m[2]}/print`, `${m[1]}/releases/${m[2]}`]
     : (() => { const pm = abs.match(/^(.*\/products\/[^/]+)\/(?:src|work)\/(?:([^/]+)\/)?/); if (!pm) return [];
-        return [pm[2] && `${pm[1]}/work/${pm[2]}/in`, `${pm[1]}/work/in`, pm[2] && `${pm[1]}/work/${pm[2]}`, `${pm[1]}/work`]; })();
+        const v = pm[2] && pm[2] !== "in" && !pm[2].endsWith(".forma") ? pm[2] : undefined;
+        return [v && `${pm[1]}/work/${v}/in`, `${pm[1]}/work/in`, v && `${pm[1]}/work/${v}`, `${pm[1]}/work`]; })();
   return (cands.filter(Boolean) as string[]).find((d) => fs.existsSync(d)) ?? null;
 }
 
@@ -112,7 +115,8 @@ export function formaPlugin(): Plugin {
           if (url.pathname === "/api/manifest") return send(res, 200, JSON.stringify(scanAll()));
           if (url.pathname === "/api/model") {
             const abs = safePath(url.searchParams.get("path") ?? "");
-            if (!abs || !abs.endsWith(".forma") || !fs.existsSync(abs)) return send(res, 404, '{"error":"khong tim thay"}');
+            if (!abs || !/\.(forma|glb)$/.test(abs) || !fs.existsSync(abs)) return send(res, 404, '{"error":"khong tim thay"}');
+            if (abs.endsWith(".glb")) return send(res, 200, fs.readFileSync(abs), MIME[".glb"]);
             const r = await exportForma(abs);
             if (!r.ok || !r.out) return send(res, 500, JSON.stringify({ error: "xuat loi", log: r.log }));
             return send(res, 200, fs.readFileSync(r.out), MIME[".glb"]);
