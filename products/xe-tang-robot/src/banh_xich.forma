@@ -115,6 +115,7 @@ nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom
 #   ESP32-CAM (AI Thinker 40.5 x 27) DUNG trong tháp sat vach truoc (khe PCB 1.9 giua 2 cap gan x 118.6/121.8), camera + den flash nhin ra
 #   cua so 32 x 16 o vach truoc; day dupont cam thang phia sau (~22). Thap x 4..130 (chia 20 qua mui nap), cao 33; pin x 13..90.
 #   Lay pin: thao 2 vit M3 x 30 tu noc (tru x 8 / 94.5, lo O3.4, hoc dau O6.2 sau 3) -> tan M3 trong hoc luc giac duoi nap. 2 khe thoat nhiet.
+#   Cong tac nguon vuong 12 x 12 cao 6.5: o treo duoi noc (long 12.3, sau 6.5) tai x 22, nut nhan qua lo O8.5 tren noc; chan cach dinh pin 4.5.
 _tc = [(-17,18.5),(-13,14.5),(110,14.5),(138,30),(138,38),(110,47),(-17,47)]
 _tt = [(-14,19.75),(110,19.75),(134,31.2),(134,36.6),(110,44),(110,60),(-14,60)]
 khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
@@ -178,4 +179,5 @@ thap = box(126, 47, 33) | move(67, 0, 16.5) | bevel(vertical, 6, segs=6) | bevel
   | add(box(1.5, 2.5, 31) | move(118.6, -20.25, 15.5)) | add(box(1.5, 2.5, 31) | move(121.8, -20.25, 15.5))
   | cut(box(10, 32, 16) | bevel(vertical, 2, segs=4) | move(128.5, 0, 13.5))
   | cut(box(14, 60, 2) | move(110, 0, 22)) | cut(box(14, 60, 2) | move(110, 0, 26))
+  | add(box(14.7, 14.7, 6.5) | move(22, 0, 27.75)) | cut(box(12.3, 12.3, 7) | move(22, 0, 27.5)) | cut(cyl(4.25, 10, segs=32) | move(22, 0, 31))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
