@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.18 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-khit)
+
+- Lỗ trục trên thân Ø3.4 → Ø3.1 (in ra ~Ø3.0): thanh ren M3 xỏ khít, không lắc. Lỗ bánh Ø3.3 → Ø3.5: bánh quay nhẹ trên thanh ren.
+
 ## Nháp v1.17 — 2026-12-11 (nhánh xe-tang-robot/truc-xuyen-m3)
 
 - **Trục xuyên** (người dùng): 4 thanh ren M3 dài 130 xuyên ngang thân, mỗi thanh mang 1 cặp bánh (3 cặp bánh tì, 1 cặp bánh dẫn). Bỏ vít M3 × 40 từng bánh, lỗ ren mù, hốc tán.
