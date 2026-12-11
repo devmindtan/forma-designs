@@ -125,8 +125,8 @@ truc_noi = cyl(4.25, 14.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 #   (cach mep trai mach 10, mep tren cach dinh mach 5) va flash 4.5 x 4.5 (flash 3 x 3 sat mep phai, mep duoi cach day 9; gan truoc cat ho).
 #   NAP PIN (nap_pin) ban le o duoi thap: nap day 3, 3 khop O6 vat 0.5 (khop than giua dai 18 lien khoi vai dac tren phan vach duoi PHANG y +-9; 2 khop nap dai 7.5 o y +-13.25, khe 0.4), chot = doan filament 1.75 dai 47 (lo O2.0), mo lat ve sau; dong: mep truoc lot
 #   duoi go O1.6 tren vach phan cam (an 0.4), khuyet ngon tay R5 o mep truoc. Lay pin: mo nap, nhac pin. Thao thap (it khi): 2 vit M3 x 25 (tru x -6.5 / 79.5, lo O3.4, hoc dau O6.2 - tru truoc sau 24 -> tua vit dai) -> tan M3 trong hoc luc giac duoi nap.
-#   Cong tac nguon vuong 12 x 12 day 6.5 (nut tron do O~6.6, 2 chan ra o canh duoi): ap mat trong vach duoi (hoc 12.4 sau 1.5,
-#   y 11.5, tam z 10.5), chi nut lo ra qua lo O7.4; ranh 8 duoi hoc cho chan; dan keo nong/502. 3 khe thoat nhiet moi ben canh mach.
+#   Cong tac nguon vuong 12 x 12 day 6.5 (nut tron do O5.5, 2 chan ra o canh duoi): ap mat trong vach duoi (hoc 12.4 sau 1.5,
+#   y 11.5, tam z 10.5), chi nut lo ra qua lo O6.0; ranh 8 duoi hoc cho chan; dan keo nong/502. 3 khe thoat nhiet moi ben canh mach.
 #   In: thap nam nghieng (mat ben xuong ban), khong support.
 _tc = [(-17,18.5),(-13,14.5),(110,14.5),(138,30),(138,38),(110,47),(-17,47)]
 _tt = [(-14,19.75),(110,19.75),(134,31.2),(134,36.6),(110,44),(110,60),(-14,60)]
@@ -196,7 +196,7 @@ thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6)
   | cut(box(10, 10, 10) | move(108.5, 0.75, 31.25)) | cut(box(10, 4.5, 4.5) | move(108.5, 12, 10.5))
   | cut(box(12, 60, 2) | move(89.5, 0, 26)) | cut(box(12, 60, 2) | move(89.5, 0, 30)) | cut(box(12, 60, 2) | move(89.5, 0, 34))
   | cut(box(1.6, 12.4, 12.4) | move(-10.7, 11.5, 10.5)) | cut(box(1.6, 8, 6) | move(-10.7, 11.5, 2))
-  | cut(cyl(3.7, 10, segs=40) | rot(0, 90, 0) | move(-12.5, 11.5, 10.5))
+  | cut(cyl(3.0, 10, segs=40) | rot(0, 90, 0) | move(-12.5, 11.5, 10.5))
   | add(cyl(3, 18, segs=48) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.5) | rot(90,0,0) | move(-15.5, 0, 22))
   | add(extrude2d([(-12,13),(-12,21),(-15.5,21),(-17.5,19),(-17.5,18)], -9, 9) | rot(90,0,0))
   | cut(cyl(3.4, 8.5, segs=48) | rot(90,0,0) | move(-15.5, 13.25, 22)) | cut(cyl(3.4, 8.5, segs=48) | rot(90,0,0) | move(-15.5, -13.25, 22))
