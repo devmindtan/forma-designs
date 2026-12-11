@@ -3,6 +3,7 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- Lỗ D bánh sao in ra nhỏ hơn trục TT (< 5.5 × < 4): nới từ 5.45 × 3.8 lên 5.8 × 4.1.
 - Bỏ khối chặn giữa 2 motor (người dùng: không cần — motor đã được vít M3 × 29 + tán ép vào thành).
 
 ## v1.1.0 — 2026-12-11 (phát hành)
