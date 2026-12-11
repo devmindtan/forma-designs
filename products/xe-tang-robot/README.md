@@ -4,7 +4,7 @@ Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, ké
 
 Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 
-**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.17 — 4 trục thanh ren M3 xuyên thân, bánh dẫn cố định, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, vát đuôi mặt ngoài. Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
+**Phiên bản hiện hành:** v1.0.0 (2026-12-10) — `releases/v1.0.0/`. Đang làm: nháp v1.19 — 4 trục thép Ø3 xuyên thân + núm in giữ đầu, bánh dẫn cố định, motor đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, vát đuôi mặt ngoài. Xe tăng leo địa hình, **chưa có camera**; chưa in thử.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |
@@ -14,6 +14,7 @@ Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` gi�
 | 3 | `banh_dan` — bánh dẫn hướng trước (nâng cao), căng xích | 2 |
 | 4 | `banh_do` — bánh tì dưới gầm | 6 |
 | 5 | `khung` — thân xe: 2 ngăn motor, L298N phía trước, mũi vát | 1 |
+| 8 | `nap_truc` — núm giữ đầu trục Ø9 × 5, lỗ Ø3.1 | 8 |
 | 6 | `mat_tren` — nắp thân, gân ép motor | 1 |
 | 7 | `thap` — tháp chụp hộp pin, khay ESP32-C3 mini trên nóc | 1 |
 
@@ -22,7 +23,7 @@ File in: `work/in/stl|3mf/`.
 ## Vật tư
 - Filament 1.75 làm chốt: 72 đoạn × 20 mm, hơ bè 2 đầu (bỏ nắp bịt từ nháp v1.1).
 - 2 motor TT vàng 1:48 hai trục (**cắt bớt trục phía trong ≥ 2.5 mm**); 4 vít M3 × 29 + 4 tán M3 giữ motor vào thành; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
-- 4 **thanh ren M3 dài 130 mm** làm trục xuyên thân (3 cặp bánh tì + 1 cặp bánh dẫn) + 16 tán M3 (mỗi đầu: tán + tán khoá).
+- 4 **trục thép tròn Ø3 dài 126.5 mm** (3 cặp bánh tì + 1 cặp bánh dẫn); 2 đầu mỗi trục giữ bằng **núm in `nap_truc`** (8 cái, ép chặt, keo 502 nếu lỏng).
 - 8 tán M3 **khoá vít vào thân** (6 bánh tì + 2 bánh dẫn) — đầu vít không ép bánh nên bánh quay tự do; + 2 tán + long đền cho rãnh căng bánh dẫn.
 - 6 vít M3 × 8 (nắp), 2 vít M3 × 10 (tháp, từ dưới nắp lên), 4 vít M2.5 × 6 (L298N).
 - Hộp pin 2 × 18650, L298N, ESP32-C3 mini.
@@ -36,7 +37,7 @@ File in: `work/in/stl|3mf/`.
 - **Giả định chưa đo:** lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
 
 ## Bánh quay tự do
-Chỉ bánh sao gắn chặt trục motor. 6 bánh tì và 2 bánh dẫn quay tự do trên **4 thanh ren M3 xuyên ngang thân** (nháp v1.17), mỗi thanh mang 1 bánh mỗi bên. Phía trong: moay-ơ bánh tì tỳ vào vấu ngoài thân, bánh dẫn tỳ vào thành. Phía ngoài: tán + tán khoá, chừa rơ dọc ~0.3 → bánh không bị ép. Bánh dẫn **cố định** (không có rãnh căng), vị trí tính cho bước xích 10.04. Nếu sau này muốn trơn hơn: vòng bi MR63.
+Chỉ bánh sao gắn chặt trục motor. 6 bánh tì và 2 bánh dẫn quay tự do trên **4 trục thép Ø3 xuyên ngang thân** (nháp v1.19), mỗi thanh mang 1 bánh mỗi bên. Phía trong: moay-ơ bánh tì tỳ vào vấu ngoài thân, bánh dẫn tỳ vào thành. Phía ngoài: núm in ép chặt vào đầu trục, chừa rơ dọc ~0.3 → bánh không bị ép. Bánh dẫn **cố định** (không có rãnh căng), vị trí tính cho bước xích 10.04. Nếu sau này muốn trơn hơn: vòng bi MR63.
 
 ## In
 - PETG/PLA, lớp 0.2, 3–4 vách. Mắt xích in đứng. Thân in đứng (sàn trên bàn). Nắp in úp. Tháp in đứng, không support.

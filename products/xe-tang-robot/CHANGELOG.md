@@ -1,5 +1,10 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.19 — 2026-12-11 (nhánh xe-tang-robot/truc-tron-nap)
+
+- Trục là **thép tròn trơn Ø3** (không ren), dài 126.5. Lỗ thân Ø3.1 → Ø3.2 cho dễ xỏ; lỗ bánh giữ Ø3.5.
+- Thêm chi tiết in **`nap_truc`** (8 cái): núm Ø9 × 5 bo đầu, lỗ mù Ø3.1 sâu 4 ép chặt vào đầu trục (thêm keo 502 nếu lỏng), cách bánh 0.3. Thay 16 tán.
+
 ## Nháp v1.18 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-khit)
 
 - Lỗ trục trên thân Ø3.4 → Ø3.1 (in ra ~Ø3.0): thanh ren M3 xỏ khít, không lắc. Lỗ bánh Ø3.3 → Ø3.5: bánh quay nhẹ trên thanh ren.
