@@ -71,18 +71,18 @@ nap_truc = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(botto
   | add(cyl(4.4, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
   | cut(cyl(1.55, 3, segs=32) | align_z0(-0.01))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-# NAP BANH SAO (nap_sao, v1.22): cung kieu nap_truc, chot O4.45 dai 3 ep vao hoc vit M2 O4.6 o mat ngoai banh sao (che vit, nay ra de thao).
+# NAP BANH SAO (nap_sao): cung kieu nap_truc, chot O6.15 dai 3.3 ep vao hoc dau vit M3 O6.2 o mat ngoai banh sao (che vit, nay ra de thao).
 nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.3)
   | add(cone(2.6, 0.9, 2, segs=6) | align_z0(2.8))
   | add(cyl(4.4, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
   | add(cyl(3.075, 3.3, segs=32) | align_z0(-3.3) | bevel(bottom_rim, 0.3))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # KHOP NOI TRUC (truc_noi): dan cung (keo 502/epoxy) len truc D cua motor TT (lo D 5.7 x 4.0 sau 7.5), ngoai 2 mat vat O8.5 / 7
-#   cai vao o 2 mat vat O8.8 / 7.3 trong moay-o banh sao (truyen luc qua mat vat, khong qua keo). Dau ngoai co lo moi O2.5 sau 6
+#   cai vao o 2 mat vat O8.8 / 7.3 trong moay-o banh sao (truyen luc qua mat vat, khong qua keo). Dau ngoai co lo moi O2.7 (in ra ~2.5) sau 6
 #   cho vit M3 x 8 tu mat ngoai banh sao (hoc dau O6.2, day 1.5, lo O3.4) -> thay vit M2. In dung, dau lo D len tren.
 truc_noi = cyl(4.25, 14.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | bevel(top_rim, 0.4)
   | cut(cyl(2.85, 10, segs=48) | align_z0(6.7) | intersect(box(4.0, 10, 40)))
-  | cut(cyl(1.25, 6, segs=24) | align_z0(-0.1))
+  | cut(cyl(1.35, 6, segs=24) | align_z0(-0.1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # ================= THAN XE KIEU XE TANG (nhap v0.3) =================
 # Toa do xe: x doc (banh sao x 0 cao 31; 3 banh ti x 32/65/98 cao 19.5 (mat bich R13.4, khong cham banh sao/dan); banh dan x 128.35 cao 35 -> xich truoc doc len, de leo).
