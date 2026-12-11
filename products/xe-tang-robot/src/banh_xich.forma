@@ -116,7 +116,7 @@ truc_noi = cyl(4.25, 14.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 #   Lap: van vit vao than toi khi banh con ro doc ~0.3, roi siet tan ap vau (+keo khoa ren). Vit cat con 33.
 #   BANH DAN: giu lo O3.9 o z 24.8..28.8 (vit qua ranh cang); khoa bang tan thu 2 phia trong than.
 # BANH TI: vit M3 x 35 bat ren thang vao lo O2.8 trong vau thanh (khoa ren). BANH DAN: ranh cang +-4, tan M3 truot ranh lom mat ngoai.
-# L298N (43 x 43) nam trong than phia truoc tren 4 tru cao 3 (lo cach 37 x 37 — GIA DINH). Lo tru O3.0 (nguoi dung 2026-12-11).
+# L298N (43 x 43) nam trong than phia truoc tren 4 tru cao 3 (lo cach 37 x 37 — GIA DINH). Lo tru O2.7 (in ra ~O2.5) cho vit M3 tu tao ren, tru O7.
 # In: khung dung (san tren ban; vau banh ti cat bang day), nap up (gan ep motor huong len), thap nam nghieng (mat ben xuong ban).
 # NAP (mat_tren): phu x -14..110, gan ep motor (thay thanh de), 6 vit M3. THAP (thap): chup hop pin 2 x 18650 (77 x 41 x 20) tren nap,
 #   Thap 2 bac (nguoi dung: khong de ho duoi cam, khong du tren pin): x -13..110 nam tron tren nap; phan pin cao 23 (pin 77 x 41 x 20 o x -2..75, khe 0.5 toi 2 tru),
@@ -144,10 +144,10 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(98, 30.84, 17.5))
   | add(cyl(5.5, 5, segs=40) | rot(90,0,0) | move(98, -27.6, 17.5))
   | add(cyl(5.5, 1.48, segs=40) | rot(90,0,0) | move(98, -30.84, 17.5))
-  | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(65, 18.5, 0)) | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(102, 18.5, 0))
-  | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(65, -18.5, 0)) | add(cyl(3, 3, segs=32) | align_z0(19.75) | move(102, -18.5, 0))
-  | cut(cyl(1.5, 10, segs=24) | align_z0(19) | move(65, 18.5, 0)) | cut(cyl(1.5, 10, segs=24) | align_z0(19) | move(102, 18.5, 0))
-  | cut(cyl(1.5, 10, segs=24) | align_z0(19) | move(65, -18.5, 0)) | cut(cyl(1.5, 10, segs=24) | align_z0(19) | move(102, -18.5, 0))
+  | add(cyl(3.5, 3, segs=32) | align_z0(19.75) | move(65, 18.5, 0)) | add(cyl(3.5, 3, segs=32) | align_z0(19.75) | move(102, 18.5, 0))
+  | add(cyl(3.5, 3, segs=32) | align_z0(19.75) | move(65, -18.5, 0)) | add(cyl(3.5, 3, segs=32) | align_z0(19.75) | move(102, -18.5, 0))
+  | cut(cyl(1.35, 10, segs=24) | align_z0(19) | move(65, 18.5, 0)) | cut(cyl(1.35, 10, segs=24) | align_z0(19) | move(102, 18.5, 0))
+  | cut(cyl(1.35, 10, segs=24) | align_z0(19) | move(65, -18.5, 0)) | cut(cyl(1.35, 10, segs=24) | align_z0(19) | move(102, -18.5, 0))
   | cut(box(200, 80, 5) | move(60, 0, 12))
   | cut(cyl(1.6, 80, segs=24) | rot(90,0,0) | move(128.57, 0, 35))
   | cut(cyl(1.6, 80, segs=24) | rot(90,0,0) | move(39, 0, 17.5))
