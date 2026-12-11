@@ -3,6 +3,7 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- **Đổi sang ESP32-CAM (AI Thinker), nằm TRONG tháp**: mạch dựng đứng sát vách trước, cài vào khe giữa 2 cặp gân, camera cố định + đèn flash nhìn ra cửa sổ 32 × 16; chừa ~22 phía sau cho dây dupont cắm thẳng; 2 khe thoát nhiệt mỗi bên. Tháp dài ra 126 (x 4..130, chìa 20 qua mũi nắp), cao 33; bỏ khay ESP32-C3 trên nóc. Tháp in úp (nóc xuống bàn). Trụ vít dời x 8 / 94.5, vít M3 × 30, pin dời x 13..90.
 - Lấy pin ra sạc không cần mở nắp thân: 2 trụ tháp cao suốt, vít **M3 × 25 bắt từ nóc tháp** (lỗ Ø3.4, hốc đầu Ø6.2 sâu 3), tán M3 nằm trong hốc lục giác dưới nắp (lắp một lần). Thay 2 vít M3 × 10 từ dưới lên.
 - Lỗ D bánh sao in ra nhỏ hơn trục TT (< 5.5 × < 4): nới từ 5.45 × 3.8 lên 5.8 × 4.1.
 - Bỏ khối chặn giữa 2 motor (người dùng: không cần — motor đã được vít M3 × 29 + tán ép vào thành).
