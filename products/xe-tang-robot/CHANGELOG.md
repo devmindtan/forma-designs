@@ -1,5 +1,110 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.22 — 2026-12-11 (nhánh xe-tang-robot/num-banh-sao)
+
+- Thêm chi tiết in **`nap_sao`** (2 cái): núm cùng kiểu `nap_truc` (đầu lục giác + chóp) có chốt Ø4.45 dài 3.3 ép vào hốc vít M2 ở mặt ngoài bánh sao — che vít, cạy ra được khi cần tháo.
+
+## Nháp v1.21 — 2026-12-11 (nhánh xe-tang-robot/num-hung-ho)
+
+- Núm `nap_truc` kiểu hầm hố: đầu bu-lông lục giác 8 × 2.8 vát cạnh + chóp nhọn lục giác + vành răng 12 cạnh Ø8.8 ở chân; cao 4.8, lỗ Ø3.1 sâu 3 (không đổi lắp ráp).
+
+## Nháp v1.20 — 2026-12-11 (nhánh xe-tang-robot/num-nho)
+
+- Núm `nap_truc` nhỏ và gọn hơn: Ø9 × 5 → **Ø6.5 × 4.2**, đầu bo tròn R1.6, vát mép dưới 0.3; lỗ Ø3.1 sâu 3. Trục cắt 124.5.
+
+## Nháp v1.19 — 2026-12-11 (nhánh xe-tang-robot/truc-tron-nap)
+
+- Trục là **thép tròn trơn Ø3** (không ren), dài 126.5. Lỗ thân Ø3.1 → Ø3.2 cho dễ xỏ; lỗ bánh giữ Ø3.5.
+- Thêm chi tiết in **`nap_truc`** (8 cái): núm Ø9 × 5 bo đầu, lỗ mù Ø3.1 sâu 4 ép chặt vào đầu trục (thêm keo 502 nếu lỏng), cách bánh 0.3. Thay 16 tán.
+
+## Nháp v1.18 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-khit)
+
+- Lỗ trục trên thân Ø3.4 → Ø3.1 (in ra ~Ø3.0): thanh ren M3 xỏ khít, không lắc. Lỗ bánh Ø3.3 → Ø3.5: bánh quay nhẹ trên thanh ren.
+
+## Nháp v1.17 — 2026-12-11 (nhánh xe-tang-robot/truc-xuyen-m3)
+
+- **Trục xuyên** (người dùng): 4 thanh ren M3 dài 130 xuyên ngang thân, mỗi thanh mang 1 cặp bánh (3 cặp bánh tì, 1 cặp bánh dẫn). Bỏ vít M3 × 40 từng bánh, lỗ ren mù, hốc tán.
+- Bánh tì hạ 19.5 → 17.5 để trục x 39 đi dưới motor; đáy thân 16.75 → 14.5 (sàn dày 5.25, trục cách mặt sàn 0.55).
+- Bánh tì: bỏ hốc tán trong moay-ơ, moay-ơ 27.1 (khe 0.3 tới vấu). Bánh dẫn: moay-ơ 28.5 (khe 0.4 tới thành).
+- Vòng xích tính lại (bước 10.04, bánh tì z 17.5): bánh dẫn x 128.57. Ngoài mỗi bánh: tán + tán khoá.
+
+## Nháp v1.16 — 2026-12-11 (nhánh xe-tang-robot/khe-banh-dan)
+
+- Bánh dẫn sát thân chỉ 0.08 mm (mặt bích trong + đầu moay-ơ) → không quay được khi in thật. Mặt bích trong R 19.68 → 18.88 (cao 6.3 → 5.5, vẫn 45°), moay-ơ 28.8 → 28: khe tới thân 0.8.
+
+## Nháp v1.15 — 2026-12-11 (nhánh xe-tang-robot/vat-duoi-ngoai)
+
+- Trả lại vát góc dưới phía sau nhưng **chỉ mặt ngoài**, 4 × 4 (45°); lòng thân giữ vuông, không lấn chỗ motor (góc mỏng nhất ~1.4).
+
+## Nháp v1.14 — 2026-12-11 (nhánh xe-tang-robot/banh-dan-co-dinh)
+
+- Bánh dẫn **cố định** (người dùng: rãnh căng sẽ trượt dần khi chạy): bỏ rãnh, lỗ tròn Ø3.4 tại x 129.18, z 35. Vị trí tính cho bước xích 10.04 (khe chốt ~0.2/khớp → xích vừa căng, còn dư chùng ~5 mm vòng). `src/gen_xich.py --buoc`.
+- Hốc lục giác ngoài giữ tán không xoay; khoét Ø7.6 phía trong cho tán thứ 2 khỏi chạm trần mũi.
+
+## Nháp v1.13 — 2026-12-11 (nhánh xe-tang-robot/mo-phong-truc-banh)
+
+- Mô phỏng lắp ráp thêm vít + tán trục 6 bánh tì và 2 bánh dẫn (trước chỉ có bánh).
+- **Sửa lỗi lộ ra nhờ mô phỏng:** lỗ Ø3.3 của bánh tì/bánh dẫn chỉ khoan tới z 20, không xuyên hết moay-ơ 28.8 → vít không xỏ qua được. Nay xuyên hết.
+- **Sửa:** rãnh căng bánh dẫn ở z 36, lệch 1 mm so với tâm bánh (z 35) → vít kẹt mép rãnh. Hạ rãnh + hốc tán về z 35.
+
+## Nháp v1.12 — 2026-12-11 (nhánh xe-tang-robot/lo-truc-ti-kin)
+
+- Lỗ trục 3 bánh tì (Ø2.8) trước xuyên lố vào lòng thân, lộ khe ở chân thành sát sàn. Nay lỗ kín phía trong: y 25.6..32.6 (vít cắt 33, đầu vít ~25.98).
+- Bánh tì sau (x 39) nằm trong hốc đầu to motor nên lỗ vẫn lộ ở mặt hốc → lỗ này y 26.9..32.6, **vít bánh tì x 39 cắt còn 31.5**.
+
+## Nháp v1.11 — 2026-12-11 (nhánh xe-tang-robot/khoi-giua-thap)
+
+- Khối chặn giữa 2 motor rút ngắn chiều dài: x 25..57 → x 25..41 (giữ cao 22.5), chừa đoạn x 41..59 phía lon motor cho dây điện.
+
+## Nháp v1.10 — 2026-12-11 (nhánh xe-tang-robot/doi-vit-nap)
+
+- Hốc lõm đầu to motor (x 30.2..59.3) phá vào lỗ vít nắp giữa (x 50) → dời 2 vít nắp giữa sang x 66 (thân + nắp).
+
+## Nháp v1.9 — 2026-12-11 (nhánh xe-tang-robot/hoc-dau-lon)
+
+- Sửa chỗ khoét: phần to hơn 1 mm là **đầu phía lon motor** (x 30.5..59), không phải đoạn có trục. Hốc lõm thành sâu 1.3 dời sang x 30.2..59.3; đoạn có trục áp thẳng vách.
+- Khối giữa 11.4 → 9.4 (khe 0.3 tới đầu to phía trong).
+
+## Nháp v1.8 — 2026-12-11 (nhánh xe-tang-robot/khac-1mm)
+
+- Người dùng cắt bỏ các vấu nhỏ thừa trên mặt hộp số; đoạn đầu 28.5 chỉ còn cao hơn mặt có trục 1 mm mỗi bên. Hốc lõm thành nông lại 2.35 → 1.3 (thành ở đó dày 3.7).
+- Bánh sao: lỗ D sâu thêm 0.5 (đầu trục cách đáy 1.5, phòng trục thật dài hơn ~1) → vít M2 × 8 ăn ~5.0.
+
+## Nháp v1.7 — 2026-12-11 (nhánh xe-tang-robot/khac-mat-motor)
+
+- Sửa lại theo ảnh mặt motor: khối hộp số (đầu có trục) dày 18.8 là mặt ép vách; trên mặt có các khấc/vấu nhỏ nhô 2.5 ở đoạn đầu 28.5. Hốc lõm thành quay về đoạn đầu (x −11.3..17.8, sâu 2.35) — v1.6 đặt nhầm sang phía lon motor.
+- Giữ trục ló 8 từ mặt hộp số và bánh sao của v1.6 (trục ăn ~7.5). Khối giữa trở lại 11.4.
+
+## Nháp v1.6 — 2026-12-11 (nhánh xe-tang-robot/khac-duoi-motor)
+
+- Sửa hướng motor: **đầu to 22.5 (khấc 2.5) nằm ở phía lon motor**, không phải đầu có trục. Hốc lõm ở thành dời sang x 30.2..59.3; đoạn có trục dày 18.8 áp sát thành.
+- Trục ló 8 tính từ mặt thân 18.8. Bánh sao: moay-ơ dài 33.68, lỗ D + hốc vít M2 dời lại → trục ăn ~7.5, vít M2 × 8 ăn ~5.5.
+- Khối giữa thu 11.4 → 7.7 để không chạm khấc phía trong. Trục trong chồng nhau ~4 → cắt mỗi trục trong ≥ 2.5 mm.
+
+## Nháp v1.5 — 2026-12-11 (nhánh xe-tang-robot/truc-8)
+
+- Sửa chiều dài trục motor: trục ló **8 tính từ đỉnh khấc** (khấc lún vào hốc thành nên không mất 2.5), tức 10.5 từ mặt hộp số. Trước đó (v1.3) mô hình chỉ cho 8 từ mặt hộp số.
+- Bánh sao: lỗ D + hốc vít M2 dời ra ngoài 2.5 → trục ăn vào bánh sao ~7.2 (trước ~4.7), vít M2 × 8 vẫn ăn ~5.5.
+- Trục phía trong 2 motor chồng nhau ~7.7 → cắt trục trong mỗi motor ≥ 4.5 mm.
+
+## Nháp v1.4 — 2026-12-11 (nhánh xe-tang-robot/bo-vat-duoi)
+
+- Bỏ vát góc dưới phía sau (v1.1): đuôi là chỗ đặt motor, vát ở đó chỉ ăn vào ngăn motor. Chỉ đầu xe vát (mũi vát trên 18° + vát dưới x 110..138, có từ v0.3).
+
+## Nháp v1.3 — 2026-12-11 (nhánh xe-tang-robot/kich-thuoc-motor)
+
+- Motor TT đo thật (ảnh người dùng): dài 70, cao 22.5, thân 18.8; hộp số 17.5 + khấc 2.5 mỗi mặt ở đoạn đầu dài 28.5; 2 trục, trục ra 8; 2 lỗ M3 cách nhau 17.5, cách trục 21.
+- **Cố định motor bằng vít M3 × 29** (trước đây chỉ có gân nắp ép): vít từ mặt ngoài thành qua motor, tán M3 áp mặt trong motor; 2 đầu vít đối diện cách nhau 2.2. Sàn có rãnh dưới tán lỗ dưới.
+- Thân rộng 52.6 → 60.2 (thành 4.3 → 5.0), xe rộng ~110 → ~118. Thành có hốc sâu 1.85 cho đoạn đầu hộp số (có khấc) lún vào, lỗ Ø14 xuyên cho moay-ơ bánh sao. Gân giữa 3 mm → khối giữa 11.4 (x 25..57). Nắp rộng theo.
+- Bánh sao: moay-ơ dài thêm 0.35, lỗ D + hốc vít M2 dời sâu 2.13 (trục lọt ~4.7, vít M2 × 8 vẫn ăn ~5.5).
+- Bánh tì 1 dời x 32 → 39 (tránh đầu vít dưới), bánh tì giữa 65 → 68.5; bánh dẫn 128.35 → 128.43 (tính lại vòng xích 36 mắt, `src/gen_xich.py`).
+- **Trục phía trong 2 motor chồng nhau ~2.7 mm → cắt trục trong mỗi motor ≥ 2 mm** khi lắp.
+
+## Nháp v1.2 — 2026-12-11 (nhánh xe-tang-robot/vit-m3x40)
+
+- Trục bánh tì/bánh dẫn: vít M3 × 40 ren lửng (trơn 25, ren 15) người dùng đã mua. Lỗ moay-ơ Ø3.3 ôm đoạn trơn, 4 mm cuối mở Ø3.9 để bánh không chạm ren. Vít cắt còn 33 để không lọt vào ngăn motor.
+- Sửa lỗi bánh bị kẹp chết khi siết vít: vít khoá vào thân bằng tán M3 (vấu 1.48 ngoài thân cho bánh tì, hốc Ø8.6 phía trong bánh chứa tán), đầu vít không còn ép bánh → bánh quay tự do, rơ dọc ~0.3.
+
 ## Nháp v1.1 — 2026-12-11
 
 - Thân: vát góc dưới phía sau 5 × 5 (45°) tránh chạm đường khi lên dốc; thành vát song song dày 2.5.
