@@ -7,7 +7,7 @@
 - Bản lề bám chắc vào hộp: 2 khớp thân cũ nằm ở góc bo tròn nên gần như không dính vách → đổi thành 1 khớp thân giữa dài 18 liền khối vai đặc trên phần vách đuôi phẳng, 2 khớp nắp dài 7.5 hai bên.
 - Giá ESP32-CAM làm lại: bỏ 4 gân mảnh treo từ nóc (đoạn gân dưới bị cắt rời thành mảnh thừa), thay bằng 2 khối đặc bám vách bên có rãnh 1.9 × 1 kẹp 2 mép mạch; khoét hở mép trước phía flash.
 - Công tắc hạ xuống z 8.5 (xa bản lề). Thêm 2 lỗ đi dây trên nắp thân: sau mạch cam (16 × 8, x 88) và cạnh trụ đuôi (6 × 9). Khe thoát nhiệt dời ra khỏi khối giá.
-- Cắt rời mũi xiên của thân (`khung_mui`, x ≥ 110) để in không support: in đứng trên mặt cắt, dán vào thân bằng keo 502/epoxy, 5 chốt định vị filament 1.75 dài 8 (lỗ Ø1.9 sâu 4 mỗi bên).
+- Tách **tấm mái xiên trên mũi** (`nap_mui`, x 110..138) khỏi thân: thân in đứng không cần support dưới mái; tấm in úp mặt ngoài xuống bàn, rộng ±26.6 ăn 1.5 vào gờ 2 vách bên, dán keo 502/epoxy.
 - Đo 10 mắt xích kéo căng = 100 mm → bước thật ~10.0: R bước bánh sao 16.425 → **16.26** (bước 10.05), hõm răng r 2.9 → **3.0** (lỗi ăn 3 nấc chủ yếu do hõm in nhỏ lại, hết khe).
 - Bánh sao ăn xích: in thử chỉ khớp đúng 3 nấc, nấc thứ 4 lệch (bước xích in thực tế > 10) → R bước 16.18 → 16.425 (bước 10.15), hõm răng r 2.75 → 2.9.
 - Bản lề gọn lại: khớp Ø6 vát mép, vai đỡ vát xiên; nắp dày 3.

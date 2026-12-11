@@ -169,16 +169,11 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(cyl(1.4, 12, segs=20) | move(104, -27.6, 42))
   | cut(box(8, 12.6, 2) | move(20.2, 0, 19.75))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-# MUI THAN (khung_mui): cat roi phan xien truoc x >= 110 de in khong support (in dung tren mat cat), dan vao than bang keo 502/epoxy;
-#   3 chot dinh vi = doan filament 1.75 dai 8 (lo O1.9 sau 4 moi ben) o 2 vach ben (z 24, 40) va san (z 17).
-_cat_mui = box(40, 80, 60) | move(130, 0, 30)
-_chot_mui = cyl(0.95, 8, segs=16) | rot(0, 90, 0) | move(110, 27.6, 24)
-  | add(cyl(0.95, 8, segs=16) | rot(0, 90, 0) | move(110, 27.6, 40))
-  | add(cyl(0.95, 8, segs=16) | rot(0, 90, 0) | move(110, -27.6, 24))
-  | add(cyl(0.95, 8, segs=16) | rot(0, 90, 0) | move(110, -27.6, 40))
-  | add(cyl(0.95, 8, segs=16) | rot(0, 90, 0) | move(110, 0, 17))
-khung_mui = khung | intersect(_cat_mui) | cut(_chot_mui)
-khung = khung | cut(_cat_mui) | cut(_chot_mui)
+# NAP MUI (nap_mui): tam mai xien tren mui than (x 110..138) cat roi -> than in khong can support duoi mai; nap in up mat ngoai xuong ban.
+#   Nap rong y +-26.6 (an 1.5 vao 2 vach ben thanh go do), dan keo 502/epoxy.
+_mai = extrude2d([(110,44),(134,36.6),(138.5,36.6),(138.5,48),(110,48)], -26.6, 26.6) | rot(90,0,0)
+nap_mui = khung | intersect(_mai)
+khung = khung | cut(_mai)
 mat_tren = box(124, 60.2, 3) | move(48, 0, 1.5) | bevel(vertical, 3, segs=6) | bevel(top_rim, 0.6)
   | add(box(6, 48, 4.6) | move(0, 0, -2.3))
   | cut(cyl(1.65, 10, segs=24) | move(-8, 27.6, 1.5))
