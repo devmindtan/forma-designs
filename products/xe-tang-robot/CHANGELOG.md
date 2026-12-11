@@ -3,6 +3,8 @@
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- **Khớp nối trục** (`truc_noi`, chi tiết mới, 2 cái): dán cứng lên trục D motor (lỗ D 5.7 × 4.0 sâu 7.5), ngoài 2 mặt vát Ø8.5/7 cài vào ổ Ø8.8/7.3 trong moay-ơ bánh sao, đầu ngoài lỗ mồi Ø2.5 cho **vít M3 × 8** (thay M2 × 8). Bánh sao: hốc đầu vít Ø6.2, lỗ Ø3.4. `nap_sao` chốt Ø6.15.
+- Bản lề + nắp pin chắc hơn: nắp dày 3.5, khớp Ø7 (khớp nắp dài 24, 2 khớp thân dài 11 có vai đỡ).
 - **Nắp hộp pin bản lề** (`nap_pin`, chi tiết mới): phần pin của tháp hở nóc, nắp lật ra sau trên 3 khớp Ø5, chốt bằng đoạn filament 1.75 dài 47 (lỗ Ø2.0); đóng thì mép trước lọt dưới gờ trên vách phần cam, khuyết ngón tay ở mép trước. Lấy pin không cần tháo vít.
 - **Tháp 2 bậc, nằm trọn trên nắp** (người dùng: hổng dưới chỗ cam, dư trên pin): phần pin cao 23, phần cam (x 76..110) cao 44; mạch cam đứng trên mặt nắp, không còn chìa ra ngoài mũi. Trụ vít x −6.5 / 79.5, vít M3 × 25. Công tắc dời ra vách đuôi tháp (bấm từ sau). Tháp in nằm nghiêng.
 - Lỗ D bánh sao thu lại 0.1 mỗi chiều: 5.7 × 4.0 (in thử lần 2: 5.8 × 4.1 hơi rộng).
