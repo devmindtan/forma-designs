@@ -1,10 +1,10 @@
-# xe-tang-robot — xe xích robot nhỏ (~16 cm, motor TT, ESP32-C3 + L298N)
+# xe-tang-robot — xe xích robot nhỏ (~18 cm, motor TT, ESP32-CAM + L298N)
 
 Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, kéo bằng motor TT vàng.
 
 Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 
-**Phiên bản hiện hành:** v1.1.0 (2026-12-11) — `releases/v1.1.0/`. Xe tăng leo địa hình, 4 trục thép xuyên thân, bánh dẫn cố định, **chưa có camera**; chưa in thử.
+**Phiên bản hiện hành:** v1.2.0 (2026-12-12) — `releases/v1.2.0/` (README đầy đủ: BOM, vít, in, lắp ráp, tinh chỉnh). ESP32-CAM trong tháp, nắp pin bản lề, khớp nối trục vít M3, 12 chi tiết in; chưa in thử nguyên bộ.
 
 ## Chi tiết
 | # | Chi tiết | SL cả xe |

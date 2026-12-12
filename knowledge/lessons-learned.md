@@ -4,6 +4,16 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-robot v1.2.0 — 2026-12-12
+- **Hỏi số đo thật trước khi chỉnh bước răng**: đoán bước 10.15 sai; người dùng kéo căng 10 mắt = 100 mm → bước 10.05. Hõm răng in nhỏ lại → chừa thêm ~0.1 bán kính.
+- **Núm ép lên trục phải ôm ≥ 2 × Ø trục** (6 mm cho Ø3): ôm 3 mm thì tuột. Tính chiều dài trục theo độ sâu núm, không ngược lại.
+- Lỗ D cho trục motor TT: in ra hụt ~0.25; 5.7 × 4.0 vừa.
+- Bản lề phải bám vào **phần vách phẳng**, không đặt trên góc bo (gần như không dính).
+- Chi tiết gắn chìm (công tắc): chỉ khoét lỗ cho núm + hốc định vị, không dựng hộp bao bên trong.
+- Mái xiên phía trên → tách tấm rời in úp rồi dán, thay vì in support. Hỏi rõ phạm vi cắt.
+- File in tách từ nguồn chung: luôn `del` chi tiết gốc khi đã có bản `_in` xoay, nếu không sẽ xuất 2 khối chồng nhau.
+- CLI `render` cảnh nhiều chi tiết phải có `--scene`, thiếu thì chỉ vẽ chi tiết cuối.
+
 ## xe-tang-robot v1.1.0 — 2026-12-11
 - **Mô phỏng phải có đủ phần cứng** (vít, tán, trục, khối giả motor có trục 2 bên): chỉ khi thêm vít/trục vào cảnh mới lộ lỗi lỗ bánh không xuyên hết moay-ơ, rãnh căng lệch tâm 1 mm, trục trong 2 motor đâm nhau.
 - Lint **NEAR_GAP < 0.5** giữa chi tiết quay và thân = lỗi (FDM dính/cọ), không phải "ổn". Khe quay tối thiểu 0.3–0.5.

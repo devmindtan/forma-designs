@@ -1,6 +1,8 @@
 # CHANGELOG — xe-tang-robot
 
-## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
+## v1.2.0 — 2026-12-12 (phát hành; gộp nháp nhánh `xe-tang-robot/lech-tam-motor`)
+
+ESP32-CAM trong tháp, nắp pin bản lề, khớp nối trục + vít M3, núm nón ôm trục 6 mm (trục 130.5), tấm mái mũi tách rời. Không lắp lẫn với v1.1.0.
 
 - Núm bánh sao `nap_sao` cùng dạng nón lục giác như núm trục (chân 11.2, cao 6.6), chốt giữ nguyên.
 - Núm trục `nap_truc` ôm trục sâu hơn: thân lục giác hình nón (rộng 11.2 ở chân, thon 7.6 ở đỉnh), cao 2.8 → 6.6, lỗ mù Ø3.1 sâu 3 → Ø2.95 sâu 6.3 (ép chặt). **Trục thép Ø3 dài 124.5 → 130.5** (ló 6 mm mỗi đầu).
