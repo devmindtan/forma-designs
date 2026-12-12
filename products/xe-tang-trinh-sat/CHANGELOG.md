@@ -2,6 +2,7 @@
 
 ## Nháp sau v1.2.0 — 2026-12-12 (nhánh `xe-tang-trinh-sat/lo-num-truc`)
 
+- **Tháp cắt ngang z 23**: phần đầu cam nhô lên tách thành `thap_dau` (số 14), in mặt cắt xuống bàn, dán 502 lại — cả 2 in không support.
 - **Chi tiết mới `chen_motor`** (số 13): khối đứng vuông 11.4 × 11.4 × 22 nhét giữa đuôi hộp số 2 motor (sau trục, phía đuôi xe), đứng trên sàn, ép đuôi motor áp thành (siết vít trên làm đuôi hở nhẹ). In đứng.
 - **Nắp thân nâng 3.2 mm** (linh kiện L298N nhô cao hơn ~2+ mm): thêm gờ bao rộng 5 cao 3.2 ngồi lên mép thành, tấm nắp ở z 3.2..6.2, gân ép motor dài theo, hốc tán tháp dời lên mặt dưới tấm. Vít nắp M3 × 8 → **M3 × 12**. Tháp, nắp pin, pin, mạch cam nâng theo 3.2.
 - Núm trục `nap_truc` và núm bánh sao `nap_sao`: giữ dáng nón lục giác, **đỉnh vát phẳng** (bỏ chóp nhọn), cao 6.6.

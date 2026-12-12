@@ -125,7 +125,7 @@ truc_noi = cyl(4.25, 14.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 #   duoi go O1.6 tren vach phan cam (an 0.4), khuyet ngon tay R5 o mep truoc. Lay pin: mo nap, nhac pin. Thao thap (it khi): 2 vit M3 x 25 (tru x -6.5 / 79.5, lo O3.4, hoc dau O6.2 - tru truoc sau 24 -> tua vit dai) -> tan M3 trong hoc luc giac duoi nap.
 #   Cong tac nguon vuong 12 x 12 day 6.5 (nut tron do O5.5, 2 chan ra o canh duoi): ap mat trong vach duoi (hoc 12.4 sau 1.5,
 #   y 11.5, tam z 10.5), chi nut lo ra qua lo O6.0; ranh 8 duoi hoc cho chan; dan keo nong/502. 3 khe thoat nhiet moi ben canh mach.
-#   In: thap nam nghieng (mat ben xuong ban), khong support.
+#   In: thap nam nghieng (mat ben xuong ban), khong support. DAU CAM (thap_dau, z 23..44) cat rieng: in mat cat xuong ban, dan 502 len than thap.
 _tc = [(-17,18.5),(-13,14.5),(110,14.5),(138,30),(138,38),(110,47),(-17,47)]
 _tt = [(-14,19.75),(110,19.75),(134,31.2),(134,36.6),(110,44),(110,60),(-14,60)]
 khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
@@ -192,7 +192,7 @@ mat_tren = box(124, 60.2, 3) | move(48, 0, 4.7) | bevel(vertical, 3, segs=6) | b
   | cut(box(6, 9, 10) | bevel(vertical, 1.5, segs=4) | move(-6.5, -11, 3.1)) | cut(box(8, 16, 10) | bevel(vertical, 2, segs=4) | move(88, 0, 3.1))
   | cut(box(10, 16, 10) | bevel(vertical, 2, segs=4) | move(58, 0, 3.1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6)
+_thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6)
   | add(box(34, 47, 44) | move(93, 0, 22) | bevel(vertical, 6, segs=6) | bevel(top_rim, 4, segs=3))
   | cut(box(117, 43, 23) | bevel(vertical, 4, segs=6) | move(48.5, 0, 10.5))
   | cut(box(96, 60, 10) | move(28, 0, 26)) | cut(box(28, 43, 43) | move(93, 0, 20.5))
@@ -212,6 +212,9 @@ thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6)
   | cut(cyl(1.0, 60, segs=16) | rot(90,0,0) | move(-15.5, 0, 22))
   | add(cyl(0.8, 20, segs=16) | rot(90,0,0) | move(76, 0, 24.8))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+# CAT NGANG z 23 (nguoi dung 2026-12-12): dau cam nho len in rieng, dan lai (keo 502) -> ca 2 in khong support.
+thap = _thap | cut(box(40, 100, 60) | move(95, 0, 53))
+thap_dau = _thap | intersect(box(40, 100, 60) | move(95, 0, 53)) | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 nap_pin = box(88.6, 47, 3) | move(31.3, 0, 22.5) | bevel(vertical, 6, segs=6) | bevel(top_rim, 1, segs=3)
   | add(cyl(3, 7.5, segs=48) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.5) | rot(90,0,0) | move(-15.5, 13.25, 22))
   | add(cyl(3, 7.5, segs=48) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.5) | rot(90,0,0) | move(-15.5, -13.25, 22))
