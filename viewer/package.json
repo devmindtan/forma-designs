@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
     "marked": "^17.0.0",
     "three": "0.186.1"
   },

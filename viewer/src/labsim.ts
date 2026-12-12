@@ -1,0 +1,208 @@
+// Phan VAT LY cua phong lab (khong phu thuoc DOM — chay duoc ca trong Node de kiem thu: npx tsx viewer/test/lab_test.ts).
+// Toa do: met, truc three (Y len). Forma (mm, Z len): F(x, y, z) -> (x, z, -y) / 1000.
+// Xich mo phong bang cac banh tiep dat co motor (sao, 3 banh ti tren tay don lo xo, banh dan) — khong mo phong tung mat xich.
+import * as THREE from "three";
+import RAPIER from "@dimforge/rapier3d-compat";
+
+export const MM = 0.001;
+export const F = (x: number, y: number, z: number) => new THREE.Vector3(x * MM, z * MM, -y * MM);
+
+// ---------- thong so xe (theo src/banh_xich.forma, nhap v1.3) ----------
+export const GROUND_Z = -2;                 // mat dat duoi banh ti (tam chot 12.5 + gai/day xich 7)
+const TRACK_Y = 51, TRACK_HALF = 10;        // tam be rong xich (y), nua be rong
+const SAO = { x: 0, z: 31, r: 23.2, m: 0.017 };
+const DAN = { x: 128.57, z: 35, r: 23.2, m: 0.012 };
+const TI = [39, 68.5, 98].map((x, i) => ({ x, z: 17.5, r: 19.5, m: 0.007, P: { x: x - 11.5, z: 24 }, up: i < 2 ? 18 : 12 }));
+const DROOP = 6;                            // do (cham dem chan duoi)
+const K_SPRING = 245 * 0.016 * 0.016;       // N.m/rad: lo xo 0.245 N/mm x can 16 mm
+const PRELOAD = 1.0 * 0.016;                // N.m (nen san 4 mm ~ 1 N)
+const R_SAO_PITCH = 0.01618;
+// On dinh so: bo giai khong chiu ti le khoi luong qua lon (tay don 3 g / than 400 g) -> tang khoi luong banh/tay don, tru bot o than.
+const WHEEL_M = 0.02, ARM_M = 0.01;
+const W0_6V = 20.9, T_STALL_6V = 0.08;      // motor TT 1:48 @6 V: ~200 v/ph khong tai, ~0.8 kg.cm ket
+export const VOLT: Record<string, number> = { l298: 5.0, tb85: 6.0, tb100: 7.1 };
+
+export interface Opt { driver: string; susp: string; pin: string; lane: number }
+interface Box { m: number; c: [number, number, number]; s: [number, number, number]; collide?: boolean }
+function chassisBoxes(pin: string, driver: string): Box[] {
+  const b: Box[] = [
+    { m: 0.095, c: [60.5, 0, 30.75], s: [155, 60.2, 32.5], collide: true },   // than
+    { m: 0.030, c: [48, 0, 50.1], s: [124, 60.2, 6.2], collide: true },       // nap
+    { m: 0.030, c: [45.75, 0, 64.7], s: [128.5, 47, 23], collide: true },     // thap
+    { m: 0.012, c: [92.6, 0, 86.7], s: [34.8, 47, 21], collide: true },       // dau cam
+    { m: 0.030, c: [23.2, 15.4, 31], s: [70, 19, 22.5] }, { m: 0.030, c: [23.2, -15.4, 31], s: [70, 19, 22.5] }, // motor
+    { m: 0.012, c: [100, 0, 73], s: [5, 27, 40] },                             // ESP32-CAM
+    // xich (~56 g) + banh that (~60 g) da nam trong khoi luong banh/tay don gia lap (WHEEL_M, ARM_M)
+  ];
+  b.push(pin === "top" ? { m: 0.096, c: [36.5, 0, 63.2], s: [77, 41, 20] } : { m: 0.096, c: [70, 0, 30], s: [77, 41, 20] });
+  b.push(driver === "l298" ? { m: 0.028, c: [83.5, 0, 35], s: [43, 43, 26] } : { m: 0.004, c: [83.5, 0, 25], s: [20, 20, 3] });
+  return b;
+}
+
+export const LANE_Z = [0, -0.7, -1.4, -2.1, -2.9, -3.6, -4.3, -5.0];
+export const LANE_NAME = ["Bãi phẳng", "Dốc 15° / 25° / 35°", "Bậc 10 / 20 / 30 mm", "Bãi đá", "Dốc ngang 15°", "Dốc ngang 20°", "Dốc ngang 25°", "Dốc ngang 30°"];
+export const SIDE_DEG: Record<number, number> = { 4: 15, 5: 20, 6: 25, 7: 30 };
+const SIDE_W = 0.3;
+
+export interface Hooks {
+  box?(c: THREE.Vector3, h: THREE.Vector3, q: THREE.Quaternion, kind: string): void;
+  hull?(pts: THREE.Vector3[], kind: string): void;
+  label?(t: string, x: number, y: number, z: number): void;
+}
+export interface Drive { j: RAPIER.RevoluteImpulseJoint; r: number; side: number; f: number }
+export interface Veh { armJ: RAPIER.RevoluteImpulseJoint[]; chassis: RAPIER.RigidBody; bodies: Map<string, RAPIER.RigidBody>; drive: Drive[]; mass: number; com: THREE.Vector3; rest: Map<string, THREE.Matrix4>; tipSide: number; cgH: number }
+
+const G_TERRAIN = (0x0004 << 16) | 0xffff, G_CHASSIS = (0x0001 << 16) | 0x0004, G_WHEEL = (0x0002 << 16) | 0x0004;
+const qCyl = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2); // truc Y -> truc Z
+const poseMat = (t: THREE.Vector3, q = new THREE.Quaternion()) => new THREE.Matrix4().compose(t, q, new THREE.Vector3(1, 1, 1));
+
+export class Sim {
+  world: RAPIER.World;
+  mu = 0.8;
+  terrain: RAPIER.Collider[] = [];
+  veh: Veh | null = null;
+  opt: Opt;
+  thrL = 0; thrR = 0;
+  constructor(opt: Opt, hooks: Hooks = {}) {
+    this.opt = opt;
+    this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+    this.world.timestep = 1 / 240;
+    this.world.integrationParameters.numSolverIterations = 12;
+    this.world.lengthUnit = 0.02;   // vat nho co mm: thu hep sai so tiep xuc
+    this.world.integrationParameters.contact_natural_frequency = 30; this.world.integrationParameters.numInternalPgsIterations = 1;
+    this.buildTerrain(hooks);
+    this.buildVehicle();
+  }
+  static async init() { await RAPIER.init(); }
+
+  private fixed() { return this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()); }
+  private addBox(c: THREE.Vector3, h: THREE.Vector3, q: THREE.Quaternion, kind: string, hk: Hooks) {
+    this.terrain.push(this.world.createCollider(RAPIER.ColliderDesc.cuboid(h.x, h.y, h.z).setTranslation(c.x, c.y, c.z).setRotation(q)
+      .setFriction(this.mu).setCollisionGroups(G_TERRAIN), this.fixed()));
+    hk.box?.(c, h, q, kind);
+  }
+  private addHull(pts: THREE.Vector3[], kind: string, hk: Hooks) {
+    const arr = new Float32Array(pts.flatMap((p) => [p.x, p.y, p.z]));
+    this.terrain.push(this.world.createCollider(RAPIER.ColliderDesc.convexHull(arr)!.setFriction(this.mu).setCollisionGroups(G_TERRAIN), this.fixed()));
+    hk.hull?.(pts, kind);
+  }
+  private buildTerrain(hk: Hooks) {
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), Q = new THREE.Quaternion();
+    this.addBox(V(1, -0.05, -2.4), V(3, 0.05, 3.2), Q, "ground", hk);
+    LANE_Z.forEach((z, i) => hk.label?.(LANE_NAME[i], -0.3, 0, z + 0.2));
+    // 1: doc len/xuong 15, 25, 35 do, cao 50 mm
+    let x = 0.45;
+    for (const d of [15, 25, 35]) {
+      const h = 0.05, L = 0.25, w = 0.25, z = LANE_Z[1], run = h / Math.tan((d * Math.PI) / 180);
+      const xs = [x, x + run, x + run + L, x + 2 * run + L];
+      this.addHull([V(xs[0], 0, z - w), V(xs[0], 0, z + w), V(xs[1], h, z - w), V(xs[1], h, z + w), V(xs[2], h, z - w), V(xs[2], h, z + w), V(xs[3], 0, z - w), V(xs[3], 0, z + w)], "obs", hk);
+      hk.label?.(`${d}°`, xs[1], h, z + w);
+      x = xs[3] + 0.35;
+    }
+    // 2: bac 10, 20, 30 mm
+    [10, 20, 30].forEach((h, i) => { const cx = 0.6 + i * 0.7; this.addBox(V(cx, (h * MM) / 2, LANE_Z[2]), V(0.2, (h * MM) / 2, 0.25), Q, "obs", hk); hk.label?.(`${h} mm`, cx - 0.2, h * MM, LANE_Z[2] + 0.25); });
+    // 3: bai da
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 70; i++) {
+      const s = 0.006 + rnd() * 0.018;
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3));
+      this.addBox(V(0.45 + rnd() * 1.8, s * 0.35, LANE_Z[3] - 0.22 + rnd() * 0.44), V(s, s * 0.7, s * 0.9), q, "rock", hk);
+    }
+    // 4..7: doc ngang — xe dat san tren mat nghieng, chay doc x (thu lat ngang)
+    for (const [lane, deg] of Object.entries(SIDE_DEG)) {
+      const z = LANE_Z[+lane], h = 2 * SIDE_W * Math.tan((deg * Math.PI) / 180), x0 = -0.4, x1 = 1.8;
+      this.addHull([V(x0, 0, z + SIDE_W), V(x1, 0, z + SIDE_W), V(x0, h, z - SIDE_W), V(x1, h, z - SIDE_W), V(x0, 0, z - SIDE_W), V(x1, 0, z - SIDE_W)], "obs", hk);
+    }
+  }
+
+  setMu(mu: number) {
+    this.mu = mu;
+    for (const c of this.terrain) c.setFriction(mu);
+    if (this.veh) for (const b of this.veh.bodies.values()) for (let i = 0; i < b.numColliders(); i++) b.collider(i).setFriction(mu);
+  }
+
+  buildVehicle(spawnX = 0) {
+    const W = this.world, o = this.opt;
+    if (this.veh) for (const b of [this.veh.chassis, ...this.veh.bodies.values()]) W.removeRigidBody(b);
+    this.thrL = this.thrR = 0;
+    const deg = SIDE_DEG[o.lane] ?? 0, th = (deg * Math.PI) / 180;
+    const qS = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), th);
+    const spawnPos = new THREE.Vector3(spawnX, SIDE_W * Math.tan(th) + (-GROUND_Z * MM + 0.004) / Math.cos(th), LANE_Z[o.lane]);
+    const S = poseMat(spawnPos, qS);
+    const at = (p: THREE.Vector3) => p.clone().applyMatrix4(S);
+    const rot = { x: qS.x, y: qS.y, z: qS.z, w: qS.w };
+    const boxes = chassisBoxes(o.pin, o.driver);
+    let M = 0; const com = new THREE.Vector3();
+    for (const b of boxes) { M += b.m; com.addScaledVector(F(...b.c), b.m); }
+    com.divideScalar(M);
+    const I = new THREE.Vector3();
+    for (const b of boxes) {
+      const sx = b.s[0] * MM, sy = b.s[2] * MM, sz = b.s[1] * MM, d = F(...b.c).sub(com);
+      I.x += (b.m * (sy ** 2 + sz ** 2)) / 12 + b.m * (d.y ** 2 + d.z ** 2);
+      I.y += (b.m * (sx ** 2 + sz ** 2)) / 12 + b.m * (d.x ** 2 + d.z ** 2);
+      I.z += (b.m * (sx ** 2 + sy ** 2)) / 12 + b.m * (d.x ** 2 + d.y ** 2);
+    }
+    const chassis = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(spawnPos.x, spawnPos.y, spawnPos.z).setRotation(rot)
+      .setAdditionalMassProperties(M, com, I, { x: 0, y: 0, z: 0, w: 1 }).setCanSleep(false));
+    for (const b of boxes.filter((b) => b.collide)) {
+      const c = F(...b.c);
+      W.createCollider(RAPIER.ColliderDesc.cuboid((b.s[0] * MM) / 2, (b.s[2] * MM) / 2, (b.s[1] * MM) / 2).setTranslation(c.x, c.y, c.z)
+        .setDensity(0).setFriction(0.5).setCollisionGroups(G_CHASSIS), chassis);
+    }
+    const bodies = new Map<string, RAPIER.RigidBody>(), rest = new Map<string, THREE.Matrix4>([["chassis", poseMat(new THREE.Vector3())]]);
+    const drive: Drive[] = []; const armJ: RAPIER.RevoluteImpulseJoint[] = [];
+    const V = VOLT[o.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH, Fst = (T_STALL_6V * (V / 6)) / R_SAO_PITCH;
+    let mTot = M;
+    const wheel = (key: string, pos: THREE.Vector3, r: number, m: number, parent: RAPIER.RigidBody, parentLocal: THREE.Vector3, side: number) => {
+      const p = at(pos);
+      // quan tinh quay: roto motor TT qua hop so 48:1 (~1e-7 x 48^2 ~ 2e-4 kg.m2 / ben) chia cho cac banh -> on dinh motor
+      const b = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(p.x, p.y, p.z).setRotation(rot).setCanSleep(false)
+        .setAdditionalMassProperties(0, { x: 0, y: 0, z: 0 }, { x: 4e-5, y: 4e-5, z: 4e-5 }, { x: 0, y: 0, z: 0, w: 1 }));
+      W.createCollider(RAPIER.ColliderDesc.cylinder(TRACK_HALF * MM, r * MM).setRotation(qCyl).setMass(WHEEL_M).setFriction(this.mu).setCollisionGroups(G_WHEEL), b);
+      mTot += WHEEL_M;
+      const j = W.createImpulseJoint(RAPIER.JointData.revolute(parentLocal, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 }), parent, b, true) as RAPIER.RevoluteImpulseJoint;
+      j.configureMotorModel(RAPIER.MotorModel.ForceBased);
+      drive.push({ j, r: r * MM, side, f: ((Fst / v0) * (r * MM) ** 2) / 3 });
+      bodies.set(key, b); rest.set(key, poseMat(pos));
+    };
+    for (const side of [1, -1]) {
+      const y = side * TRACK_Y, tag = side > 0 ? "R" : "L";
+      wheel(`s${tag}`, F(SAO.x, y, SAO.z), SAO.r, SAO.m, chassis, F(SAO.x, y, SAO.z), side);
+      wheel(`i${tag}`, F(DAN.x, y, DAN.z), DAN.r, DAN.m, chassis, F(DAN.x, y, DAN.z), side);
+      TI.forEach((t, i) => {
+        const Pp = F(t.P.x, y, t.P.z), Wp = F(t.x, y, t.z), pp = at(Pp);
+        const arm = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(pp.x, pp.y, pp.z).setRotation(rot).setCanSleep(false)
+          .setAdditionalMassProperties(ARM_M, { x: 0, y: 0, z: 0 }, { x: 4e-6, y: 4e-6, z: 4e-6 }, { x: 0, y: 0, z: 0, w: 1 }));
+        mTot += ARM_M;
+        const rad = Math.PI / 180, jd = RAPIER.JointData.revolute(Pp, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 });
+        const ja = W.createImpulseJoint(jd, chassis, arm, true) as RAPIER.RevoluteImpulseJoint;
+        if (o.susp === "on") ja.setLimits(-DROOP * rad, t.up * rad); else ja.setLimits(-0.001, 0.001);   // (jd.limits bi bo qua)
+        ja.configureMotorModel(RAPIER.MotorModel.ForceBased);
+        if (o.susp === "on") ja.configureMotorPosition(-PRELOAD / K_SPRING, K_SPRING, 0.0006);
+        armJ.push(ja);
+        bodies.set(`a${tag}${i + 1}`, arm); rest.set(`a${tag}${i + 1}`, poseMat(Pp));
+        wheel(`w${tag}${i + 1}`, Wp, t.r, t.m, arm, Wp.clone().sub(Pp), side);
+      });
+    }
+    const cgH = com.y - GROUND_Z * MM;
+    this.veh = { chassis, bodies, drive, armJ, mass: mTot, com, rest, cgH, tipSide: (Math.atan((TRACK_Y * MM) / cgH) * 180) / Math.PI };
+  }
+
+  // ga trai/phai -1..1 (dich dan theo dt)
+  control(tl: number, tr: number, dt: number) {
+    if (!this.veh) return;
+    const k = Math.min(1, dt * 6);
+    this.thrL += (tl - this.thrL) * k; this.thrR += (tr - this.thrR) * k;
+    const V = VOLT[this.opt.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH;
+    for (const d of this.veh.drive) d.j.configureMotorVelocity((-(d.side > 0 ? this.thrR : this.thrL) * v0) / d.r, d.f);
+  }
+  step() { this.world.step(); }
+
+  state() {
+    const c = this.veh!.chassis, r = c.rotation(), t = c.translation(), v = c.linvel();
+    const q = new THREE.Quaternion(r.x, r.y, r.z, r.w);
+    const fwd = new THREE.Vector3(1, 0, 0).applyQuaternion(q), up = new THREE.Vector3(0, 1, 0).applyQuaternion(q), side = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+    const deg = (a: number) => (Math.asin(Math.max(-1, Math.min(1, a))) * 180) / Math.PI;
+    return { pos: new THREE.Vector3(t.x, t.y, t.z), q, speed: v.x * fwd.x + v.y * fwd.y + v.z * fwd.z, pitch: deg(fwd.y), roll: deg(side.y), upY: up.y, fwd };
+  }
+}

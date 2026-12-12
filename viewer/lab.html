@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phòng lab mô phỏng — xe tăng trinh sát</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #14171b; color: #dde3ea; font: 14px system-ui, sans-serif; overflow: hidden; }
+    #c { width: 100vw; height: 100vh; display: block; }
+    .panel { position: fixed; background: rgba(20, 24, 30, 0.88); border: 1px solid #2c333d; border-radius: 8px; padding: 10px 12px; }
+    #setup { top: 12px; left: 12px; width: 250px; }
+    #setup h1 { font-size: 15px; margin: 0 0 8px; }
+    #setup label { display: block; margin: 6px 0 2px; color: #9aa6b2; font-size: 12px; }
+    #setup select, #setup input[type=range] { width: 100%; }
+    #setup .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    button { background: #26303b; color: #dde3ea; border: 1px solid #3a4552; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+    button:hover { background: #31404f; }
+    #hud { top: 12px; right: 12px; width: 220px; font-variant-numeric: tabular-nums; }
+    #hud .v { float: right; font-weight: 600; }
+    #hud div { margin: 3px 0; }
+    #warn { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 34px; font-weight: 700; color: #ff5a4f; text-shadow: 0 2px 8px #000; display: none; }
+    #help { bottom: 12px; left: 12px; color: #9aa6b2; font-size: 12px; }
+    #touch { position: fixed; bottom: 16px; right: 16px; display: grid; grid-template-columns: repeat(3, 56px); gap: 6px; }
+    #touch button { height: 56px; font-size: 20px; }
+    #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #14171bcc; }
+    .bar { height: 6px; background: #2c333d; border-radius: 3px; overflow: hidden; margin-top: 2px; }
+    .bar i { display: block; height: 100%; background: #4da3ff; width: 0; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="setup" class="panel">
+    <h1>🧪 Phòng lab — xe trinh sát</h1>
+    <label>Mạch điều khiển motor</label>
+    <select id="driver">
+      <option value="l298">L298N (motor nhận ~5.0 V)</option>
+      <option value="tb85" selected>TB6612 giới hạn PWM 85% (~6.0 V)</option>
+      <option value="tb100">TB6612 100% (~7.1 V)</option>
+    </select>
+    <label>Giảm xóc</label>
+    <select id="susp">
+      <option value="on" selected>Có (tay đòn + lò xo, v1.3)</option>
+      <option value="off">Không (bánh cố định, v1.2)</option>
+    </select>
+    <label>Vị trí pin 2×18650</label>
+    <select id="pin">
+      <option value="top" selected>Trên nóc trong tháp (hiện tại)</option>
+      <option value="low">Dưới đáy thân (giả định)</option>
+    </select>
+    <label>Hệ số bám xích–mặt đất: <span id="muv">0.8</span></label>
+    <input id="mu" type="range" min="0.3" max="1.2" step="0.05" value="0.8" />
+    <label>Khu thử (phím 1–8)</label>
+    <div class="row">
+      <button data-lane="0">Phẳng</button>
+      <button data-lane="1">Dốc</button>
+      <button data-lane="2">Bậc</button>
+      <button data-lane="3">Đá</button>
+    </div>
+    <div class="row">
+      <button data-lane="4">Ngang 15°</button>
+      <button data-lane="5">20°</button>
+      <button data-lane="6">25°</button>
+      <button data-lane="7">30°</button>
+    </div>
+    <div class="row"><button id="reset">↺ Đặt lại (R)</button><button id="cam">🎥 Camera (C)</button></div>
+  </div>
+  <div id="hud" class="panel">
+    <div>Tốc độ <span class="v" id="spd">0</span></div>
+    <div>Nghiêng dọc (pitch) <span class="v" id="pitch">0</span></div>
+    <div>Nghiêng ngang (roll) <span class="v" id="roll">0</span></div>
+    <div>Ga trái <span class="v" id="tl">0</span><div class="bar"><i id="bl"></i></div></div>
+    <div>Ga phải <span class="v" id="tr">0</span><div class="bar"><i id="br"></i></div></div>
+    <div>Khối lượng <span class="v" id="mass">–</span></div>
+    <div>Trọng tâm cao <span class="v" id="cg">–</span></div>
+    <div>Góc lật ước tính <span class="v" id="tip">–</span></div>
+  </div>
+  <div id="warn">⚠ SẮP LẬT</div>
+  <div id="help" class="panel">W/S hoặc ↑/↓: tiến/lùi · A/D hoặc ←/→: quay · Shift: chạy chậm · R: đặt lại · C: đổi camera · 1–8: chọn khu thử</div>
+  <div id="touch">
+    <span></span><button data-k="f">▲</button><span></span>
+    <button data-k="l">◀</button><button data-k="b">▼</button><button data-k="r">▶</button>
+  </div>
+  <div id="loading">Đang nạp mô hình xe…</div>
+  <script type="module" src="/src/lab.ts"></script>
+</body>
+</html>

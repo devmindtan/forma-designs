@@ -20,3 +20,11 @@ npm run dev        # mở http://127.0.0.1:5180
 - `server/repo.ts` — quét repo, chặn đường dẫn ra ngoài `products/`.
 - `server/plugin.ts` — plugin Vite: `/api/manifest`, `/api/model?path=…`, `/repo/<đường dẫn>`, theo dõi file.
 - `src/main.ts` — giao diện three.js.
+
+## Phòng lab lái thử (`/lab.html`)
+
+Mô phỏng vật lý (Rapier) xe trinh sát bản nháp `products/xe-tang-trinh-sat/work/xe.forma`: lái bằng W/A/S/D, khu thử
+phẳng / dốc 15–35° / bậc 10–30 mm / bãi đá / dốc ngang 15–30°. So sánh L298N ↔ TB6612, có/không giảm xóc, pin trên nóc/dưới đáy.
+Vật lý ở `src/labsim.ts` (không cần trình duyệt): `npx tsx test/lab_test.ts` chạy các bài thử và in tốc độ, góc nghiêng, có lật không.
+Giới hạn: xích mô phỏng bằng các bánh tiếp đất có motor (không từng mắt) → đá lọt giữa các bánh làm kẹt nhiều hơn thực tế;
+khối lượng bánh/tay đòn được tăng để bộ giải ổn định (trừ phần xích ở thân).
