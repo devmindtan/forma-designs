@@ -2,7 +2,7 @@
 
 ## Nháp sau v1.2.0 — 2026-12-12 (nhánh `xe-tang-trinh-sat/lo-num-truc`)
 
-- Núm trục `nap_truc` và núm bánh sao `nap_sao` đổi sang **khối vuông thon mặt phẳng** (11.2 → 8.6, cao 7.4), bỏ chóp nhọn lục giác.
+- Núm trục `nap_truc` và núm bánh sao `nap_sao`: giữ dáng nón lục giác, **đỉnh vát phẳng** (bỏ chóp nhọn), cao 6.6.
 - Phản hồi in thử v1.2.0: lỗ núm trục `nap_truc` quá nhỏ, không ấn vào trục thép Ø3 được → lỗ mù Ø2.95 → **Ø3.15** (in ra ~Ø3.0, vẫn sâu 6.3). Dự kiến v1.2.1.
 
 ## Đổi tên — 2026-12-12
