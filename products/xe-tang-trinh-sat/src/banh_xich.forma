@@ -239,15 +239,15 @@ nap_pin = box(88.6, 47, 3) | move(31.3, 0, 22.5) | bevel(vertical, 6, segs=6) | 
 #   2 tay (tay_duoi phai/trai, guong) bat chung 2 vit M3 goc sau mat_tren (x -8, y +-27.6; vit M3x12 -> M3x16), tai day 3.5 nam tren mat_tren (z 53.2).
 #   Con lan con_lan_duoi O12 dai 47.2 quay tren truc thep O3 dai 70 (lo tay 3.05 om chat, con lan 3.4 quay), 2 dau chan nap_truc.
 #   Tam con lan (x -45, z 40.8): xe ngua 38 deg quanh day banh sao (x 0, dat z -2) thi con lan cham dat -> chan truoc nguong lat 45 deg.
-#   Thanh nghieng 6 day cach goc sau than >= 3 mm. Tai trong: 15 N (SF 3) / 2 tay x can 35 -> sigma = 6M/(b t^2) ~ 7 MPa (b 7.2, t 6).
+#   Tay cong lien (2 duong cong Bezier, dau tai bo tron, o truc R5.5 lien than), vat 0.6 nhu than; cach goc sau than >= 2.8 mm. Tai trong: 15 N (SF 3) / 2 tay x can 35 -> sigma = 6M/(b t^2) ~ 7 MPa (b 7.2, t 6).
 #   In: nam nghieng (mat xz tren ban) -> uon nam trong mat lop.
-_bd = [(-3,53.2),(-3,56.7),(-18.43,58.64),(-46.43,43.44),(-43.57,38.16),(-15.57,53.2)]
-tay_duoi = extrude2d(_bd, -31.2, -24.0) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.5) | rot(90,0,0)
-  | add(cyl(5, 7.2, segs=48) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.5) | rot(90,0,0) | move(-45, 27.6, 40.8))
+_bd = [(-3.00,56.70),(-6.28,57.28),(-9.53,57.66),(-12.77,57.82),(-16.00,57.78),(-19.20,57.53),(-22.38,57.07),(-25.55,56.40),(-28.70,55.52),(-31.83,54.44),(-34.94,53.15),(-38.03,51.65),(-41.11,49.94),(-44.16,48.02),(-47.20,45.90),(-48.62,44.94),(-49.71,43.64),(-50.35,42.06),(-50.48,40.36),(-50.09,38.71),(-49.20,37.25),(-47.92,36.14),(-46.35,35.47),(-44.65,35.31),(-43.00,35.70),(-39.59,38.08),(-36.36,40.30),(-33.31,42.34),(-30.44,44.22),(-27.76,45.93),(-25.25,47.47),(-22.92,48.85),(-20.78,50.06),(-18.81,51.09),(-17.03,51.96),(-15.42,52.67),(-14.00,53.20),(-3.00,53.20),(-2.33,53.33),(-1.76,53.71),(-1.38,54.28),(-1.25,54.95),(-1.38,55.62),(-1.76,56.19),(-2.33,56.57)]
+tay_duoi = extrude2d(_bd, -31.2, -24.0) | bevel(top_rim, 0.6, segs=3) | bevel(bottom_rim, 0.6, segs=3) | rot(90,0,0)
   | cut(cyl(1.525, 20, segs=30) | rot(90,0,0) | move(-45, 27.6, 40.8))
   | cut(cyl(1.65, 20, segs=24) | move(-8, 27.6, 55))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 tay_duoi_t = tay_duoi | mirror("y", union=false) | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-con_lan_duoi = cyl(6, 47.2, segs=64) | align_z0(-23.6) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.6)
+con_lan_duoi = cyl(6, 47.2, segs=64) | align_z0(-23.6) | bevel(top_rim, 1.2, segs=4) | bevel(bottom_rim, 1.2, segs=4)
+  | cut(pipe(6.5, 5.4, 1.6, segs=64) | align_z0(-8.8)) | cut(pipe(6.5, 5.4, 1.6, segs=64) | align_z0(7.2))
   | cut(cyl(1.7, 60, segs=24) | align_z0(-30))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
