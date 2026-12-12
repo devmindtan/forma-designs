@@ -33,7 +33,8 @@ banh_sao = cyl(17.0, 21, segs=120) | align_z0(1.5) | bevel(top_rim, 0.6) | bevel
   | add(cyl(19.68, 1.5, segs=120) | align_z0(0) | bevel(bottom_rim, 0.4))
   | add(cone(17.0, 19.68, 2.68, segs=120) | align_z0(22.5))
   | add(cyl(6, 8.5, segs=64) | align_z0(25.18))
-  | cut(cyl(4.4, 20, segs=48) | align_z0(19) | intersect(box(7.3, 20, 100)))
+  | cut(cyl(4.5, 20, segs=48) | align_z0(19) | intersect(box(7.5, 20, 100)))
+  | cut(cone(4.5, 5.3, 0.8, segs=48) | align_z0(32.89))
   | cut(cyl(1.7, 40, segs=24) | align_z0(-1))
   | cut(cyl(3.1, 18.5, segs=32) | align_z0(-1))
   | cut(cyl(2.3, 13, segs=32) | align_z0(0))
@@ -47,7 +48,7 @@ banh_dan = cyl(13.38, 21, segs=120) | align_z0(1.5)
   | cut(cyl(1.95, 5, segs=32) | align_z0(24.8))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
-  | add(cyl(13.4, 1.5, segs=96) | align_z0(0) | bevel(bottom_rim, 0.4))
+  | add(cyl(12.3, 1.5, segs=96) | align_z0(0) | bevel(bottom_rim, 0.4))
   | add(cone(9.7, 13.4, 3.7, segs=96) | align_z0(22.5))
   | add(cyl(4, 27.1, segs=48) | align_z0(0))
   | cut(cyl(1.75, 40, segs=32) | align_z0(-1))
@@ -62,7 +63,7 @@ nap_sao = cone(5.6, 3.8, 6.6, segs=6) | align_z0(0) | bevel(top_rim, 0.5) | beve
   | add(cyl(3.075, 3.3, segs=32) | align_z0(-3.3) | bevel(bottom_rim, 0.3))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # KHOP NOI TRUC (truc_noi): dan cung (keo 502/epoxy) len truc D cua motor TT (lo D 5.7 x 4.0 sau 7.5), ngoai 2 mat vat O8.5 / 7
-#   cai vao o 2 mat vat O8.8 / 7.3 trong moay-o banh sao (truyen luc qua mat vat, khong qua keo). Dau ngoai co lo moi O2.7 (in ra ~2.5) sau 6
+#   cai vao o 2 mat vat O9.0 / 7.5 (v1.3: noi tu 8.8 / 7.3 — in thu qua chat, khong thao duoc; vat mieng 0.8) trong moay-o banh sao (truyen luc qua mat vat, khong qua keo). Dau ngoai co lo moi O2.7 (in ra ~2.5) sau 6
 #   cho vit M3 x 8 tu mat ngoai banh sao (hoc dau O6.2, day 1.5, lo O3.4) -> thay vit M2. In dung, dau lo D len tren.
 truc_noi = cyl(4.25, 18.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | bevel(top_rim, 0.4)
   | cut(cyl(2.85, 10, segs=48) | align_z0(10.7) | intersect(box(4.0, 10, 40)))
@@ -139,24 +140,24 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
   | cut(box(8, 12.6, 2) | move(20.2, 0, 19.75))
   | add(cyl(4.2, 0.5, segs=40) | rot(90,0,0) | move(27.5, 30.35, 24)) | cut(cyl(1.35, 6, segs=24) | rot(90,0,0) | move(27.5, 28.10, 24))
   | add(box(3, 7.6, 8) | move(9.0, 33.90, 40) | bevel(vertical, 0.5)) | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(12.0, 34.05, 40) | bevel(top_rim, 0.4))
-  | add(box(4, 4.5, 0.9) | move(33.5, 32.35, 14.95))
+  | add(box(1.5, 4.5, 1.3) | move(33.25, 32.35, 15.15)) | add(box(3, 4.5, 2) | move(34.0, 32.35, 27.3))
   | add(cyl(4.2, 0.5, segs=40) | rot(90,0,0) | move(57, 30.35, 24)) | cut(cyl(1.35, 6, segs=24) | rot(90,0,0) | move(57, 28.10, 24))
   | add(box(3, 7.6, 8) | move(38.5, 33.90, 40) | bevel(vertical, 0.5)) | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(41.5, 34.05, 40) | bevel(top_rim, 0.4))
-  | add(box(4, 4.5, 0.9) | move(63, 32.35, 14.95))
+  | add(box(1.5, 4.5, 1.3) | move(62.75, 32.35, 15.15)) | add(box(3, 4.5, 2) | move(63.5, 32.35, 27.3))
   | add(cyl(4.2, 0.5, segs=40) | rot(90,0,0) | move(86.5, 30.35, 24)) | cut(cyl(1.35, 6, segs=24) | rot(90,0,0) | move(86.5, 28.10, 24))
   | add(box(3, 7.6, 8) | move(68.0, 33.90, 40) | bevel(vertical, 0.5)) | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(71.0, 34.05, 40) | bevel(top_rim, 0.4))
-  | add(box(4, 4.5, 0.9) | move(92.5, 32.35, 14.95))
+  | add(box(1.5, 4.5, 1.3) | move(92.25, 32.35, 15.15)) | add(box(3, 4.5, 2) | move(93.0, 32.35, 26.72))
   | cut(cyl(3.0, 2.4, segs=32) | rot(90,0,0) | move(20.2, 29.10, 22.25))
   | cut(cyl(3.0, 2.4, segs=32) | rot(90,0,0) | move(20.2, 29.10, 39.75))
   | add(cyl(4.2, 0.5, segs=40) | rot(90,0,0) | move(27.5, -30.35, 24)) | cut(cyl(1.35, 6, segs=24) | rot(90,0,0) | move(27.5, -28.10, 24))
   | add(box(3, 7.6, 8) | move(9.0, -33.90, 40) | bevel(vertical, 0.5)) | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(12.0, -34.05, 40) | bevel(top_rim, 0.4))
-  | add(box(4, 4.5, 0.9) | move(33.5, -32.35, 14.95))
+  | add(box(1.5, 4.5, 1.3) | move(33.25, -32.35, 15.15)) | add(box(3, 4.5, 2) | move(34.0, -32.35, 27.3))
   | add(cyl(4.2, 0.5, segs=40) | rot(90,0,0) | move(57, -30.35, 24)) | cut(cyl(1.35, 6, segs=24) | rot(90,0,0) | move(57, -28.10, 24))
   | add(box(3, 7.6, 8) | move(38.5, -33.90, 40) | bevel(vertical, 0.5)) | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(41.5, -34.05, 40) | bevel(top_rim, 0.4))
-  | add(box(4, 4.5, 0.9) | move(63, -32.35, 14.95))
+  | add(box(1.5, 4.5, 1.3) | move(62.75, -32.35, 15.15)) | add(box(3, 4.5, 2) | move(63.5, -32.35, 27.3))
   | add(cyl(4.2, 0.5, segs=40) | rot(90,0,0) | move(86.5, -30.35, 24)) | cut(cyl(1.35, 6, segs=24) | rot(90,0,0) | move(86.5, -28.10, 24))
   | add(box(3, 7.6, 8) | move(68.0, -33.90, 40) | bevel(vertical, 0.5)) | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(71.0, -34.05, 40) | bevel(top_rim, 0.4))
-  | add(box(4, 4.5, 0.9) | move(92.5, -32.35, 14.95))
+  | add(box(1.5, 4.5, 1.3) | move(92.25, -32.35, 15.15)) | add(box(3, 4.5, 2) | move(93.0, -32.35, 26.72))
   | cut(cyl(3.0, 2.4, segs=32) | rot(90,0,0) | move(20.2, -29.10, 22.25))
   | cut(cyl(3.0, 2.4, segs=32) | rot(90,0,0) | move(20.2, -29.10, 39.75))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
@@ -170,7 +171,7 @@ khung = khung | cut(_mai)
 #   Banh tai W = P + (11.5, -6.5) (z 17.5 nhu cu) tren doan truc thep O3 dai 39 ep vao lo O3.05 cua tay don + nap_truc ngoai.
 #   Can dung cao 16 (dinh z 40): LO XO NEN 0.5 x OD7.3 cat dai 18 nam ngang giua num dinh can va num tren khoi chan tren thanh
 #     (x P-17), lap dat dai 14 (nen san 4 ~1 N). Banh nang len -> can lui -> nen lo xo. Ti so can 16/11.5: banh ~1.4 N luc nghi,
-#     ~3.7 N khi nang 5 mm. Dem chan duoi tay don (x P+6) gioi han banh ha ~2.8 mm.
+#     ~3 N khi nang 3.9 mm. Dem chan duoi (x P+5..P+6.5, cao 1.3) gioi han banh ha ~2 mm (10 do); dem chan TREN (x P+5..P+8) gioi han banh NANG: banh 1, 2 ~3.9 mm (18 do, khong dung khoi chan/can tay don ke tiep); banh 3 ~2.5 mm (12 do, khong dung banh dan). Mat bich NGOAI banh ti R 13.4 -> 12.3 (khe toi banh dan).
 #   Do day tay don 4 (y 30.6..34.6); MOI THU NGOAI THAN (banh, sao, dan, xich) DOI RA +4 / phia: truc_noi dai 18.2, moay-o banh dan 32.5,
 #   truc thep banh dan 138.5. Dau vit motor M3 chim 2.2 vao thanh (doi M3 x 25) de lo xo banh 1 di qua.
 #   In tay don: nam, mat y 0 xuong ban.

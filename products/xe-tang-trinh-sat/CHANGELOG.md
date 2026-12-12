@@ -5,6 +5,8 @@
 Giữ ESP32-CAM; đổi mạch motor L298N → TB6612FNG.
 
 - **Giảm xóc lò xo** cho 6 bánh tì: mỗi bánh trên tay đòn xoay (`tay_don` phải, `tay_don_t` trái — số 15/16), trục xoay vít M3 × 6 bắt vào thành, bánh trên đoạn trục thép Ø3 dài 39 ép vào tay đòn + núm trục. Lò xo nén 0.5 × OD7.3 cắt dài 18, nằm ngang trên thành (giữa đỉnh cần và khối chặn). Bánh nâng được ~5 mm, hạ ~2.8 mm. Bỏ 3 trục thép xuyên thân của bánh tì.
+- Kiểm tra hành trình (bánh nâng/hạ, xen kẽ): thêm **chặn trên** — bánh 1, 2 nâng tối đa ~3.9 mm, bánh 3 ~2.5 mm (không đụng khối chặn/cần tay đòn kế tiếp, không đụng bánh dẫn); chặn dưới cho hạ ~1.2 mm. Mặt bích ngoài bánh tì R13.4 → 12.3 (khe tới bánh dẫn).
+- Ổ khớp nối trong bánh sao nới Ø8.8/7.3 → **Ø9.0/7.5** + vát miệng 0.8 (in thử: lắp quá chặt, không tháo được). Vẫn giữ vít M3 × 8 để giữ bánh.
 - Mọi thứ ngoài thân (bánh, sao, dẫn, xích) dời ra +4 mm mỗi bên cho tay đòn: `truc_noi` dài 18.2, moay-ơ bánh dẫn 32.5, trục thép bánh dẫn 138.5. Đầu vít motor chìm 2.2 vào thành → vít **M3 × 25** (trước 29).
 - Bánh sao: hõm răng mới — ổ tròn r3.1 (khe 0.6/phía quanh tai xích) + 2 sườn loe ra ngoài (6.2 → 9.6) để tai xích vào/ra tự do, hết chật.
 
