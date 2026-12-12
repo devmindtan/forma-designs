@@ -3,6 +3,7 @@
 Mới nhất ở trên.
 
 ## Nháp — 2026-12-12
+- O-ring theo hàng đã mua: đầu piston **14 × 2.4** (rãnh đáy Ø14.1, rộng 3), đầu xi lanh **6 × 2** (rãnh Ø9.3, rộng 2.6), ép ~18%. Lò xo băng đạn **0.5 × OD7.3**: thêm núm định tâm Ø5.8 cao 1.5 dưới nắp băng và trên miếng đẩy đạn.
 - Bịt thêm (kiểm tra 6 hướng tô đỏ bên trong): nắp kéo tới x 8 che khe trước băng đạn; đáy trước hạ xuống -19 tới x 9 (đầu xi lanh không còn lòi ra dưới, mặt vát không thủng rãnh piston). Chỉ còn lỗ luồn dây công tắc ở đáy (cố ý).
 - Bịt kín: vỏ hộp số thêm tấm lưng (y 15..15.95) áp vào thân, chỉ chừa lỗ Ø11.2 cho moay-ơ trục A; vách vỏ dày 2 (trước 1.4); các bánh răng hộp số dời ra 0.4 cách tấm lưng. Bầu dưới thân nới rộng (x -44..-12, đáy -41) để hốc bánh răng không ăn thủng mặt vát.
 - Làm gọn hình dáng: thân súng theo biên dạng ôm sát bên trong (bỏ khối thừa dưới xi lanh và trước băng đạn, chỉ giữ bầu dưới cho bánh răng + công tắc), vát mép 1 đều; vỏ hộp số ôm theo hình các bánh răng (bao lồi), 3 điểm bắt vít dời vào chỗ có thân; nòng thon Ø10 có gờ chân + đầu nòng 2 rãnh; khoét chỗ đầu vít nắp.
