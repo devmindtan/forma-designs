@@ -2,8 +2,8 @@
 # Truc nong: truc x (ban ve +x), tam nong y=0 z=0. Don vi mm.
 #
 # NGUYEN LY (kieu sung airsoft dien, don gian hoa):
-#   - Xi lanh O15.7 (xi_lanh, in dung) + piston co gioang O-ring 13 x 1.5. Lo xo nen nam trong vay piston.
-#   - Ong day (O6, long O3) lien voi mat truoc piston, xuyen qua dau xi lanh: lo khit O6.1 dai 5, boi mo (khong gioang; ro khi nho).
+#   - Xi lanh O18 (xi_lanh, in dung) + piston co gioang O-ring 14 x 2. Lo xo nen nam trong vay piston.
+#   - Ong day (O6, long O3) lien voi mat truoc piston, xuyen qua dau xi lanh (gioang O-ring 6 x 1.5).
 #   - LEN DAN: SERVO QUAY LIEN TUC 360 (SG90/MG90S ban 360, FS90R) quay banh rang khuyet m1.5 (12 rang, giu 5)
 #     -> keo thanh rang duoi piston lui 20 mm, nen lo xo. Mui ong day rut khoi day bang dan -> lo xo bang dan
 #     day vien ke tiep xuong 2 moi giu. Vau tren mat banh rang gat CONG TAC HANH TRINH o goc 110 do (keo 17.3 mm,
@@ -11,20 +11,20 @@
 #     (Servo 180 do thuong KHONG dung duoc: quay nguoc ve thi rang day thanh rang toi -> ket.)
 #   - BAN: quay servo tiep ~40 do -> rang cuoi roi thanh rang -> lo xo day piston lao toi:
 #     (1) mui ong day day vien dan ra khoi bang vao nong, bit kin day bang dan;
-#     (2) khi nen trong xi lanh (the tich quet ~3.4 cm3, long nong 2.8 cm3) qua 2 lo ngang -> long ong day -> sau vien dan
+#     (2) khi nen trong xi lanh (the tich quet ~4.6 cm3) qua 2 lo ngang -> long ong day -> sau vien dan
 #     -> vien dan (vay O7.5 kin nong O7.7) bay ra. Servo quay tiep, vau gat cong tac vong sau -> dung o trang thai len dan.
 #     => Moi lan bam = 1 vien, khong tre.
 #
 # VIEN DAN (dan): dai 13: vay sau O7.5 dai 3 (khoet coc O6.0 sau 4 -> vay deo, kin khi), than O7.0, mui vom.
 #     In dung, day xuong ban.
 # NONG (nong): ong O12 / long O7.7, dai 60, cam ep hoc O12.2 sau 8.
-# XI LANH (xi_lanh): ong O22/O15.7 (x -58..1.5) lien dau xi lanh day 5 (x 1.5..6.5), lo ong day O6.1 (boi mo). Khe day 6.4 cho thanh rang (x -54..-4). In dung, dau xuong ban.
+# XI LANH (xi_lanh): ong O22/O18 (x -58..1.5) lien dau xi lanh day 5 (x 1.5..6.5), lo ong day O6.2
+#     + ranh O-ring 6 x 1.5 (day ranh O8.4, rong 2). Khe day 6.4 cho thanh rang (x -54..-4). In dung, dau xuong ban.
 # NAP XI LANH (nap_xi_lanh): nut bit duoi + chot dan huong lo xo O6 dai 25.
-# PISTON (piston): dau O15.3 dai 6, ranh O-ring 13 x 1.5 (day O13.2 -> gian 1.5%, rong 2.0, ep 0.25/ben ~17%);
-#     vay O15/12.8 dai 26;
+# PISTON (piston): dau O17.7 dai 6, ranh O-ring 14 x 2 (day O14.6, rong 2.4); vay O17.2/14.6 dai 26;
 #     thanh rang 6 rang m1.5 duoi vay; ong day O6 dai 30.3, long O3, 2 lo ngang O1.2 sat mat piston.
 #     Hanh trinh 20: mat truoc piston x -0.3 (toi) / -20.3 (lui); mui ong day x 30 (vao nong 1) / 9.5.
-# LO XO PISTON (mua): O ngoai <= 12.4, day 0.8-1.0, dai tu do ~60; dai 48 khi toi, 28 khi lui.
+# LO XO PISTON (mua): O ngoai <= 14, day 0.8-1.0, dai tu do ~60; dai 48 khi toi, 28 khi lui.
 #     Luc can keo ~ 15 N (k ~ 0.35 N/mm) -> momen 0.9 cm x 1.5 kgf ~ 1.4 kgf.cm  => MG90S 360 (~2 kgf.cm) du;
 #     SG90 360 (~1.5) sat nut -> dung lo xo mem hon.
 # BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang nguyen (mep cat o giua khe rang -105..15 do, khong con manh rang thua); an chac 0..90 do,
@@ -50,22 +50,23 @@ nong = pipe(6, 3.85, 60) | align_z0(0) | bevel(top_rim, 0.5)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- XI LANH ----------
-xi_lanh = pipe(11, 7.85, 59.5) | align_z0(0) | rot(0, 90, 0) | move(-58, 0, 0)
+xi_lanh = pipe(11, 9, 59.5) | align_z0(0) | rot(0, 90, 0) | move(-58, 0, 0)
   | add(cyl(11, 5.01, segs=64) | align_z0(0) | rot(0, 90, 0) | move(1.5, 0, 0))
-  | cut(cyl(3.05, 10, segs=48) | rot(0, 90, 0) | move(4, 0, 0))
-  | cut(box(50, 6.4, 6) | move(-29, 0, -9.5))
+  | cut(cyl(3.1, 10, segs=40) | rot(0, 90, 0) | move(4, 0, 0))
+  | cut(cyl(4.2, 2, segs=40) | rot(0, 90, 0) | move(4, 0, 0))
+  | cut(box(50, 6.4, 5) | move(-29, 0, -10))
   | mat("pla", color=(0.65, 0.75, 0.85), roughness=0.4)
-nap_xi_lanh = cyl(7.75, 4, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-58, 0, 0)
+nap_xi_lanh = cyl(8.9, 4, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-58, 0, 0)
   | add(cyl(11, 2, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-60, 0, 0))
   | add(cyl(3, 25, segs=32) | align_z0(0) | rot(0, 90, 0) | move(-54, 0, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- PISTON (vi tri: toi) ----------
 _rang = extrude2d([(-1.76,-12.9),(-0.63,-16),(0.63,-16),(1.76,-12.9)], -3, 3) | rot(90,0,0)
-piston = cyl(7.65, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
-  | cut(pipe(9, 6.6, 2.0) | align_z0(0) | rot(0, 90, 0) | move(-4.3, 0, 0))
-  | add(pipe(7.5, 6.4, 26.1) | align_z0(0) | rot(0, 90, 0) | move(-32.3, 0, 0))
-  | add(box(27.8, 5.6, 5.9) | move(-18.4, 0, -9.95))
+piston = cyl(8.85, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
+  | cut(pipe(9.5, 7.3, 2.4) | align_z0(0) | rot(0, 90, 0) | move(-4.5, 0, 0))
+  | add(pipe(8.6, 7.3, 26.1) | align_z0(0) | rot(0, 90, 0) | move(-32.3, 0, 0))
+  | add(box(27.8, 5.6, 4.9) | move(-18.4, 0, -10.45))
   | add(_rang | move(-30.25, 0, 0)) | add(_rang | move(-25.54, 0, 0)) | add(_rang | move(-20.82, 0, 0))
   | add(_rang | move(-16.11, 0, 0)) | add(_rang | move(-11.4, 0, 0)) | add(_rang | move(-6.69, 0, 0))
   | add(cyl(3, 30.3, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-0.3, 0, 0))
