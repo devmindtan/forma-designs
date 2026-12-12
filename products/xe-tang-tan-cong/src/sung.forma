@@ -6,13 +6,13 @@
 #   - Ong day (O6, long O3) lien voi mat truoc piston, xuyen qua dau xi lanh (gioang O-ring 6 x 1.5).
 #   - LEN DAN: SERVO QUAY LIEN TUC 360 (SG90/MG90S ban 360, FS90R) quay banh rang khuyet m1.5 (12 rang, giu 5)
 #     -> keo thanh rang duoi piston lui 20 mm, nen lo xo. Mui ong day rut khoi day bang dan -> lo xo bang dan
-#     day vien ke tiep xuong 2 moi giu. Het hanh trinh: duoi thanh rang an CONG TAC HANH TRINH -> firmware
-#     DUNG servo: sung o trang thai LEN DAN SAN.
+#     day vien ke tiep xuong 2 moi giu. Vau tren mat banh rang gat CONG TAC HANH TRINH o goc 110 do (keo 17.3 mm,
+#     rang con an chac) -> firmware DUNG servo: sung o trang thai LEN DAN SAN.
 #     (Servo 180 do thuong KHONG dung duoc: quay nguoc ve thi rang day thanh rang toi -> ket.)
-#   - BAN: quay servo tiep ~20 do -> rang cuoi roi thanh rang -> lo xo day piston lao toi:
+#   - BAN: quay servo tiep ~40 do -> rang cuoi roi thanh rang -> lo xo day piston lao toi:
 #     (1) mui ong day day vien dan ra khoi bang vao nong, bit kin day bang dan;
 #     (2) khi nen trong xi lanh (the tich quet ~4.6 cm3) qua 2 lo ngang -> long ong day -> sau vien dan
-#     -> vien dan (vay O7.5 kin nong O7.7) bay ra. Servo quay tiep len dan lai, dung o cong tac.
+#     -> vien dan (vay O7.5 kin nong O7.7) bay ra. Servo quay tiep, vau gat cong tac vong sau -> dung o trang thai len dan.
 #     => Moi lan bam = 1 vien, khong tre.
 #
 # VIEN DAN (dan): dai 13: vay sau O7.5 dai 3 (khoet coc O6.0 sau 4 -> vay deo, kin khi), than O7.0, mui vom.
@@ -22,16 +22,18 @@
 #     + ranh O-ring 6 x 1.5 (day ranh O8.4, rong 2). Khe day 6.4 cho thanh rang (x -54..-4). In dung, dau xuong ban.
 # NAP XI LANH (nap_xi_lanh): nut bit duoi + chot dan huong lo xo O6 dai 25.
 # PISTON (piston): dau O17.7 dai 6, ranh O-ring 14 x 2 (day O14.6, rong 2.4); vay O17.2/14.6 dai 26;
-#     thanh rang 6 rang m1.5 duoi vay; ong day O6 dai 32.3, long O3, 2 lo ngang O1.2 sat mat piston.
-#     Hanh trinh 20: mat truoc piston x -0.3 (toi) / -20.3 (lui); mui ong day x 32 (vao nong 3) / 12.
+#     thanh rang 6 rang m1.5 duoi vay; ong day O6 dai 30.3, long O3, 2 lo ngang O1.2 sat mat piston.
+#     Hanh trinh 20: mat truoc piston x -0.3 (toi) / -20.3 (lui); mui ong day x 30 (vao nong 1) / 9.5.
 # LO XO PISTON (mua): O ngoai <= 14, day 0.8-1.0, dai tu do ~60; dai 48 khi toi, 28 khi lui.
 #     Luc can keo ~ 15 N (k ~ 0.35 N/mm) -> momen 0.9 cm x 1.5 kgf ~ 1.4 kgf.cm  => MG90S 360 (~2 kgf.cm) du;
 #     SG90 360 (~1.5) sat nut -> dung lo xo mem hon.
-# BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang (an khop da kiem 0..140 do, keo toi 21.5; cong tac an o ~20 = ~128 do; nha o ~150 do), day 6; may o O9 lo then servo O4.9 (ep vao truc rang cua
+# BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang nguyen (mep cat o giua khe rang -105..15 do, khong con manh rang thua); an chac 0..90 do,
+#     nha o ~130 do (keo ~20.5). Vau O3 cao 1.5 mat -y, r 6, gat cong tac o 110 do (mui ong day da lui qua bang dan 1 mm -> vien dan roi xuong), day 6; may o O9 lo then servo O4.9 (ep vao truc rang cua
 #     servo 25 rang + vit giua servo). Tam x -28, z -23.9 (khoang tam +0.4 = khe rang).
 # SERVO (tham chieu SG90/MG90S): than 22.8 x 12.2, tai bat 32.2, truc cach tam than 5.9; gan mat ngoai ben +y,
 #     dau truc quay vao trong; 2 vit kem servo vao lo O1.6 tren than.
-# CONG TAC HANH TRINH (tham chieu): mini 12.8 x 5.8 x 6.5, dat sau duoi xi lanh, duoi thanh rang an vao khi lui het.
+# CONG TAC HANH TRINH (tham chieu): mini 12.8 x 5.8 x 6.5 nam ngang duoi banh rang (hoc x -34.4..-21.6, y -3.45..-9.35),
+#     la gat chia len cho vau banh rang gat qua; day ra lo day than.
 # THAN (than_sung) in day xuong ban; NAP (nap_sung) up, 4 vit M3 x 8 (lo O2.7).
 # BANG DAN (bang_dan) 5 vien: long 13.6 x 7.9, moi giu khe 6.4 (vien nam tam nong), cua truoc/sau cao toi z 3.85.
 
@@ -67,8 +69,8 @@ piston = cyl(8.85, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
   | add(box(27.8, 5.6, 4.9) | move(-18.4, 0, -10.45))
   | add(_rang | move(-30.25, 0, 0)) | add(_rang | move(-25.54, 0, 0)) | add(_rang | move(-20.82, 0, 0))
   | add(_rang | move(-16.11, 0, 0)) | add(_rang | move(-11.4, 0, 0)) | add(_rang | move(-6.69, 0, 0))
-  | add(cyl(3, 32.3, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-0.3, 0, 0))
-  | cut(cyl(1.5, 33, segs=24) | align_z0(0) | rot(0, 90, 0) | move(-0.5, 0, 0))
+  | add(cyl(3, 30.3, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-0.3, 0, 0))
+  | cut(cyl(1.5, 31, segs=24) | align_z0(0) | rot(0, 90, 0) | move(-0.5, 0, 0))
   | cut(cyl(0.6, 8, segs=16) | rot(90, 0, 0) | move(0.6, 0, 0))
   | cut(cyl(0.6, 8, segs=16) | move(0.6, 0, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
@@ -77,9 +79,10 @@ piston = cyl(8.85, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
 _g = gear(12, m=1.5, h=6) | align_z0(0)
 banh_rang = _g | add(cyl(4.5, 5, segs=48) | align_z0(5.99))
   | cut(cyl(20, 10) | align_z0(-1) | cut(cyl(7.2, 12, segs=64) | align_z0(-2))
-         | cut(extrude2d([(0,0),(-2.68,-21.84),(11.0,-19.05),(19.05,-11.0),(22.0,0.0),(19.77,9.64)], -2, 8)))
+         | cut(extrude2d([(0,0),(-6.47,-24.15),(2.18,-24.9),(10.57,-22.66),(17.68,-17.68),(22.66,-10.57),(24.9,-2.18),(24.15,6.47)], -2, 8)))
   | cut(cyl(2.45, 6, segs=40) | align_z0(5.5)) | cut(cyl(1.1, 12, segs=16) | align_z0(-1))
   | rot(-90, 0, 0) | move(-28, -3, -23.9)
+  | add(cyl(1.5, 1.6, segs=24) | rot(90, 0, 0) | move(-33.64, -3.7, -21.85))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
 # ---------- BANG DAN (dat trong gieng) ----------
@@ -96,7 +99,7 @@ de_dan = box(13.2, 7.5, 3) | move(20.5, 0, 38.5) | bevel(vertical, 0.5)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- THAN SUNG ----------
-than_sung = box(101, 30, 50) | move(-13.5, 0, -11) | bevel(vertical, 2)
+than_sung = box(101, 30, 54) | move(-13.5, 0, -13) | bevel(vertical, 2)
   | add(box(20, 14, 6) | move(20.5, 0, 17) | bevel(vertical, 1.5))
   | cut(cyl(11.2, 68.9, segs=64) | rot(0, 90, 0) | move(-27.65, 0, 0))
   | cut(box(68.9, 22.4, 20) | move(-27.65, 0, 10))
@@ -105,13 +108,12 @@ than_sung = box(101, 30, 50) | move(-13.5, 0, -11) | bevel(vertical, 2)
   | cut(box(16.4, 10.7, 30) | move(20.5, 0, 11.85))
   | cut(cyl(6.1, 8.2, segs=64) | rot(0, 90, 0) | move(33.1, 0, 0))
   | cut(box(53, 6.8, 9) | move(-30.5, 0, -12.5))
-  | cut(box(24, 7, 22) | move(-28, 0, -24))
+  | cut(box(24, 8.5, 22) | move(-28, -0.75, -24))
+  | cut(box(12.8, 5.9, 8.4) | move(-28, -6.4, -34.2)) | cut(box(4, 4, 10) | move(-28, -6.4, -38))
   | cut(cyl(5, 2, segs=48) | rot(90, 0, 0) | move(-28, 4, -23.9))
   | cut(box(23.4, 10.8, 12.8) | move(-22.1, 9.9, -23.9))
   | cut(cyl(0.8, 8, segs=16) | rot(90, 0, 0) | move(-36, 13, -23.9))
   | cut(cyl(0.8, 8, segs=16) | rot(90, 0, 0) | move(-8.2, 13, -23.9))
-  | cut(box(6.7, 6.2, 13.2) | move(-57.65, 0, -17.6))
-  | cut(box(4, 4, 20) | move(-57.65, 0, -30))
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, -13.1, 0))
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, -13.1, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
