@@ -37,10 +37,10 @@
       <option value="tb85" selected>TB6612 giới hạn PWM 85% (~6.0 V)</option>
       <option value="tb100">TB6612 100% (~7.1 V)</option>
     </select>
-    <label>Giảm xóc</label>
+    <label>Phiên bản xe</label>
     <select id="susp">
-      <option value="on" selected>Có (tay đòn + lò xo, v1.3)</option>
-      <option value="off">Không (bánh cố định, v1.2)</option>
+      <option value="on" selected>v1.3 nháp — tay đòn + lò xo</option>
+      <option value="off">v1.2.0 phát hành — bánh cố định trên thanh thép</option>
     </select>
     <label>Vị trí pin 2×18650</label>
     <select id="pin">
@@ -75,10 +75,10 @@
     <div>Góc lật ước tính <span class="v" id="tip">–</span></div>
   </div>
   <div id="warn">⚠ SẮP LẬT</div>
-  <div id="help" class="panel">W/S: xích trái · ↑/↓: xích phải · Shift: chậm · R: đặt lại · C: camera · 1–8: khu thử</div>
+  <div id="help" class="panel">W/S: xích trái tiến/lùi · P/L: xích phải tiến/lùi · Shift: chậm · R: đặt lại · C: camera · 1–8: khu thử</div>
   <div id="touch">
-    <button data-k="lf">▲ T</button><span></span><button data-k="rf">P ▲</button>
-    <button data-k="lb">▼ T</button><span></span><button data-k="rb">P ▼</button>
+    <button data-k="lf">W</button><span></span><button data-k="rf">P</button>
+    <button data-k="lb">S</button><span></span><button data-k="rb">L</button>
   </div>
   <div id="loading">Đang nạp mô hình xe…</div>
   <script type="module" src="/src/lab.ts"></script>

@@ -8,7 +8,12 @@ import type RAPIER from "@dimforge/rapier3d-compat";
 import { Sim, type Opt } from "./labsim";
 
 const QS = new URLSearchParams(location.search);
-const SCENE_PATH = QS.get("path") ?? "products/xe-tang-trinh-sat/work/xe.forma";
+// moi lua chon giam xoc = mot phien ban xe: v1.3 nhap (tay don + lo xo) / v1.2.0 phat hanh (banh co dinh tren thanh thep)
+const MODEL: Record<string, string> = {
+  on: QS.get("path") ?? "products/xe-tang-trinh-sat/work/xe.forma",
+  off: "products/xe-tang-trinh-sat/releases/v1.2.0/cad/xe_tang_robot_lap_rap.glb",
+};
+const glbCache = new Map<string, ArrayBuffer>();
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 // ---------- three ----------
@@ -85,9 +90,19 @@ function bodyOf(name: string): string {
   return "chassis";
 }
 async function loadModel() {
-  const res = await fetch(`/api/model?path=${encodeURIComponent(SCENE_PATH)}`);
-  if (!res.ok) throw new Error(`Không nạp được ${SCENE_PATH}`);
-  const root = (await new GLTFLoader().parseAsync(await res.arrayBuffer(), "")).scene;
+  const path = MODEL[opt.susp];
+  $("loading").style.display = ""; $("loading").textContent = "Đang nạp mô hình xe…";
+  let buf = glbCache.get(path);
+  if (!buf) {
+    const res = await fetch(`/api/model?path=${encodeURIComponent(path)}`);
+    if (!res.ok) throw new Error(`Không nạp được ${path}`);
+    buf = await res.arrayBuffer(); glbCache.set(path, buf);
+  }
+  // xoa mo hinh cu
+  for (const p of [...vis, ...springs]) p.node.removeFromParent();
+  for (const c of Object.values(chain)) { for (const l of c.links) l.node.removeFromParent(); c.links = []; c.s = 0; c.prev = null; }
+  vis.length = 0; springs.length = 0;
+  const root = (await new GLTFLoader().parseAsync(buf.slice(0), "")).scene;
   root.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(root.getObjectByName("k") ?? root);
   const s = 0.155 / (bb.max.x - bb.min.x);   // than dai 155 mm
@@ -99,6 +114,8 @@ async function loadModel() {
     scene.add(n);
     vis.push({ node: n, body: bodyOf(n.name), M0 });
   }
+  setupExtras();
+  $("loading").style.display = "none";
 }
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
 function bodyMat(b: RAPIER.RigidBody) { const t = b.translation(), r = b.rotation(); return new THREE.Matrix4().compose(_v.set(t.x, t.y, t.z), _q.set(r.x, r.y, r.z, r.w), ONE); }
@@ -183,7 +200,11 @@ document.querySelectorAll<HTMLButtonElement>("#touch button").forEach((b) => {
 document.querySelectorAll<HTMLButtonElement>("[data-lane]").forEach((b) => b.addEventListener("click", () => { opt.lane = +b.dataset.lane!; rebuild(); b.blur(); }));
 $("reset").addEventListener("click", () => rebuild());
 $("cam").addEventListener("click", () => toggleCam());
-for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).addEventListener("change", (e) => { opt[id] = (e.target as HTMLSelectElement).value; rebuild(); (e.target as HTMLElement).blur(); });
+for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).addEventListener("change", async (e) => {
+  opt[id] = (e.target as HTMLSelectElement).value; (e.target as HTMLElement).blur();
+  if (id === "susp") { try { await loadModel(); } catch (err) { $("loading").textContent = String(err); } }
+  rebuild();
+});
 $<HTMLInputElement>("mu").addEventListener("input", (e) => { const mu = +(e.target as HTMLInputElement).value; $("muv").textContent = mu.toFixed(2); sim.setMu(mu); });
 function toggleCam() { chase = !chase; orbit.enabled = !chase; if (!chase) orbit.target.copy(sim.state().pos); }
 function input() {
@@ -209,7 +230,7 @@ function hud() {
 }
 
 // ---------- vong lap ----------
-try { await loadModel(); setupExtras(); } catch (e) { $("loading").textContent = String(e); }
+try { await loadModel(); } catch (e) { $("loading").textContent = String(e); }
 $("loading").style.display = "none";
 let acc = 0, last = performance.now();
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();

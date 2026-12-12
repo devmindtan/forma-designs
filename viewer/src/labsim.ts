@@ -9,7 +9,7 @@ export const F = (x: number, y: number, z: number) => new THREE.Vector3(x * MM, 
 
 // ---------- thong so xe (theo src/banh_xich.forma, nhap v1.3) ----------
 export const GROUND_Z = -2;                 // mat dat duoi banh ti (tam chot 12.5 + gai/day xich 7)
-const TRACK_Y = 51, TRACK_HALF = 10;        // tam be rong xich (y), nua be rong
+const TRACK_Y_V13 = 51, TRACK_Y_V12 = 47, TRACK_HALF = 10;   // v1.3 doi xich ra ngoai 4 mm/ben        // tam be rong xich (y), nua be rong
 const SAO = { x: 0, z: 31, r: 23.2, m: 0.017 };
 const DAN = { x: 128.57, z: 35, r: 23.2, m: 0.012 };
 const TI = [39, 68.5, 98].map((x, i) => ({ x, z: 17.5, r: 19.5, m: 0.007, P: { x: x - 11.5, z: 24 }, up: i < 2 ? 18 : 12 }));
@@ -154,6 +154,7 @@ export class Sim {
     for (const r of this.rocks) if (r.obj) { const t = r.b.translation(), q = r.b.rotation(); r.obj.position.set(t.x, t.y, t.z); r.obj.quaternion.set(q.x, q.y, q.z, q.w); }
   }
   buildVehicle(spawnX = 0) {
+    const TRACK_Y = this.opt.susp === "on" ? TRACK_Y_V13 : TRACK_Y_V12;
     this.resetRocks();
     const W = this.world, o = this.opt;
     if (this.veh) for (const b of [this.veh.chassis, ...this.veh.bodies.values()]) W.removeRigidBody(b);
