@@ -35,3 +35,21 @@ Không đọc được (chặn truy cập tự động, HTTP 403): Printables, M
 - BOSL2 — https://github.com/BelfrySCAD/BOSL2/wiki/hinges.scad , joiners.scad — pin 1.75, gap 0.2,
   leaf_gap 0.4, snap_pin clearance 0.2.
 - Machine Design — https://www.machinedesign.com/archive/new-equations-make-fastening-plastic-components-snap
+
+## Cơ cấu bắn & bánh răng in FDM (đọc 2026-12-12, cho xe-tang-tan-cong)
+
+- **Bánh răng in FDM** — Sovol (https://www.sovol3d.com/blogs/news/3d-printing-gears-that-actually-work-backlash-orientation-and-material-tips), Instructables "A Practical Guide to FDM 3D Printing Gears", HowToMechatronics "How To 3D Print Gears", QIDI "Fix gears that bind".
+  Module **1.5–2** cho béc 0.4 (m < 1 in không ra răng); **≥ 12 răng** (ít hơn răng bị cắt chân); bề rộng răng 8–15 × m;
+  bắt buộc có khe răng (backlash) ~0.15 — cách dễ nhất: **tăng khoảng tâm 0.3–0.4**; khoảng tâm chuẩn = m(z1+z2)/2.
+  → Đã áp dụng: sung nháp 1 đổi m1 → m1.5, 12 răng, khoảng tâm +0.4.
+- **Bánh răng khuyết (sector gear) in nhựa** — các dự án gel blaster: bánh răng khuyết in bằng nhựa dễ toè sau 2–3 băng; ép trục kim loại
+  vào bánh răng. → Nên in PETG/PLA+ infill 100 %, răng đầu tiên chịu va đập lớn nhất (khi vào khớp) — có thể làm răng đầu thấp hơn.
+- **Băng đạn in** (MakerWorld SURE.T halfDart/Talon mag; Finisher 3.0, Breacher shotgun trên Printables): lò xo băng đạn
+  lực đều, lò xo quá cứng làm kẹt cơ cấu tự nạp; thiết kế chừa nhiều khe lò xo để chỉnh lực.
+
+## Công cụ CAD cho agent (đọc 2026-12-12, chưa cài)
+
+- **build123d-mcp** (PyPI, Apache 2.0) — MCP chạy build123d, đo hình, render; kho `bd_warehouse` có bánh răng, ren, vòng bi, ốc vít tham số.
+- **agentcad** (github jdilla1277/agentcad, Apache 2.0) — agent viết CadQuery/build123d, tool lo xuất STEP, render, đo.
+- **vibe-cading** (CadQuery, AGPLv3, 2026-06) — thư viện bộ sinh tham số, bánh răng trụ chuẩn ISO `SpurGear.from_iso(...)`, có MCP.
+- Forma 0.4.6 đã có sẵn `gear(z,m,h,bore)`, `revolve`, `thread`, `loft`, `spec --topic ...` — dùng trước; chỉ thêm tool ngoài khi Forma thiếu.

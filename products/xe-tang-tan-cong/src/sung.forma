@@ -2,7 +2,7 @@
 # Truc nong: truc x (ban ve +x), tam nong y=0 z=0. Don vi mm.
 #
 # NGUYEN LY (piston lo xo + banh rang khuyet, kieu sung do choi):
-#   - Motor N20 quay 1 chieu lien tuc -> banh rang khuyet (16 rang m1, chi giu 6 rang) an vao thanh rang
+#   - Motor N20 quay 1 chieu lien tuc -> banh rang khuyet (12 rang m1.5, chi giu 4 rang) an vao thanh rang
 #     duoi piston, keo piston lui 17 mm, nen lo xo.
 #   - Khi rang cuoi roi khoi thanh rang -> lo xo day piston lao toi, dau piston dap vao day vien dan,
 #     day vien dan ra khoi bang dan vao nong. Moi vong banh rang = 1 phat.
@@ -12,11 +12,11 @@
 #
 # VIEN DAN (dan): O7 x 13 (than 9 + mui vom 4), day khoet lom O4 sau 3 (nhe dau). In dung, mui len.
 # NONG (nong): ong O12 / long O7.6 (khe 0.3/ben), dai 75, cam ep vao hoc O12.2 sau 8 o dau than.
-# PISTON (piston): khoi 10 x 10 dai 30 + mui tron O6.4 dai 25 + thanh rang m1 (7 rang) mat duoi.
+# PISTON (piston): khoi 10 x 10 dai 30 + mui tron O6.4 dai 25 + thanh rang m1.5 (5 rang) mat duoi.
 #     Hanh trinh 17: mui toi x 29 (lot 0.1 vao nong), lui x 12 (truoc bang dan x 13.7).
 #     Lo xo nen: O ngoai <= 8, day 0.6-0.8, dai tu do ~42; dai 35 khi o toi (nen truoc), 18 khi lui.
 #     Lo xo long qua chot dan huong O4 lien than, chot chui vao lo O4.6 sau 20 o duoi piston.
-# BANH RANG (banh_rang): gear(16, m=1), day 5, lo D N20 (O3 vat 2.5). Tam x -20, z -14 (an voi thanh rang).
+# BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang (FDM: m >= 1.5, m1 de toe rang), day 6, lo D N20 (O3 vat 2.5). Tam x -20, z -15.9 (khoang tam +0.4 = khe rang). Da kiem an khop 0..108 do (keo 17), nha o ~130 do; nhin tu +y banh rang quay CUNG chieu kim dong ho.
 # MOTOR N20 (tham chieu, chua do): mat hop so 12 x 10, truc D O3 dai 10, 2 lo M1.6 cach 9. Gan mat ngoai
 #     ben +y cua than.
 # BANG DAN (bang_dan): 5 vien, long 13.6 x 7.8, vach 1.2; 2 moi giu o day khe 6.0; vach truoc/sau khoet
@@ -37,22 +37,21 @@ nong = pipe(6, 3.8, 75) | align_z0(0) | bevel(top_rim, 0.5)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- PISTON (vi tri: o toi) ----------
-_rang = extrude2d([(-1.15,-4.8),(-0.42,-7),(0.42,-7),(1.15,-4.8)], -3.5, 1.5) | rot(90,0,0)
+_rang = extrude2d([(-1.7,-4.8),(-0.5,-8),(0.5,-8),(1.7,-4.8)], -4.5, 1.5) | rot(90,0,0)
 piston = box(30, 10, 10) | move(-11, 0, 0) | bevel(vertical, 0.6)
   | add(cyl(3.2, 25.2, segs=48) | rot(0, 90, 0) | move(16.5, 0, 0))
-  | add(_rang | move(-22.85, 0, 0)) | add(_rang | move(-19.71, 0, 0)) | add(_rang | move(-16.57, 0, 0))
-  | add(_rang | move(-13.42, 0, 0)) | add(_rang | move(-10.28, 0, 0)) | add(_rang | move(-7.14, 0, 0))
-  | add(_rang | move(-4.0, 0, 0))
+  | add(_rang | move(-22.25, 0, 0)) | add(_rang | move(-17.54, 0, 0)) | add(_rang | move(-12.82, 0, 0))
+  | add(_rang | move(-8.11, 0, 0)) | add(_rang | move(-3.4, 0, 0))
   | cut(cyl(2.3, 20, segs=32) | rot(0, 90, 0) | move(-16.01, 0, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- BANH RANG KHUYET ----------
-_g = gear(16, m=1, h=5) | align_z0(0)
+_g = gear(12, m=1.5, h=6) | align_z0(0)
 banh_rang = _g
-  | cut(cyl(20, 10) | align_z0(-1) | cut(cyl(6.7, 12, segs=64) | align_z0(-2))
-         | cut(extrude2d([(0,0),(-18.8,-6.8),(-7,-18.8),(7,-18.8),(18.8,-6.8)], -2, 8)))
+  | cut(cyl(20, 10) | align_z0(-1) | cut(cyl(7.2, 12, segs=64) | align_z0(-2))
+         | cut(extrude2d([(0,0),(-2.68,-21.84),(11.0,-19.05),(19.05,-11.0),(22.0,0.0),(19.77,9.64)], -2, 8)))
   | cut(cyl(1.6, 12, segs=32) | align_z0(-1) | intersect(box(3.4, 3.1, 20) | move(0, -0.45, 0)))
-  | rot(-90, 0, 0) | move(-20, -1.5, -14)
+  | rot(-90, 0, 0) | move(-20, -1.5, -15.9)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
 # ---------- BANG DAN (dat trong gieng) ----------
@@ -69,19 +68,19 @@ de_dan = box(13.2, 7.4, 3) | move(20.5, 0, 35.2) | bevel(vertical, 0.5)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- THAN SUNG ----------
-than_sung = box(101, 20, 30.5) | move(-13.5, 0, -8.75) | bevel(vertical, 2)
+than_sung = box(101, 20, 34) | move(-13.5, 0, -10.5) | bevel(vertical, 2)
   | add(box(20, 14, 7) | move(20.5, 0, 9.5) | bevel(vertical, 1.5))
   | cut(box(65, 10.6, 10.6) | move(-28.5, 0, 0))
   | cut(box(65, 10.6, 20) | move(-28.5, 0, 15))
-  | cut(box(48, 6, 3) | move(-20, 1, -6.3))
-  | cut(box(22, 6, 18) | move(-20, 1, -14.5))
+  | cut(box(48, 7, 3.6) | move(-20, 1.5, -6.6))
+  | cut(box(24, 7, 21) | move(-20, 1.5, -16))
   | cut(cyl(3.8, 26, segs=40) | rot(0, 90, 0) | move(16, 0, 0))
   | cut(box(16.4, 10.6, 30) | move(20.5, 0, 12))
   | cut(cyl(6.1, 8.2, segs=64) | rot(0, 90, 0) | move(33.1, 0, 0))
   | add(cyl(2, 31, segs=32) | rot(0, 90, 0) | move(-45.5, 0, 0))
-  | cut(cyl(2.1, 30, segs=32) | rot(90, 0, 0) | move(-20, 10, -14))
-  | cut(cyl(0.8, 6, segs=16) | rot(90, 0, 0) | move(-24.5, 9, -14))
-  | cut(cyl(0.8, 6, segs=16) | rot(90, 0, 0) | move(-15.5, 9, -14))
+  | cut(cyl(2.1, 30, segs=32) | rot(90, 0, 0) | move(-20, 10, -15.9))
+  | cut(cyl(0.8, 6, segs=16) | rot(90, 0, 0) | move(-24.5, 9, -15.9))
+  | cut(cyl(0.8, 6, segs=16) | rot(90, 0, 0) | move(-15.5, 9, -15.9))
   | cut(cyl(1.35, 8, segs=24) | align_z0(-1.5) | move(-56, 7.65, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(-1.5) | move(-56, -7.65, 0))
   | cut(cyl(1.35, 8, segs=24) | align_z0(-1.5) | move(0, 7.65, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(-1.5) | move(0, -7.65, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
