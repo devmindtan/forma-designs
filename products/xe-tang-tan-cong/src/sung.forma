@@ -24,9 +24,10 @@
 # PISTON (piston): dau O17.7 dai 6, ranh O-ring 14 x 2 (day O14.6, rong 2.4); vay O17.2/14.6 dai 26;
 #     thanh rang 6 rang m1.5 duoi vay; ong day O6 dai 30.3, long O3, 2 lo ngang O1.2 sat mat piston.
 #     Hanh trinh 20: mat truoc piston x -0.3 (toi) / -20.3 (lui); mui ong day x 30 (vao nong 1) / 9.5.
-# LO XO PISTON (mua): O ngoai <= 14, day 0.8-1.0, dai tu do ~60; dai 48 khi toi, 28 khi lui.
-#     Luc can keo ~ 15 N (k ~ 0.35 N/mm) -> momen 0.9 cm x 1.5 kgf ~ 1.4 kgf.cm  => MG90S 360 (~2 kgf.cm) du;
-#     SG90 360 (~1.5) sat nut -> dung lo xo mem hon.
+# LO XO PISTON (nguoi dung co san): O ngoai 13, day 1.5 -> vua vay piston (long O14.6), chot dan huong O6.
+#     Dai 48 khi toi, ~28 khi lui (ep 20). Day 1.5 rat cung: k ~ 33/n N/mm (n = so vong lam viec).
+#     Vd n = 10 -> k ~ 3.3 N/mm -> luc keo ~ 66 N -> momen banh rang ~ 6 kgf.cm => MG90S (2 kgf.cm) KHONG keo noi;
+#     can servo 360 lon (MG996R 360 ~ 10 kgf.cm) hoac lo xo it ep hon. CHUA BIET dai tu do / so vong -> can do.
 # BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang nguyen (mep cat o giua khe rang -105..15 do, khong con manh rang thua); an chac 0..90 do,
 #     nha o ~130 do (keo ~20.5). Vau O3 cao 1.5 mat -y, r 6, gat cong tac o 110 do (mui ong day da lui qua bang dan 1 mm -> vien dan roi xuong), day 6; may o O9 lo then servo O4.9 (ep vao truc rang cua
 #     servo 25 rang + vit giua servo). Tam x -28, z -23.9 (khoang tam +0.4 = khe rang).
