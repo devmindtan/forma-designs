@@ -1,4 +1,4 @@
-# xe-tang-robot — xe tăng xích robot nhỏ có camera
+# xe-tang-trinh-sat — xe tăng trinh sát (xích, có camera)
 
 Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT vàng 1:48, mạch ESP32-CAM (camera nhìn thẳng phía trước), mạch L298N và pin 2 × 18650. Các mạch nối bằng dây dupont, không cần hàn.
 
@@ -7,7 +7,8 @@ Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT 
 Đầy đủ BOM, vít, cách in, lắp ráp và bảng tinh chỉnh: xem [`releases/v1.2.0/README.md`](releases/v1.2.0/README.md).
 
 - Firmware: `~/Documents/code/xe-tang-robot-firmware`.
-- Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` vẫn giữ).
+- Tên cũ: `xe-tang-robot` (đổi 2026-12-12; tag `xe-tang-robot/v1.0.0..v1.2.0` vẫn giữ), trước nữa `banh-xich-robot`.
+- Bản kế tiếp có vũ khí: [`xe-tang-tan-cong`](../xe-tang-tan-cong/).
 
 ## Tóm tắt
 

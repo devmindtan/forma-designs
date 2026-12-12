@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Đổi tên — 2026-12-12
+
+`xe-tang-robot` → `xe-tang-trinh-sat` (xe trinh sát; bản tấn công tách thành sản phẩm `xe-tang-tan-cong`). Hình học không đổi, tag cũ `xe-tang-robot/v*` giữ nguyên.
+
 ## v1.2.0 — 2026-12-12 (phát hành; gộp nháp nhánh `xe-tang-robot/lech-tam-motor`)
 
 ESP32-CAM trong tháp, nắp pin bản lề, khớp nối trục + vít M3, núm nón ôm trục 6 mm (trục 130.5), tấm mái mũi tách rời. Không lắp lẫn với v1.1.0.
