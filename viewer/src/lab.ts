@@ -128,7 +128,8 @@ function relAngleZ(a: RAPIER.RigidBody, b: RAPIER.RigidBody) {
 interface Link { node: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3 }
 const chain: Record<string, { links: Link[]; dir: number; s: number; prev: number | null }> = { R: { links: [], dir: 1, s: 0, prev: null }, L: { links: [], dir: 1, s: 0, prev: null } };
 let lastVeh: unknown = null;
-const PITCH = 0.01004, R_PITCH = 0.01618;
+// xich hinh chay cung toc do mat tiep dat cua banh sao trong mo phong (r 23.2 mm) -> mat xich duoi dung yen so voi dat
+const PITCH = 0.01004, R_PITCH = 0.0232;
 // ---- lo xo: co theo goc tay don (can 16 mm), dau co dinh o khoi chan x = P - 16.6 ----
 const springs: { node: THREE.Object3D; M0: THREE.Matrix4; arm: string; xs: number }[] = [];
 function setupExtras() {
@@ -184,7 +185,7 @@ function syncVis() {
   }
 }
 // ---------- dieu khien ----------
-const keys = new Set<string>(QS.get("auto") ? [QS.get("auto")!] : []);
+const keys = new Set<string>(QS.get("auto") ? QS.get("auto")!.split(",") : []);
 addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase(); keys.add(k);
   if (k === "r") rebuild();
