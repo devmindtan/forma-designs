@@ -411,6 +411,8 @@ function ago(t: number) {
 const KIND_ORDER = { nhap: 0, "lap-rap": 1, "phat-hanh": 2 };
 function selectProduct(p: Product, scenePath?: string) {
   currentProduct = p;
+  // nut lab chi co o san pham co mo phong (hien chi xe trinh sat)
+  document.getElementById("btn-lab")!.style.display = p.id === "xe-tang-trinh-sat" ? "" : "none";
   renderProducts();
   const sel = $<HTMLSelectElement>("#scene");
   const scenes = [...p.scenes].sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);

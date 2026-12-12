@@ -64,7 +64,7 @@ const SIDE_W = 0.3;
 
 export interface Hooks {
   box?(c: THREE.Vector3, h: THREE.Vector3, q: THREE.Quaternion, kind: string): void;
-  hull?(pts: THREE.Vector3[], kind: string): void;
+  hull?(pts: THREE.Vector3[], kind: string): THREE.Object3D | void;
   label?(t: string, x: number, y: number, z: number): void;
 }
 export interface Drive { j: RAPIER.RevoluteImpulseJoint; r: number; side: number; f: number }
@@ -78,6 +78,7 @@ export class Sim {
   world: RAPIER.World;
   mu = 0.8;
   terrain: RAPIER.Collider[] = [];
+  rocks: { b: RAPIER.RigidBody; p: THREE.Vector3; q: THREE.Quaternion; obj?: THREE.Object3D }[] = [];
   veh: Veh | null = null;
   opt: Opt;
   thrL = 0; thrR = 0;
@@ -119,12 +120,19 @@ export class Sim {
     }
     // 2: bac 10, 20, 30 mm
     [10, 20, 30].forEach((h, i) => { const cx = 0.6 + i * 0.7; this.addBox(V(cx, (h * MM) / 2, LANE_Z[2]), V(0.2, (h * MM) / 2, 0.25), Q, "obs", hk); hk.label?.(`${h} mm`, cx - 0.2, h * MM, LANE_Z[2] + 0.25); });
-    // 3: bai da
+    // 3: bai da roi (soi 8..24 mm, khoi luong rieng 2.6 g/cm3): xich co the day, lan, de len nhu da that
     let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (let i = 0; i < 140; i++) {
-      const s = 0.004 + rnd() * 0.008;   // da 8..24 mm
-      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3));
-      this.addBox(V(0.45 + rnd() * 1.8, s * 0.35, LANE_Z[3] - 0.22 + rnd() * 0.44), V(s, s * 0.7, s * 0.9), q, "rock", hk);
+      const d = 0.008 + rnd() * 0.016, ax = [1, 0.6 + rnd() * 0.4, 0.5 + rnd() * 0.4];
+      const pts: THREE.Vector3[] = [];
+      for (let k = 0; k < 14; k++) { const v = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(); pts.push(V(v.x * ax[0] * d / 2, v.y * ax[2] * d / 2, v.z * ax[1] * d / 2)); }
+      const p = V(0.45 + rnd() * 1.8, ax[2] * d / 2 + 0.001, LANE_Z[3] - 0.22 + rnd() * 0.44);
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6.28);
+      const b = this.world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(p.x, p.y, p.z).setRotation(q).setAngularDamping(0.5).setLinearDamping(0.2));
+      const c = this.world.createCollider(RAPIER.ColliderDesc.convexHull(new Float32Array(pts.flatMap((v) => v.toArray())))!.setDensity(2600).setFriction(this.mu).setCollisionGroups(G_TERRAIN), b);
+      this.terrain.push(c);
+      const obj = hk.hull?.(pts, "rock") ?? undefined;
+      this.rocks.push({ b, p, q, obj });
     }
     // 4..7: doc ngang — xe dat san tren mat nghieng, chay doc x (thu lat ngang)
     for (const [lane, deg] of Object.entries(SIDE_DEG)) {
@@ -139,7 +147,14 @@ export class Sim {
     if (this.veh) for (const b of this.veh.bodies.values()) for (let i = 0; i < b.numColliders(); i++) b.collider(i).setFriction(mu);
   }
 
+  resetRocks() {
+    for (const r of this.rocks) { r.b.setTranslation(r.p, true); r.b.setRotation(r.q, true); r.b.setLinvel({ x: 0, y: 0, z: 0 }, true); r.b.setAngvel({ x: 0, y: 0, z: 0 }, true); }
+  }
+  syncRocks() {
+    for (const r of this.rocks) if (r.obj) { const t = r.b.translation(), q = r.b.rotation(); r.obj.position.set(t.x, t.y, t.z); r.obj.quaternion.set(q.x, q.y, q.z, q.w); }
+  }
   buildVehicle(spawnX = 0) {
+    this.resetRocks();
     const W = this.world, o = this.opt;
     if (this.veh) for (const b of [this.veh.chassis, ...this.veh.bodies.values()]) W.removeRigidBody(b);
     this.thrL = this.thrR = 0;

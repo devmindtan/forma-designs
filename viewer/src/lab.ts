@@ -27,7 +27,9 @@ scene.add(sun, sun.target, new THREE.HemisphereLight(0xffffff, 0x334455, 0.5));
 const camera = new THREE.PerspectiveCamera(50, 1, 0.005, 50);
 camera.position.set(-0.4, 0.25, 0.1);
 const orbit = new OrbitControls(camera, canvas);
-orbit.enableDamping = true; orbit.enabled = false;
+orbit.enableDamping = true; orbit.enabled = false; orbit.enablePan = false;
+orbit.minDistance = 0.15; orbit.maxDistance = 2; orbit.maxPolarAngle = Math.PI * 0.48;   // tu do: xoay quanh xe, khong chui xuong dat
+const prevCar = new THREE.Vector3();
 let chase = true;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize();
@@ -43,7 +45,7 @@ const hooks = {
     const m = new THREE.Mesh(new THREE.BoxGeometry(h.x * 2, h.y * 2, h.z * 2), MAT[kind]); m.position.copy(c); m.quaternion.copy(q); addMesh(m);
     if (kind === "ground") { const g = new THREE.GridHelper(8, 80, 0x556070, 0x2c333d); g.position.set(1, 0.0005, -1.4); scene.add(g); }
   },
-  hull(pts: THREE.Vector3[], kind: string) { addMesh(new THREE.Mesh(new ConvexGeometry(pts), MAT[kind])); },
+  hull(pts: THREE.Vector3[], kind: string) { const m = new THREE.Mesh(new ConvexGeometry(pts), MAT[kind]); addMesh(m); return m; },
   label(t: string, x: number, y: number, z: number) {
     const c = document.createElement("canvas"); c.width = 512; c.height = 96;
     const g = c.getContext("2d")!; g.fillStyle = "#fff"; g.font = "bold 56px system-ui"; g.textAlign = "center"; g.fillText(t, 256, 70);
@@ -175,7 +177,7 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 addEventListener("blur", () => keys.clear());
 document.querySelectorAll<HTMLButtonElement>("#touch button").forEach((b) => {
-  const k = ({ f: "w", b: "s", l: "a", r: "d" } as Record<string, string>)[b.dataset.k!];
+  const k = ({ lf: "w", lb: "s", rf: "arrowup", rb: "arrowdown" } as Record<string, string>)[b.dataset.k!];
   b.addEventListener("pointerdown", () => keys.add(k)); b.addEventListener("pointerup", () => keys.delete(k)); b.addEventListener("pointerleave", () => keys.delete(k));
 });
 document.querySelectorAll<HTMLButtonElement>("[data-lane]").forEach((b) => b.addEventListener("click", () => { opt.lane = +b.dataset.lane!; rebuild(); b.blur(); }));
@@ -185,10 +187,11 @@ for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).ad
 $<HTMLInputElement>("mu").addEventListener("input", (e) => { const mu = +(e.target as HTMLInputElement).value; $("muv").textContent = mu.toFixed(2); sim.setMu(mu); });
 function toggleCam() { chase = !chase; orbit.enabled = !chase; if (!chase) orbit.target.copy(sim.state().pos); }
 function input() {
-  const fwd = (keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0);
-  const turn = (keys.has("d") || keys.has("arrowright") ? 1 : 0) - (keys.has("a") || keys.has("arrowleft") ? 1 : 0);
-  const slow = keys.has("shift") ? 0.4 : 1, cl = (x: number) => Math.max(-1, Math.min(1, x));
-  return [cl(fwd + turn) * slow, cl(fwd - turn) * slow];
+  // lai kieu xe tang: moi ben mot motor. W/S = xich trai, ↑/↓ = xich phai (Q/A, P/L cung duoc)
+  const L = (keys.has("w") || keys.has("q") ? 1 : 0) - (keys.has("s") || keys.has("a") ? 1 : 0);
+  const R = (keys.has("arrowup") || keys.has("p") ? 1 : 0) - (keys.has("arrowdown") || keys.has("l") ? 1 : 0);
+  const slow = keys.has("shift") ? 0.4 : 1;
+  return [L * slow, R * slow];
 }
 
 // ---------- HUD ----------
@@ -215,7 +218,7 @@ renderer.setAnimationLoop(() => {
   const [tl, tr] = input();
   acc += dt; let n = 0;
   while (acc >= sim.world.timestep && n < 12) { sim.control(tl, tr, sim.world.timestep); sim.step(); acc -= sim.world.timestep; n++; }
-  syncVis();
+  syncVis(); sim.syncRocks();
   const s = sim.state(), t = s.pos;
   sun.position.set(t.x + 1.5, t.y + 3, t.z + 1); sun.target.position.copy(t);
   if (chase) {
@@ -224,7 +227,13 @@ renderer.setAnimationLoop(() => {
     camPos.copy(t).addScaledVector(yaw, -0.36).add(new THREE.Vector3(0, 0.18, 0)).addScaledVector(new THREE.Vector3(-yaw.z, 0, yaw.x), 0.14);
     if (snapCam) { camera.position.copy(camPos); snapCam = false; } else camera.position.lerp(camPos, 0.1);
     camera.lookAt(camTgt);
-  } else orbit.update();
+  } else {
+    // camera tu do bam theo xe: keo chuot xoay quanh xe, cuon de zoom
+    const d = t.clone().sub(prevCar);
+    camera.position.add(d); orbit.target.copy(t).add(new THREE.Vector3(0, 0.03, 0));
+    orbit.update();
+  }
+  prevCar.copy(t);
   hud();
   renderer.render(scene, camera);
 });

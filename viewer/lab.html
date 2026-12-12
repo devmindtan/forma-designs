@@ -20,7 +20,7 @@
     #hud div { margin: 3px 0; }
     #warn { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 34px; font-weight: 700; color: #ff5a4f; text-shadow: 0 2px 8px #000; display: none; }
     #help { bottom: 12px; left: 12px; color: #9aa6b2; font-size: 12px; }
-    #touch { position: fixed; bottom: 16px; right: 16px; display: grid; grid-template-columns: repeat(3, 56px); gap: 6px; }
+    #touch { position: fixed; bottom: 16px; right: 16px; display: grid; grid-template-columns: 64px 40px 64px; gap: 6px; }
     #touch button { height: 56px; font-size: 20px; }
     #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #14171bcc; }
     .bar { height: 6px; background: #2c333d; border-radius: 3px; overflow: hidden; margin-top: 2px; }
@@ -75,10 +75,10 @@
     <div>Góc lật ước tính <span class="v" id="tip">–</span></div>
   </div>
   <div id="warn">⚠ SẮP LẬT</div>
-  <div id="help" class="panel">W/S hoặc ↑/↓: tiến/lùi · A/D hoặc ←/→: quay · Shift: chạy chậm · R: đặt lại · C: đổi camera · 1–8: chọn khu thử</div>
+  <div id="help" class="panel">W/S: xích trái · ↑/↓: xích phải · Shift: chậm · R: đặt lại · C: camera · 1–8: khu thử</div>
   <div id="touch">
-    <span></span><button data-k="f">▲</button><span></span>
-    <button data-k="l">◀</button><button data-k="b">▼</button><button data-k="r">▶</button>
+    <button data-k="lf">▲ T</button><span></span><button data-k="rf">P ▲</button>
+    <button data-k="lb">▼ T</button><span></span><button data-k="rb">P ▼</button>
   </div>
   <div id="loading">Đang nạp mô hình xe…</div>
   <script type="module" src="/src/lab.ts"></script>
