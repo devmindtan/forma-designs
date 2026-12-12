@@ -3,6 +3,7 @@
 Mới nhất ở trên.
 
 ## Nháp — 2026-12-12
+- Bịt kín: vỏ hộp số thêm tấm lưng (y 15..15.95) áp vào thân, chỉ chừa lỗ Ø11.2 cho moay-ơ trục A; vách vỏ dày 2 (trước 1.4); các bánh răng hộp số dời ra 0.4 cách tấm lưng. Bầu dưới thân nới rộng (x -44..-12, đáy -41) để hốc bánh răng không ăn thủng mặt vát.
 - Làm gọn hình dáng: thân súng theo biên dạng ôm sát bên trong (bỏ khối thừa dưới xi lanh và trước băng đạn, chỉ giữ bầu dưới cho bánh răng + công tắc), vát mép 1 đều; vỏ hộp số ôm theo hình các bánh răng (bao lồi), 3 điểm bắt vít dời vào chỗ có thân; nòng thon Ø10 có gờ chân + đầu nòng 2 rãnh; khoét chỗ đầu vít nắp.
 - **Hộp số 2 cấp 4.5:1** (`hop_so`, `banh_rang_kep`, `banh_rang_servo`) bên +y: servo P1 12 răng m1.25 → G2 36 răng m1.25 + P3 12 răng m1.5 (bánh răng kép) → G4 18 răng m1.5 liền bánh răng khuyết. Servo MG90S 360 kéo được lò xo Ø13 dây 1.5 (~6 kgf·cm ở bánh răng khuyết); ~2.5–3 s/phát. Bánh răng khuyết + G4 quay trên vít M3 × 40, bánh răng kép trên vít M3 × 20; hộp số bắt 3 vít M3 vào thân, servo bắt mặt ngoài hộp số. Đã canh pha răng, không va chạm.
 - Cảnh lắp ráp thêm vật tư không in: lò xo piston (xoắn thật), lò xo băng đạn, O-ring piston 14×2 + O-ring đầu xi lanh 6×1.5, 4 vít M3 × 8 nắp, 2 vít servo M2 + vít giữa trục servo; servo + công tắc hành trình đã có.
