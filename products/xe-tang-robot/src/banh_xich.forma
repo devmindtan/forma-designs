@@ -66,10 +66,10 @@ banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
   | add(cyl(4, 27.1, segs=48) | align_z0(0))
   | cut(cyl(1.75, 40, segs=32) | align_z0(-1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-nap_truc = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.3)
-  | add(cone(2.6, 0.9, 2, segs=6) | align_z0(2.8))
+nap_truc = cyl(4, 6.6, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.3)
+  | add(cone(2.6, 0.9, 2, segs=6) | align_z0(6.6))
   | add(cyl(4.4, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
-  | cut(cyl(1.55, 3, segs=32) | align_z0(-0.01))
+  | cut(cyl(1.475, 6.3, segs=32) | align_z0(-0.01))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # NAP BANH SAO (nap_sao): cung kieu nap_truc, chot O6.15 dai 3.3 ep vao hoc dau vit M3 O6.2 o mat ngoai banh sao (che vit, nay ra de thao).
 nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.3)
@@ -105,8 +105,8 @@ truc_noi = cyl(4.25, 14.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 #     day 14.5..19.75 -> da 0.55 tren truc). Day than 16.75 -> 14.5. Banh quay tren thanh ren, ngoai banh: tan + tan khoa (ro ~0.3);
 #     phia trong: moay-o banh ti ty vao vau 1.48 (khe 0.3), banh dan ty vao thanh (khe 0.4). Thanh ren cat 130.
 #     Vong xich tinh lai (buoc 10.04, banh ti z 17.5) -> banh dan x 128.57.
-#     v1.19: TRUC THEP TRON O3 (khong ren), dai 124.5. Lo than O3.2 (vua khit, xo duoc); lo banh O3.5 (quay nhe).
-#     Giu 2 dau bang NAP TRUC in (nap_truc, v1.21): kieu dau bu-long luc giac 8 x 2.8 + chop nhon luc giac + vanh rang 12 canh O8.8, cao 4.8, lo mu O3.1 sau 3 (in ra ~O3.0) ep chat vao truc, them keo 502 neu long, mat phang cach banh 0.3.
+#     v1.19: TRUC THEP TRON O3 (khong ren), dai 130.5 (nhap: 124.5 -> nap chi om 3 mm, nong). Lo than O3.2 (vua khit, xo duoc); lo banh O3.5 (quay nhe).
+#     Giu 2 dau bang NAP TRUC in (nap_truc, v1.21): kieu dau bu-long luc giac 8 x 6.6 + chop nhon luc giac + vanh rang 12 canh O8.8, cao 8.6, lo mu O2.95 sau 6.3 (in ra ~O2.85, ep chat; nhap: sau 3 nong qua) ep chat vao truc, them keo 502 neu long, mat phang cach banh 0.3.
 #   v1.14: BANH DAN CO DINH (nguoi dung): bo ranh cang; lo O3.4 tai x 129.18 z 35, tinh cho buoc xich 10.04 (khe chot ~0.2/khop -> xich
 #     vua cang, con du chung ~5 mm vong). Hoc luc giac 6.5 sau 2.6 mat ngoai giu tan khong xoay; tan thu 2 phia trong.
 #   v1.13: lo truc O3.3 banh ti/dan XUYEN HET moay-o (truoc chi toi z 20); ranh cang banh dan ha z 36 -> 35 trung tam banh.

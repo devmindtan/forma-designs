@@ -24,7 +24,7 @@ File in: `work/in/stl|3mf/`.
 ## Vật tư
 - Filament 1.75 làm chốt: 72 đoạn × 20 mm, hơ bè 2 đầu (bỏ nắp bịt từ nháp v1.1).
 - 2 motor TT vàng 1:48 hai trục (**cắt bớt trục phía trong ≥ 2.5 mm**); 4 vít M3 × 29 + 4 tán M3 giữ motor vào thành; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
-- 4 **trục thép tròn Ø3 dài 124.5 mm** (3 cặp bánh tì + 1 cặp bánh dẫn); 2 đầu mỗi trục giữ bằng **núm in `nap_truc`** (8 cái, ép chặt, keo 502 nếu lỏng).
+- 4 **trục thép tròn Ø3 dài 130.5 mm (nháp; v1.1.0: 124.5)** (3 cặp bánh tì + 1 cặp bánh dẫn); 2 đầu mỗi trục giữ bằng **núm in `nap_truc`** (8 cái, ép chặt, keo 502 nếu lỏng).
 - 8 tán M3 **khoá vít vào thân** (6 bánh tì + 2 bánh dẫn) — đầu vít không ép bánh nên bánh quay tự do; + 2 tán + long đền cho rãnh căng bánh dẫn.
 - 6 vít M3 × 8 (nắp), 2 vít M3 × 10 (tháp, từ dưới nắp lên), 4 vít M2.5 × 6 (L298N).
 - Hộp pin 2 × 18650, L298N, ESP32-C3 mini.
