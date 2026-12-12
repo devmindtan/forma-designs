@@ -72,9 +72,9 @@ nap_truc = cone(5.6, 3.8, 6.6, segs=6) | align_z0(0) | bevel(top_rim, 0.5) | bev
   | cut(cyl(1.475, 6.3, segs=32) | align_z0(-0.01))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # NAP BANH SAO (nap_sao): cung kieu nap_truc, chot O6.15 dai 3.3 ep vao hoc dau vit M3 O6.2 o mat ngoai banh sao (che vit, nay ra de thao).
-nap_sao = cyl(4, 2.8, segs=6) | align_z0(0) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.3)
-  | add(cone(2.6, 0.9, 2, segs=6) | align_z0(2.8))
-  | add(cyl(4.4, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
+nap_sao = cone(5.6, 3.8, 6.6, segs=6) | align_z0(0) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.3)
+  | add(cone(2.9, 1.0, 2, segs=6) | align_z0(6.6))
+  | add(cyl(5.6, 0.8, segs=12) | align_z0(0) | bevel(top_rim, 0.3))
   | add(cyl(3.075, 3.3, segs=32) | align_z0(-3.3) | bevel(bottom_rim, 0.3))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # KHOP NOI TRUC (truc_noi): dan cung (keo 502/epoxy) len truc D cua motor TT (lo D 5.7 x 4.0 sau 7.5), ngoai 2 mat vat O8.5 / 7

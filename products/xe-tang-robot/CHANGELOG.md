@@ -2,6 +2,7 @@
 
 ## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
 
+- Núm bánh sao `nap_sao` cùng dạng nón lục giác như núm trục (chân 11.2, cao 6.6), chốt giữ nguyên.
 - Núm trục `nap_truc` ôm trục sâu hơn: thân lục giác hình nón (rộng 11.2 ở chân, thon 7.6 ở đỉnh), cao 2.8 → 6.6, lỗ mù Ø3.1 sâu 3 → Ø2.95 sâu 6.3 (ép chặt). **Trục thép Ø3 dài 124.5 → 130.5** (ló 6 mm mỗi đầu).
 - Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
 - Công tắc gắn chìm: bỏ hộp vuông bên trong, thân công tắc áp mặt trong vách đuôi (hốc định vị 12.4 sâu 1.5 + rãnh chân phía dưới), chỉ nút đỏ Ø5.5 lộ ra qua lỗ Ø6.0 (y 11.5, z 10.5); dán keo nóng/502.
