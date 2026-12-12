@@ -172,6 +172,11 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
 _mai = extrude2d([(110,44),(134,36.6),(138.5,36.6),(138.5,48),(110,48)], -26.6, 26.6) | rot(90,0,0)
 nap_mui = khung | intersect(_mai)
 khung = khung | cut(_mai)
+# KHOI CHEN MOTOR (chen_motor, nguoi dung 2026-12-12): sieet vit M3 phia tren lam duoi motor (dau lon) ho nhe khoi thanh
+#   -> khoi 11.5 (y) x 24 (x) x 10 (z) nhet giua 2 dau lon motor, sat san, ep 2 motor ap thanh. Khe mo hinh giua 2 dau lon = 10
+#   (thuc te nguoi dung do ~11.5) -> neu chat qua thi chà/in 11.2. Vat mep 1 de de nhet. In nam (mat 24 x 11.5 xuong ban).
+chen_motor = box(24, 11.5, 10) | move(46, 0, 24.75) | bevel(vertical, 1) | bevel(top_rim, 1)
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 mat_tren = box(124, 60.2, 3) | move(48, 0, 4.7) | bevel(vertical, 3, segs=6) | bevel(top_rim, 0.6)
   | add(box(124, 60.2, 3.21) | move(48, 0, 1.6) | bevel(vertical, 3, segs=6) | cut(box(114, 50.2, 5) | move(48, 0, 1.6) | bevel(vertical, 2, segs=4)))
   | add(box(6, 48, 7.8) | move(0, 0, -0.7))
