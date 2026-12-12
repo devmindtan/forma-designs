@@ -1,5 +1,11 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.3 — 2026-12-12 (nhánh `xe-tang-trinh-sat/dia-hinh`): vượt địa hình
+
+Giữ ESP32-CAM; đổi mạch motor L298N → TB6612FNG.
+
+- Bánh sao: hõm răng mới — ổ tròn r3.1 (khe 0.6/phía quanh tai xích) + 2 sườn loe ra ngoài (6.2 → 9.6) để tai xích vào/ra tự do, hết chật.
+
 ## Nháp sau v1.2.0 — 2026-12-12 (nhánh `xe-tang-trinh-sat/lo-num-truc`)
 
 - **Tháp cắt ngang z 23**: phần đầu cam nhô lên tách thành `thap_dau` (số 14), in mặt cắt xuống bàn, dán 502 lại — cả 2 in không support.
