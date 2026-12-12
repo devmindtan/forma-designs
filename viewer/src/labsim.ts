@@ -190,7 +190,10 @@ export class Sim {
     const bodies = new Map<string, RAPIER.RigidBody>(), rest = new Map<string, THREE.Matrix4>([["chassis", poseMat(new THREE.Vector3())]]);
     const drive: Drive[] = []; const armJ: RAPIER.RevoluteImpulseJoint[] = [];
     const V = VOLT[o.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH, Fst = (T_STALL_6V * (V / 6)) / R_SAO_PITCH;
-    let mTot = M, mReal = M + 0.056 + 6 * 0.003;   // hien thi: than + xich + tay don that
+    // khoi luong hien thi theo phien ban (than + xich 56 g +):
+    //  v1.3: 6 tay don PLA 3 g + 6 truc thep O3x38.9 2.2 g + 6 lo xo 0.5 g + 6 vit M3 1 g
+    //  v1.2: 3 thanh thep O3x130 xuyen than 7.2 g
+    let mTot = M, mReal = M + 0.056 + (o.susp === "on" ? 6 * (0.003 + 0.0022 + 0.0005 + 0.001) : 3 * 0.0072);
     const wheel = (key: string, pos: THREE.Vector3, r: number, m: number, parent: RAPIER.RigidBody, parentLocal: THREE.Vector3, side: number) => {
       const p = at(pos);
       // quan tinh quay: roto motor TT qua hop so 48:1 (~1e-7 x 48^2 ~ 2e-4 kg.m2 / ben) chia cho cac banh -> on dinh motor
