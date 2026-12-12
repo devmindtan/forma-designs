@@ -50,7 +50,7 @@ export function motorVolt(driver: string, vbat: number) {
   return { v0: v, vst: (v * R_MOTOR) / (R_MOTOR + d.rd) };
 }
 
-export interface Opt { vbat?: number; driver: string; susp: string; pin: string; lane: number }
+export interface Opt { duoi?: string; vbat?: number; driver: string; susp: string; pin: string; lane: number }
 interface Box { m: number; c: [number, number, number]; s: [number, number, number]; collide?: boolean }
 function chassisBoxes(pin: string, driver: string): Box[] {
   const b: Box[] = [
@@ -69,8 +69,8 @@ function chassisBoxes(pin: string, driver: string): Box[] {
 
 // bien dang than that (x, z) tu khung trong banh_xich.forma: mui vat, duoi vat
 const HULL: [number, number][] = [[-17, 18.5], [-13, 14.5], [110, 14.5], [138, 30], [138, 38], [110, 47], [-17, 47]];
-export const LANE_Z = [0, -0.7, -1.4, -2.1, -2.9, -3.6, -4.3, -5.0];
-export const LANE_NAME = ["Bãi phẳng", "Dốc 15° / 25° / 35°", "Bậc 10 / 20 / 30 mm", "Bãi đá 8–24 mm", "Dốc ngang 15°", "Dốc ngang 20°", "Dốc ngang 25°", "Dốc ngang 30°"];
+export const LANE_Z = [0, -0.7, -1.4, -2.1, -2.9, -3.6, -4.3, -5.0, 0.8];
+export const LANE_NAME = ["Bãi phẳng", "Dốc 15° / 25° / 35°", "Bậc 10 / 20 / 30 mm", "Bãi đá 8–24 mm", "Dốc ngang 15°", "Dốc ngang 20°", "Dốc ngang 25°", "Dốc ngang 30°", "Dốc gắt 40° (thử lật ngửa)"];
 export const SIDE_DEG: Record<number, number> = { 4: 15, 5: 20, 6: 25, 7: 30 };
 const SIDE_W = 0.3;
 
@@ -119,7 +119,7 @@ export class Sim {
   }
   private buildTerrain(hk: Hooks) {
     const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), Q = new THREE.Quaternion();
-    this.addBox(V(2, -0.05, -2.4), V(6, 0.05, 3.2), Q, "ground", hk);
+    this.addBox(V(2, -0.05, -2.0), V(6, 0.05, 3.6), Q, "ground", hk);
     LANE_Z.forEach((z, i) => hk.label?.(LANE_NAME[i], -0.3, 0, z + 0.2));
     // 1: doc len/xuong 15, 25, 35 do, cao 50 mm
     let x = 0.45;
@@ -145,6 +145,12 @@ export class Sim {
       this.terrain.push(c);
       const obj = hk.hull?.(pts, "rock") ?? undefined;
       this.rocks.push({ b, p, q, obj });
+    }
+    // 8: doc gat 40 do cao 150 mm (thu lat ngua / duoi chong lat)
+    {
+      const d = 40, h = 0.15, z = LANE_Z[8], w = 0.25, x0 = 0.45, run = h / Math.tan((d * Math.PI) / 180);
+      this.addHull([V(x0, 0, z - w), V(x0, 0, z + w), V(x0 + run, h, z - w), V(x0 + run, h, z + w), V(x0 + run + 0.4, h, z - w), V(x0 + run + 0.4, h, z + w), V(x0 + run + 0.4, 0, z - w), V(x0 + run + 0.4, 0, z + w)], "obs", hk);
+      hk.label?.("40°", x0 + run, h, z + w);
     }
     // 4..7: doc ngang — xe dat san tren mat nghieng, chay doc x (thu lat ngang)
     for (const [lane, deg] of Object.entries(SIDE_DEG)) {
@@ -193,6 +199,16 @@ export class Sim {
     {
       const pts = new Float32Array(HULL.flatMap(([x, z]) => [...F(x, 30.1, z).toArray(), ...F(x, -30.1, z).toArray()]));
       W.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setDensity(0).setFriction(0.5).setCollisionGroups(G_CHASSIS), chassis);
+    }
+    // duoi chong lat (v1.3, xe-tang-trinh-sat/chong-lat): con lan O12 dai 47.2 tam (x -45, z 40.8) + 2 tay nghieng
+    if (o.susp === "on" && (o.duoi ?? "on") === "on") {
+      const cr = F(-45, 0, 40.8);
+      W.createCollider(RAPIER.ColliderDesc.cylinder(0.0236, 0.006).setRotation(qCyl).setTranslation(cr.x, cr.y, cr.z)
+        .setDensity(0).setFriction(0.3).setCollisionGroups(G_CHASSIS), chassis);
+      for (const y of [27.6, -27.6]) {
+        const pts = [[-18.43, 58.64], [-46.43, 43.44], [-43.57, 38.16], [-15.57, 53.2]].flatMap(([x, z]) => [...F(x, y + 3.6, z).toArray(), ...F(x, y - 3.6, z).toArray()]);
+        W.createCollider(RAPIER.ColliderDesc.convexHull(new Float32Array(pts))!.setDensity(0).setFriction(0.3).setCollisionGroups(G_CHASSIS), chassis);
+      }
     }
     for (const b of boxes.filter((b) => b.collide)) {
       const c = F(...b.c);

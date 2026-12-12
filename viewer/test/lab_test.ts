@@ -2,8 +2,9 @@
 import * as THREE from "three";
 import { Sim } from "../src/labsim";
 await Sim.init();
-function run(lane: number, o: Partial<{ driver: string; susp: string; pin: string }>, secs = 8, tl = 1, tr = 1) {
+function run(lane: number, o: Partial<{ driver: string; susp: string; pin: string; duoi: string; mu: number }>, secs = 8, tl = 1, tr = 1) {
   const sim = new Sim({ driver: "tb85", susp: "on", pin: "top", lane, ...o });
+  if (o.mu) sim.setMu(o.mu);
   const n = Math.round(secs / sim.world.timestep);
   let maxPitch = 0, maxRoll = 0, flipped = false;
   for (let i = 0; i < n; i++) {
@@ -18,7 +19,7 @@ function run(lane: number, o: Partial<{ driver: string; susp: string; pin: strin
 }
 const args = process.argv.slice(2);
 const cases: [string, number, object, number?, number?, number?][] = [
-  ["phang tb85", 0, {}], ["phang l298", 0, { driver: "l298" }], ["quay tai cho", 0, {}, 4, 1, -1],
+  ["gat40", 8, {}, 10], ["gat40 khong duoi", 8, { duoi: "off" }, 10], ["gat40 bam1.2", 8, { mu: 1.2 }, 10], ["gat40 bam1.2 khong duoi", 8, { mu: 1.2, duoi: "off" }, 10], ["doc bam1.2 tb100", 1, { mu: 1.2, driver: "tb100" }, 14], ["doc bam1.2 tb100 khong duoi", 1, { mu: 1.2, driver: "tb100", duoi: "off" }, 14], ["phang tb85", 0, {}], ["phang l298", 0, { driver: "l298" }], ["quay tai cho", 0, {}, 4, 1, -1],
   ["doc", 1, {}, 14], ["bac", 2, {}, 14], ["da", 3, {}, 10], ["ngang15", 4, {}, 6], ["ngang20", 5, {}, 6], ["ngang25", 6, {}, 6], ["ngang30", 7, {}, 6], ["ngang30 pin duoi", 7, { pin: "low" }, 6],
   ["bac khong giam xoc", 2, { susp: "off" }, 14], ["doc pin duoi", 1, { pin: "low" }, 14],
 ];

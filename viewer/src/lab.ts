@@ -61,8 +61,8 @@ const hooks = {
 
 // ---------- vat ly ----------
 await Sim.init();
-const opt: Opt = { vbat: +(QS.get("vbat") ?? 7.8), driver: QS.get("driver") ?? "l298", susp: QS.get("susp") ?? "on", pin: QS.get("pin") ?? "top", lane: +(QS.get("lane") ?? 0) };
-for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).value = opt[id];
+const opt: Opt = { duoi: QS.get("duoi") ?? "on", vbat: +(QS.get("vbat") ?? 7.8), driver: QS.get("driver") ?? "l298", susp: QS.get("susp") ?? "on", pin: QS.get("pin") ?? "top", lane: +(QS.get("lane") ?? 0) };
+for (const id of ["driver", "susp", "pin", "duoi"] as const) $<HTMLSelectElement>(id).value = opt[id]!;
 const sim = new Sim(opt, hooks);
 let snapCam = true;
 function rebuild() {
@@ -155,6 +155,7 @@ function setupExtras() {
 }
 function syncVis() {
   const v = sim.veh; if (!v) return;
+  for (const p of vis) if (/_d$/.test(p.node.name)) p.node.visible = opt.duoi === "on";
   const cache = new Map<string, THREE.Matrix4>();
   const Tof = (body: string) => {
     let T = cache.get(body);
@@ -190,7 +191,7 @@ addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase(); keys.add(k);
   if (k === "r") rebuild();
   if (k === "c") toggleCam();
-  if (/^[1-8]$/.test(k)) { opt.lane = +k - 1; rebuild(); }
+  if (/^[1-9]$/.test(k)) { opt.lane = +k - 1; rebuild(); }
 });
 addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 addEventListener("blur", () => keys.clear());
@@ -201,7 +202,7 @@ document.querySelectorAll<HTMLButtonElement>("#touch button").forEach((b) => {
 document.querySelectorAll<HTMLButtonElement>("[data-lane]").forEach((b) => b.addEventListener("click", () => { opt.lane = +b.dataset.lane!; rebuild(); b.blur(); }));
 $("reset").addEventListener("click", () => rebuild());
 $("cam").addEventListener("click", () => toggleCam());
-for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).addEventListener("change", async (e) => {
+for (const id of ["driver", "susp", "pin", "duoi"] as const) $<HTMLSelectElement>(id).addEventListener("change", async (e) => {
   opt[id] = (e.target as HTMLSelectElement).value; (e.target as HTMLElement).blur();
   if (id === "susp") { try { await loadModel(); } catch (err) { $("loading").textContent = String(err); } }
   rebuild();
