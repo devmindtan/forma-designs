@@ -25,6 +25,7 @@ function tangentRollers(a: { x: number; z: number; r: number }, b: { x: number; 
   for (let i = 1; i <= n; i++) { const t = i / (n + 1); out.push([p0.x + (p1.x - p0.x) * t - nx * (rr + LIFT), p0.z + (p1.z - p0.z) * t - nz * (rr + LIFT), rr]); }
   return out;
 }
+const LUG_H = 2.5, LUG_W = 2.4, PITCH_XICH = 10.04;   // vau mat_xich (banh_xich.forma)
 const DROOP = 6;
 const ROLLERS: [number, number, number][] = [
   ...tangentRollers(TI[0], TI[1], 1, 8), ...tangentRollers(TI[1], TI[2], 1, 8),
@@ -210,7 +211,15 @@ export class Sim {
       // quan tinh quay: roto motor TT qua hop so 48:1 (~1e-7 x 48^2 ~ 2e-4 kg.m2 / ben) chia cho cac banh -> on dinh motor
       const b = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(p.x, p.y, p.z).setRotation(rot).setCanSleep(false)
         .setAdditionalMassProperties(0, { x: 0, y: 0, z: 0 }, { x: 4e-5, y: 4e-5, z: 4e-5 }, { x: 0, y: 0, z: 0, w: 1 }));
-      W.createCollider(RAPIER.ColliderDesc.cylinder(TRACK_HALF * MM, r * MM).setRotation(qCyl).setMass(WHEEL_M).setFriction(this.mu).setCollisionGroups(G_WHEEL), b);
+      // mat xich = tru tron (de ban xich) + vau (gan 2.4 x 2.5 mm, buoc 10.04 mm) quay theo banh -> vau moc vao mep bac/da
+      W.createCollider(RAPIER.ColliderDesc.cylinder(TRACK_HALF * MM, (r - LUG_H) * MM).setRotation(qCyl).setMass(WHEEL_M).setFriction(this.mu).setCollisionGroups(G_WHEEL), b);
+      const nLug = Math.max(6, Math.round((2 * Math.PI * r) / PITCH_XICH));
+      for (let k = 0; k < nLug; k++) {
+        const a = (2 * Math.PI * k) / nLug, rc = (r - LUG_H / 2) * MM;
+        W.createCollider(RAPIER.ColliderDesc.cuboid((LUG_W / 2) * MM, (LUG_H / 2 + 0.3) * MM, TRACK_HALF * MM)
+          .setTranslation(rc * Math.sin(a), -rc * Math.cos(a), 0).setRotation({ x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2) })
+          .setDensity(0).setFriction(this.mu).setCollisionGroups(G_WHEEL), b);
+      }
       mTot += WHEEL_M; if (!key.startsWith("r")) mReal += m;
       const j = W.createImpulseJoint(RAPIER.JointData.revolute(parentLocal, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 }), parent, b, true) as RAPIER.RevoluteImpulseJoint;
       j.configureMotorModel(RAPIER.MotorModel.ForceBased);
