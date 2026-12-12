@@ -27,7 +27,8 @@
 # LO XO PISTON (nguoi dung co san): O ngoai 13, day 1.5 -> vua vay piston (long O14.6), chot dan huong O6.
 #     Dai 48 khi toi, ~28 khi lui (ep 20). Day 1.5 rat cung: k ~ 33/n N/mm (n = so vong lam viec).
 #     Vd n = 10 -> k ~ 3.3 N/mm -> luc keo ~ 66 N -> momen banh rang ~ 6 kgf.cm => MG90S (2 kgf.cm) KHONG keo noi;
-#     can servo 360 lon (MG996R 360 ~ 10 kgf.cm) hoac lo xo it ep hon. CHUA BIET dai tu do / so vong -> can do.
+#     => qua HOP SO 4.5:1 servo chi can ~1.4 kgf.cm (+ ma sat ~1.8) -> MG90S 360 (~2 kgf.cm) keo duoc.
+#     Doi lai: ~2.5-3 s / phat. CHUA BIET dai tu do / so vong -> can do de tinh chinh xac.
 # BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang nguyen (mep cat o giua khe rang -105..15 do, khong con manh rang thua); an chac 0..90 do,
 #     nha o ~130 do (keo ~20.5). Vau O3 cao 1.5 mat -y, r 6, gat cong tac o 110 do (mui ong day da lui qua bang dan 1 mm -> vien dan roi xuong), day 6; may o O9 lo then servo O4.9 (ep vao truc rang cua
 #     servo 25 rang + vit giua servo). Tam x -28, z -23.9 (khoang tam +0.4 = khe rang).
@@ -78,10 +79,11 @@ piston = cyl(8.85, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
 
 # ---------- BANH RANG KHUYET ----------
 _g = gear(12, m=1.5, h=6) | align_z0(0)
-banh_rang = _g | add(cyl(4.5, 5, segs=48) | align_z0(5.99))
+banh_rang = _g | add(cyl(5, 13.02, segs=48) | align_z0(5.99))
   | cut(cyl(20, 10) | align_z0(-1) | cut(cyl(7.2, 12, segs=64) | align_z0(-2))
          | cut(extrude2d([(0,0),(-6.47,-24.15),(2.18,-24.9),(10.57,-22.66),(17.68,-17.68),(22.66,-10.57),(24.9,-2.18),(24.15,6.47)], -2, 8)))
-  | cut(cyl(2.45, 6, segs=40) | align_z0(5.5)) | cut(cyl(1.1, 12, segs=16) | align_z0(-1))
+  | add(gear(18, m=1.5, h=6) | align_z0(19) | rot(0, 0, 7))
+  | cut(cyl(1.65, 40, segs=32) | align_z0(-2))
   | rot(-90, 0, 0) | move(-28, -3, -23.9)
   | add(cyl(1.5, 1.6, segs=24) | rot(90, 0, 0) | move(-33.64, -3.7, -21.85))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
@@ -99,6 +101,30 @@ nap_bang = box(16, 10.3, 1.6) | move(20.5, 0, 53.8) | bevel(top_rim, 0.4)
 de_dan = box(13.2, 7.5, 3) | move(20.5, 0, 38.5) | bevel(vertical, 0.5)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
+# ---------- HOP SO 2 CAP (ti so 36/12 x 18/12 = 4.5) — ben +y ngoai than ----------
+# Truc A (-28, z -23.9): banh rang khuyet + may o + G4 18 rang m1.5 (y 16..22) mot khoi, quay tren vit M3 x 40 xuyen than.
+# Truc B (-28, z -0.9): banh rang kep = P3 12 rang m1.5 (y 16..22, an G4) + G2 36 rang m1.25 (y 22.5..27.5), quay tren vit M3.
+# Servo (truc x 2.3, z -0.9): P1 12 rang m1.25 (y 22.5..27.5) an G2. Khoang tam A-B 22.8, B-servo 30.3 (+0.3 khe rang).
+banh_rang_kep = gear(12, m=1.5, h=6) | align_z0(0) | add(cyl(7.5, 0.52, segs=48) | align_z0(5.99)) | add(gear(36, m=1.25, h=5) | align_z0(6.49))
+  | cut(cyl(1.65, 20, segs=32) | align_z0(-1))
+  | rot(-90, 0, 0) | move(-28, 16, -0.9) | move(28, 0, 0.9) | rot(0, 5, 0) | move(-28, 0, -0.9)
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+banh_rang_servo = gear(12, m=1.25, h=5) | align_z0(0)
+  | cut(cyl(2.45, 7, segs=40) | align_z0(-1))
+  | rot(-90, 0, 0) | move(2.3, 22.5, -0.9)
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+hop_so = box(82, 16, 66) | move(-15, 23, -8) | bevel(vertical, 3)
+  | cut(box(78, 14, 62) | move(-15, 22, -8))
+  | add(cyl(3.5, 14.5, segs=32) | rot(90, 0, 0) | move(-52, 22.25, -33)) | add(cyl(3.5, 14.5, segs=32) | rot(90, 0, 0) | move(14, 22.25, -33))
+  | add(cyl(3.5, 14.5, segs=32) | rot(90, 0, 0) | move(14, 22.25, 10))
+  | add(cyl(3, 1.6, segs=32) | rot(90, 0, 0) | move(-28, 28.7, -0.9))
+  | cut(cyl(1.7, 30, segs=24) | rot(90, 0, 0) | move(-52, 22, -33)) | cut(cyl(1.7, 30, segs=24) | rot(90, 0, 0) | move(14, 22, -33))
+  | cut(cyl(1.7, 30, segs=24) | rot(90, 0, 0) | move(14, 22, 10)) | cut(cyl(1.7, 30, segs=24) | rot(90, 0, 0) | move(-28, 22, -0.9))
+  | add(cyl(2.5, 2.1, segs=24) | rot(90, 0, 0) | move(-5.7, 31.95, -0.9)) | add(cyl(2.5, 2.1, segs=24) | rot(90, 0, 0) | move(22.1, 31.95, -0.9))
+  | cut(box(23.2, 6, 12.6) | move(8.2, 30, -0.9))
+  | cut(cyl(0.8, 8, segs=16) | rot(90, 0, 0) | move(-5.7, 32, -0.9)) | cut(cyl(0.8, 8, segs=16) | rot(90, 0, 0) | move(22.1, 32, -0.9))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+
 # ---------- THAN SUNG ----------
 than_sung = box(101, 30, 54) | move(-13.5, 0, -13) | bevel(vertical, 2)
   | add(box(20, 14, 6) | move(20.5, 0, 17) | bevel(vertical, 1.5))
@@ -111,10 +137,11 @@ than_sung = box(101, 30, 54) | move(-13.5, 0, -13) | bevel(vertical, 2)
   | cut(box(53, 6.8, 9) | move(-30.5, 0, -12.5))
   | cut(box(24, 8.5, 22) | move(-28, -0.75, -24))
   | cut(box(12.8, 5.9, 8.4) | move(-28, -6.4, -34.2)) | cut(box(4, 4, 10) | move(-28, -6.4, -38))
-  | cut(cyl(5, 2, segs=48) | rot(90, 0, 0) | move(-28, 4, -23.9))
-  | cut(box(23.4, 10.8, 12.8) | move(-22.1, 9.9, -23.9))
-  | cut(cyl(0.8, 8, segs=16) | rot(90, 0, 0) | move(-36, 13, -23.9))
-  | cut(cyl(0.8, 8, segs=16) | rot(90, 0, 0) | move(-8.2, 13, -23.9))
+  | cut(cyl(11, 12, segs=64) | rot(90, 0, 0) | move(-28, 9.5, -23.9))
+  | cut(cyl(1.7, 14, segs=24) | rot(90, 0, 0) | move(-28, -10, -23.9))
+  | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(-28, 11, -0.9))
+  | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(-52, 11, -33)) | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(14, 11, -33))
+  | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(14, 11, 10))
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, -13.1, 0))
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, -13.1, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
