@@ -107,3 +107,4 @@ Trước khi thiết kế: đọc `knowledge/lessons-learned.md` (bài học the
 - [ ] Khe hở theo bảng; `clearance()` trạng thái đóng = CLEAR
 - [ ] Vát/bo **cùng một kích thước và kiểu** cho mọi cạnh lộ ra (trừ vát chống phình đáy); chi tiết liền mạch dựng từ một biên dạng để đường vát chạy liền
 - [ ] Thành mỏng nhất ≥ 0.8 (chịu lực ≥ 1.2)
+- [ ] **Kiểm tra hở**: tô đỏ chi tiết bên trong, render vỏ 6 hướng + lật úp — không lộ đỏ ngoài lỗ có chủ ý

@@ -4,6 +4,14 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-tan-cong (nháp) — 2026-12-12
+- **Kiểm tra hở bắt buộc trước khi gửi:** tô đỏ mọi chi tiết bên trong, render vỏ từ 6 hướng + lật úp (front/back/left/right/top/bottom/iso). Chỗ nào thấy đỏ là hở. Lint không bắt lỗi này. Người dùng bắt được 3 lần liên tiếp trước khi có bước này (script mẫu: `products/xe-tang-tan-cong/src/kiem_tra_ho.py`).
+- Gọt thân theo biên dạng → rà lại MỌI hốc bên trong (hốc bánh răng, rãnh piston, xi lanh) xem còn ≥ 1.5 vách; nắp phải phủ hết rãnh mở phía trên.
+- Vỏ hộp số gắn ngoài phải kín cả mặt áp vào thân — thân có thể không che hết.
+- Bánh răng khuyết: mép cắt đặt ở **giữa khe răng** (răng ở k·360/z), không cắt ngang răng.
+- Bánh răng ăn khớp: kiểm bằng `intersect` quét theo góc; dời thử thanh răng ±1.2 để chứng minh có ăn (vol > 0), không chỉ "empty".
+- Cảnh lắp ráp cho web phải tên `work/lap*.forma` / `xe*.forma`, không thì web hiện file src (chi tiết ở tư thế gốc).
+
 ## xe-tang-robot v1.2.0 — 2026-12-12
 - **Hỏi số đo thật trước khi chỉnh bước răng**: đoán bước 10.15 sai; người dùng kéo căng 10 mắt = 100 mm → bước 10.05. Hõm răng in nhỏ lại → chừa thêm ~0.1 bán kính.
 - **Núm ép lên trục phải ôm ≥ 2 × Ø trục** (6 mm cho Ø3): ôm 3 mm thì tuột. Tính chiều dài trục theo độ sâu núm, không ngược lại.

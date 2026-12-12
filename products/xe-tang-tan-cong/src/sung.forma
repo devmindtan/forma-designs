@@ -131,7 +131,7 @@ hop_so = extrude2d([(-61.5,-15.0),(-61.42,-15.96),(-61.17,-16.88),(-60.76,-17.75
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- THAN SUNG ----------
-than_sung = extrude2d([(-62,14),(31,14),(37,8),(37,-8),(2,-8),(-1,-19),(-12,-19),(-15,-41),(-41,-41),(-44,-19),(-62,-19),(-64,-17),(-64,12)], -15, 15) | rot(90, 0, 0) | bevel(top_rim, 1) | bevel(bottom_rim, 1)
+than_sung = extrude2d([(-62,14),(31,14),(37,8),(37,-8),(12,-8),(9,-19),(-12,-19),(-15,-41),(-41,-41),(-44,-19),(-62,-19),(-64,-17),(-64,12)], -15, 15) | rot(90, 0, 0) | bevel(top_rim, 1) | bevel(bottom_rim, 1)
   | add(box(20, 14, 6) | move(20.5, 0, 17) | bevel(vertical, 1.5))
   | cut(cyl(11.2, 68.9, segs=64) | rot(0, 90, 0) | move(-27.65, 0, 0))
   | cut(box(68.9, 22.4, 20) | move(-27.65, 0, 10))
@@ -150,7 +150,7 @@ than_sung = extrude2d([(-62,14),(31,14),(37,8),(37,-8),(2,-8),(-1,-19),(-12,-19)
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, -13.1, 0))
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, -13.1, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-nap_sung = box(69, 30, 3) | move(-29.5, 0, 15.5) | bevel(vertical, 2) | bevel(top_rim, 0.6)
+nap_sung = box(72, 30, 3) | move(-28, 0, 15.5) | bevel(vertical, 2) | bevel(top_rim, 0.6)
   | add(box(56, 18, 4.5) | move(-29, 0, 11.75) | cut(cyl(11.2, 60, segs=64) | rot(0, 90, 0) | move(-29, 0, 0)))
   | cut(cyl(1.7, 8, segs=24) | move(-58, 13.1, 15)) | cut(cyl(1.7, 8, segs=24) | move(-58, -13.1, 15))
   | cut(cyl(1.7, 8, segs=24) | move(-2, 13.1, 15)) | cut(cyl(1.7, 8, segs=24) | move(-2, -13.1, 15))
