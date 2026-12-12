@@ -13,7 +13,23 @@ const TRACK_Y = 51, TRACK_HALF = 10;        // tam be rong xich (y), nua be rong
 const SAO = { x: 0, z: 31, r: 23.2, m: 0.017 };
 const DAN = { x: 128.57, z: 35, r: 23.2, m: 0.012 };
 const TI = [39, 68.5, 98].map((x, i) => ({ x, z: 17.5, r: 19.5, m: 0.007, P: { x: x - 11.5, z: 24 }, up: i < 2 ? 18 : 12 }));
-const DROOP = 6;                            // do (cham dem chan duoi)
+// con lan phu theo duong bao xich: giua cac banh ti, doan xien truoc (banh ti 3 -> banh dan), doan xien sau (sao -> banh ti 1)
+const LIFT = 4.5;
+function tangentRollers(a: { x: number; z: number; r: number }, b: { x: number; z: number; r: number }, n: number, rr: number): [number, number, number][] {
+  // tiep tuyen duoi chung cua 2 duong tron (a -> b), dat n con lan ban kinh rr ben trong, cao LIFT
+  const dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L;
+  const k = (a.r - b.r) / L, px = uz, pz = -ux;              // phap tuyen huong xuong
+  const nx = k * ux + Math.sqrt(1 - k * k) * px, nz = k * uz + Math.sqrt(1 - k * k) * pz;
+  const p0 = { x: a.x + a.r * nx, z: a.z + a.r * nz }, p1 = { x: b.x + b.r * nx, z: b.z + b.r * nz };
+  const out: [number, number, number][] = [];
+  for (let i = 1; i <= n; i++) { const t = i / (n + 1); out.push([p0.x + (p1.x - p0.x) * t - nx * (rr + LIFT), p0.z + (p1.z - p0.z) * t - nz * (rr + LIFT), rr]); }
+  return out;
+}
+const DROOP = 6;
+const ROLLERS: [number, number, number][] = [
+  ...tangentRollers(TI[0], TI[1], 1, 8), ...tangentRollers(TI[1], TI[2], 1, 8),
+  ...tangentRollers(TI[2], DAN, 2, 7), ...tangentRollers(SAO, TI[0], 1, 7),
+];                            // do (cham dem chan duoi)
 const K_SPRING = 245 * 0.016 * 0.016;       // N.m/rad: lo xo 0.245 N/mm x can 16 mm
 const PRELOAD = 1.0 * 0.016;                // N.m (nen san 4 mm ~ 1 N)
 const R_SAO_PITCH = 0.01618;
@@ -26,7 +42,7 @@ export interface Opt { driver: string; susp: string; pin: string; lane: number }
 interface Box { m: number; c: [number, number, number]; s: [number, number, number]; collide?: boolean }
 function chassisBoxes(pin: string, driver: string): Box[] {
   const b: Box[] = [
-    { m: 0.095, c: [60.5, 0, 30.75], s: [155, 60.2, 32.5], collide: true },   // than
+    { m: 0.095, c: [60.5, 0, 30.75], s: [155, 60.2, 32.5] },                  // than (va cham: bao loi bien dang that, xem HULL)
     { m: 0.030, c: [48, 0, 50.1], s: [124, 60.2, 6.2], collide: true },       // nap
     { m: 0.030, c: [45.75, 0, 64.7], s: [128.5, 47, 23], collide: true },     // thap
     { m: 0.012, c: [92.6, 0, 86.7], s: [34.8, 47, 21], collide: true },       // dau cam
@@ -39,8 +55,10 @@ function chassisBoxes(pin: string, driver: string): Box[] {
   return b;
 }
 
+// bien dang than that (x, z) tu khung trong banh_xich.forma: mui vat, duoi vat
+const HULL: [number, number][] = [[-17, 18.5], [-13, 14.5], [110, 14.5], [138, 30], [138, 38], [110, 47], [-17, 47]];
 export const LANE_Z = [0, -0.7, -1.4, -2.1, -2.9, -3.6, -4.3, -5.0];
-export const LANE_NAME = ["Bãi phẳng", "Dốc 15° / 25° / 35°", "Bậc 10 / 20 / 30 mm", "Bãi đá", "Dốc ngang 15°", "Dốc ngang 20°", "Dốc ngang 25°", "Dốc ngang 30°"];
+export const LANE_NAME = ["Bãi phẳng", "Dốc 15° / 25° / 35°", "Bậc 10 / 20 / 30 mm", "Bãi đá 8–24 mm", "Dốc ngang 15°", "Dốc ngang 20°", "Dốc ngang 25°", "Dốc ngang 30°"];
 export const SIDE_DEG: Record<number, number> = { 4: 15, 5: 20, 6: 25, 7: 30 };
 const SIDE_W = 0.3;
 
@@ -88,7 +106,7 @@ export class Sim {
   }
   private buildTerrain(hk: Hooks) {
     const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), Q = new THREE.Quaternion();
-    this.addBox(V(1, -0.05, -2.4), V(3, 0.05, 3.2), Q, "ground", hk);
+    this.addBox(V(2, -0.05, -2.4), V(6, 0.05, 3.2), Q, "ground", hk);
     LANE_Z.forEach((z, i) => hk.label?.(LANE_NAME[i], -0.3, 0, z + 0.2));
     // 1: doc len/xuong 15, 25, 35 do, cao 50 mm
     let x = 0.45;
@@ -103,8 +121,8 @@ export class Sim {
     [10, 20, 30].forEach((h, i) => { const cx = 0.6 + i * 0.7; this.addBox(V(cx, (h * MM) / 2, LANE_Z[2]), V(0.2, (h * MM) / 2, 0.25), Q, "obs", hk); hk.label?.(`${h} mm`, cx - 0.2, h * MM, LANE_Z[2] + 0.25); });
     // 3: bai da
     let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < 70; i++) {
-      const s = 0.006 + rnd() * 0.018;
+    for (let i = 0; i < 140; i++) {
+      const s = 0.004 + rnd() * 0.008;   // da 8..24 mm
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3));
       this.addBox(V(0.45 + rnd() * 1.8, s * 0.35, LANE_Z[3] - 0.22 + rnd() * 0.44), V(s, s * 0.7, s * 0.9), q, "rock", hk);
     }
@@ -144,6 +162,10 @@ export class Sim {
     }
     const chassis = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(spawnPos.x, spawnPos.y, spawnPos.z).setRotation(rot)
       .setAdditionalMassProperties(M, com, I, { x: 0, y: 0, z: 0, w: 1 }).setCanSleep(false));
+    {
+      const pts = new Float32Array(HULL.flatMap(([x, z]) => [...F(x, 30.1, z).toArray(), ...F(x, -30.1, z).toArray()]));
+      W.createCollider(RAPIER.ColliderDesc.convexHull(pts)!.setDensity(0).setFriction(0.5).setCollisionGroups(G_CHASSIS), chassis);
+    }
     for (const b of boxes.filter((b) => b.collide)) {
       const c = F(...b.c);
       W.createCollider(RAPIER.ColliderDesc.cuboid((b.s[0] * MM) / 2, (b.s[2] * MM) / 2, (b.s[1] * MM) / 2).setTranslation(c.x, c.y, c.z)
@@ -152,14 +174,14 @@ export class Sim {
     const bodies = new Map<string, RAPIER.RigidBody>(), rest = new Map<string, THREE.Matrix4>([["chassis", poseMat(new THREE.Vector3())]]);
     const drive: Drive[] = []; const armJ: RAPIER.RevoluteImpulseJoint[] = [];
     const V = VOLT[o.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH, Fst = (T_STALL_6V * (V / 6)) / R_SAO_PITCH;
-    let mTot = M;
+    let mTot = M, mReal = M + 0.056 + 6 * 0.003;   // hien thi: than + xich + tay don that
     const wheel = (key: string, pos: THREE.Vector3, r: number, m: number, parent: RAPIER.RigidBody, parentLocal: THREE.Vector3, side: number) => {
       const p = at(pos);
       // quan tinh quay: roto motor TT qua hop so 48:1 (~1e-7 x 48^2 ~ 2e-4 kg.m2 / ben) chia cho cac banh -> on dinh motor
       const b = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(p.x, p.y, p.z).setRotation(rot).setCanSleep(false)
         .setAdditionalMassProperties(0, { x: 0, y: 0, z: 0 }, { x: 4e-5, y: 4e-5, z: 4e-5 }, { x: 0, y: 0, z: 0, w: 1 }));
       W.createCollider(RAPIER.ColliderDesc.cylinder(TRACK_HALF * MM, r * MM).setRotation(qCyl).setMass(WHEEL_M).setFriction(this.mu).setCollisionGroups(G_WHEEL), b);
-      mTot += WHEEL_M;
+      mTot += WHEEL_M; if (!key.startsWith("r")) mReal += m;
       const j = W.createImpulseJoint(RAPIER.JointData.revolute(parentLocal, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 }), parent, b, true) as RAPIER.RevoluteImpulseJoint;
       j.configureMotorModel(RAPIER.MotorModel.ForceBased);
       drive.push({ j, r: r * MM, side, f: ((Fst / v0) * (r * MM) ** 2) / 3 });
@@ -169,6 +191,9 @@ export class Sim {
       const y = side * TRACK_Y, tag = side > 0 ? "R" : "L";
       wheel(`s${tag}`, F(SAO.x, y, SAO.z), SAO.r, SAO.m, chassis, F(SAO.x, y, SAO.z), side);
       wheel(`i${tag}`, F(DAN.x, y, DAN.z), DAN.r, DAN.m, chassis, F(DAN.x, y, DAN.z), side);
+      // con lan phu (gan cung than, cao hon dat 4.5 mm khi dung yen): thay mat xich nam giua cac banh -> da khong lot khe,
+      // doan xich xien truoc/sau van keo xe leo len vat can.
+      ROLLERS.forEach(([x, z, r], k) => wheel(`r${tag}${k}`, F(x, y, z), r, 0.004, chassis, F(x, y, z), side));
       TI.forEach((t, i) => {
         const Pp = F(t.P.x, y, t.P.z), Wp = F(t.x, y, t.z), pp = at(Pp);
         const arm = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(pp.x, pp.y, pp.z).setRotation(rot).setCanSleep(false)
@@ -185,7 +210,7 @@ export class Sim {
       });
     }
     const cgH = com.y - GROUND_Z * MM;
-    this.veh = { chassis, bodies, drive, armJ, mass: mTot, com, rest, cgH, tipSide: (Math.atan((TRACK_Y * MM) / cgH) * 180) / Math.PI };
+    this.veh = { chassis, bodies, drive, armJ, mass: mReal, com, rest, cgH, tipSide: (Math.atan((TRACK_Y * MM) / cgH) * 180) / Math.PI };
   }
 
   // ga trai/phai -1..1 (dich dan theo dt)

@@ -26,5 +26,7 @@ npm run dev        # mở http://127.0.0.1:5180
 Mô phỏng vật lý (Rapier) xe trinh sát bản nháp `products/xe-tang-trinh-sat/work/xe.forma`: lái bằng W/A/S/D, khu thử
 phẳng / dốc 15–35° / bậc 10–30 mm / bãi đá / dốc ngang 15–30°. So sánh L298N ↔ TB6612, có/không giảm xóc, pin trên nóc/dưới đáy.
 Vật lý ở `src/labsim.ts` (không cần trình duyệt): `npx tsx test/lab_test.ts` chạy các bài thử và in tốc độ, góc nghiêng, có lật không.
-Giới hạn: xích mô phỏng bằng các bánh tiếp đất có motor (không từng mắt) → đá lọt giữa các bánh làm kẹt nhiều hơn thực tế;
+Xích: bánh sao/dẫn/tì + con lăn phụ đặt theo đường bao xích (giữa các bánh tì và đoạn xiên trước/sau) để đá không lọt khe;
+thân va chạm theo biên dạng thật (mũi/đuôi vát). Hình: mắt xích chạy theo vòng quay bánh sao, lò xo co giãn theo tay đòn.
+Giới hạn: không mô phỏng từng mắt xích và độ chùng;
 khối lượng bánh/tay đòn được tăng để bộ giải ổn định (trừ phần xích ở thân).

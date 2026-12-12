@@ -100,16 +100,70 @@ async function loadModel() {
 }
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
 function bodyMat(b: RAPIER.RigidBody) { const t = b.translation(), r = b.rotation(); return new THREE.Matrix4().compose(_v.set(t.x, t.y, t.z), _q.set(r.x, r.y, r.z, r.w), ONE); }
+function relAngleZ(a: RAPIER.RigidBody, b: RAPIER.RigidBody) {
+  const qa = a.rotation(), qb = b.rotation();
+  const rel = new THREE.Quaternion(qa.x, qa.y, qa.z, qa.w).invert().multiply(new THREE.Quaternion(qb.x, qb.y, qb.z, qb.w));
+  return 2 * Math.atan2(rel.z, rel.w);
+}
+// ---- xich chay: moi mat noi suy giua vi tri nghi cua minh va mat ke tiep theo quang duong xich ----
+interface Link { node: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3 }
+const chain: Record<string, { links: Link[]; dir: number; s: number; prev: number | null }> = { R: { links: [], dir: 1, s: 0, prev: null }, L: { links: [], dir: 1, s: 0, prev: null } };
+let lastVeh: unknown = null;
+const PITCH = 0.01004, R_PITCH = 0.01618;
+// ---- lo xo: co theo goc tay don (can 16 mm), dau co dinh o khoi chan x = P - 16.6 ----
+const springs: { node: THREE.Object3D; M0: THREE.Matrix4; arm: string; xs: number }[] = [];
+function setupExtras() {
+  for (const side of ["R", "L"] as const) {
+    const re = side === "R" ? /^pm(\d+)$/ : /^tm(\d+)$/;
+    const ls = vis.filter((p) => re.test(p.node.name)).sort((a, b) => +a.node.name.match(/\d+/)![0] - +b.node.name.match(/\d+/)![0]);
+    const c = chain[side];
+    c.links = ls.map((p) => { const L = { node: p.node, p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }; p.M0.decompose(L.p, L.q, L.s); return L; });
+    if (c.links.length > 2) {
+      let i0 = 0; c.links.forEach((l, i) => { if (l.p.y < c.links[i0].p.y) i0 = i; });
+      const nx = c.links[(i0 + 1) % c.links.length].p.x - c.links[i0].p.x;
+      c.dir = nx > 0 ? 1 : -1;     // chi so tang theo +x o doan duoi?
+    }
+    for (const p of ls) vis.splice(vis.indexOf(p), 1);
+  }
+  for (const p of [...vis]) {
+    const m = p.node.name.match(/^lx([ab])([123])$/);
+    if (!m) continue;
+    const P = [27.5, 57, 86.5][+m[2] - 1];
+    springs.push({ node: p.node, M0: p.M0, arm: `a${m[1] === "a" ? "R" : "L"}${m[2]}`, xs: (P - 16.6) * 0.001 });
+    vis.splice(vis.indexOf(p), 1);
+  }
+}
 function syncVis() {
   const v = sim.veh; if (!v) return;
   const cache = new Map<string, THREE.Matrix4>();
-  for (const p of vis) {
-    let T = cache.get(p.body);
-    if (!T) { T = bodyMat(p.body === "chassis" ? v.chassis : v.bodies.get(p.body)!).multiply(v.rest.get(p.body)!.clone().invert()); cache.set(p.body, T); }
-    p.node.matrix.copy(T).multiply(p.M0);
+  const Tof = (body: string) => {
+    let T = cache.get(body);
+    if (!T) { T = bodyMat(body === "chassis" ? v.chassis : v.bodies.get(body)!).multiply(v.rest.get(body)!.clone().invert()); cache.set(body, T); }
+    return T;
+  };
+  for (const p of vis) p.node.matrix.copy(Tof(p.body)).multiply(p.M0);
+  const Tc = Tof("chassis");
+  if (lastVeh !== v) { lastVeh = v; for (const c of Object.values(chain)) c.prev = null; }
+  for (const side of ["R", "L"] as const) {
+    const c = chain[side], n = c.links.length; if (!n) continue;
+    const sp = v.bodies.get(`s${side}`); if (!sp) continue;
+    const ang = relAngleZ(v.chassis, sp);
+    if (c.prev !== null) { let d = ang - c.prev; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; c.s += (-d * R_PITCH) / PITCH; }
+    c.prev = ang;
+    const sh = c.s * c.dir, base = Math.floor(sh), f = sh - base;
+    for (let i = 0; i < n; i++) {
+      const a = c.links[(((i - base) % n) + n) % n], b = c.links[(((i - base - 1) % n) + n) % n];
+      _v.copy(a.p).lerp(b.p, f); _q.copy(a.q).slerp(b.q, f);
+      c.links[i].node.matrix.copy(Tc).multiply(new THREE.Matrix4().compose(_v, _q, a.s));
+    }
+  }
+  for (const sp of springs) {
+    const arm = v.bodies.get(sp.arm); if (!arm) continue;
+    const th = relAngleZ(v.chassis, arm), L0 = 0.0132, k = Math.max(0.3, (L0 - 0.016 * Math.sin(th)) / L0);
+    const S = new THREE.Matrix4().makeTranslation(sp.xs, 0, 0).multiply(new THREE.Matrix4().makeScale(k, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(-sp.xs, 0, 0));
+    sp.node.matrix.copy(Tc).multiply(S).multiply(sp.M0);
   }
 }
-
 // ---------- dieu khien ----------
 const keys = new Set<string>(QS.get("auto") ? [QS.get("auto")!] : []);
 addEventListener("keydown", (e) => {
@@ -152,7 +206,7 @@ function hud() {
 }
 
 // ---------- vong lap ----------
-try { await loadModel(); } catch (e) { $("loading").textContent = String(e); }
+try { await loadModel(); setupExtras(); } catch (e) { $("loading").textContent = String(e); }
 $("loading").style.display = "none";
 let acc = 0, last = performance.now();
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
