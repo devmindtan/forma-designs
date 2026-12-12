@@ -207,6 +207,7 @@ export class Sim {
       bodies.set(key, b); rest.set(key, poseMat(pos));
     };
     for (const side of [1, -1]) {
+      // forma: x tien, z len -> y+ la ben TRAI xe (tag "R" chi la ten noi bo, theo ten pw/tw cua mo hinh)
       const y = side * TRACK_Y, tag = side > 0 ? "R" : "L";
       wheel(`s${tag}`, F(SAO.x, y, SAO.z), SAO.r, SAO.m, chassis, F(SAO.x, y, SAO.z), side);
       wheel(`i${tag}`, F(DAN.x, y, DAN.z), DAN.r, DAN.m, chassis, F(DAN.x, y, DAN.z), side);
@@ -238,7 +239,7 @@ export class Sim {
     const k = Math.min(1, dt * 6);
     this.thrL += (tl - this.thrL) * k; this.thrR += (tr - this.thrR) * k;
     const V = VOLT[this.opt.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH;
-    for (const d of this.veh.drive) d.j.configureMotorVelocity((-(d.side > 0 ? this.thrR : this.thrL) * v0) / d.r, d.f);
+    for (const d of this.veh.drive) d.j.configureMotorVelocity((-(d.side > 0 ? this.thrL : this.thrR) * v0) / d.r, d.f);
   }
   step() { this.world.step(); }
 
