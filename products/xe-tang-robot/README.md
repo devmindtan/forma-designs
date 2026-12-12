@@ -1,47 +1,37 @@
-# xe-tang-robot — xe xích robot nhỏ (~18 cm, motor TT, ESP32-CAM + L298N)
+# xe-tang-robot — xe tăng xích robot nhỏ có camera
 
-Bộ xích kiểu mắt rời + chốt filament cho xe robot/RC dài ~15 cm, kéo bằng motor TT vàng.
+Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT vàng 1:48, mạch ESP32-CAM (camera nhìn thẳng phía trước), mạch L298N và pin 2 × 18650. Các mạch nối bằng dây dupont, không cần hàn.
 
-Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` giữ nguyên). Firmware: `~/Documents/code/xe-tang-robot-firmware`.
+**Phiên bản hiện hành:** [v1.2.0](releases/v1.2.0/) (2026-12-12). Chưa in thử nguyên bộ.
 
-**Phiên bản hiện hành:** v1.2.0 (2026-12-12) — `releases/v1.2.0/` (README đầy đủ: BOM, vít, in, lắp ráp, tinh chỉnh). ESP32-CAM trong tháp, nắp pin bản lề, khớp nối trục vít M3, 12 chi tiết in; chưa in thử nguyên bộ.
+Đầy đủ BOM, vít, cách in, lắp ráp và bảng tinh chỉnh: xem [`releases/v1.2.0/README.md`](releases/v1.2.0/README.md).
 
-## Chi tiết
-| # | Chi tiết | SL cả xe |
+- Firmware: `~/Documents/code/xe-tang-robot-firmware`.
+- Tên cũ: `banh-xich-robot` (đổi 2026-12-10; tag `banh-xich-robot/v1.0.0` vẫn giữ).
+
+## Tóm tắt
+
+| Hạng mục | Thông tin |
+|---|---|
+| Kích thước | dài ~180, rộng ~136, cao ~94 mm |
+| Chi tiết in | 12 loại: xích, 3 loại bánh, thân, nắp thân, tháp, nắp pin, mái mũi, khớp nối trục, 2 loại núm |
+| Vít | 18 vít M3 + 6 tán M3; không còn M2/M2.5 |
+| Trục | 4 trục thép Ø3 dài 130.5 |
+| Camera | ESP32-CAM dựng đứng trong tháp, cố định |
+| Pin | Nắp pin bản lề, lật ra lấy pin sạc không cần tháo vít |
+
+## Phiên bản
+
+| Bản | Ngày | Nội dung chính |
 |---|---|---|
-| 1 | `mat_xich` — mắt xích bước 10, rộng 20, gai bám 2.5 | 72 (+4 dự phòng) |
-| 2 | `banh_sao` — bánh sao 10 răng, trục TT | 2 |
-| 3 | `banh_dan` — bánh dẫn hướng trước (nâng cao), căng xích | 2 |
-| 4 | `banh_do` — bánh tì dưới gầm | 6 |
-| 5 | `khung` — thân xe: 2 ngăn motor, L298N phía trước, mũi vát | 1 |
-| 8 | `nap_truc` — núm giữ đầu trục kiểu đầu bu-lông lục giác + chóp, lỗ Ø3.1 | 8 |
-| 9 | `nap_sao` — núm che vít bánh sao, chốt Ø4.45 ép vào hốc | 2 |
-| 6 | `mat_tren` — nắp thân, gân ép motor | 1 |
-| 7 | `thap` — tháp chụp hộp pin, khay ESP32-C3 mini trên nóc | 1 |
+| v1.2.0 | 2026-12-12 | ESP32-CAM, nắp pin bản lề, công tắc, khớp nối trục vít M3, núm nón ôm trục sâu, mái mũi tách rời |
+| v1.1.0 | 2026-12-11 | Motor đo thật, 4 trục thép xuyên thân, bánh dẫn cố định, ESP32-C3 |
+| v1.0.0 | — | Bản đầu (tên `banh-xich-robot`) |
 
-File in: `work/in/stl|3mf/`.
+Chi tiết từng lần sửa: [`CHANGELOG.md`](CHANGELOG.md).
 
-## Vật tư
-- Filament 1.75 làm chốt: 72 đoạn × 20 mm, hơ bè 2 đầu (bỏ nắp bịt từ nháp v1.1).
-- 2 motor TT vàng 1:48 hai trục (**cắt bớt trục phía trong ≥ 2.5 mm**); 4 vít M3 × 29 + 4 tán M3 giữ motor vào thành; 2 vít M2 × 8 (vít đi kèm bánh xe TT) giữ bánh sao vào trục — vặn từ mặt ngoài, đầu vít chìm trong hốc Ø4.5.
-- 4 **trục thép tròn Ø3 dài 130.5 mm (nháp; v1.1.0: 124.5)** (3 cặp bánh tì + 1 cặp bánh dẫn); 2 đầu mỗi trục giữ bằng **núm in `nap_truc`** (8 cái, ép chặt, keo 502 nếu lỏng).
-- 8 tán M3 **khoá vít vào thân** (6 bánh tì + 2 bánh dẫn) — đầu vít không ép bánh nên bánh quay tự do; + 2 tán + long đền cho rãnh căng bánh dẫn.
-- 6 vít M3 × 8 (nắp), 2 vít M3 × 10 (tháp, từ dưới nắp lên), 4 vít M2.5 × 6 (L298N).
-- Hộp pin 2 × 18650, L298N, ESP32-C3 mini.
+## Thư mục
 
-## Thông số
-- Dài ~172 (kể xích), rộng ~118, cao ~77. Thân x −17..138 nằm gọn trong vòng xích (−22..150).
-- **Leo địa hình:** bánh dẫn trước cao hơn bánh tì 15.5 mm → xích trước dốc lên; gầm thân 16.75 mm; gai bám 2.5.
-- Vòng xích 36 mắt/bên, đã kiểm bằng dây cung bước 10; căng bằng rãnh ±4 ở bánh dẫn.
-- Lắp cả xe (xích 2 bên, 10 bánh, thân, nắp, tháp + khối giả motor/pin/mạch): lint 0.
-- Motor TT **đã đo** (2026-12-11): 70 × 18.8 × 22.5, mặt hộp số 18.8 (đã cắt vấu thừa); đầu phía lon motor dài 28.5 to hơn 1 mm mỗi bên, trục ra 8 từ mặt hộp số, lỗ M3 cách 17.5 / cách trục 21.
-- **Giả định chưa đo:** lỗ L298N 37 × 37; ESP32-C3 mini ≤ 35 × 26.5.
-
-## Bánh quay tự do
-Chỉ bánh sao gắn chặt trục motor. 6 bánh tì và 2 bánh dẫn quay tự do trên **4 trục thép Ø3 xuyên ngang thân** (nháp v1.19), mỗi thanh mang 1 bánh mỗi bên. Phía trong: moay-ơ bánh tì tỳ vào vấu ngoài thân, bánh dẫn tỳ vào thành. Phía ngoài: núm in ép chặt vào đầu trục, chừa rơ dọc ~0.3 → bánh không bị ép. Bánh dẫn **cố định** (không có rãnh căng), vị trí tính cho bước xích 10.04. Nếu sau này muốn trơn hơn: vòng bi MR63.
-
-## In
-- PETG/PLA, lớp 0.2, 3–4 vách. Mắt xích in đứng. Thân in đứng (sàn trên bàn). Nắp in úp. Tháp in đứng, không support.
-
-## Camera (để sau)
-ESP32-C3 không đọc được camera OV2640/OV5640 (không có cổng DVP, không PSRAM). Khi làm camera: thêm ESP32-CAM (khuyên dùng) gắn trên đầu xoay 2 servo, C3 vẫn lái motor.
+- `src/` — nguồn đang làm.
+- `work/in/` — file in nháp.
+- `releases/` — các bản đã phát hành (không sửa).
