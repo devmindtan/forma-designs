@@ -1,5 +1,9 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp sau v1.2.0 — 2026-12-12 (nhánh `xe-tang-trinh-sat/lo-num-truc`)
+
+- Phản hồi in thử v1.2.0: lỗ núm trục `nap_truc` quá nhỏ, không ấn vào trục thép Ø3 được → lỗ mù Ø2.95 → **Ø3.15** (in ra ~Ø3.0, vẫn sâu 6.3). Dự kiến v1.2.1.
+
 ## Đổi tên — 2026-12-12
 
 `xe-tang-robot` → `xe-tang-trinh-sat` (xe trinh sát; bản tấn công tách thành sản phẩm `xe-tang-tan-cong`). Hình học không đổi, tag cũ `xe-tang-robot/v*` giữ nguyên.
