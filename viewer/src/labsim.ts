@@ -36,9 +36,20 @@ const R_SAO_PITCH = 0.01618;
 // On dinh so: bo giai khong chiu ti le khoi luong qua lon (tay don 3 g / than 400 g) -> tang khoi luong banh/tay don, tru bot o than.
 const WHEEL_M = 0.02, ARM_M = 0.01;
 const W0_6V = 20.9, T_STALL_6V = 0.08;      // motor TT 1:48 @6 V: ~200 v/ph khong tai, ~0.8 kg.cm ket
-export const VOLT: Record<string, number> = { l298: 5.0, tb85: 6.0, tb100: 7.1 };
+// Mach cau: sut ap = vd0 + rd*I. L298N (BJT Darlington): ~1.4 V khi dong nho (do khong tai thay >6 V voi pin 2S day),
+// tang len ~2.5 V khi gan ket. TB6612 (MOSFET): ~0.5 ohm tong, gan nhu khong sut khi khong tai.
+// Motor TT: R ~ 4 ohm (ket ~1.5 A @6 V).
+const R_MOTOR = 4;
+export const DRIVER: Record<string, { vd0: number; rd: number; duty: number }> = {
+  l298: { vd0: 1.4, rd: 0.8, duty: 1 }, tb85: { vd0: 0, rd: 0.5, duty: 0.85 }, tb100: { vd0: 0, rd: 0.5, duty: 1 },
+};
+/** dien ap motor: khong tai (V0, ~ toc do toi da) va luc mo-men ket tuong duong (Vst = V0 * Rm/(Rm+rd)) */
+export function motorVolt(driver: string, vbat: number) {
+  const d = DRIVER[driver], v = d.duty * vbat - d.vd0;
+  return { v0: v, vst: (v * R_MOTOR) / (R_MOTOR + d.rd) };
+}
 
-export interface Opt { driver: string; susp: string; pin: string; lane: number }
+export interface Opt { vbat?: number; driver: string; susp: string; pin: string; lane: number }
 interface Box { m: number; c: [number, number, number]; s: [number, number, number]; collide?: boolean }
 function chassisBoxes(pin: string, driver: string): Box[] {
   const b: Box[] = [
@@ -189,7 +200,7 @@ export class Sim {
     }
     const bodies = new Map<string, RAPIER.RigidBody>(), rest = new Map<string, THREE.Matrix4>([["chassis", poseMat(new THREE.Vector3())]]);
     const drive: Drive[] = []; const armJ: RAPIER.RevoluteImpulseJoint[] = [];
-    const V = VOLT[o.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH, Fst = (T_STALL_6V * (V / 6)) / R_SAO_PITCH;
+    const mv = motorVolt(o.driver, o.vbat ?? 7.8), v0 = W0_6V * (mv.v0 / 6) * R_SAO_PITCH, Fst = (T_STALL_6V * (mv.vst / 6)) / R_SAO_PITCH;
     // khoi luong hien thi theo phien ban (than + xich 56 g +):
     //  v1.3: 6 tay don PLA 3 g + 6 truc thep O3x38.9 2.2 g + 6 lo xo 0.5 g + 6 vit M3 1 g
     //  v1.2: 3 thanh thep O3x130 xuyen than 7.2 g
@@ -238,8 +249,8 @@ export class Sim {
     if (!this.veh) return;
     const k = Math.min(1, dt * 6);
     this.thrL += (tl - this.thrL) * k; this.thrR += (tr - this.thrR) * k;
-    const V = VOLT[this.opt.driver], v0 = W0_6V * (V / 6) * R_SAO_PITCH;
-    for (const d of this.veh.drive) d.j.configureMotorVelocity((-(d.side > 0 ? this.thrL : this.thrR) * v0) / d.r, d.f);
+    const mv = motorVolt(this.opt.driver, this.opt.vbat ?? 7.8), v0 = W0_6V * (mv.v0 / 6) * R_SAO_PITCH, Fst = (T_STALL_6V * (mv.vst / 6)) / R_SAO_PITCH;
+    for (const d of this.veh.drive) d.j.configureMotorVelocity((-(d.side > 0 ? this.thrL : this.thrR) * v0) / d.r, ((Fst / v0) * d.r ** 2) / 3);
   }
   step() { this.world.step(); }
 

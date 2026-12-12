@@ -5,7 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
 import type RAPIER from "@dimforge/rapier3d-compat";
-import { Sim, type Opt } from "./labsim";
+import { motorVolt, Sim, type Opt } from "./labsim";
 
 const QS = new URLSearchParams(location.search);
 // moi lua chon giam xoc = mot phien ban xe: v1.3 nhap (tay don + lo xo) / v1.2.0 phat hanh (banh co dinh tren thanh thep)
@@ -61,7 +61,7 @@ const hooks = {
 
 // ---------- vat ly ----------
 await Sim.init();
-const opt: Opt = { driver: QS.get("driver") ?? "tb85", susp: QS.get("susp") ?? "on", pin: QS.get("pin") ?? "top", lane: +(QS.get("lane") ?? 0) };
+const opt: Opt = { vbat: +(QS.get("vbat") ?? 7.8), driver: QS.get("driver") ?? "l298", susp: QS.get("susp") ?? "on", pin: QS.get("pin") ?? "top", lane: +(QS.get("lane") ?? 0) };
 for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).value = opt[id];
 const sim = new Sim(opt, hooks);
 let snapCam = true;
@@ -205,6 +205,14 @@ for (const id of ["driver", "susp", "pin"] as const) $<HTMLSelectElement>(id).ad
   if (id === "susp") { try { await loadModel(); } catch (err) { $("loading").textContent = String(err); } }
   rebuild();
 });
+function showVolt() {
+  const m = motorVolt(opt.driver, opt.vbat!);
+  $("vbv").textContent = opt.vbat!.toFixed(1); $("vmv").textContent = `${m.v0.toFixed(1)} V không tải, ~${m.vst.toFixed(1)} V khi kẹt`;
+}
+showVolt();
+$<HTMLInputElement>("vbat").value = String(opt.vbat);
+$<HTMLInputElement>("vbat").addEventListener("input", (e) => { opt.vbat = +(e.target as HTMLInputElement).value; showVolt(); });
+$<HTMLSelectElement>("driver").addEventListener("change", showVolt);
 $<HTMLInputElement>("mu").addEventListener("input", (e) => { const mu = +(e.target as HTMLInputElement).value; $("muv").textContent = mu.toFixed(2); sim.setMu(mu); });
 function toggleCam() { chase = !chase; orbit.enabled = !chase; if (!chase) orbit.target.copy(sim.state().pos); }
 function input() {

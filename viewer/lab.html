@@ -33,10 +33,12 @@
     <h1>🧪 Phòng lab — xe trinh sát</h1>
     <label>Mạch điều khiển motor</label>
     <select id="driver">
-      <option value="l298">L298N (motor nhận ~5.0 V)</option>
-      <option value="tb85" selected>TB6612 giới hạn PWM 85% (~6.0 V)</option>
-      <option value="tb100">TB6612 100% (~7.1 V)</option>
+      <option value="l298" selected>L298N (hiện tại)</option>
+      <option value="tb85">TB6612 giới hạn PWM 85%</option>
+      <option value="tb100">TB6612 100%</option>
     </select>
+    <label>Pin 2S: <span id="vbv">7.8</span> V → motor <span id="vmv"></span></label>
+    <input id="vbat" type="range" min="6.4" max="8.4" step="0.1" value="7.8" />
     <label>Phiên bản xe</label>
     <select id="susp">
       <option value="on" selected>v1.3 nháp — tay đòn + lò xo</option>
