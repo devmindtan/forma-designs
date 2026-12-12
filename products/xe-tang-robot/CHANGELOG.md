@@ -1,5 +1,33 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp — 2026-12-11 (nhánh `xe-tang-robot/lech-tam-motor`)
+
+- Núm bánh sao `nap_sao` cùng dạng nón lục giác như núm trục (chân 11.2, cao 6.6), chốt giữ nguyên.
+- Núm trục `nap_truc` ôm trục sâu hơn: thân lục giác hình nón (rộng 11.2 ở chân, thon 7.6 ở đỉnh), cao 2.8 → 6.6, lỗ mù Ø3.1 sâu 3 → Ø2.95 sâu 6.3 (ép chặt). **Trục thép Ø3 dài 124.5 → 130.5** (ló 6 mm mỗi đầu).
+- Phản hồi in thử v1.1.0: trục motor lệch ~0.8 mm về phía trước so với lỗ moay-ơ. Lùi hốc đầu to (x 29.4..58.5), 2 lỗ vít M3 và rãnh tán xuống x 20.2 (trục giữ nguyên x 0). Dự kiến v1.1.1.
+- Công tắc gắn chìm: bỏ hộp vuông bên trong, thân công tắc áp mặt trong vách đuôi (hốc định vị 12.4 sâu 1.5 + rãnh chân phía dưới), chỉ nút đỏ Ø5.5 lộ ra qua lỗ Ø6.0 (y 11.5, z 10.5); dán keo nóng/502.
+- Bản lề bám chắc vào hộp: 2 khớp thân cũ nằm ở góc bo tròn nên gần như không dính vách → đổi thành 1 khớp thân giữa dài 18 liền khối vai đặc trên phần vách đuôi phẳng, 2 khớp nắp dài 7.5 hai bên.
+- Giá ESP32-CAM làm lại: bỏ 4 gân mảnh treo từ nóc (đoạn gân dưới bị cắt rời thành mảnh thừa), thay bằng 2 khối đặc bám vách bên có rãnh 1.9 × 1 kẹp 2 mép mạch; khoét hở mép trước phía flash.
+- Công tắc hạ xuống z 8.5 (xa bản lề). Thêm 2 lỗ đi dây trên nắp thân: sau mạch cam (16 × 8, x 88) và cạnh trụ đuôi (6 × 9). Khe thoát nhiệt dời ra khỏi khối giá.
+- Lỗ mồi vít M3 ở khớp nối trục Ø2.5 → Ø2.7 (đồng bộ với trụ L298N).
+- Lỗ 4 trụ L298N Ø2.5 → Ø2.7 (in ra ~Ø2.5, vít M3 tự tạo ren chặt), trụ Ø6 → Ø7.
+- Tách **tấm mái xiên trên mũi** (`nap_mui`, x 110..138) khỏi thân: thân in đứng không cần support dưới mái; tấm in úp mặt ngoài xuống bàn, rộng ±26.6 ăn 1.5 vào gờ 2 vách bên, dán keo 502/epoxy.
+- Đo 10 mắt xích kéo căng = 100 mm → bước thật ~10.0: R bước bánh sao 16.425 → **16.26** (bước 10.05), hõm răng r 2.9 → **3.0** (lỗi ăn 3 nấc chủ yếu do hõm in nhỏ lại, hết khe).
+- Bánh sao ăn xích: in thử chỉ khớp đúng 3 nấc, nấc thứ 4 lệch (bước xích in thực tế > 10) → R bước 16.18 → 16.425 (bước 10.15), hõm răng r 2.75 → 2.9.
+- Bản lề gọn lại: khớp Ø6 vát mép, vai đỡ vát xiên; nắp dày 3.
+- File in `truc_noi` bị xuất trùng 2 khối chồng nhau → chỉ còn 1.
+- **Khớp nối trục** (`truc_noi`, chi tiết mới, 2 cái): dán cứng lên trục D motor (lỗ D 5.7 × 4.0 sâu 7.5), ngoài 2 mặt vát Ø8.5/7 cài vào ổ Ø8.8/7.3 trong moay-ơ bánh sao, đầu ngoài lỗ mồi Ø2.5 cho **vít M3 × 8** (thay M2 × 8). Bánh sao: hốc đầu vít Ø6.2, lỗ Ø3.4. `nap_sao` chốt Ø6.15.
+- Bản lề + nắp pin chắc hơn: nắp dày 3.5, khớp Ø7 (khớp nắp dài 24, 2 khớp thân dài 11 có vai đỡ).
+- **Nắp hộp pin bản lề** (`nap_pin`, chi tiết mới): phần pin của tháp hở nóc, nắp lật ra sau trên 3 khớp Ø5, chốt bằng đoạn filament 1.75 dài 47 (lỗ Ø2.0); đóng thì mép trước lọt dưới gờ trên vách phần cam, khuyết ngón tay ở mép trước. Lấy pin không cần tháo vít.
+- **Tháp 2 bậc, nằm trọn trên nắp** (người dùng: hổng dưới chỗ cam, dư trên pin): phần pin cao 23, phần cam (x 76..110) cao 44; mạch cam đứng trên mặt nắp, không còn chìa ra ngoài mũi. Trụ vít x −6.5 / 79.5, vít M3 × 25. Công tắc dời ra vách đuôi tháp (bấm từ sau). Tháp in nằm nghiêng.
+- Lỗ D bánh sao thu lại 0.1 mỗi chiều: 5.7 × 4.0 (in thử lần 2: 5.8 × 4.1 hơi rộng).
+- ESP32-CAM dựng **đứng** (cạnh 40.5 thẳng đứng), vách trước kín chỉ khoét lỗ cam 10 × 10 và lỗ flash 4.5 × 4.5 theo số đo người dùng (cam cách mép trái 10, mép trên cách đỉnh mạch 5; flash 3 × 3 sát mép phải, cách đáy mạch 9). Tháp cao 44 (vít M3 × 30 nằm sâu trong hốc Ø6.2), 3 khe thoát nhiệt mỗi bên.
+- Chỗ gắn công tắc nguồn vuông 12 × 12 cao 6.5: ổ treo dưới nóc tháp (lòng 12.3, sâu 6.5) ở đuôi tháp x 22, bấm nút qua lỗ Ø8.5 trên nóc.
+- **Đổi sang ESP32-CAM (AI Thinker), nằm TRONG tháp**: mạch dựng đứng sát vách trước, cài vào khe giữa 2 cặp gân, camera cố định + đèn flash nhìn ra cửa sổ 32 × 16; chừa ~22 phía sau cho dây dupont cắm thẳng; 2 khe thoát nhiệt mỗi bên. Tháp dài ra 126 (x 4..130, chìa 20 qua mũi nắp), cao 33; bỏ khay ESP32-C3 trên nóc. Tháp in úp (nóc xuống bàn). Trụ vít dời x 8 / 94.5, vít M3 × 30, pin dời x 13..90.
+- Lấy pin ra sạc không cần mở nắp thân: 2 trụ tháp cao suốt, vít **M3 × 25 bắt từ nóc tháp** (lỗ Ø3.4, hốc đầu Ø6.2 sâu 3), tán M3 nằm trong hốc lục giác dưới nắp (lắp một lần). Thay 2 vít M3 × 10 từ dưới lên.
+- Lỗ D bánh sao in ra nhỏ hơn trục TT (< 5.5 × < 4): nới từ 5.45 × 3.8 lên 5.8 × 4.1.
+- Bỏ khối chặn giữa 2 motor (người dùng: không cần — motor đã được vít M3 × 29 + tán ép vào thành).
+
 ## v1.1.0 — 2026-12-11 (phát hành)
 
 - Phát hành gộp các nháp v1.1–v1.22 dưới đây: motor TT đo thật + vít M3 × 29 giữ motor, thân rộng 60.2, 4 trục thép Ø3 xuyên thân, bánh dẫn cố định, núm `nap_truc`/`nap_sao`, bỏ nắp bịt chốt, vát đuôi mặt ngoài. Chưa in thử.
