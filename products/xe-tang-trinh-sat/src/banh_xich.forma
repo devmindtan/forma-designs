@@ -116,7 +116,7 @@ truc_noi = cyl(4.25, 14.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 # BANH TI: vit M3 x 35 bat ren thang vao lo O2.8 trong vau thanh (khoa ren). BANH DAN: ranh cang +-4, tan M3 truot ranh lom mat ngoai.
 # L298N (43 x 43) nam trong than phia truoc tren 4 tru cao 3 (lo cach 37 x 37 — GIA DINH). Lo tru O2.7 (in ra ~O2.5) cho vit M3 tu tao ren, tru O7.
 # In: khung dung (san tren ban; vau banh ti cat bang day), nap up (gan ep motor huong len), thap nam nghieng (mat ben xuong ban).
-# NAP (mat_tren): phu x -14..110, NANG 2.5 (go bao 5 cao 2.5 ngoi tren mep thanh, chua cho linh kien L298N nho cao; tam nap z 2.5..5.5), vit nap M3 x 12, gan ep motor (thay thanh de), 6 vit M3. THAP (thap): chup hop pin 2 x 18650 (77 x 41 x 20) tren nap,
+# NAP (mat_tren): phu x -14..110, NANG 3.2 (go bao 5 cao 3.2 ngoi tren mep thanh, chua cho linh kien L298N nho cao; tam nap z 3.2..6.2), vit nap M3 x 12, gan ep motor (thay thanh de), 6 vit M3. THAP (thap): chup hop pin 2 x 18650 (77 x 41 x 20) tren nap,
 #   Thap 2 bac (nguoi dung: khong de ho duoi cam, khong du tren pin): x -13..110 nam tron tren nap; phan pin cao 23 (pin 77 x 41 x 20 o x -2..75, khe 0.5 toi 2 tru),
 #   phan cam x 76..110 cao 44. ESP32-CAM (27 x 40.5) DUNG tren mat nap, 2 mep cai vao ranh 1.9 x 1 cua 2 khoi do dac bam vach ben (x 97.2..103.2, y +-12.5..21.5), mep truoc khoi phia flash khoet ho;
 #   chan dupont 2 hang doc o y +-12.2 cam thang ra sau ~22 (toi x ~77), khong vuong tru y 0. Vach truoc kin, chi khoet cam 10 x 10
@@ -172,20 +172,20 @@ khung = extrude2d(_tc, -30.1, 30.1) | rot(90,0,0) | bevel(top_rim, 0.6)
 _mai = extrude2d([(110,44),(134,36.6),(138.5,36.6),(138.5,48),(110,48)], -26.6, 26.6) | rot(90,0,0)
 nap_mui = khung | intersect(_mai)
 khung = khung | cut(_mai)
-mat_tren = box(124, 60.2, 3) | move(48, 0, 4) | bevel(vertical, 3, segs=6) | bevel(top_rim, 0.6)
-  | add(box(124, 60.2, 2.51) | move(48, 0, 1.25) | bevel(vertical, 3, segs=6) | cut(box(114, 50.2, 4) | move(48, 0, 1.25) | bevel(vertical, 2, segs=4)))
-  | add(box(6, 48, 7.1) | move(0, 0, -1.05))
-  | cut(cyl(1.65, 10, segs=24) | move(-8, 27.6, 2.75))
-  | cut(cyl(1.65, 10, segs=24) | move(-8, -27.6, 2.75))
-  | cut(cyl(1.65, 10, segs=24) | move(66, 27.6, 2.75))
-  | cut(cyl(1.65, 10, segs=24) | move(66, -27.6, 2.75))
-  | cut(cyl(1.65, 10, segs=24) | move(104, 27.6, 2.75))
-  | cut(cyl(1.65, 10, segs=24) | move(104, -27.6, 2.75))
-  | cut(cyl(1.7, 10, segs=24) | move(-6.5, 0, 2.75)) | cut(cyl(1.7, 10, segs=24) | move(79.5, 0, 2.75))
-  | cut(cyl(3.25, 2.6, segs=6) | align_z0(2.49) | move(-6.5, 0, 0)) | cut(cyl(3.25, 2.6, segs=6) | align_z0(2.49) | move(79.5, 0, 0))
-  | cut(box(4, 8, 10) | bevel(vertical, 1.5, segs=4) | move(-12, 0, 2.75))
-  | cut(box(6, 9, 10) | bevel(vertical, 1.5, segs=4) | move(-6.5, -11, 2.75)) | cut(box(8, 16, 10) | bevel(vertical, 2, segs=4) | move(88, 0, 2.75))
-  | cut(box(10, 16, 10) | bevel(vertical, 2, segs=4) | move(58, 0, 2.75))
+mat_tren = box(124, 60.2, 3) | move(48, 0, 4.7) | bevel(vertical, 3, segs=6) | bevel(top_rim, 0.6)
+  | add(box(124, 60.2, 3.21) | move(48, 0, 1.6) | bevel(vertical, 3, segs=6) | cut(box(114, 50.2, 5) | move(48, 0, 1.6) | bevel(vertical, 2, segs=4)))
+  | add(box(6, 48, 7.8) | move(0, 0, -0.7))
+  | cut(cyl(1.65, 10, segs=24) | move(-8, 27.6, 3.1))
+  | cut(cyl(1.65, 10, segs=24) | move(-8, -27.6, 3.1))
+  | cut(cyl(1.65, 10, segs=24) | move(66, 27.6, 3.1))
+  | cut(cyl(1.65, 10, segs=24) | move(66, -27.6, 3.1))
+  | cut(cyl(1.65, 10, segs=24) | move(104, 27.6, 3.1))
+  | cut(cyl(1.65, 10, segs=24) | move(104, -27.6, 3.1))
+  | cut(cyl(1.7, 10, segs=24) | move(-6.5, 0, 3.1)) | cut(cyl(1.7, 10, segs=24) | move(79.5, 0, 3.1))
+  | cut(cyl(3.25, 2.6, segs=6) | align_z0(3.19) | move(-6.5, 0, 0)) | cut(cyl(3.25, 2.6, segs=6) | align_z0(3.19) | move(79.5, 0, 0))
+  | cut(box(4, 8, 10) | bevel(vertical, 1.5, segs=4) | move(-12, 0, 3.1))
+  | cut(box(6, 9, 10) | bevel(vertical, 1.5, segs=4) | move(-6.5, -11, 3.1)) | cut(box(8, 16, 10) | bevel(vertical, 2, segs=4) | move(88, 0, 3.1))
+  | cut(box(10, 16, 10) | bevel(vertical, 2, segs=4) | move(58, 0, 3.1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 thap = box(113, 47, 23) | move(43.5, 0, 11.5) | bevel(vertical, 6, segs=6)
   | add(box(34, 47, 44) | move(93, 0, 22) | bevel(vertical, 6, segs=6) | bevel(top_rim, 4, segs=3))
