@@ -1,5 +1,14 @@
 # CHANGELOG — xe-tang-robot
 
+## v2.1.0 — 2026-12-13 (phát hành, có giảm xóc; gộp nhánh `xe-tang-trinh-sat/khoa-nap-pin`)
+
+- Nắp pin đổi sang **nắp trượt** trong ray liền thành tháp (phẳng mặt ngoài, bo góc theo R6 tháp), khóa gờ tròn sập rãnh vách đuôi.
+- ESP32-CAM dời ra trước 4 + lên 1.5, ống che sáng quanh cam/flash (người dùng: đèn lọt vào trong làm nhòe cam).
+- Bản lề đầu tháp Ø5, trục ra ngoài thành (không khoét thủng); khe thông gió lên 4; cắt trụ khóa + gờ ESP lòi ra ngoài thân.
+- Lỗ dây 10 × 10 sát đáy vách ngăn; hốc đầu vít trụ sau sâu hơn.
+- Cần tay đòn: thép Ø2 × 15 + chụp cần in rời (`chup_can`, `chup_can_t`) — cần nhựa cao 16 dễ gãy.
+- Khóa rời `khoa_nap_pin` (rộng 18) cho nắp pin v1.3.0 đã in: file trong `source/`, không thuộc bộ v2.1.0.
+
 ## v2.0.0 — 2026-12-13 (phát hành, có giảm xóc)
 
 Bản thứ hai theo yêu cầu người dùng: giống v1.3.0 + **giảm xóc** 6 bánh tì (tay đòn `tay_don`/`tay_don_t` + lò xo nén). Thân riêng có chỗ gắn tay đòn; mọi chi tiết khác dùng chung v1.3.0. Không lắp lẫn với v1.2.0.

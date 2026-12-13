@@ -2,7 +2,7 @@
 
 Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT vàng 1:48, mạch ESP32-CAM (camera nhìn thẳng phía trước), mạch L298N và pin 2 × 18650. Các mạch nối bằng dây dupont, không cần hàn.
 
-**Phiên bản hiện hành:** [v2.0.0](releases/v2.0.0/) (có giảm xóc) và [v1.3.0](releases/v1.3.0/) (không giảm xóc), 2026-12-13. Chưa in thử nguyên bộ.
+**Phiên bản hiện hành:** [v2.1.0](releases/v2.1.0/) (có giảm xóc, nắp pin trượt) và [v1.3.0](releases/v1.3.0/) (không giảm xóc), 2026-12-13. Chưa in thử nguyên bộ.
 
 Đầy đủ BOM, vít, cách in, lắp ráp: xem README trong từng thư mục phát hành.
 
@@ -15,7 +15,7 @@ Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT 
 | Hạng mục | Thông tin |
 |---|---|
 | Kích thước | dài ~205 (cả đuôi), rộng ~143, cao ~101 mm |
-| Chi tiết in | 18 loại (v1.3.0), 20 loại (v2.0.0 thêm 2 tay đòn) |
+| Chi tiết in | 18 loại (v1.3.0), 22 loại (v2.1.0: + 2 tay đòn + 2 chụp cần) |
 | Vít | M3: motor 4 × 25, nắp 4 × 12 + 2 × 16, tháp 25 + 20, khóa nắp đầu 25, L298N 4, bánh sao 2 × 8 (+6 × 6 ở v2.0.0) |
 | Trục | v1.3.0: 4 × Ø3 × 141.5 + 1 × 70; v2.0.0: 1 × 141.5 + 6 × 40.4 + 1 × 70 |
 | Camera | ESP32-CAM trong đầu tháp, đầu tháp là nắp bản lề |
@@ -25,6 +25,7 @@ Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT 
 
 | Bản | Ngày | Nội dung chính |
 |---|---|---|
+| v2.1.0 | 2026-12-13 | Nắp pin trượt, ESP sát vách + ống che sáng, cần tay đòn thép Ø2 |
 | v2.0.0 | 2026-12-13 | Như v1.3.0 + giảm xóc lò xo 6 bánh tì |
 | v1.3.0 | 2026-12-13 | Tháp mới (nắp đầu bản lề, khoang rộng), giữ ESP chắc, đuôi chống lật, hộp tải mũi; bánh tì cứng |
 | v1.2.0 | 2026-12-12 | ESP32-CAM, nắp pin bản lề, công tắc, khớp nối trục vít M3, núm nón ôm trục sâu, mái mũi tách rời |
