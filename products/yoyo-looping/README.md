@@ -18,6 +18,14 @@ Yoyo looping Ø46, 2 nửa giống nhau, **tháo ra được** bằng vít M4 + 
 | In | 2 nửa giống nhau, úp mặt ngoài xuống, không support; 4–5 viền, infill 15–20% (dồn khối lượng ra vành) |
 | Vật tư | xem bảng bộ phận |
 
+
+## Biến thể
+
+| Biến thể | Nguồn | Kích thước | Ghi chú |
+|---|---|---|---|
+| `nho` | `src/nho/yoyo.forma` | Ø46 × 31.36 | bản gốc |
+| `lon` | `src/lon/yoyo_lon.forma` | Ø56 × 31.36 | cùng vòng bi R188, vít M4×25, O-ring 20×2.4; chỉ giãn phần vành |
+
 ## Bộ phận
 
 | # | Bộ phận | SL | Nguồn | Ghi chú |
