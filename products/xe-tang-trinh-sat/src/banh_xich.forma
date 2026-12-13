@@ -270,3 +270,11 @@ con_lan_duoi = cyl(6, 47.2, segs=64) | align_z0(-23.6) | bevel(top_rim, 1.2, seg
   | cut(pipe(6.5, 5.4, 1.6, segs=64) | align_z0(-8.8)) | cut(pipe(6.5, 5.4, 1.6, segs=64) | align_z0(7.2))
   | cut(cyl(1.7, 60, segs=24) | align_z0(-30))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# HOP TAI MUI (nguoi dung 2026-12-13 "dau phai nang 1 xiu de can bang"): hop in rieng nam trong mui than (x 106..122, truoc L298N x<=105,
+#   sau truc banh dan x 128.6), day om theo san xien cua mui, cao toi z 43, mat tren vat theo nap mui (khe 1). Long ~14 x 43 x 21 ~ 12 cm3:
+#   do bi thep 4.5 mm (~55 g) hoac chi cau/chi la (~110 g) roi phu keo nong / dan nap. Cong lai x 114 truoc banh sao -> keo trong tam ra truoc, chong lat ngua.
+#   In: dung, mieng hop huong len, khong support. Gan: 2 cham keo nong xuong san mui (hoac 1 vit M3 x 8 qua lo O3.4 day).
+hop_tai = extrude2d([(106,20.3),(110.2,20.3),(122,25.9),(122,39.3),(110,43),(106,43)], -23.5, 23.5) | rot(90,0,0) | bevel(vertical, 2, segs=3)
+  | cut(extrude2d([(107.6,21.9),(110,21.9),(120.4,26.8),(120.4,44),(107.6,44)], -21.9, 21.9) | rot(90,0,0))
+  | cut(cyl(1.7, 5, segs=24) | move(108.5, 0, 20.5))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
