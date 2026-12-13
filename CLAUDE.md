@@ -52,6 +52,20 @@ Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file 
 - Mỗi lần chốt chỉ tăng **một bậc** so với bản phát hành trước, dù nháp có nhiều thay đổi.
 - **Nháp** không mang số phiên bản riêng: gọi "nháp sau vX.Y.Z", CHANGELOG ghi mục "Nháp — ngày (nhánh …)". Bản .forma trung gian vẫn lưu `archive/`.
 
+## Chỉ tiêu nghiệm thu — kiểm đạt rồi mới báo xong (người dùng 2026-12-14)
+
+Mỗi việc thiết kế/sửa, TRƯỚC khi vẽ: viết danh sách **chỉ tiêu đo được** (vào comment đầu `.forma` hoặc CHANGELOG nháp), vd
+"nắp không lòi ra ngoài vỏ: `cut(_ngoai)` = 0", "lắp được không tháo núm", "khe dây 4.0 ± 0.2". TRƯỚC khi báo xong:
+chạy kiểm từng chỉ tiêu, báo bảng **Chỉ tiêu | Cách kiểm | Kết quả (Đạt/Chưa)**. Còn mục "Chưa" → sửa tiếp, không kết thúc
+(trừ khi cần người dùng quyết; khi đó nói rõ mục nào chưa đạt). Chỉ tiêu tối thiểu mọi lần:
+1. **Linh kiện mua**: kích thước lấy từ bản vẽ nhà SX / số người dùng đo; chưa xác minh → ghi GIẢ ĐỊNH và hỏi.
+2. **Va chạm**: mọi cặp chi tiết (đóng + mở/hành trình) giao = 0, trừ ép có chủ đích (ghi số).
+3. **Không lòi/không gờ thừa**: chi tiết thêm vào nằm trong đường bao (`cut(_ngoai)` = 0), chỗ nối phẳng liền.
+4. **Lắp/tháo được**: mô tả thứ tự lắp; không cần bẻ/tháo chi tiết khác; khe hở theo bảng skill.
+5. **In được**: watertight, 1 khối, overhang ≤ 45° theo hướng in, thành ≥ 0.8 (chịu lực ≥ 1.2).
+6. **Người dùng thấy được**: cảnh hiện trên viewer (src/work hoặc nhánh), ảnh cận chỗ sửa, ảnh tách rời nếu ≥ 2 chi tiết.
+7. **Chốt** = phát hành ngay: tạo `releases/`, gộp `main`, tag, push; kiểm viewer không còn "Nháp" cho sản phẩm đó.
+
 ## Quy trình làm việc
 
 1. **Thiết kế/sửa**: nạp skill `mech-design-3dprint`, đọc `knowledge/lessons-learned.md`. Sửa `src/*.forma`;

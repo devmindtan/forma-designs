@@ -100,6 +100,11 @@ Trước khi thiết kế: đọc `knowledge/lessons-learned.md` (bài học the
 
 ## Checklist trước khi xuất
 
+- [ ] Có bảng chỉ tiêu nghiệm thu (CLAUDE.md) và MỌI mục = Đạt, kèm số đo
+- [ ] Kích thước linh kiện mua có nguồn (bản vẽ/đo); chưa có → GIẢ ĐỊNH đã báo
+- [ ] Phần đắp thêm cắt theo đường bao vỏ; không gờ/bậc ở chỗ nối
+- [ ] Phụ kiện rời lắp được không cần tháo chi tiết khác
+
 - [ ] Hướng in mỗi phần đã ghi; dầm uốn nằm XY (hoặc đã giảm ε 50%)
 - [ ] ε tính ra ≤ giới hạn, ghi số vào comment
 - [ ] Góc giữ phù hợp cách mở; có cách nhả nếu 90°
