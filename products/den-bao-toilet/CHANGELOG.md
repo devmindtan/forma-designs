@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14: thay pin không đụng dây
+- PIR chuyển từ nắp sang **khung lật** bản lề trên đế (chốt filament Ø1.75); nắp thành vỏ rỗng. Kiểm: khung đóng/mở 110° không chạm đế, pin, LED.
+
 ### Nháp — 2026-12-14: gọn hơn Ø94, mặt trước bo cong + vát 45° (in không support)
 
 ### Nháp — 2026-12-14 (nhánh `den-bao-toilet/nhap`): vỏ tròn
