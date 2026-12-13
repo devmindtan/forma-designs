@@ -4,6 +4,18 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## 2026-12-14 · tổng hợp từ tay-cam-dieu-khien / yoyo / viewer
+
+- **Linh kiện mua: lấy BẢN VẼ NHÀ SX trước khi vẽ, và hỏi đúng mã hàng.** Tay cầm vẽ theo Waveshare 2.8" nhưng người dùng
+  dùng ILI9341 MSP2807 (86×50, không có MCU) → khung màn sai. Joystick PS2 đoán kích thước vòm. → Bắt đầu mỗi sản phẩm
+  bằng bảng BOM có link + kích thước đã xác minh; chưa xác minh thì ghi "GIẢ ĐỊNH" trong README và hỏi lại.
+- **Chi tiết ghép thêm (vòm, ụ) phải bắt đầu từ thân và cắt theo đường bao vỏ** (`intersect(extrude2d(đường bao))`),
+  nếu không sẽ có gờ thừa/bậc ở chỗ nối — người dùng thấy ngay trong viewer.
+- **Phụ kiện gắn rời phải lắp được mà không tháo chi tiết khác** (miếng chặn joystick: tách 2 mảnh, chốt định vị).
+  Luôn tự hỏi "lắp vào bằng cách nào?" trước khi gửi.
+- **Không để phụ kiện lòi ra ngoài đường bao sản phẩm**; kiểm `cut(_ngoai)` = 0.
+- **Viewer phải thấy mọi nhánh chưa gộp** (đã làm: đọc thẳng từ git) — không gộp nhánh chỉ để xem.
+
 ## xe-tang-trinh-sat v2.1.0 — 2026-12-13
 - **Khối thẳng đứng trong thân có thành loe/thóp** (trụ, gờ) sẽ lòi ra ngoài ở đoạn thóp → luôn `intersect` khối thêm với vỏ ngoài; kiểm bằng `chi_tiet | cut(vo_ngoai)` = 0.
 - **Ray/chi tiết gắn thêm ở đầu thân bo góc** phải cắt theo đúng khung bo của thân (cùng kích thước + R), không dùng khung "na ná".

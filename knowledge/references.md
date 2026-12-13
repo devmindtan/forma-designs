@@ -35,3 +35,32 @@ Không đọc được (chặn truy cập tự động, HTTP 403): Printables, M
 - BOSL2 — https://github.com/BelfrySCAD/BOSL2/wiki/hinges.scad , joiners.scad — pin 1.75, gap 0.2,
   leaf_gap 0.4, snap_pin clearance 0.2.
 - Machine Design — https://www.machinedesign.com/archive/new-equations-make-fastening-plastic-components-snap
+
+## Tổng hợp 2026-12-14 (tìm để thiết kế ít lỗi hơn)
+
+### Thư viện / bộ sinh hộp tham số (đọc cách làm, không chép)
+- **YAPP_Box** — https://github.com/mrWheel/YAPP_Box — dựng hộp TỪ PCB: khai báo kích thước mạch + vị trí trụ vít + lỗ cổng
+  theo mép mạch → hộp tự suy ra. **Áp dụng:** với mọi linh kiện mua, viết bảng "mép mạch → cổng/lỗ" từ BẢN VẼ NHÀ SX rồi mới vẽ.
+- **jl_scad** (dùng BOSL2) — https://github.com/lijon/jl_scad — hộp điện tử bo tròn, chia nửa, có gờ khớp.
+- **printableBox** — https://github.com/mnentwig/printableBox — hai nửa vỏ bo cạnh, nắp chồng mép (overlap) che khe ghép.
+- **openscad_modbox** — https://github.com/vpaeder/openscad_modbox — hộp mô-đun ghép bằng snap-fit.
+- **BOSL2** — https://github.com/BelfrySCAD/BOSL2 — bản lề, khớp nối (joiners), ren, rounding/offset_sweep (bo mép đúng cách
+  thay vì bậc thang). Ý tưởng `offset_sweep`: bo mép = quét biên dạng 2D với offset thay đổi theo z — chính là cách mình làm "terrace".
+
+### Tay cầm / máy cầm tay ESP32 (tham khảo bố cục, công thái học)
+- **esp32-emu-turbo** — https://pjcau.github.io/esp32-emu-turbo/docs/enclosure — vỏ OpenSCAD tham số, ngang, 2 tay nắm.
+- **OpenPad** (ESP32-S3) — https://github.com/seikosos/OpenPad — tay cầm mở, PCB riêng.
+- **tetris-gamepad** — https://github.com/tjhorner/tetris-gamepad — PCB + vỏ.
+- Ghi nhận chung: dự án tốt dùng **PCB làm khung chịu lực**, vỏ 2 nửa + vít, nút/joystick gắn trên PCB → vỏ chỉ cần lỗ chính xác.
+
+### Code-CAD có bo/vát thật (B-rep) — khi Forma không đủ
+- **build123d** — https://github.com/gumyr/build123d · **CadQuery** — https://cadquery.readthedocs.io — fillet cạnh chọn lọc,
+  loft/sweep, shell (offset tạo thành mỏng), xuất STEP chuẩn. Dùng khi cần: vỏ cầm tay bo cong liền mạch (Forma loft
+  lỗi với biên dạng lõm, phải dựng bậc thang), fillet giao tuyến hai khối (tay nắm ↔ thân).
+
+### Quy tắc FDM (đối chiếu nhiều nguồn)
+- Stratasys FDM design guide — https://www.stratasys.com/siteassets/sdm/content---website-storage/design-guides/dg_sdm_fdm_0725a.pdf
+- Louisville AMIST cheat sheet — https://louisville.edu/amist/amist-print-farm/design-rules-for-fff-3d-printing-cheat-sheet
+- UZH FDM guideline — https://www.amf.uzh.ch/dam/jcr:fd1ee024-1a98-488b-89ec-ffd85befa786/Design-Guideline-FDM.pdf
+- Số chốt: thành ≥ 2 đường in (0.8), gân ≥ 1.2–1.5; overhang ≤ 45°; cầu ≤ 10 mm an toàn (≤ 20 nếu quạt tốt);
+  dung sai chung ±0.3–0.5 → lỗ lắp ghép in thử hoặc khoan lại; fillet hướng XUỐNG bàn in tránh (thay bằng vát 45°).
