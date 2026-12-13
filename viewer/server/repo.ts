@@ -45,6 +45,49 @@ function isAssembly(f: string) {
 const geom = (t: string) => t.split("\n").filter((l) => !l.trim().startsWith("#"))
   .join("\n").replace(/color=\([^)]*\)/g, "").replace(/roughness=[0-9.]+/g, "").replace(/\s+/g, " ").trim();
 
+const git = (args: string[]) => execFileSync("git", args, { cwd: REPO, maxBuffer: 64 << 20 }).toString();
+/** Ban sao nguon .forma cua cac nhanh khac (bat bien theo commit) — viewer doc tu day, khong can gop nhanh. */
+export const BRANCHES = path.resolve(import.meta.dirname, "../.cache/branches");
+
+/** Nhap tren NHANH KHAC (<san-pham>/<viec>, khac nhanh dang mo): hien canh lap rap cua nhanh do ma khong can checkout/gop.
+ *  Chi hien khi hinh hoc src/ cua nhanh khac thu muc lam viec (nhanh da gop/giong het thi an). */
+function branchScenes(id: string, dir: string): Scene[] {
+  let cur = "", refs: string[] = [];
+  try {
+    cur = git(["rev-parse", "--abbrev-ref", "HEAD"]).trim();
+    refs = git(["for-each-ref", "--format=%(refname:short)", "refs/heads/"]).split("\n").map((x) => x.trim())
+      .filter((b) => b.startsWith(`${id}/`) && b !== cur);
+  } catch { return []; }
+  const out: Scene[] = [];
+  for (const b of refs) {
+    try {
+      const sha = git(["rev-parse", b]).trim();
+      // da gop vao nhanh dang mo -> nam san trong thu muc lam viec, bo qua
+      try { execFileSync("git", ["merge-base", "--is-ancestor", sha, "HEAD"], { cwd: REPO }); continue; } catch {}
+      const files = git(["ls-tree", "-r", "--name-only", sha, "--", `products/${id}/src`, `products/${id}/work`]).split("\n")
+        .filter((f) => f.endsWith(".forma") && !f.includes("/work/in/") && (f.includes("/src/") || /\/work\/(?:[^/]+\/)?(lap|xe)[^/]*\.forma$/.test(f)));
+      const srcs = files.filter((f) => f.includes("/src/"));
+      if (!srcs.length) continue;
+      const read = (f: string) => git(["show", `${sha}:${f}`]);
+      const same = srcs.every((f) => { const w = path.join(REPO, f); return exists(w) && geom(fs.readFileSync(w, "utf8")) === geom(read(f)); });
+      if (same) continue;
+      const base = path.join(BRANCHES, sha);
+      for (const f of files) {
+        const dst = path.join(base, f);
+        if (exists(dst)) continue;
+        fs.mkdirSync(path.dirname(dst), { recursive: true });
+        fs.writeFileSync(dst, read(f));
+      }
+      // canh: work/[bien-the/](lap|xe)*.forma neu co, khong thi file src dau tien
+      const asm = files.filter((f) => f.includes("/work/")).sort((a, c) => a.length - c.length)[0];
+      const scene = path.join(base, asm ?? srcs[0]);
+      const r = rel(scene);
+      out.push({ id: r, label: `Nhánh ${b.slice(id.length + 1)} (chưa gộp)`, kind: "nhap", path: r });
+    } catch { /* nhanh loi: bo qua */ }
+  }
+  return out;
+}
+
 export function scanProduct(id: string): Product | null {
   const dir = path.join(PRODUCTS, id);
   if (!exists(dir)) return null;
@@ -83,6 +126,8 @@ export function scanProduct(id: string): Product | null {
       scenes.push({ id: r, label: `Nháp${after}${v ? ` · ${v}` : ""}`, kind: "nhap", path: r });
     }
   }
+
+  scenes.push(...branchScenes(id, dir));
 
   // Ban phat hanh: canh lap rap = GLB trong cad/ (hoac <bien-the>/cad/); thieu thi dung nguon .forma.
   for (const v of relDirs) {
@@ -139,6 +184,6 @@ export function scanAll(): Product[] {
 /** Duong dan an toan trong repo (chi products/). Tra null neu ra ngoai. */
 export function safePath(p: string): string | null {
   const abs = path.resolve(REPO, p);
-  if (!abs.startsWith(PRODUCTS + path.sep)) return null;
+  if (!abs.startsWith(PRODUCTS + path.sep) && !abs.startsWith(BRANCHES + path.sep)) return null;
   return abs;
 }
