@@ -4,7 +4,13 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
-## xe-tang-trinh-sat v1.3.0 / v2.0.0 — 2026-12-13
+## xe-tang-trinh-sat v2.1.0 — 2026-12-13
+- **Khối thẳng đứng trong thân có thành loe/thóp** (trụ, gờ) sẽ lòi ra ngoài ở đoạn thóp → luôn `intersect` khối thêm với vỏ ngoài; kiểm bằng `chi_tiet | cut(vo_ngoai)` = 0.
+- **Ray/chi tiết gắn thêm ở đầu thân bo góc** phải cắt theo đúng khung bo của thân (cùng kích thước + R), không dùng khung "na ná".
+- **Trục bản lề đặt ngoài mặt thành** (tâm cách thành ≥ R đốt) — đặt trên thành thì rãnh chừa đốt khoét thủng thành.
+- **Camera + đèn flash**: đặt ống kính sát vách, có ống che sáng giữa đèn và vách; khoảng trống trong khoang làm ánh đèn dội vào ống kính.
+- Cần nhựa mảnh cao (L/t ≥ 3) chịu lò xo dễ gãy → thép Ø2 ép vào gốc ngắn + chụp in rời.
+ — 2026-12-13
 - **Bề dày mạch phải tính cả linh kiện**: ESP32-CAM dày 4.5 (không phải PCB 1.6) → khe giữ 4.8. Hỏi/đo trước khi vẽ rãnh.
 - **Giữ mạch ở giữa mặt sau** (giữa 2 hàng chân), không kẹp 2 mép có chân; dupont cần ~22 mm + chỗ uốn ~8 phía sau.
 - Thêm vách/khối **sau khi đã khoan lỗ** sẽ lấp lỗ → luôn khoan lại lỗ/hốc sau mọi `add` mới trên cùng chi tiết.
