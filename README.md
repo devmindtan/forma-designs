@@ -9,7 +9,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [moc-dan-tuong](products/moc-dan-tuong/) | Móc dán tường/trần có lỗ buộc dây | [v1.0.0](products/moc-dan-tuong/releases/v1.0.0/) | Đã phát hành |
 | [moc-treo-ao](products/moc-treo-ao/) | Móc treo chữ J dán VHB, cánh chịu 3 kg × SF3 | [v1.0.0](products/moc-treo-ao/releases/v1.0.0/) | Đã phát hành |
 | [moc-tron-nho](products/moc-tron-nho/) | Móc tròn nhỏ Ø44 dán VHB, chốt nghiêng 45° núm cầu | [v1.0.0](products/moc-tron-nho/releases/v1.0.0/) | Đã phát hành |
-| [yoyo-looping](products/yoyo-looping/) | Yoyo looping Ø46 / Ø56, vòng bi R188, vít M4, đệm O-ring | v1.0.0 | Phát hành |
+| [yoyo-looping](products/yoyo-looping/) | Yoyo looping Ø46 / Ø60, vòng bi R188, vít M4, đệm O-ring | [v2.0.0](products/yoyo-looping/releases/v2.0.0/) | Chờ in thử |
 | [kep-ghe-gap](products/kep-ghe-gap/) | Kẹp giữ ghế gấp dán tường, ngàm C ống Ø18, đơn/đôi 4 biến thể | [v4.0.0](products/kep-ghe-gap/releases/v4.0.0/) | Chờ in thử |
 | [ke-camera-ban](products/ke-camera-ban/) | Kê webcam kẹp mép bàn, ống lồng chỉnh cao, đầu nghiêng | [v1.0.0](products/ke-camera-ban/releases/v1.0.0/) | Chờ in thử |
 | [vo-pi4-nhom](products/vo-pi4-nhom/) | Vỏ mini PC bọc hộp nhôm Pi 4 (2 quạt), chống bụi | [v1.0.0](products/vo-pi4-nhom/releases/v1.0.0/) | Chờ in thử |
