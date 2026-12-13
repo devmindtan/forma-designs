@@ -39,5 +39,5 @@ HC-SR501: mạch 32×24, vòm Ø23 cao ~12, linh kiện mặt sau ≤ 8. Hộp p
 ## Thay pin (dây không bị kéo)
 Mọi linh kiện gắn trên **đế** (dán kính); nắp chỉ là vỏ rỗng.
 1. Nạy nắp ở khe cạnh dưới, nhấc ra — không có dây nào nối với nắp.
-2. Lật khung PIR lên (bản lề bên trái, ~110°) — dây PIR chỉ gập ở bản lề.
-3. Thay 4 pin 2A, hạ khung xuống tựa trụ đỡ, đậy nắp (4 cột nắp ép PCB giữ chặt).
+2. Đẩy dầm móc lẫy bên phải ra ngoài, lật khung PIR lên (bản lề bên trái, ~110°) — dây PIR chỉ gập ở bản lề.
+3. Thay 4 pin 2A, ấn khung xuống tới khi móc lẫy "tách", đậy nắp (4 cột nắp ép PCB giữ chặt).
