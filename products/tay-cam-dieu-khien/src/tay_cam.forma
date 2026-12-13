@@ -1,0 +1,60 @@
+units("mm")
+# TAY CAM DIEU KHIEN xe-tang-trinh-sat — NHAP v0.1 (2026-12-13).
+# Man hinh: Waveshare ESP32-S3-Touch-LCD-2.8 (ESP32-S3R8, 8 MB PSRAM, IPS 320x240 cam ung, sac pin LiPo qua USB-C, cong pin MX1.25).
+#   Ban ve hang: kinh 73.06 x 50.54, vung hien thi 57.6 x 43.2 (vien trai 4.4 / phai 10.5 nhin tu truoc -> tam lech -3.05 x),
+#   PCB 69 x 49.9, 4 lo O2.5 (uoc cach mep PCB 4.5 -> 60.6 x 40.9 — DO LAI). USB-C o mep TRAI (nhin tu truoc), y ~ giua PCB.
+#   GIA DINH (CHUA DO): kinh + LCD day 4.5 -> mat truoc PCB z 8.0, mat sau 6.4; USB-C z 3.2..6.4.
+# Joystick: 2 x KY-023 (PCB GIA DINH 34 x 26, cao vo 17, can toi ~32 tren PCB): PCB nam z -1.6..0 trong khung, mat tren tua 4 vau goc (z 0..3, ne header 2 dau), 2 tru vuong nap sau ep len; ho can O28.
+#   GPIO tren header Waveshare chi co IO15/IO18 + I2C -> 4 truc analog doc qua ADS1115 (I2C, module 28 x 17) dat san duoi.
+#   Nut nhan joystick -> IO15 / IO18. 2 nut bam 12 x 12 (mu O10) o giua duoi man.
+# Nguon: pin LiPo 1S 103450 (50 x 34 x 10, ~2000 mAh) cam vao cong BAT cua bo, sac qua USB-C cua bo; cong tac gat SS12D00 tren dinh (cat day +).
+# Vo 2 nua tach z 0: nap truoc (mat 2, thanh 2, go dinh vi 2 ben trong) + nap sau (day 2). 4 vit M3 x 16 tu sau (lo tu ren O2.7 o nap truoc).
+# Man duoc KEP: kinh tua mat duoi mat truoc (khung dinh vi 0.25/phia), 4 tru nap sau co chot O2.2 vao lo PCB ep len.
+# In: nap truoc up mat xuong ban (khung/tru huong len, khong support); nap sau day xuong ban.
+_o0 = box(77.6, 56, 1) | move(0, 14, 0) | bevel(vertical, 6, segs=8) | add(box(176, 46, 1) | move(0, -27, 0) | bevel(vertical, 18, segs=12))
+_o2 = box(73.6, 52, 1) | move(0, 14, 0) | bevel(vertical, 4, segs=8) | add(box(172, 42, 1) | move(0, -27, 0) | bevel(vertical, 16, segs=12))
+_o22 = box(73.2, 51.6, 1) | move(0, 14, 0) | bevel(vertical, 3.8, segs=8) | add(box(171.6, 41.6, 1) | move(0, -27, 0) | bevel(vertical, 15.8, segs=12))
+_o34 = box(70.8, 49.2, 1) | move(0, 14, 0) | bevel(vertical, 2.6, segs=8) | add(box(169.2, 39.2, 1) | move(0, -27, 0) | bevel(vertical, 14.6, segs=12))
+# tam kinh (0, 9); joystick (+-64, -25); nut (+-28, -38)
+nap_truoc = _o0 | scale(1, 1, 14.5) | align_z0(0)
+  | cut(_o2 | scale(1, 1, 13.5) | align_z0(-1))
+  | add(_o22 | scale(1, 1, 2) | align_z0(-2) | cut(_o34 | scale(1, 1, 4) | align_z0(-3)) | cut(cyl(4.1, 5, segs=32) | align_z0(-3) | move(25, 38, 0)) | cut(cyl(4.1, 5, segs=32) | align_z0(-3) | move(-25, 38, 0)) | cut(cyl(4.5, 5, segs=32) | align_z0(-3) | move(40, -44, 0)) | cut(cyl(4.5, 5, segs=32) | align_z0(-3) | move(-40, -44, 0)))
+  | add(box(76.3, 53.3, 3) | move(0, 9, 11) | cut(box(73.6, 51.1, 5) | move(0, 9, 11)))
+  | cut(box(58.4, 44, 10) | move(-3.05, 9, 12) | bevel(vertical, 1, segs=3))
+  | add(cyl(3, 12.5, segs=32) | align_z0(0) | move(25, 38, 0)) | add(cyl(3, 12.5, segs=32) | align_z0(0) | move(-25, 38, 0))
+  | add(cyl(3.5, 12.5, segs=32) | align_z0(0) | move(40, -44, 0)) | add(cyl(3.5, 12.5, segs=32) | align_z0(0) | move(-40, -44, 0))
+  | cut(cyl(1.35, 11, segs=20) | align_z0(-0.5) | move(25, 38, 0)) | cut(cyl(1.35, 11, segs=20) | align_z0(-0.5) | move(-25, 38, 0))
+  | cut(cyl(1.35, 11, segs=20) | align_z0(-0.5) | move(40, -44, 0)) | cut(cyl(1.35, 11, segs=20) | align_z0(-0.5) | move(-40, -44, 0))
+  | add(box(36.6, 28.6, 12.5) | move(64, -25, 6.25) | cut(box(34.4, 26.4, 20) | move(64, -25, 4)) | add(box(36.6, 28.6, 3) | move(64, -25, 1.5) | cut(box(30.4, 28.8, 5) | move(64, -25, 1.5)) | cut(box(38, 22.4, 5) | move(64, -25, 1.5))))
+  | add(box(36.6, 28.6, 12.5) | move(-64, -25, 6.25) | cut(box(34.4, 26.4, 20) | move(-64, -25, 4)) | add(box(36.6, 28.6, 3) | move(-64, -25, 1.5) | cut(box(30.4, 28.8, 5) | move(-64, -25, 1.5)) | cut(box(38, 22.4, 5) | move(-64, -25, 1.5))))
+  | cut(cyl(14.5, 10, segs=64) | align_z0(10) | move(64, -25, 0) | bevel(top_rim, 1.5, segs=3)) | cut(cyl(14.5, 10, segs=64) | align_z0(10) | move(-64, -25, 0) | bevel(top_rim, 1.5, segs=3))
+  | add(box(15, 15, 6) | move(28, -38, 9.5) | cut(box(12.4, 12.4, 10) | move(28, -38, 7))) | add(box(15, 15, 6) | move(-28, -38, 9.5) | cut(box(12.4, 12.4, 10) | move(-28, -38, 7)))
+  | cut(cyl(5.3, 10, segs=40) | align_z0(10) | move(28, -38, 0)) | cut(cyl(5.3, 10, segs=40) | align_z0(10) | move(-28, -38, 0))
+  | cut(box(10, 13, 8) | move(-38.8, 7.35, 4.8) | bevel(vertical, 1, segs=2))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+nap_sau = _o0 | scale(1, 1, 14.5) | align_z0(-14.5)
+  | cut(_o2 | scale(1, 1, 13.5) | align_z0(-12.5))
+  | add(cyl(2.5, 18.9, segs=32) | align_z0(-12.5) | move(30.3, 29.45, 0) | add(cyl(1.1, 1.5, segs=16) | align_z0(6.4) | move(30.3, 29.45, 0)))
+  | add(cyl(2.5, 18.9, segs=32) | align_z0(-12.5) | move(-30.3, 29.45, 0) | add(cyl(1.1, 1.5, segs=16) | align_z0(6.4) | move(-30.3, 29.45, 0)))
+  | add(cyl(2.5, 18.9, segs=36) | align_z0(-12.5) | move(30.3, -11.45, 0) | add(cyl(1.1, 1.5, segs=16) | align_z0(6.4) | move(30.3, -11.45, 0)))
+  | add(cyl(2.5, 18.9, segs=36) | align_z0(-12.5) | move(-30.3, -11.45, 0) | add(cyl(1.1, 1.5, segs=16) | align_z0(6.4) | move(-30.3, -11.45, 0)))
+  | add(box(4, 4, 10.9) | move(78, -15, -7.05)) | add(box(4, 4, 10.9) | move(50, -35, -7.05))
+  | add(box(4, 4, 10.9) | move(-78, -15, -7.05)) | add(box(4, 4, 10.9) | move(-50, -35, -7.05))
+  | add(box(53, 37, 3) | move(0, 1, -11) | cut(box(50.8, 34.8, 5) | move(0, 1, -11)))
+  | add(cyl(3.8, 12.5, segs=32) | align_z0(-12.5) | move(25, 38, 0) | add(cyl(3.8, 12.5, segs=32) | align_z0(-12.5) | move(-25, 38, 0)))
+  | add(cyl(4.2, 12.5, segs=32) | align_z0(-12.5) | move(40, -44, 0) | add(cyl(4.2, 12.5, segs=32) | align_z0(-12.5) | move(-40, -44, 0)))
+  | cut(cyl(1.7, 20, segs=20) | align_z0(-15) | move(25, 38, 0)) | cut(cyl(1.7, 20, segs=20) | align_z0(-15) | move(-25, 38, 0))
+  | cut(cyl(1.7, 20, segs=20) | align_z0(-15) | move(40, -44, 0)) | cut(cyl(1.7, 20, segs=20) | align_z0(-15) | move(-40, -44, 0))
+  | cut(cyl(2.9, 3, segs=24) | align_z0(-14.6) | move(25, 38, 0)) | cut(cyl(2.9, 3, segs=24) | align_z0(-14.6) | move(-25, 38, 0))
+  | cut(cyl(2.9, 3, segs=24) | align_z0(-14.6) | move(40, -44, 0)) | cut(cyl(2.9, 3, segs=24) | align_z0(-14.6) | move(-40, -44, 0))
+  | add(box(12, 6, 6) | move(12, 39, -5) | cut(box(9, 4, 10) | move(12, 38.6, -5)))
+  | cut(box(5, 4, 2.6) | move(12, 41, -5))
+  | cut(box(24, 2, 4) | move(0, -40, -13.5) | bevel(vertical, 0.9, segs=3)) | cut(box(24, 2, 4) | move(0, -32, -13.5) | bevel(vertical, 0.9, segs=3))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# --- linh kien mua (minh hoa, kiem tra lap) ---
+man = box(73.06, 50.54, 4.5) | move(0, 9, 10.25) | add(box(69, 49.9, 1.6) | move(0, 9, 7.2)) | add(box(7, 9, 3.2) | move(-31, 7.35, 4.8))
+  | mat("man", color=(0.08, 0.08, 0.1))
+pin = box(50, 34, 10) | move(0, 1, -7.5) | mat("pin", color=(0.2, 0.3, 0.6))
+js1 = box(34, 26, 1.6) | move(64, -25, -0.8) | add(box(20, 20, 15) | move(64, -25, 7.5)) | add(cyl(2, 14, segs=16) | align_z0(15) | move(64, -25, 0)) | add(cyl(12, 5, segs=40) | align_z0(26.4) | move(64, -25, 0)) | mat("js", color=(0.15, 0.15, 0.17))
+js2 = js1 | mirror("x", union=false) | mat("js", color=(0.15, 0.15, 0.17))
+ads = box(28, 17, 3) | move(0, -36, -11) | mat("ads", color=(0.1, 0.4, 0.7))
