@@ -24,7 +24,7 @@ Yoyo looping Ø46, 2 nửa giống nhau, **tháo ra được** bằng vít M4 + 
 | Biến thể | Nguồn | Kích thước | Ghi chú |
 |---|---|---|---|
 | `nho` | `src/nho/yoyo.forma` | Ø46 × 31.36 | bản gốc |
-| `lon` | `src/lon/yoyo_lon.forma` | Ø56 × 31.36 | cùng vòng bi R188, vít M4×25, O-ring 20×2.4; chỉ giãn phần vành |
+| `lon` | `src/lon/yoyo_lon.forma` | Ø60 × 31.36 | cùng vòng bi R188, vít M4×25, O-ring 20×2.4; chỉ giãn phần vành |
 
 ## Bộ phận
 

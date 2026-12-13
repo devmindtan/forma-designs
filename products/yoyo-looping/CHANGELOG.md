@@ -1,5 +1,18 @@
 # CHANGELOG — yoyo-looping
 
+## [Chưa phát hành]
+
+### Nháp sau v1.0.0 — 2026-12-14 (nhánh `yoyo-looping/bo-khoet`)
+- Bỏ khoét mặt ngoài (cả 2 biến thể): in úp mặt ngoài cần support → trần khoét bị sần. Mặt ngoài giờ phẳng.
+- Biến thể `lon` Ø56 → **Ø60** (lõi r ≤ 11 giữ nguyên, linh kiện không đổi). Một nửa ~37 g (đặc), bản nhỏ ~22 g.
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không cần support | mặt ngoài phẳng úp bàn; chỉ còn cầu nhỏ hốc lục giác/đầu vít (≤ 8 mm) | Đạt |
+| Ø60 bản lớn | bbox ±30 | Đạt |
+| Không va chạm | 2 nửa / O-ring / vít / dây = 0 (cả 2 biến thể) | Đạt |
+| In được | kín, 1 khối | Đạt |
+
 ## [1.0.0] — 2026-12-14
 
 Phát hành đầu tiên, 2 biến thể `nho` (Ø46) và `lon` (Ø56), chung linh kiện.
