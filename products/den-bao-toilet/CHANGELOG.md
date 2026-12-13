@@ -2,6 +2,11 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14 (nhánh `den-bao-toilet/nhap`): vỏ tròn
+- Vỏ **tròn Ø96 × 34** (kiểu đầu báo khói), 4 pin 2A. Khe sáng **hình cung** khoét thủng phía trên (đá 0.6 cũ che đèn).
+- PIR nằm trước hộp pin, vòm nhô giữa mặt; viền nổi + rãnh tròn trang trí. Bản cũ: `archive/v0.1_hop-chu-nhat.forma`, `archive/v0.2_bat-giac.forma`.
+- Kiểm: mọi cặp giao = 0; không lòi ngoài Ø96; 2 chi tiết kín 1 khối. Kích thước HC-SR501/hộp pin vẫn GIẢ ĐỊNH.
+
 ### Nháp — 2026-12-14 (nhánh `den-bao-toilet/nhap`)
 Thiết kế đầu: PIR HC-SR501 + 2 LED + 4×AA, vỏ 2 phần lẫy bi, dán kính VHB.
 

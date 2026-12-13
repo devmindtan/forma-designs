@@ -4,45 +4,46 @@ units("mm")
 # BAT: CHI CAM BIEN, tiet kiem dien nhat (nguoi dung). Chon PIR HC-SR501 (khong MCU):
 #   - Kinh chan hong ngoai xa -> PIR dat trong chi thay nguoi BEN TRONG, khong thay ben ngoai (dung yeu cau "chi o trong").
 #   - Che do giu lai (jumper H, retrigger), chinh thoi gian giu ~3-5 phut (nuoc ve phai), con chiet quang ve trai (nhay het).
-#   - OUT -> MOSFET AO3400 -> 2 LED 5 mm (x +-19.5, ngoai vung linh kien sau PIR) trang am (dong ~5 mA tong qua dien tro) huong vao kinh.
+#   - OUT -> MOSFET AO3400 -> 2 LED 5 mm trong buong den cung phia tren trang am (dong ~5 mA tong qua dien tro) huong vao kinh.
 #   - Nguon 4 pin AA (6 V, HC-SR501 can >= 4.5 V). Cho ~50-65 uA -> pin AA 2500 mAh du nhieu nam o che do cho;
 #     den sang 2 h/ngay x 5 mA = 10 mAh/ngay -> ~6-8 thang/bo pin (UOC TINH).
 # KICH THUOC LINH KIEN — GIA DINH (chua do, can xac minh khi co hang):
 #   HC-SR501: PCB 32 x 24, vom Fresnel O23 cao ~12 tren mat PCB, linh kien mat sau cao <= 8.
-#   Hop pin 4xAA nam phang (2x2): 63 x 58 x 15.   LED 5 mm: than O5, vanh O5.8.
-# CAU TAO: x rong 76, y cao 110 (BAT GIAC vat 8), z sau 30 (z 0 = mat dan kinh).
-#   de: tam dan kinh (bang keo VHB quanh cua so den) + go dinh vi 2.6 cao 4 + buong den + khung pin + 4 tru do PIR.
-#   nap: vo chup, mat truoc co lo vom PIR O23.4; 4 cot ep PCB; 4 gai lay (an khop 0.5) tren go; khe nay o canh duoi.
-#   CUA SO DEN KHOET THUNG (nguoi dung: da 0.6 van che den) 46 x 14 bo tron; kinh dan kin buong den nen khong vao bui.
-#   DANG "NGAU" (nguoi dung 2026-12-14): vo bat giac, mat truoc vat canh 45 do 3 mm, vien noi quanh mat PIR.
+#   Hop pin 4xAA nam phang (2x2): 63 x 58 x 15 (4 vien pin 2A).   LED 5 mm: than O5, vanh O5.8.
+# CAU TAO (TRON, nguoi dung 2026-12-14): O96, sau 34 (z 0 = mat dan kinh), kieu dau bao khoi.
+#   Pin 4xAA hop 2x2 (63 x 58) nam giua sat kinh; PIR nam truoc pin (mat sau PCB z >= 25.4, du cho linh kien 8);
+#   vom PIR nho ra giua mat truoc. 2 LED o phan cung tron phia tren pin, chieu qua KHE CUNG khoet thung (r 35..41, ~100 do)
+#   -> ben ngoai thay vach sang hinh cung. Kinh dan kin buong den.
+#   de: dia O96 day 2 + go dinh vi + buong den cung + khung pin. nap: tru O96 vat canh truoc 3, vien noi quanh vom,
+#   ranh tron trang tri r 30; 4 cot giu PCB (dan bang keo 2 mat); 4 gai lay bi; khe nay canh duoi.
 # CHI TIEU NGHIEM THU: xem CHANGELOG muc nhap.
 # IN: de nam phang (mat dan kinh xuong ban); nap up mat truoc xuong ban. Khong support.
-de = extrude2d([(-30.000,-55.000),(30.000,-55.000),(38.000,-47.000),(38.000,47.000),(30.000,55.000),(-30.000,55.000),(-38.000,47.000),(-38.000,-47.000)], 0, 2) | bevel(bottom_rim, 0.4)
-  | cut(box(46, 14, 3) | bevel(vertical, 6.99, segs=10) | move(0, 31, 1))
-  | add(extrude2d([(-28.711,-52.800),(28.711,-52.800),(35.800,-45.711),(35.800,45.711),(28.711,52.800),(-28.711,52.800),(-35.800,45.711),(-35.800,-45.711)], 1.99, 6) | cut(extrude2d([(-27.773,-51.200),(27.773,-51.200),(34.200,-44.773),(34.200,44.773),(27.773,51.200),(-27.773,51.200),(-34.200,44.773),(-34.200,-44.773)], 1, 7)))
-  | add(box(52, 28, 8.01) | bevel(vertical, 2, segs=4) | move(0, 31, 6) | cut(box(48, 24, 10) | bevel(vertical, 1, segs=4) | move(0, 31, 6)))
-  | add(box(48.6, 24.6, 2) | move(0, 31, 9) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(-19.5, 31, 0)) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(19.5, 31, 0)) | cut(box(4, 3, 4) | move(0, 20.5, 9)))
-  | add(box(2, 58.4, 6) | move(-32.6, -17, 4.99)) | add(box(2, 58.4, 6) | move(32.6, -17, 4.99)) | add(box(67, 2, 6) | move(0, 13.2, 4.99))
-  | add(box(3, 3, 17.01) | move(-17.5, 43.5, 10.5)) | add(box(3, 3, 17.01) | move(17.5, 43.5, 10.5))
-  | add(box(3, 3, 17.01) | move(-17.5, 18.5, 10.5)) | add(box(3, 3, 17.01) | move(17.5, 18.5, 10.5))
-  | add(sphere(0.9, segs=16) | move(35.8, 0, 4)) | add(sphere(0.9, segs=16) | move(-35.8, 0, 4)) | add(sphere(0.9, segs=16) | move(35.8, -25, 4)) | add(sphere(0.9, segs=16) | move(-35.8, -25, 4))
+_cung = pipe(41, 35, 3, segs=96) | intersect(box(90, 30, 10) | move(0, 46, 0)) | intersect(cyl(48, 10, segs=96) | align_z0(-5))
+de = cyl(48, 2, segs=128) | align_z0(0) | bevel(bottom_rim, 0.4)
+  | cut(_cung | align_z0(-0.5))
+  | add(pipe(45.6, 44, 4, segs=128) | align_z0(1.99))
+  | add(pipe(44.01, 32.5, 8.01, segs=96) | align_z0(1.99) | intersect(box(90, 30, 20) | move(0, 45.5, 0)) | cut(pipe(42.5, 34, 10, segs=96) | align_z0(1) | intersect(box(88, 30, 20) | move(0, 47, 0))))
+  | add(pipe(42.6, 33.9, 2, segs=96) | align_z0(8) | intersect(box(88, 30, 20) | move(0, 47, 0)) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(-13, 35.7, 0)) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(13, 35.7, 0)) | cut(box(4, 3, 4) | move(0, 33.5, 9)))
+  | add(box(2, 40, 6) | move(-32.6, 0, 4.99)) | add(box(2, 40, 6) | move(32.6, 0, 4.99)) | add(box(40, 2, 6) | move(0, -30.2, 4.99))
+  | add(sphere(0.9, segs=16) | move(45.6, 0, 4)) | add(sphere(0.9, segs=16) | move(-45.6, 0, 4)) | add(sphere(0.9, segs=16) | move(0, -45.6, 4)) | add(sphere(0.9, segs=16) | move(32.2, 32.2, 4)) | add(sphere(0.9, segs=16) | move(-32.2, 32.2, 4))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-nap = extrude2d([(-30.000,-55.000),(30.000,-55.000),(38.000,-47.000),(38.000,47.000),(30.000,55.000),(-30.000,55.000),(-38.000,47.000),(-38.000,-47.000)], 2, 30) | bevel(top_rim, 3, segs=1)
-  | cut(extrude2d([(-28.828,-53.000),(28.828,-53.000),(36.000,-45.828),(36.000,45.828),(28.828,53.000),(-28.828,53.000),(-36.000,45.828),(-36.000,-45.828)], 1, 28))
-  | add(cyl(15.5, 1.6, segs=64) | align_z0(29.9) | bevel(top_rim, 0.8, segs=1) | move(0, 31, 0))
-  | cut(cyl(11.7, 6, segs=64) | align_z0(26) | move(0, 31, 0) | bevel(top_rim, 0.8))
-  | add(box(3, 3, 8.2) | move(-14.5, 41, 24.4)) | add(box(3, 3, 8.2) | move(14.5, 41, 24.4))
-  | add(box(3, 3, 8.2) | move(-14.5, 21, 24.4)) | add(box(3, 3, 8.2) | move(14.5, 21, 24.4))
-  | cut(sphere(1.0, segs=16) | move(35.8, 0, 4)) | cut(sphere(1.0, segs=16) | move(-35.8, 0, 4)) | cut(sphere(1.0, segs=16) | move(35.8, -25, 4)) | cut(sphere(1.0, segs=16) | move(-35.8, -25, 4))
-  | cut(box(14, 3, 1.5) | move(0, -54.2, 2.74))
+nap = cyl(48, 32, segs=128) | align_z0(2) | bevel(top_rim, 3, segs=1)
+  | cut(cyl(46, 30.01, segs=128) | align_z0(1))
+  | add(pipe(15.5, 11, 1.6, segs=96) | align_z0(33.9) | bevel(top_rim, 0.8, segs=1))
+  | cut(cyl(11.7, 6, segs=64) | align_z0(30) | bevel(top_rim, 0.8))
+  | cut(pipe(30.5, 29.5, 1, segs=128) | align_z0(33.4))
+  | add(box(3, 3, 5.5) | move(-14.5, 10, 29.36)) | add(box(3, 3, 5.5) | move(14.5, 10, 29.36))
+  | add(box(3, 3, 5.5) | move(-14.5, -10, 29.36)) | add(box(3, 3, 5.5) | move(14.5, -10, 29.36))
+  | cut(sphere(1.0, segs=16) | move(45.6, 0, 4)) | cut(sphere(1.0, segs=16) | move(-45.6, 0, 4)) | cut(sphere(1.0, segs=16) | move(0, -45.6, 4)) | cut(sphere(1.0, segs=16) | move(32.2, 32.2, 4)) | cut(sphere(1.0, segs=16) | move(-32.2, 32.2, 4))
+  | cut(box(14, 4, 1.5) | move(0, -46.5, 2.74))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # --- linh kien mua (minh hoa, kiem tra lap) ---
-pin = box(63, 58, 15) | move(0, -17, 9.7) | mat("pin", color=(0.15, 0.15, 0.17))
-pir = box(32, 24, 1.2) | move(0, 31, 19.6) | add(box(24, 24, 2) | move(0, 31, 21.2)) | add(sphere(11.5, segs=48) | intersect(box(30, 30, 12) | move(0, 0, 6)) | move(0, 0, 22.2) | move(0, 31, 0))
-  | add(box(28, 20, 7.5) | move(0, 31, 15.24)) | mat("pir", color=(0.95, 0.95, 0.93))
-led = cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(11)) | move(-19.5, 31, 0)
-  | add(cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(11)) | move(19.5, 31, 0))
+pin = box(63, 58, 15) | move(0, 0, 9.7) | mat("pin", color=(0.15, 0.15, 0.17))
+pir = box(32, 24, 1.2) | move(0, 0, 26.0) | add(box(24, 24, 2) | move(0, 0, 27.6)) | add(sphere(11.5, segs=48) | intersect(box(30, 30, 12) | move(0, 0, 6)) | move(0, 0, 28.6))
+  | add(box(28, 20, 7.5) | move(0, 0, 21.64)) | mat("pir", color=(0.95, 0.95, 0.93))
+led = cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(11)) | move(-13, 35.7, 0)
+  | add(cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(11)) | move(13, 35.7, 0))
   | mat("led", color=(1, 0.95, 0.8))
-# --- minh hoa lap dat: kinh cua cuong luc 10 mm (mat ngoai z -10) + mang sang qua cua so den nhin tu ngoai ---
+# --- minh hoa lap dat: kinh cua cuong luc 10 mm + vach sang hinh cung nhin tu ngoai ---
 kinh = box(160, 200, 10) | move(0, 0, -5) | mat("kinh", color=(0.85, 0.9, 0.95), roughness=0.9)
-mang_sang = box(46, 14, 0.3) | bevel(vertical, 6.9, segs=10) | move(0, 31, -10.2) | mat("sang", color=(1.0, 0.85, 0.45), roughness=0.3)
+mang_sang = _cung | align_z0(-10.3) | intersect(box(200, 200, 0.3) | move(0, 0, -10.15)) | mat("sang", color=(1.0, 0.85, 0.45), roughness=0.3)
