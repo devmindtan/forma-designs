@@ -1,6 +1,10 @@
 # CHANGELOG — den-bao-toilet
 
-## [Chưa phát hành]
+## [1.0.0] — 2026-12-14 (tạm chốt)
+
+Vỏ tròn Ø94, khe sáng cung, khung PIR lật + móc lẫy, 4 pin AA (~5–9 tháng). Chưa in thử.
+
+## Trước phát hành
 
 ### Nháp — 2026-12-14: thay pin không đụng dây
 - PIR chuyển từ nắp sang **khung lật** bản lề trên đế (chốt filament Ø1.75); nắp thành vỏ rỗng. Kiểm: khung đóng/mở 110° không chạm đế, pin, LED.

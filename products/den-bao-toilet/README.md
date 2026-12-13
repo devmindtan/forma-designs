@@ -3,7 +3,7 @@
 Dán mặt **trong** kính cửa. Có người bên trong → đèn sáng, xuyên kính mờ thành mảng sáng cho người bên ngoài thấy.
 Tự động hoàn toàn bằng cảm biến, không nút, tối ưu tiết kiệm pin.
 
-**Trạng thái:** nháp — chưa phát hành, chưa in thử. Kích thước linh kiện là **GIẢ ĐỊNH** (xem dưới).
+**Phiên bản hiện hành:** v1.0.0 (2026-12-14, tạm chốt) — chưa in thử
 
 ## Nguyên lý
 - **Cảm biến PIR HC-SR501** (không vi điều khiển → ít tốn điện nhất). Kính chặn hồng ngoại xa nên PIR đặt bên trong
