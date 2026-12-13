@@ -3,7 +3,7 @@
 Yoyo looping Ø46, 2 nửa giống nhau, **tháo ra được** bằng vít M4 + vòng bi **R188** (Size C chuẩn, 6.35 × 12.7 × 4.762). Lắp theo hướng dẫn
 "Parametric Looping Yoyo Assembly guide" (chốt ép → vòng bi → dây → nửa còn lại; có thể dán keo).
 
-**Phiên bản hiện hành:** _(chưa phát hành — nháp `src/yoyo.forma`)_
+**Phiên bản hiện hành:** v1.0.0 (2026-12-14) — 2 biến thể nho Ø46 / lon Ø56
 **Trạng thái:** chờ duyệt
 
 | Thông số | |
