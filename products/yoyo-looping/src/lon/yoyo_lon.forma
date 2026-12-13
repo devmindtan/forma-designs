@@ -1,7 +1,7 @@
 units("mm")
-# YOYO LOOPING — BIEN THE LON O56 (nguoi dung 2026-12-14: giu ban nho O46, them ban to hon).
+# YOYO LOOPING — BIEN THE LON O60 (nguoi dung 2026-12-14: O56 -> O60).
 #   GIONG HET ban nho trong vung r <= 11 (vong bi R188, vit M4x25, dai oc, go dem, ranh O-ring 20x2.4, khe 4.76).
-#   Chi gian bien dang ra ngoai r 11: r' = 11 + (r-11)*1.417 -> O56, be day giu 31.36. Khoet mat ngoai gian theo.
+#   Chi gian bien dang ra ngoai r 11: r' = 11 + (r-11)*1.583 -> O60, be day giu 31.36. Mat ngoai PHANG (khong khoet).
 # (ghi chu goc cua ban nho:)
 # YOYO LOOPING v0.4 — VONG BI R188 (Size C chuan, 1/4 x 1/2 x 3/16 in = 6.35 x 12.7 x 4.762 mm).
 #   (v0.1-0.3 dung so lam tron trong PDF "13 x 6.1 x 3" cho Size C nua — sai: ban that 6.35 x 12.7 x 3.175.)
@@ -15,16 +15,15 @@ units("mm")
 # DEM PHAN HOI O-RING (nguoi dung 2026-12-13: phai giat len duoc, giu vong bi R188 da mua): ranh r7.5..10.2 sau 1.7 moi mat trong,
 #   lap O-ring 20 x 2.4 (OD x day, ID 15.2 -> ep cang 0.1 vao vach trong r7.5); O-ring nho 0.7 -> khe giua 2 dem ~4.0 (mat phang 5.36).
 #   Day co sat 2 dem khi yoyo quay cham -> giat la len. Chua du nhay: dan them 1 lop bang keo duoi O-ring (nho 0.9).
-# KHOET MAT NGOAI: vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> don khoi luong ra vanh. Tran khoet in cau ~11 mm.
-# KICH THUOC: O56 x 31.36 (ban nho O46). In 4-5 vien, infill 15-20%.
+# (BO 2026-12-14: in can support -> san) KHOET MAT NGOAI: vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> don khoi luong ra vanh. Tran khoet in cau ~11 mm.
+# KICH THUOC: O60 x 31.36 (ban nho O46). In 4-5 vien, infill 15-20%.
 # KIEM TRA (clearance): A-B 0.76; vit-lo 0.09; dau vit-go hoc 0.01; dai oc-hoc 0.01; vong bi cham go dem 2 phia (thiet ke);
 #   day cach mat trong 2.2.
 # HUONG IN: up mat ngoai xuong ban; hoc luc giac mo xuong ban; mat trong ngua len -> khong support.
-nua_a = revolve([(0.0,0),(23.75,0),(24.579,0.058),(25.376,0.228),(26.112,0.506),(26.755,0.879),(27.283,1.333),(27.677,1.852),(27.918,2.415),(28.0,3.0),(28.0,7),(27.907,7.624),(27.633,8.22),(27.188,8.763),(26.593,9.229),(25.875,9.598),(25.063,9.853),(23.411,10.199),(21.813,10.538),(20.271,10.87),(18.783,11.195),(17.349,11.513),(15.97,11.824),(14.645,12.129),(13.376,12.426),(12.16,12.717),(11.0,13.0),(4.0,13.0),(4.0,13.3),(3.15,13.3),(3.15,15.3),(0.0,15.3)], segs=128)
+nua_a = revolve([(0.0,0),(25.25,0),(26.176,0.058),(27.068,0.228),(27.889,0.506),(28.608,0.879),(29.199,1.333),(29.639,1.852),(29.908,2.415),(30.0,3.0),(30.0,7),(29.896,7.624),(29.59,8.22),(29.093,8.763),(28.428,9.229),(27.625,9.598),(26.718,9.853),(24.872,10.199),(23.086,10.538),(21.361,10.87),(19.699,11.195),(18.096,11.513),(16.554,11.824),(15.074,12.129),(13.655,12.426),(12.297,12.717),(11.0,13.0),(4.0,13.0),(4.0,13.3),(3.15,13.3),(3.15,15.3),(0.0,15.3)], segs=128)
   | cut(cyl(2.1, 20, segs=40) | align_z0(-1))
   | cut(cyl(4.157, 5, segs=6) | align_z0(-0.01))
   | cut(pipe(10.2, 7.5, 1.9, segs=96) | align_z0(11.3))
-  | cut(revolve([(5.5,-0.1),(22.333,-0.1),(20.917,1.0),(6.5,1.0)], segs=128))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 nua_b = nua_a | rot(180, 0, 0) | align_z0(16.062)
 # --- BO PHAN MUA SAN (mo hinh minh hoa de kiem tra lap) ---

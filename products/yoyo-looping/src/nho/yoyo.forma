@@ -11,7 +11,7 @@ units("mm")
 # DEM PHAN HOI O-RING (nguoi dung 2026-12-13: phai giat len duoc, giu vong bi R188 da mua): ranh r7.5..10.2 sau 1.7 moi mat trong,
 #   lap O-ring 20 x 2.4 (OD x day, ID 15.2 -> ep cang 0.1 vao vach trong r7.5); O-ring nho 0.7 -> khe giua 2 dem ~4.0 (mat phang 5.36).
 #   Day co sat 2 dem khi yoyo quay cham -> giat la len. Chua du nhay: dan them 1 lop bang keo duoi O-ring (nho 0.9).
-# KHOET MAT NGOAI: vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> don khoi luong ra vanh. Tran khoet in cau ~11 mm.
+# (BO 2026-12-14: in can support -> san) KHOET MAT NGOAI: vanh khuyen r6.5..18 sau 1.0, thanh 45 do -> don khoi luong ra vanh. Tran khoet in cau ~11 mm.
 # KICH THUOC: O46 x 31.36. In 4-5 vien, infill 15-20%.
 # KIEM TRA (clearance): A-B 0.76; vit-lo 0.09; dau vit-go hoc 0.01; dai oc-hoc 0.01; vong bi cham go dem 2 phia (thiet ke);
 #   day cach mat trong 2.2.
@@ -20,7 +20,6 @@ nua_a = revolve([(0,0),(20,0),(20.585,0.058),(21.148,0.228),(21.667,0.506),(22.1
   | cut(cyl(2.1, 20, segs=40) | align_z0(-1))
   | cut(cyl(4.157, 5, segs=6) | align_z0(-0.01))
   | cut(pipe(10.2, 7.5, 1.9, segs=96) | align_z0(11.3))
-  | cut(revolve([(5.5,-0.1),(19,-0.1),(18,1.0),(6.5,1.0)], segs=128))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 nua_b = nua_a | rot(180, 0, 0) | align_z0(16.062)
 # --- BO PHAN MUA SAN (mo hinh minh hoa de kiem tra lap) ---
