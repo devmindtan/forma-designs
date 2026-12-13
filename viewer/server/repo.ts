@@ -78,11 +78,17 @@ function branchScenes(id: string, dir: string): Scene[] {
         fs.mkdirSync(path.dirname(dst), { recursive: true });
         fs.writeFileSync(dst, read(f));
       }
-      // canh: work/[bien-the/](lap|xe)*.forma neu co, khong thi file src dau tien
-      const asm = files.filter((f) => f.includes("/work/")).sort((a, c) => a.length - c.length)[0];
-      const scene = path.join(base, asm ?? srcs[0]);
-      const r = rel(scene);
-      out.push({ id: r, label: `Nhánh ${b.slice(id.length + 1)} (chưa gộp)`, kind: "nhap", path: r });
+      // moi bien the (src/<bien-the>/) mot canh: work/[bien-the/](lap|xe)*.forma neu co, khong thi file src
+      const seen = new Set<string>();
+      for (const f of srcs) {
+        const v = path.posix.relative(`products/${id}/src`, path.posix.dirname(f));
+        if (seen.has(v)) continue;
+        seen.add(v);
+        const asm = files.filter((x) => path.posix.dirname(x) === path.posix.join(`products/${id}/work`, v)
+          && x.includes("/work/")).sort((a, c) => a.length - c.length)[0];
+        const r = rel(path.join(base, asm ?? f));
+        out.push({ id: r, label: `Nhánh ${b.slice(id.length + 1)} (chưa gộp)${v ? ` · ${v}` : ""}`, kind: "nhap", path: r });
+      }
     } catch { /* nhanh loi: bo qua */ }
   }
   return out;
