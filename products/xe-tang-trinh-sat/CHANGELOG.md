@@ -1,5 +1,27 @@
 # CHANGELOG — xe-tang-robot
 
+## Nháp v1.3 — 2026-12-12 (nhánh `xe-tang-trinh-sat/dia-hinh`): vượt địa hình
+
+Giữ ESP32-CAM; đổi mạch motor L298N → TB6612FNG.
+
+- **Giảm xóc lò xo** cho 6 bánh tì: mỗi bánh trên tay đòn xoay (`tay_don` phải, `tay_don_t` trái — số 15/16), trục xoay vít M3 × 6 bắt vào thành, bánh trên đoạn trục thép Ø3 dài 39 ép vào tay đòn + núm trục. Lò xo nén 0.5 × OD7.3 cắt dài 18, nằm ngang trên thành (giữa đỉnh cần và khối chặn). Bánh nâng được ~5 mm, hạ ~2.8 mm. Bỏ 3 trục thép xuyên thân của bánh tì.
+- Kiểm tra hành trình (bánh nâng/hạ, xen kẽ): thêm **chặn trên** — bánh 1, 2 nâng tối đa ~3.9 mm, bánh 3 ~2.5 mm (không đụng khối chặn/cần tay đòn kế tiếp, không đụng bánh dẫn); chặn dưới cho hạ ~1.2 mm. Mặt bích ngoài bánh tì R13.4 → 12.3 (khe tới bánh dẫn).
+- Ổ khớp nối trong bánh sao nới Ø8.8/7.3 → **Ø9.0/7.5** + vát miệng 0.8 (in thử: lắp quá chặt, không tháo được). Vẫn giữ vít M3 × 8 để giữ bánh.
+- Mọi thứ ngoài thân (bánh, sao, dẫn, xích) dời ra +4 mm mỗi bên cho tay đòn: `truc_noi` dài 18.2, moay-ơ bánh dẫn 32.5, trục thép bánh dẫn 138.5. Đầu vít motor chìm 2.2 vào thành → vít **M3 × 25** (trước 29).
+- Bánh sao: hõm răng mới — ổ tròn r3.1 (khe 0.6/phía quanh tai xích) + 2 sườn loe ra ngoài (6.2 → 9.6) để tai xích vào/ra tự do, hết chật.
+
+## Nháp sau v1.2.0 — 2026-12-12 (nhánh `xe-tang-trinh-sat/lo-num-truc`)
+
+- **Tháp cắt ngang z 23**: phần đầu cam nhô lên tách thành `thap_dau` (số 14), in mặt cắt xuống bàn, dán 502 lại — cả 2 in không support.
+- **Chi tiết mới `chen_motor`** (số 13): khối đứng vuông 11.4 × 11.4 × 22 nhét giữa đuôi hộp số 2 motor (sau trục, phía đuôi xe), đứng trên sàn, ép đuôi motor áp thành (siết vít trên làm đuôi hở nhẹ). In đứng.
+- **Nắp thân nâng 3.2 mm** (linh kiện L298N nhô cao hơn ~2+ mm): thêm gờ bao rộng 5 cao 3.2 ngồi lên mép thành, tấm nắp ở z 3.2..6.2, gân ép motor dài theo, hốc tán tháp dời lên mặt dưới tấm. Vít nắp M3 × 8 → **M3 × 12**. Tháp, nắp pin, pin, mạch cam nâng theo 3.2.
+- Núm trục `nap_truc` và núm bánh sao `nap_sao`: giữ dáng nón lục giác, **đỉnh vát phẳng** (bỏ chóp nhọn), cao 6.6.
+- Phản hồi in thử v1.2.0: lỗ núm trục `nap_truc` quá nhỏ, không ấn vào trục thép Ø3 được → lỗ mù Ø2.95 → **Ø3.15** (in ra ~Ø3.0, vẫn sâu 6.3). Dự kiến v1.2.1.
+
+## Đổi tên — 2026-12-12
+
+`xe-tang-robot` → `xe-tang-trinh-sat` (xe trinh sát; bản tấn công tách thành sản phẩm `xe-tang-tan-cong`). Hình học không đổi, tag cũ `xe-tang-robot/v*` giữ nguyên.
+
 ## v1.2.0 — 2026-12-12 (phát hành; gộp nháp nhánh `xe-tang-robot/lech-tam-motor`)
 
 ESP32-CAM trong tháp, nắp pin bản lề, khớp nối trục + vít M3, núm nón ôm trục 6 mm (trục 130.5), tấm mái mũi tách rời. Không lắp lẫn với v1.1.0.
