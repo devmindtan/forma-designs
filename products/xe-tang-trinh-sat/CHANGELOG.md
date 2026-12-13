@@ -1,5 +1,19 @@
 # CHANGELOG — xe-tang-robot
 
+## v2.0.0 — 2026-12-13 (phát hành, có giảm xóc)
+
+Bản thứ hai theo yêu cầu người dùng: giống v1.3.0 + **giảm xóc** 6 bánh tì (tay đòn `tay_don`/`tay_don_t` + lò xo nén). Thân riêng có chỗ gắn tay đòn; mọi chi tiết khác dùng chung v1.3.0. Không lắp lẫn với v1.2.0.
+
+## v1.3.0 — 2026-12-13 (phát hành, không giảm xóc; gộp nhánh `xe-tang-trinh-sat/chong-lat`)
+
+Bản đầu tiên của dòng mới (người dùng: "phiên bản 1 là có hết trừ phần giảm sốc"). Bánh tì gắn cứng trên trục Ø3 × 141.5 xuyên thân. Không lắp lẫn với v1.2.0.
+
+- Tháp: khoang pin cao 28, loe cong 47 → 55; vách ngăn khoang pin/ESP ôm trụ vít; trụ trước dùng M3 × 20 (M3 × 25 đâm L298N).
+- Đầu tháp dài thêm 12 ra trước, vát/bo kiểu tháp xe tăng; thành **nắp bản lề** hông trái + vít khóa.
+- ESP32-CAM: rãnh U + sườn giữa + gờ trước, khe 4.8 (mạch dày 4.5).
+- Đuôi chống lật (2 tay cong + con lăn), hộp tải mũi, bản lề nắp pin phẳng mặt trên.
+- Cụm xích ra thêm 1.5/bên (tổng +5.5 so với v1.2.0): `truc_noi` 19.7, moay-ơ bánh tì 28.6, bánh dẫn 34, trục 141.5.
+
 ## Nháp v1.3 — 2026-12-12 (nhánh `xe-tang-trinh-sat/dia-hinh`): vượt địa hình
 
 Giữ ESP32-CAM; đổi mạch motor L298N → TB6612FNG.

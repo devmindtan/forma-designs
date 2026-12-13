@@ -4,6 +4,16 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-trinh-sat v1.3.0 / v2.0.0 — 2026-12-13
+- **Bề dày mạch phải tính cả linh kiện**: ESP32-CAM dày 4.5 (không phải PCB 1.6) → khe giữ 4.8. Hỏi/đo trước khi vẽ rãnh.
+- **Giữ mạch ở giữa mặt sau** (giữa 2 hàng chân), không kẹp 2 mép có chân; dupont cần ~22 mm + chỗ uốn ~8 phía sau.
+- Thêm vách/khối **sau khi đã khoan lỗ** sẽ lấp lỗ → luôn khoan lại lỗ/hốc sau mọi `add` mới trên cùng chi tiết.
+- Vít đi xuống qua nắp: kiểm tra **mũi vít với linh kiện bên dưới** (M3 × 25 đâm L298N) — mô hình vít thật vào cảnh rồi `intersect`.
+- Khi cắt chi tiết thành 2 phần (thân/nắp), rà mọi trụ/khối vắt qua mặt cắt — phần trên thành "treo lơ lửng".
+- Khớp bản lề in nằm: đặt trục sao cho **mặt khớp phẳng với mặt tấm** → in úp không support.
+- Kiểm tra khe chi tiết quay bằng cách **dịch chi tiết 0.5/1/2 mm rồi intersect** — tìm nhanh khe thật.
+- Biến thể "bỏ giảm xóc" sinh tự động từ nguồn có giảm xóc (xoá dòng tay đòn, thêm vấu + lỗ trục) → kiểm tra lại va chạm vấu mới (vấu trong bánh 1 chạm motor).
+
 ## xe-tang-robot v1.2.0 — 2026-12-12
 - **Hỏi số đo thật trước khi chỉnh bước răng**: đoán bước 10.15 sai; người dùng kéo căng 10 mắt = 100 mm → bước 10.05. Hõm răng in nhỏ lại → chừa thêm ~0.1 bán kính.
 - **Núm ép lên trục phải ôm ≥ 2 × Ø trục** (6 mm cho Ø3): ôm 3 mm thì tuột. Tính chiều dài trục theo độ sâu núm, không ngược lại.

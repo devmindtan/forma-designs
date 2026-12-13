@@ -2,9 +2,9 @@
 
 Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT vàng 1:48, mạch ESP32-CAM (camera nhìn thẳng phía trước), mạch L298N và pin 2 × 18650. Các mạch nối bằng dây dupont, không cần hàn.
 
-**Phiên bản hiện hành:** [v1.2.0](releases/v1.2.0/) (2026-12-12). Chưa in thử nguyên bộ.
+**Phiên bản hiện hành:** [v2.0.0](releases/v2.0.0/) (có giảm xóc) và [v1.3.0](releases/v1.3.0/) (không giảm xóc), 2026-12-13. Chưa in thử nguyên bộ.
 
-Đầy đủ BOM, vít, cách in, lắp ráp và bảng tinh chỉnh: xem [`releases/v1.2.0/README.md`](releases/v1.2.0/README.md).
+Đầy đủ BOM, vít, cách in, lắp ráp: xem README trong từng thư mục phát hành.
 
 - Firmware: `~/Documents/code/xe-tang-robot-firmware`.
 - Tên cũ: `xe-tang-robot` (đổi 2026-12-12; tag `xe-tang-robot/v1.0.0..v1.2.0` vẫn giữ), trước nữa `banh-xich-robot`.
@@ -14,17 +14,19 @@ Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT 
 
 | Hạng mục | Thông tin |
 |---|---|
-| Kích thước | dài ~180, rộng ~136, cao ~94 mm |
-| Chi tiết in | 12 loại: xích, 3 loại bánh, thân, nắp thân, tháp, nắp pin, mái mũi, khớp nối trục, 2 loại núm |
-| Vít | 18 vít M3 + 6 tán M3; không còn M2/M2.5 |
-| Trục | 4 trục thép Ø3 dài 130.5 |
-| Camera | ESP32-CAM dựng đứng trong tháp, cố định |
+| Kích thước | dài ~205 (cả đuôi), rộng ~143, cao ~101 mm |
+| Chi tiết in | 18 loại (v1.3.0), 20 loại (v2.0.0 thêm 2 tay đòn) |
+| Vít | M3: motor 4 × 25, nắp 4 × 12 + 2 × 16, tháp 25 + 20, khóa nắp đầu 25, L298N 4, bánh sao 2 × 8 (+6 × 6 ở v2.0.0) |
+| Trục | v1.3.0: 4 × Ø3 × 141.5 + 1 × 70; v2.0.0: 1 × 141.5 + 6 × 40.4 + 1 × 70 |
+| Camera | ESP32-CAM trong đầu tháp, đầu tháp là nắp bản lề |
 | Pin | Nắp pin bản lề, lật ra lấy pin sạc không cần tháo vít |
 
 ## Phiên bản
 
 | Bản | Ngày | Nội dung chính |
 |---|---|---|
+| v2.0.0 | 2026-12-13 | Như v1.3.0 + giảm xóc lò xo 6 bánh tì |
+| v1.3.0 | 2026-12-13 | Tháp mới (nắp đầu bản lề, khoang rộng), giữ ESP chắc, đuôi chống lật, hộp tải mũi; bánh tì cứng |
 | v1.2.0 | 2026-12-12 | ESP32-CAM, nắp pin bản lề, công tắc, khớp nối trục vít M3, núm nón ôm trục sâu, mái mũi tách rời |
 | v1.1.0 | 2026-12-11 | Motor đo thật, 4 trục thép xuyên thân, bánh dẫn cố định, ESP32-C3 |
 | v1.0.0 | — | Bản đầu (tên `banh-xich-robot`) |
