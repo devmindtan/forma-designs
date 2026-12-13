@@ -1,6 +1,15 @@
 # CHANGELOG — yoyo-looping
 
-## [Chưa phát hành]
+## [1.0.0] — 2026-12-14
+
+Phát hành đầu tiên, 2 biến thể `nho` (Ø46) và `lon` (Ø56), chung linh kiện.
+
+**Thêm**
+- Đệm phản hồi O-ring 20×2.4 (rãnh r7.5–10.2 sâu 1.7, nhô 0.7) → giật lên được với vòng bi R188 rộng.
+- Biến thể lớn Ø56: giãn vành ngoài r > 11, lõi giữ nguyên.
+- Nguồn chuyển sang `src/<bien-the>/`.
+
+## Trước phát hành
 
 **Đổi** (2026-12-05, v0.4)
 - Đổi sang vòng bi R188 (6.35×12.7×4.762). Sửa lỗi: v0.1–0.3 dùng số làm tròn trong PDF (13×6.1×3) — Size C nửa thật là 6.35×12.7×3.175 → trụ Ø6.0 lắc, khoảng gờ 3.0 kẹp lệch.
