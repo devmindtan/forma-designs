@@ -1,4 +1,4 @@
-# Yoyo looping — v2.0.0 (2026-12-14)
+# Yoyo looping — v1.1.0 (2026-12-14)
 
 Yoyo 2 nửa giống hệt, vòng bi R188, vít M4 tháo được, đệm phản hồi O-ring (giật là lên). Hai biến thể dùng **chung linh kiện mua**.
 
