@@ -106,8 +106,9 @@ truc_noi = cyl(4.25, 18.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 # NAP (mat_tren): phu x -14..110, NANG 3.2 (go bao 5 cao 3.2 ngoi tren mep thanh, chua cho linh kien L298N nho cao; tam nap z 3.2..6.2), vit nap M3 x 12, gan ep motor (thay thanh de), 6 vit M3. THAP (thap): chup hop pin 2 x 18650 (77 x 41 x 20) tren nap,
 #   Thap 2 bac (nguoi dung: khong de ho duoi cam, khong du tren pin): x -13..110 nam tron tren nap; phan pin cao 23 (pin 77 x 41 x 20 o x -2..75, khe 0.5 toi 2 tru),
 #   phan cam x 76..122 cao 44 (nguoi dung 2026-12-13: dai them 12 ra truoc, nho qua mep nap 110 len tren mui nghieng, cach mui >= 9; san 1 mm x 108..122 (+ de ranh U 6.5) do ranh U;
-#   sau ESP con ~36 mm cho dau dupont 14.5 + cho uon day, khong cham pin x 75). ESP32-CAM (27 x 40.5, x 112.2) DUNG trong RANH CHU U (nguoi dung 2026-12-12; thay 2 ray ben cu): de 6.5 x 32 cao 6, long 2.7 x 27.6 sau 5 (mach day 1.6-2.5), day ranh z 1;
-#   + 2 RAY BEN suot chieu cao (6.5 x 7.5, y +-14..21.5; go truoc an 0.7 vao mep mach toi y 12.8; go sau 0.6 an 0.1 vi hang chan y +-12.2; nguoi dung 2026-12-13 "giu that chac"): mach om 3 mat, dinh cach tran 1.5;
+#   sau ESP con ~36 mm cho dau dupont 14.5 + cho uon day, khong cham pin x 75). ESP32-CAM (27 x 40.5, x 112.2) DUNG trong RANH CHU U (nguoi dung 2026-12-12; thay 2 ray ben cu): de 6.5 x 32 cao 6, long 1.9 x 27.6 sau 5 (mach 1.6), day ranh z 1;
+#   KEP GIUA (nguoi dung 2026-12-13): mat sau mach chi tua vao 1 SUON GIUA 3 x 14 cao 20 (|y|<7, giua 2 hang chan y +-12.2, duoi khe the nho), mat truoc tua 2 go mong 1.9 tu vach ben an 0.7 vao mep mach;
+#   ranh U o day; khe mach 1.9 (mach 1.6, 0.15 moi ben; nguoi dung: ranh U 2.7 qua rong). Dinh mach cach tran 1.5.
 #   ray dut o mat cat z 23 (than / dau dan lien). Ho 3 x 3.5 o ray phai cho LED flash.
 #   vach sau ranh chi o giua |y|<9 de 2 hang chan y +-12.2 khong cham; dinh mach z 41.5 cach tran 1.5 (chan lac);
 #   chan dupont 2 hang doc o y +-12.2 cam thang ra sau ~22 (toi x ~77), khong vuong tru y 0. Vach truoc kin, chi khoet cam 10 x 10
@@ -218,10 +219,9 @@ _thap = box(125, 47, 23) | move(49.5, 0, 11.5) | bevel(vertical, 6, segs=6)
   | cut(cyl(1.7, 100, segs=20) | move(-6.5, 0, 0)) | cut(cyl(1.7, 100, segs=20) | move(79.5, 0, 0))
   | cut(cyl(3.1, 30, segs=32) | align_z0(20) | move(-6.5, 0, 0)) | cut(cyl(3.1, 30, segs=32) | align_z0(20) | move(79.5, 0, 0))
   | add(box(6.5, 32, 6) | move(112.2, 0, 3) | bevel(vertical, 1, segs=3) | bevel(top_rim, 0.5, segs=2)
-      | cut(box(2.7, 27.6, 10) | move(112.2, 0, 6)) | cut(box(4, 33, 10) | move(109.2, 0, 6) | cut(box(4, 18, 10) | move(109.2, 0, 6))))
-  | add(box(6.5, 7.5, 42) | move(112.2, 17.75, 21)) | add(box(6.5, 7.5, 42) | move(112.2, -17.75, 21))
-  | add(box(1.9, 1.2, 42) | move(114.5, 13.4, 21)) | add(box(1.9, 1.2, 42) | move(114.5, -13.4, 21))
-  | add(box(1.9, 0.6, 42) | move(109.9, 13.7, 21)) | add(box(1.9, 0.6, 42) | move(109.9, -13.7, 21))
+      | cut(box(1.9, 27.6, 10) | move(112.2, 0, 6)) | cut(box(4, 33, 10) | move(109.2, 0, 6) | cut(box(4, 18, 10) | move(109.2, 0, 6))))
+  | add(box(1.9, 8.7, 42) | move(114.1, 17.15, 21)) | add(box(1.9, 8.7, 42) | move(114.1, -17.15, 21))
+  | add(box(3, 14, 20) | bevel(vertical, 1, segs=3) | bevel(top_rim, 1, segs=3) | move(109.75, 0, 10))
   | cut(box(3, 3.5, 6) | move(114.4, 13.2, 11.5))
   | cut(box(10, 10, 10) | move(120.5, 0.75, 32.25)) | cut(box(10, 4.5, 4.5) | move(120.5, 12, 11.5))
   | cut(box(12, 60, 2) | move(89.5, 0, 26)) | cut(box(12, 60, 2) | move(89.5, 0, 30)) | cut(box(12, 60, 2) | move(89.5, 0, 34))
