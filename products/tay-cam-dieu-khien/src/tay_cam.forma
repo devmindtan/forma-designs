@@ -6,7 +6,7 @@ units("mm")
 # Man Waveshare ESP32-S3-Touch-LCD-2.8: kinh 73.06 x 50.54, vung hien thi 57.6 x 43.2 (vien trai 4.4 / phai 10.5) ->
 #   KINH LECH +3.05 x de VUNG HIEN THI nam GIUA tay cam (nguoi dung: man bi lech). Tam vung hien thi (0, 8.5).
 #   GIA DINH (DO LAI): kinh + LCD day 4.5 (z 6.5..11), PCB z 4.9..6.5, USB-C z 1.7..4.9; lo PCB O2.5 cach 60.6 x 40.9.
-# Joystick 2 x KY-023 xoay doc (PCB gia dinh 26 x 34, header o dau duoi), tam (+-55, -14), PCB z -1.6..0 tua vau, tru nap sau ep.
+# Joystick 2 x PS2/KY-023 (dientutuyetnga: 40 x 26 x 32 = PCB ~26 x 34 + header 5 chan 6 o dau DUOI) xoay doc; KIN MACH: lo mat chi O20.6 om vom joystick (vom ~O19, nho ~3.5 qua mat), de vuong 20 x 20 nam duoi mat, tam (+-55, -14), PCB z -1.6..0 tua vau, tru nap sau ep.
 # 2 nut 12 x 12 (mu O10) tren 2 can (+-53, 12). ADS1115 (28 x 17) dan bang keo 2 mat len mat pin (z -3..-0.5). Pin LiPo 803450 (50 x 34 x 8) duoi man.
 # Sac: USB-C cai 2 chan (breakout) o dinh trai (x -15) noi VBus/GND header bo; cong tac gat SS12D00 o dinh phai (x 15).
 # 4 vit M3 x 16 tu sau (M3 x 20 cho 2 lo duoi qua u tay nam). In: nap truoc up mat xuong (can support vung bo R5 nho), nap sau day xuong.
@@ -20,16 +20,17 @@ _P = box(400, 400, 40) | move(0, 0, 20)
 _N = box(400, 400, 40) | move(0, 0, -20)
 nap_truoc = _ngoai | intersect(_P)
   | cut(_trong)
-  | add(_go_ngoai | add(_go_cau) | cut(_go_trong) | cut(cyl(4.1, 5, segs=32) | align_z0(-3) | move(25, 37.5, 0)) | cut(cyl(4.1, 5, segs=32) | align_z0(-3) | move(-25, 37.5, 0)) | cut(cyl(4.6, 5, segs=32) | align_z0(-3) | move(52, -40, 0)) | cut(cyl(4.6, 5, segs=32) | align_z0(-3) | move(-52, -40, 0)))
+  | add(_go_ngoai | add(_go_cau) | cut(_go_trong) | cut(cyl(4.1, 5, segs=32) | align_z0(-3) | move(25, 37.5, 0)) | cut(cyl(4.1, 5, segs=32) | align_z0(-3) | move(-25, 37.5, 0)) | cut(cyl(4.6, 5, segs=32) | align_z0(-3) | move(62, -42, 0)) | cut(cyl(4.6, 5, segs=32) | align_z0(-3) | move(-62, -42, 0)))
   | add(box(75.7, 53.2, 3.1) | move(3.05, 8.5, 10.05) | cut(box(73.6, 51.1, 5) | move(3.05, 8.5, 9.75)) | intersect(_ngoai))
   | cut(box(58.4, 44, 10) | move(0, 8.5, 12) | bevel(vertical, 1.5, segs=3))
   | add(cyl(3, 11.5, segs=32) | align_z0(0) | move(25, 37.5, 0)) | add(cyl(3, 11.5, segs=32) | align_z0(0) | move(-25, 37.5, 0))
-  | add(cyl(3.5, 11.5, segs=32) | align_z0(0) | move(52, -40, 0)) | add(cyl(3.5, 11.5, segs=32) | align_z0(0) | move(-52, -40, 0))
+  | add(cyl(3.5, 11.5, segs=32) | align_z0(0) | move(62, -42, 0)) | add(cyl(3.5, 11.5, segs=32) | align_z0(0) | move(-62, -42, 0))
   | cut(cyl(1.35, 10, segs=20) | align_z0(-0.5) | move(25, 37.5, 0)) | cut(cyl(1.35, 10, segs=20) | align_z0(-0.5) | move(-25, 37.5, 0))
-  | cut(cyl(1.35, 10, segs=20) | align_z0(-0.5) | move(52, -40, 0)) | cut(cyl(1.35, 10, segs=20) | align_z0(-0.5) | move(-52, -40, 0))
-  | add(box(28.6, 36.6, 11.6) | move(55, -14, 5.8) | cut(box(26.4, 34.4, 30) | move(55, -14, 5)) | add(box(3, 8, 3) | move(67.7, -14, 1.5)) | add(box(3, 8, 3) | move(42.3, -14, 1.5)) | intersect(_ngoai))
-  | add(box(28.6, 36.6, 11.6) | move(-55, -14, 5.8) | cut(box(26.4, 34.4, 30) | move(-55, -14, 5)) | add(box(3, 8, 3) | move(-67.7, -14, 1.5)) | add(box(3, 8, 3) | move(-42.3, -14, 1.5)) | intersect(_ngoai))
-  | cut(cyl(14.5, 10, segs=64) | align_z0(9) | move(55, -14, 0)) | cut(cyl(14.5, 10, segs=64) | align_z0(9) | move(-55, -14, 0))
+  | cut(cyl(1.35, 10, segs=20) | align_z0(-0.5) | move(62, -42, 0)) | cut(cyl(1.35, 10, segs=20) | align_z0(-0.5) | move(-62, -42, 0))
+  | add(box(28.6, 42.6, 11.6) | move(55, -17, 5.8) | cut(box(26.4, 40.4, 30) | move(55, -17, 5)) | add(box(3, 8, 3) | move(67.7, -14, 1.5)) | add(box(3, 8, 3) | move(42.3, -14, 1.5)) | intersect(_ngoai))
+  | add(box(28.6, 42.6, 11.6) | move(-55, -17, 5.8) | cut(box(26.4, 40.4, 30) | move(-55, -17, 5)) | add(box(3, 8, 3) | move(-67.7, -14, 1.5)) | add(box(3, 8, 3) | move(-42.3, -14, 1.5)) | intersect(_ngoai))
+  | cut(cyl(10.3, 10, segs=64) | align_z0(9) | move(55, -14, 0) | bevel(top_rim, 0.8, segs=2)) | cut(cyl(10.3, 10, segs=64) | align_z0(9) | move(-55, -14, 0) | bevel(top_rim, 0.8, segs=2))
+  | cut(cyl(1.3, 5, segs=16) | align_z0(10) | move(68.2, -14, 0)) | cut(cyl(1.3, 5, segs=16) | align_z0(10) | move(41.8, -14, 0)) | cut(cyl(1.3, 5, segs=16) | align_z0(10) | move(-68.2, -14, 0)) | cut(cyl(1.3, 5, segs=16) | align_z0(10) | move(-41.8, -14, 0))
   | add(box(14.4, 14.4, 6.6) | move(53, 12, 8.3) | cut(box(12.4, 12.4, 10) | move(53, 12, 6)) | intersect(_ngoai))
   | add(box(14.4, 14.4, 6.6) | move(-53, 12, 8.3) | cut(box(12.4, 12.4, 10) | move(-53, 12, 6)) | intersect(_ngoai))
   | cut(cyl(5.3, 10, segs=40) | align_z0(9) | move(53, 12, 0)) | cut(cyl(5.3, 10, segs=40) | align_z0(9) | move(-53, 12, 0))
@@ -43,18 +44,29 @@ nap_sau = _ngoai | intersect(_N) | add(_u)
   | add(box(4, 4, 10.6) | move(45, -29, -6.9)) | add(box(4, 4, 10.6) | move(65, 1, -6.9)) | add(box(4, 4, 10.6) | move(-45, -29, -6.9)) | add(box(4, 4, 10.6) | move(-65, 1, -6.9))
   | add(box(52.4, 36.4, 2.5) | move(3, 10.5, -10) | cut(box(50.6, 34.6, 5) | move(3, 10.5, -10)))
   | add(cyl(3.8, 11.5, segs=32) | align_z0(-11.5) | move(25, 37.5, 0) | add(cyl(3.8, 11.5, segs=32) | align_z0(-11.5) | move(-25, 37.5, 0)) | intersect(_ngoai))
-  | add(cyl(4.2, 17, segs=32) | align_z0(-17) | move(52, -40, 0) | add(cyl(4.2, 17, segs=32) | align_z0(-17) | move(-52, -40, 0)) | intersect(_ngoai | add(_u)))
+  | add(cyl(4.2, 17, segs=32) | align_z0(-17) | move(62, -42, 0) | add(cyl(4.2, 17, segs=32) | align_z0(-17) | move(-62, -42, 0)) | intersect(_ngoai | add(_u)))
   | cut(cyl(1.7, 30, segs=20) | align_z0(-25) | move(25, 37.5, 0)) | cut(cyl(1.7, 30, segs=20) | align_z0(-25) | move(-25, 37.5, 0))
-  | cut(cyl(1.7, 30, segs=20) | align_z0(-25) | move(52, -40, 0)) | cut(cyl(1.7, 30, segs=20) | align_z0(-25) | move(-52, -40, 0))
+  | cut(cyl(1.7, 30, segs=20) | align_z0(-25) | move(62, -42, 0)) | cut(cyl(1.7, 30, segs=20) | align_z0(-25) | move(-62, -42, 0))
   | cut(cyl(2.9, 9, segs=24) | align_z0(-25) | move(25, 37.5, 0) | align_z0(-16)) | cut(cyl(2.9, 9, segs=24) | align_z0(-25) | move(-25, 37.5, 0) | align_z0(-16))
-  | cut(cyl(2.9, 12, segs=24) | align_z0(-30) | move(52, -40, 0)) | cut(cyl(2.9, 12, segs=24) | align_z0(-30) | move(-52, -40, 0))
+  | cut(cyl(2.9, 12, segs=24) | align_z0(-30) | move(62, -42, 0)) | cut(cyl(2.9, 12, segs=24) | align_z0(-30) | move(-62, -42, 0))
   | add(box(12, 7, 7) | move(15, 37.5, -6) | cut(box(9, 4, 10) | move(15, 37.2, -6))) | cut(box(5, 6, 2.6) | move(15, 41, -6))
   | add(box(14, 7, 7) | move(-15, 37.5, -6) | cut(box(11, 4.2, 10) | move(-15, 37.2, -6))) | cut(box(9.6, 6, 3.8) | move(-15, 41, -6) | bevel(vertical, 0.8, segs=2))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# MIENG CHAN DOC (chan_doc, GAN ROI, nguoi dung 2026-12-13): chi cho can gat LEN/XUONG (truc y) — de lai xe tang.
+#   Vanh O30 cao 4.5 dung tren mat (bao quanh vom), tam tren day 1.5 (z 17.5..19) co KHE 4.6 x 12.4 doc theo y
+#   (can O4 nghieng +-25 do quanh tam ~z 9.5 -> lech 4 o z 18). 2 chot O2.4 dai 2 cam lo O2.6 tren mat (+-13.2 theo x) -> khong xoay.
+#   Lap: rut nam can, dat mieng chan, an nam lai. Thao: nguoc lai. In: mat tren up xuong ban.
+chan_doc = cyl(15, 6, segs=64) | align_z0(13) | bevel(top_rim, 1, segs=3)
+  | cut(cyl(11.6, 4.51, segs=64) | align_z0(12.99))
+  | cut(box(4.6, 12.4, 10) | bevel(vertical, 2.29, segs=6) | move(0, 0, 18))
+  | add(cyl(1.2, 2.2, segs=16) | align_z0(11) | move(13.2, 0, 0)) | add(cyl(1.2, 2.2, segs=16) | align_z0(11) | move(-13.2, 0, 0))
+  | add(box(2.4, 2, 4.5) | move(13.2, 0, 15.25)) | add(box(2.4, 2, 4.5) | move(-13.2, 0, 15.25))
+  | move(55, -14, 0)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # --- linh kien mua (minh hoa) ---
 man = box(73.06, 50.54, 4.5) | move(3.05, 8.5, 8.75) | add(box(69, 49.9, 1.6) | move(3.05, 8.5, 5.7)) | add(box(7, 9, 3.2) | move(-27.95, 6.85, 3.3)) | add(box(57.6, 43.2, 0.1) | move(0, 8.5, 10.9) | mat("lcd", color=(0.1, 0.25, 0.45)))
   | mat("man", color=(0.08, 0.08, 0.1))
 pin = box(50, 34, 8) | move(3, 10.5, -7) | mat("pin", color=(0.2, 0.3, 0.6))
-js1 = box(26, 34, 1.6) | move(55, -14, -0.8) | add(box(20, 20, 15) | move(55, -14, 7.5)) | add(cyl(2, 14, segs=16) | align_z0(15) | move(55, -14, 0)) | add(cyl(12, 5, segs=40) | align_z0(26.4) | move(55, -14, 0)) | mat("js", color=(0.15, 0.15, 0.17))
+js1 = box(26, 34, 1.6) | move(55, -14, -0.8) | add(box(13, 6, 2.5) | move(55, -34, 1.25)) | add(box(20, 20, 9.5) | move(55, -14, 4.75)) | add(sphere(9.5) | intersect(box(30, 30, 6.5) | move(0, 0, 3.25)) | move(55, -14, 9.5)) | add(cyl(2, 10, segs=16) | align_z0(15) | move(55, -14, 0)) | add(cyl(12, 6, segs=40) | align_z0(25) | move(55, -14, 0)) | mat("js", color=(0.15, 0.15, 0.17))
 js2 = js1 | mirror("x", union=false) | mat("js", color=(0.15, 0.15, 0.17))
 ads = box(28, 17, 2.5) | move(3, 10.5, -1.75) | mat("ads", color=(0.1, 0.4, 0.7))
