@@ -11,7 +11,7 @@ const QS = new URLSearchParams(location.search);
 // moi lua chon giam xoc = mot phien ban xe: v1.3 nhap (tay don + lo xo) / v1.2.0 phat hanh (banh co dinh tren thanh thep)
 const MODEL: Record<string, string> = {
   on: QS.get("path") ?? "products/xe-tang-trinh-sat/work/xe.forma",
-  off: "products/xe-tang-trinh-sat/releases/v1.2.0/cad/xe_tang_robot_lap_rap.glb",
+  off: "products/xe-tang-trinh-sat/releases/v1.3.0/cad/xe_tang_trinh_sat_lap_rap.glb",
 };
 const glbCache = new Map<string, ArrayBuffer>();
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
