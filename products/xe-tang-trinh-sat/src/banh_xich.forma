@@ -181,15 +181,21 @@ khung = khung | cut(_mai)
 #   truc thep banh dan 141.5. Dau vit motor M3 chim 2.2 vao thanh (doi M3 x 25) de lo xo banh 1 di qua.
 #   In tay don: nam, mat y 0 xuong ban.
 _bar1 = extrude2d([(-1.71,-2.61),(9.79,-9.11),(13.21,-3.89),(1.71,2.61)], -4, 0) | rot(90,0,0)
-tay_don = _bar1 | add(extrude2d([(-2.5,0),(2.5,0),(2.5,16),(-2.5,16)], -4, 0) | rot(90,0,0))
+tay_don = _bar1 | add(extrude2d([(-2.5,0),(2.5,0),(2.5,9),(1.5,10),(-1.5,10),(-2.5,9)], -4, 0) | rot(90,0,0))
   | add(cyl(4.5, 4, segs=48) | rot(90,0,0) | move(0, 2, 0))
   | add(cyl(4, 4, segs=48) | rot(90,0,0) | move(11.5, 2, -6.5))
-  | add(box(5, 7.1, 7.3) | move(-0.5, 3.55, 16) | bevel(vertical, 0.6))
-  | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(-4.5, 3.45, 16) | bevel(bottom_rim, 0.4))
   | cut(cyl(1.7, 10, segs=24) | rot(90,0,0)) | cut(cyl(3.0, 2.01, segs=32) | rot(90,0,0) | move(0, 3.0, 0))
+  | cut(cyl(1.0, 8.5, segs=24) | align_z0(3.2) | move(0, 2, 0))
   | cut(cyl(1.525, 10, segs=24) | rot(90,0,0) | move(11.5, 0, -6.5))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 tay_don_t = tay_don | mirror("y", union=false) | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+# CAN THEP (nguoi dung 2026-12-13: can nhua cao 16 de gay): can = doan THEP O2 dai 15 (dinh / dinh tan / thanh thep cat) ep vao lo O2.0 sau 7 trong goc can nhua
+#   (z 3..10, thanh quanh lo 1.0) + CHUP CAN (chup_can, in rieng) ep/dan len dau thep (lo O2.0 sau 6, z 12.35..18.35); chup giu num lo xo nhu cu. Thep z 3..18.
+chup_can = box(5, 7.1, 7.3) | move(-0.5, 3.55, 16) | bevel(vertical, 0.6)
+  | add(cyl(2.9, 3, segs=32) | rot(0,90,0) | move(-4.5, 3.45, 16) | bevel(bottom_rim, 0.4))
+  | cut(cyl(1.0, 6, segs=20) | align_z0(12.34) | move(0, 2, 0))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+chup_can_t = chup_can | mirror("y", union=false) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # KHOI CHEN MOTOR (chen_motor, nguoi dung 2026-12-12): sieet vit M3 phia tren lam duoi motor (dau lon) ho nhe khoi thanh
 #   -> khoi DUNG vuong 11.4 x 11.4 x 22 (z) nhet giua 2 DUOI hop so motor (x -13.9..-2.5, sat vach duoi x -14, truc trong da cat), dung tren san,
 #   ep 2 motor ap thanh. Khe mo hinh o day = 12. Vat mep 1. In dung (mat 11.4 x 11.4 xuong ban).
