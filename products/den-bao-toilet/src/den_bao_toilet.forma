@@ -26,9 +26,9 @@ de = cyl(47, 2, segs=128) | align_z0(0) | bevel(bottom_rim, 0.4)
   | add(pipe(41.8, 33.9, 2, segs=96) | align_z0(8) | intersect(box(88, 30, 20) | move(0, 47, 0)) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(-13, 35.7, 0)) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(13, 35.7, 0)) | cut(box(4, 3, 4) | move(0, 33.5, 9)))
   | add(box(2, 40, 6) | move(-32.6, 0, 4.99)) | add(box(2, 40, 6) | move(32.6, 0, 4.99)) | add(box(40, 2, 6) | move(0, -30.2, 4.99))
   | add(sphere(0.9, segs=16) | move(44.8, 0, 4)) | add(sphere(0.9, segs=16) | move(-44.8, 0, 4)) | add(sphere(0.9, segs=16) | move(0, -44.8, 4)) | add(sphere(0.9, segs=16) | move(31.7, 31.7, 4)) | add(sphere(0.9, segs=16) | move(-31.7, 31.7, 4))
-  | add(box(4, 3, 25.2) | move(-37, -4.6, 14.59) | cut(cyl(0.95, 20, segs=16) | rot(90, 0, 0) | move(-37, 0, 24.6)))
-  | add(box(4, 3, 25.2) | move(-37, 4.6, 14.59) | cut(cyl(0.95, 20, segs=16) | rot(90, 0, 0) | move(-37, 0, 24.6)))
-  | add(box(3, 6, 21.8) | move(35, 0, 12.89))
+  | add(box(6, 3, 26.0) | move(-37, -5.65, 14.99) | bevel(top_rim, 1, segs=3) | cut(cyl(0.95, 20, segs=16) | rot(90, 0, 0) | move(-37, 0, 24.0)))
+  | add(box(6, 3, 26.0) | move(-37, 5.65, 14.99) | bevel(top_rim, 1, segs=3) | cut(cyl(0.95, 20, segs=16) | rot(90, 0, 0) | move(-37, 0, 24.0)))
+  | add(box(4, 8, 20.6) | move(35, 0, 12.29) | bevel(vertical, 1, segs=2))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 nap = revolve([(0,2),(47,2),(47,19.343),(46.934,20.682),(46.738,22.007),(46.412,23.308),(45.96,24.569),(45.387,25.781),(44.698,26.93),(43.9,28.007),(43.0,29.0),(38,34),(0,34)], segs=128)
   | cut(cyl(45, 30.01, segs=128) | align_z0(1) | bevel(top_rim, 10, segs=10))
@@ -40,12 +40,12 @@ nap = revolve([(0,2),(47,2),(47,19.343),(46.934,20.682),(46.738,22.007),(46.412,
   | cut(box(14, 4, 1.5) | move(0, -45.5, 2.74))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # KHUNG LAT PIR (khung_pir, nguoi dung 2026-12-14: thay pin khong dung day/cam bien): MOI linh kien gan tren DE, nap chi la vo.
-#   PIR kep tren khung (ranh 0.3, an vao), khung xoay quanh chot filament O1.75 tren tru ban le (x -37, z 24.6) -> lat len 110 do
+#   PIR kep tren khung (ranh 0.3, an vao), khung xoay quanh chot filament O1.75 tren tru ban le (x -37, z 24.0); khung day 2.8, tay 8 rong -> lat len 110 do
 #   la lo hop pin; day PIR chi gap o ban le. Dau kia khung tua len tru do (x 35); dong nap: 4 cot nap ep PCB xuong.
-khung_pir = box(36, 28, 1.6) | move(0, 0, 24.6) | cut(box(28.4, 20.4, 4) | move(0, 0, 24.6))
-  | add(box(36, 28, 1.2) | move(0, 0, 26.0) | cut(box(32.4, 24.4, 4) | move(0, 0, 26)) | cut(box(30.6, 30, 4) | move(0, 0, 26)))
-  | add(box(18.5, 6, 1.6) | move(-26.75, 0, 24.6)) | add(cyl(2.5, 6, segs=32) | rot(90, 0, 0) | move(-37, 0, 24.6) | cut(cyl(1.0, 10, segs=16) | rot(90, 0, 0) | move(-37, 0, 24.6)))
-  | add(box(18.6, 6, 1.6) | move(26.7, 0, 24.6))
+khung_pir = box(37, 29, 2.8) | move(0, 0, 24.0) | bevel(vertical, 2, segs=4) | cut(box(28.4, 20.4, 6) | move(0, 0, 24))
+  | add(box(37, 29, 1.2) | move(0, 0, 26.0) | bevel(vertical, 2, segs=4) | cut(box(32.4, 24.4, 4) | move(0, 0, 26)) | cut(box(30.6, 32, 4) | move(0, 0, 26)))
+  | add(box(18.5, 8, 2.8) | move(-27.25, 0, 24.0)) | add(cyl(3, 8, segs=32) | rot(90, 0, 0) | move(-37, 0, 24.0) | cut(cyl(1.0, 10, segs=16) | rot(90, 0, 0) | move(-37, 0, 24.0)))
+  | add(box(19, 8, 2.8) | move(27, 0, 24.0) | bevel(vertical, 1, segs=2))
   | mat("pla3", color=(0.78, 0.79, 0.81), roughness=0.5)
 # --- linh kien mua (minh hoa, kiem tra lap) ---
 pin = box(63, 58, 15) | move(0, 0, 9.7) | mat("pin", color=(0.15, 0.15, 0.17))
