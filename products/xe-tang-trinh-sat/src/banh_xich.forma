@@ -43,14 +43,14 @@ banh_dan = cyl(13.38, 21, segs=120) | align_z0(1.5)
   | add(cyl(19.68, 1.5, segs=120) | align_z0(0) | bevel(bottom_rim, 0.4))
   | add(cone(13.38, 18.88, 5.5, segs=120) | align_z0(22.5))
   | cut(cyl(10.18, 17, segs=96) | align_z0(3.5))
-  | add(cyl(4, 32.5, segs=48) | align_z0(0))
+  | add(cyl(4, 34, segs=48) | align_z0(0))
   | cut(cyl(1.75, 40, segs=32) | align_z0(-1))
   | cut(cyl(1.95, 5, segs=32) | align_z0(24.8))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 banh_do = cyl(9.7, 21, segs=96) | align_z0(1.5)
   | add(cyl(12.3, 1.5, segs=96) | align_z0(0) | bevel(bottom_rim, 0.4))
   | add(cone(9.7, 13.4, 3.7, segs=96) | align_z0(22.5))
-  | add(cyl(4, 27.1, segs=48) | align_z0(0))
+  | add(cyl(4, 28.6, segs=48) | align_z0(0))
   | cut(cyl(1.75, 40, segs=32) | align_z0(-1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 nap_truc = cone(5.6, 3.8, 6.6, segs=6) | align_z0(0) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.3)
@@ -65,8 +65,8 @@ nap_sao = cone(5.6, 3.8, 6.6, segs=6) | align_z0(0) | bevel(top_rim, 0.5) | beve
 # KHOP NOI TRUC (truc_noi): dan cung (keo 502/epoxy) len truc D cua motor TT (lo D 5.7 x 4.0 sau 7.5), ngoai 2 mat vat O8.5 / 7
 #   cai vao o 2 mat vat O9.0 / 7.5 (v1.3: noi tu 8.8 / 7.3 — in thu qua chat, khong thao duoc; vat mieng 0.8) trong moay-o banh sao (truyen luc qua mat vat, khong qua keo). Dau ngoai co lo moi O2.7 (in ra ~2.5) sau 6
 #   cho vit M3 x 8 tu mat ngoai banh sao (hoc dau O6.2, day 1.5, lo O3.4) -> thay vit M2. In dung, dau lo D len tren.
-truc_noi = cyl(4.25, 18.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | bevel(top_rim, 0.4)
-  | cut(cyl(2.85, 10, segs=48) | align_z0(10.7) | intersect(box(4.0, 10, 40)))
+truc_noi = cyl(4.25, 19.7, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | bevel(top_rim, 0.4)
+  | cut(cyl(2.85, 10, segs=48) | align_z0(12.2) | intersect(box(4.0, 10, 40)))
   | cut(cyl(1.35, 6, segs=24) | align_z0(-0.1))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # ================= THAN XE KIEU XE TANG (nhap v0.3) =================
@@ -177,8 +177,8 @@ khung = khung | cut(_mai)
 #   Can dung cao 16 (dinh z 40): LO XO NEN 0.5 x OD7.3 cat dai 18 nam ngang giua num dinh can va num tren khoi chan tren thanh
 #     (x P-17), lap dat dai 14 (nen san 4 ~1 N). Banh nang len -> can lui -> nen lo xo. Ti so can 16/11.5: banh ~1.4 N luc nghi,
 #     ~3 N khi nang 3.9 mm. Dem chan duoi (x P+5..P+6.5, cao 1.3) gioi han banh ha ~2 mm (10 do); dem chan TREN (x P+5..P+8) gioi han banh NANG: banh 1, 2 ~3.9 mm (18 do, khong dung khoi chan/can tay don ke tiep); banh 3 ~2.5 mm (12 do, khong dung banh dan). Mat bich NGOAI banh ti R 13.4 -> 12.3 (khe toi banh dan).
-#   Do day tay don 4 (y 30.6..34.6); MOI THU NGOAI THAN (banh, sao, dan, xich) DOI RA +4 / phia: truc_noi dai 18.2, moay-o banh dan 32.5,
-#   truc thep banh dan 138.5. Dau vit motor M3 chim 2.2 vao thanh (doi M3 x 25) de lo xo banh 1 di qua.
+#   Do day tay don 4 (y 30.6..34.6); MOI THU NGOAI THAN (banh, sao, dan, xich) DOI RA +4 / phia, roi +1.5 nua (nguoi dung 2026-12-13: lo xo sau sat mat bich banh sao 0.5 -> ~2): truc_noi dai 19.7, moay-o banh dan 34, moay-o banh ti 28.6, truc banh ti 40.4,
+#   truc thep banh dan 141.5. Dau vit motor M3 chim 2.2 vao thanh (doi M3 x 25) de lo xo banh 1 di qua.
 #   In tay don: nam, mat y 0 xuong ban.
 _bar1 = extrude2d([(-1.71,-2.61),(9.79,-9.11),(13.21,-3.89),(1.71,2.61)], -4, 0) | rot(90,0,0)
 tay_don = _bar1 | add(extrude2d([(-2.5,0),(2.5,0),(2.5,16),(-2.5,16)], -4, 0) | rot(90,0,0))
