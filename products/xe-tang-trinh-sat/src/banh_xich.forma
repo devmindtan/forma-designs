@@ -114,7 +114,7 @@ truc_noi = cyl(4.25, 18.2, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 #   chan dupont 2 hang doc o y +-12.2 cam thang ra sau ~22 (toi x ~77), khong vuong tru y 0. Vach truoc kin, chi khoet cam 10 x 10
 #   (cach mep trai mach 10, mep tren cach dinh mach 5) va flash 4.5 x 4.5 (flash 3 x 3 sat mep phai, mep duoi cach day 9; gan truoc cat ho).
 #   NAP PIN (nap_pin) ban le o duoi thap: nap day 3, 3 khop O6 vat 0.5 (khop than giua dai 18 lien khoi vai dac tren phan vach duoi PHANG y +-9; 2 khop nap dai 7.5 o y +-13.25, khe 0.4), chot = doan filament 1.75 dai 47 (lo O2.0), mo lat ve sau; dong: mep truoc lot
-#   duoi go O1.6 tren vach phan cam (an 0.4), khuyet ngon tay R5 o mep truoc. Lay pin: mo nap, nhac pin. Thao thap (it khi): 2 vit M3 x 25 (tru x -6.5 / 79.5, lo O3.4, hoc dau O6.2 - tru truoc sau 24 -> tua vit dai) -> tan M3 trong hoc luc giac duoi nap.
+#   duoi go O1.6 tren vach phan cam (an 0.4), khuyet ngon tay R5 o mep truoc. Lay pin: mo nap, nhac pin. Thao thap (it khi): vit M3 x 25 o tru x -6.5, M3 x 20 o tru x 79.5 (hoc dau ha xuong z 17 de dau vit khong dam L298N ben duoi - nguoi dung 2026-12-13) (tru x -6.5 / 79.5, lo O3.4, hoc dau O6.2 - tru truoc sau 24 -> tua vit dai) -> tan M3 trong hoc luc giac duoi nap.
 #   Cong tac nguon vuong 12 x 12 day 6.5 (nut tron do O5.5, 2 chan ra o canh duoi): ap mat trong vach duoi (hoc 12.4 sau 1.5,
 #   y 11.5, tam z 10.5), chi nut lo ra qua lo O6.0; ranh 8 duoi hoc cho chan; dan keo nong/502. 3 khe thoat nhiet moi ben canh mach.
 #   In: thap nam nghieng (mat ben xuong ban), khong support. DAU CAM (thap_dau, z 23..48) cat rieng = NAP BAN LE (xem duoi), in mat cat xuong ban.
@@ -227,7 +227,7 @@ _thap = extrude2d([(23.5,0),(23.5,3.0),(23.65,4.25),(24.09,5.5),(24.73,6.75),(25
   | add(box(14, 43, 1) | move(115, 0, 0.5))
   | add(cyl(4, 26, segs=32) | align_z0(0) | move(-6.5, 0, 0)) | add(cyl(4, 23, segs=32) | align_z0(0) | move(79.5, 0, 0))
   | cut(cyl(1.7, 100, segs=20) | move(-6.5, 0, 0)) | cut(cyl(1.7, 50, segs=20) | move(79.5, 0, 0))
-  | cut(cyl(3.1, 30, segs=32) | align_z0(25) | move(-6.5, 0, 0)) | cut(cyl(3.1, 4, segs=32) | align_z0(20) | move(79.5, 0, 0))
+  | cut(cyl(3.1, 30, segs=32) | align_z0(25) | move(-6.5, 0, 0)) | cut(cyl(3.1, 7, segs=32) | align_z0(17) | move(79.5, 0, 0))
   | add(box(9, 32, 6) | move(110.5, 0, 3) | bevel(vertical, 1, segs=3) | bevel(top_rim, 0.5, segs=2)
       | cut(box(4.8, 27.6, 10) | move(110.65, 0, 6)) | cut(box(4, 33, 10) | move(106, 0, 6) | cut(box(4, 18, 10) | move(106, 0, 6))))
   | add(box(1.9, 12.8, 45) | move(114.0, 19.2, 22.5)) | add(box(1.9, 12.8, 45) | move(114.0, -19.2, 22.5))
@@ -257,6 +257,7 @@ _ckh = cyl(1.0, 60, segs=16) | rot(0, 90, 0) | move(100, -28, 23)
 thap = _thap | cut(_kc)
   | add(extrude2d([(21.5,-1),(21.5,4.0),(21.65,5.25),(22.09,6.5),(22.73,7.75),(23.5,9.0),(24.27,10.25),(24.91,11.5),(25.35,12.75),(25.5,14.0),(25.5,27),(-25.5,27),(-25.5,14.0),(-25.35,12.75),(-24.91,11.5),(-24.27,10.25),(-23.5,9.0),(-22.73,7.75),(-22.09,6.5),(-21.65,5.25),(-21.5,4.0),(-21.5,-1)], 77.5, 79.5) | rot(90,0,0) | rot(0,0,90) | intersect(box(10, 60, 23) | move(78.5, 0, 11.5)))
   | cut(box(3, 12, 10) | move(78.5, 14, 18.01))
+  | cut(cyl(1.7, 50, segs=20) | move(79.5, 0, 0)) | cut(cyl(3.1, 7, segs=32) | align_z0(17) | move(79.5, 0, 0))
   | add(cyl(3.5, 23, segs=32) | align_z0(0) | move(100, 21, 0)) | add(box(7, 3, 23) | move(100, 23.5, 11.5))
   | cut(cyl(1.35, 12, segs=20) | align_z0(11.5) | move(100, 21, 0))
   | add(_bl) | add(extrude2d([(-25.5,17),(-28,20),(-28,23),(-25,23)], 92, 108) | rot(90,0,0) | rot(0,0,90))
