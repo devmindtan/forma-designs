@@ -1,0 +1,43 @@
+units("mm")
+# DEN BAO CO NGUOI CHO TOILET CUA KINH MO (nguoi dung 2026-12-14) — nhap dau.
+# Muc dich: dan mat TRONG kinh cua; khi co nguoi ben trong den sang, xuyen kinh mo -> ben ngoai thay mang sang "co nguoi".
+# BAT: CHI CAM BIEN, tiet kiem dien nhat (nguoi dung). Chon PIR HC-SR501 (khong MCU):
+#   - Kinh chan hong ngoai xa -> PIR dat trong chi thay nguoi BEN TRONG, khong thay ben ngoai (dung yeu cau "chi o trong").
+#   - Che do giu lai (jumper H, retrigger), chinh thoi gian giu ~3-5 phut (nuoc ve phai), con chiet quang ve trai (nhay het).
+#   - OUT -> MOSFET AO3400 -> 2 LED 5 mm (x +-19.5, ngoai vung linh kien sau PIR) trang am (dong ~5 mA tong qua dien tro) huong vao kinh.
+#   - Nguon 4 pin AA (6 V, HC-SR501 can >= 4.5 V). Cho ~50-65 uA -> pin AA 2500 mAh du nhieu nam o che do cho;
+#     den sang 2 h/ngay x 5 mA = 10 mAh/ngay -> ~6-8 thang/bo pin (UOC TINH).
+# KICH THUOC LINH KIEN — GIA DINH (chua do, can xac minh khi co hang):
+#   HC-SR501: PCB 32 x 24, vom Fresnel O23 cao ~12 tren mat PCB, linh kien mat sau cao <= 8.
+#   Hop pin 4xAA nam phang (2x2): 63 x 58 x 15.   LED 5 mm: than O5, vanh O5.8.
+# CAU TAO: x rong 72, y cao 104, z sau 30 (z 0 = mat dan kinh).
+#   de: tam dan kinh (bang keo VHB quanh cua so den) + go dinh vi 2.6 cao 4 + buong den + khung pin + 4 tru do PIR.
+#   nap: vo chup, mat truoc co lo vom PIR O23.4; 4 cot ep PCB; 4 gai lay (an khop 0.5) tren go; khe nay o canh duoi.
+#   Cua so den: da 0.6 mm (in PLA trang: sang deu qua lop mong). LED chieu vao kinh, kinh mo khuech tan them.
+# CHI TIEU NGHIEM THU: xem CHANGELOG muc nhap.
+# IN: de nam phang (mat dan kinh xuong ban); nap up mat truoc xuong ban. Khong support.
+de = box(72, 104, 2) | move(0, 0, 1) | bevel(vertical, 8, segs=10) | bevel(bottom_rim, 0.4)
+  | cut(box(46, 22, 1.41) | bevel(vertical, 4, segs=6) | move(0, 31, 1.3))
+  | add(box(67.6, 99.6, 4) | bevel(vertical, 5.8, segs=10) | move(0, 0, 3.99) | cut(box(64.4, 96.4, 6) | bevel(vertical, 4.2, segs=10) | move(0, 0, 4)))
+  | add(box(52, 28, 8.01) | bevel(vertical, 2, segs=4) | move(0, 31, 6) | cut(box(48, 24, 10) | bevel(vertical, 1, segs=4) | move(0, 31, 6)))
+  | add(box(48.6, 24.6, 2) | move(0, 31, 9) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(-19.5, 31, 0)) | cut(cyl(2.65, 4, segs=24) | align_z0(7) | move(19.5, 31, 0)) | cut(box(4, 3, 4) | move(0, 20.5, 9)))
+  | add(box(2, 58.4, 6) | move(-32.6, -17, 4.99)) | add(box(2, 58.4, 6) | move(32.6, -17, 4.99)) | add(box(67, 2, 6) | move(0, 13.2, 4.99))
+  | add(box(3, 3, 17.01) | move(-17.5, 31, 10.5) | move(0, 12.5, 0)) | add(box(3, 3, 17.01) | move(17.5, 31, 10.5) | move(0, 12.5, 0))
+  | add(box(3, 3, 17.01) | move(-17.5, 31, 10.5) | move(0, -12.5, 0)) | add(box(3, 3, 17.01) | move(17.5, 31, 10.5) | move(0, -12.5, 0))
+  | add(sphere(0.9, segs=16) | move(33.8, 20, 4)) | add(sphere(0.9, segs=16) | move(-33.8, 20, 4)) | add(sphere(0.9, segs=16) | move(33.8, -30, 4)) | add(sphere(0.9, segs=16) | move(-33.8, -30, 4))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+nap = box(72, 104, 28) | move(0, 0, 16) | bevel(vertical, 8, segs=10) | bevel(top_rim, 3, segs=4)
+  | cut(box(68, 100, 26.01) | bevel(vertical, 6, segs=10) | move(0, 0, 15))
+  | cut(cyl(11.7, 6, segs=64) | align_z0(26) | move(0, 31, 0) | bevel(top_rim, 0.8))
+  | add(box(3, 3, 8.2) | move(-14.5, 31, 24.4) | move(0, 10, 0)) | add(box(3, 3, 8.2) | move(14.5, 31, 24.4) | move(0, 10, 0))
+  | add(box(3, 3, 8.2) | move(-14.5, 31, 24.4) | move(0, -10, 0)) | add(box(3, 3, 8.2) | move(14.5, 31, 24.4) | move(0, -10, 0))
+  | cut(sphere(1.0, segs=16) | move(33.8, 20, 4)) | cut(sphere(1.0, segs=16) | move(-33.8, 20, 4)) | cut(sphere(1.0, segs=16) | move(33.8, -30, 4)) | cut(sphere(1.0, segs=16) | move(-33.8, -30, 4))
+  | cut(box(14, 3, 1.5) | move(0, -51.2, 2.74))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# --- linh kien mua (minh hoa, kiem tra lap) ---
+pin = box(63, 58, 15) | move(0, -17, 9.7) | mat("pin", color=(0.15, 0.15, 0.17))
+pir = box(32, 24, 1.2) | move(0, 31, 19.6) | add(box(24, 24, 2) | move(0, 31, 21.2)) | add(sphere(11.5, segs=48) | intersect(box(30, 30, 12) | move(0, 0, 6)) | move(0, 0, 22.2) | move(0, 31, 0))
+  | add(box(28, 20, 7.5) | move(0, 31, 15.24)) | mat("pir", color=(0.95, 0.95, 0.93))
+led = cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(11)) | move(-19.5, 31, 0)
+  | add(cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(11)) | move(19.5, 31, 0))
+  | mat("led", color=(1, 0.95, 0.8))
