@@ -15,8 +15,8 @@ Tự động hoàn toàn bằng cảm biến, không nút, tối ưu tiết ki�
 ## Chi tiết (số khớp `work/tach_roi.png`)
 | # | Chi tiết | SL | Nguồn |
 |---|---|---|---|
-| 1 | `de` — đĩa dán kính Ø96, khe sáng hình cung khoét thủng, buồng đèn, khung pin | 1 | in |
-| 2 | `nap` — vỏ tròn Ø96 × 34, vát cạnh, viền nổi quanh vòm PIR, 4 cột đỡ PCB (dán keo 2 mặt), 5 lẫy bi | 1 | in |
+| 1 | `de` — đĩa dán kính Ø94, khe sáng hình cung khoét thủng, buồng đèn, khung pin | 1 | in |
+| 2 | `nap` — vỏ tròn Ø94 × 34, thân bo cong chuyển vát 45° ra mặt trước, viền nổi quanh vòm PIR, 4 cột đỡ PCB (dán keo 2 mặt), 5 lẫy bi | 1 | in |
 | 3 | Hộp pin 4×AA (4 viên pin 2A) nằm phẳng 2×2 | 1 | mua |
 | 4 | HC-SR501 | 1 | mua |
 | 5 | LED 5 mm trắng ấm | 2 | mua |

@@ -2,6 +2,8 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14: gọn hơn Ø94, mặt trước bo cong + vát 45° (in không support)
+
 ### Nháp — 2026-12-14 (nhánh `den-bao-toilet/nhap`): vỏ tròn
 - Vỏ **tròn Ø96 × 34** (kiểu đầu báo khói), 4 pin 2A. Khe sáng **hình cung** khoét thủng phía trên (đá 0.6 cũ che đèn).
 - PIR nằm trước hộp pin, vòm nhô giữa mặt; viền nổi + rãnh tròn trang trí. Bản cũ: `archive/v0.1_hop-chu-nhat.forma`, `archive/v0.2_bat-giac.forma`.
