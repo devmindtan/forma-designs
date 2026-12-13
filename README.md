@@ -12,7 +12,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [yoyo-looping](products/yoyo-looping/) | Yoyo looping Ø46 / Ø56, vòng bi R188, vít M4, đệm O-ring | v1.0.0 | Phát hành |
 | [kep-ghe-gap](products/kep-ghe-gap/) | Kẹp giữ ghế gấp dán tường, ngàm C ống Ø18, đơn/đôi 4 biến thể | [v4.0.0](products/kep-ghe-gap/releases/v4.0.0/) | Chờ in thử |
 | [ke-camera-ban](products/ke-camera-ban/) | Kê webcam kẹp mép bàn, ống lồng chỉnh cao, đầu nghiêng | [v1.0.0](products/ke-camera-ban/releases/v1.0.0/) | Chờ in thử |
-| [vo-pi4-nhom](products/vo-pi4-nhom/) | Vỏ mini PC bọc hộp nhôm Pi 4 (2 quạt), chống bụi | — | Nháp v0.2 |
+| [vo-pi4-nhom](products/vo-pi4-nhom/) | Vỏ mini PC bọc hộp nhôm Pi 4 (2 quạt), chống bụi | [v1.0.0](products/vo-pi4-nhom/releases/v1.0.0/) | Chờ in thử |
 | [xe-tang-tan-cong](products/xe-tang-tan-cong/) | Xe tăng tấn công: khung xe trinh sát + tháp pháo, nòng, cơ chế bắn | — | Đang nghiên cứu |
 | [xe-tang-trinh-sat](products/xe-tang-trinh-sat/) | Xe tăng trinh sát ~18 cm leo địa hình: xích mắt rời, 2 motor TT, trục thép xuyên thân, ESP32-CAM + L298N, nắp pin trượt | [v2.1.0](products/xe-tang-trinh-sat/releases/v2.1.0/) / [v1.3.0](products/xe-tang-trinh-sat/releases/v1.3.0/) | Đã phát hành |
 | [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh 58 × 19, trang trí bông tuyết | [v1.0.0](products/gia-remote/releases/v1.0.0/) | Chờ in thử |
