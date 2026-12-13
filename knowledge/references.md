@@ -54,7 +54,7 @@ Không đọc được (chặn truy cập tự động, HTTP 403): Printables, M
 - Ghi nhận chung: dự án tốt dùng **PCB làm khung chịu lực**, vỏ 2 nửa + vít, nút/joystick gắn trên PCB → vỏ chỉ cần lỗ chính xác.
 
 ### Code-CAD có bo/vát thật (B-rep) — khi Forma không đủ
-- **build123d** — https://github.com/gumyr/build123d · **CadQuery** — https://cadquery.readthedocs.io — fillet cạnh chọn lọc,
+- (2026-12-14 ĐÃ THỬ, người dùng thấy không khác rõ → bỏ, giữ Forma.) **build123d** — https://github.com/gumyr/build123d · **CadQuery** — https://cadquery.readthedocs.io — fillet cạnh chọn lọc,
   loft/sweep, shell (offset tạo thành mỏng), xuất STEP chuẩn. Dùng khi cần: vỏ cầm tay bo cong liền mạch (Forma loft
   lỗi với biên dạng lõm, phải dựng bậc thang), fillet giao tuyến hai khối (tay nắm ↔ thân).
 
