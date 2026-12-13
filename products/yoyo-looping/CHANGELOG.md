@@ -1,8 +1,7 @@
 # CHANGELOG — yoyo-looping
 
-## [Chưa phát hành]
+## [2.0.0] — 2026-12-14
 
-### Nháp sau v1.0.0 — 2026-12-14 (nhánh `yoyo-looping/bo-khoet`)
 - Bỏ khoét mặt ngoài (cả 2 biến thể): in úp mặt ngoài cần support → trần khoét bị sần. Mặt ngoài giờ phẳng.
 - Biến thể `lon` Ø56 → **Ø60** (lõi r ≤ 11 giữ nguyên, linh kiện không đổi). Một nửa ~37 g (đặc), bản nhỏ ~22 g.
 
