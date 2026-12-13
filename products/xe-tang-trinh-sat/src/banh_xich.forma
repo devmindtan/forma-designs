@@ -246,6 +246,7 @@ _thap = extrude2d([(23.5,0),(23.5,3.0),(23.65,4.25),(24.09,5.5),(24.73,6.75),(25
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 # CAT NGANG z 23 (nguoi dung 2026-12-12): dau cam nho len in rieng, dan lai (keo 502) -> ca 2 in khong support.
 # DAU THAP = NAP CO BAN LE (nguoi dung 2026-12-13: mo ra lap/chinh ESP de; bo doan tru x 79.5 treo trong dau - tru gio chi z 0..23 o than).
+#   VACH NGAN x 77.5..79.5 (z 0..23) giua khoang pin va khoang ESP om tru x 79.5 (nguoi dung: tru dung choi voi); khe day 12 x 10 o y +14 mep tren.
 #   Ban le doc truc X o hong TRAI (y -28, z 23 = mat cat): khop than giua x 92..108, 2 khop nap x 80..91.6 / 108.4..120, O6, khe 0.4,
 #   chot filament 1.75 dai 42 (lo O2.0). Mo lat sang trai ~120 deg. Khoa: 1 vit M3 x 25 tu dinh nap qua ong O7 (x 100, y +21)
 #   xuong tru than (lo O2.7 tu tao ren, sau 10). Go truoc giu mach nam o than+nap: xoay quanh truc X nen khong quet vao mach (khac x).
@@ -254,6 +255,8 @@ _bl = cyl(3, 18, segs=40) | rot(0, 90, 0) | move(100, -28, 23)
 _bln = cyl(3, 11.6, segs=40) | rot(0, 90, 0) | move(85.8, -28, 23) | add(cyl(3, 11.6, segs=40) | rot(0, 90, 0) | move(114.2, -28, 23))
 _ckh = cyl(1.0, 60, segs=16) | rot(0, 90, 0) | move(100, -28, 23)
 thap = _thap | cut(_kc)
+  | add(extrude2d([(21.5,-1),(21.5,4.0),(21.65,5.25),(22.09,6.5),(22.73,7.75),(23.5,9.0),(24.27,10.25),(24.91,11.5),(25.35,12.75),(25.5,14.0),(25.5,27),(-25.5,27),(-25.5,14.0),(-25.35,12.75),(-24.91,11.5),(-24.27,10.25),(-23.5,9.0),(-22.73,7.75),(-22.09,6.5),(-21.65,5.25),(-21.5,4.0),(-21.5,-1)], 77.5, 79.5) | rot(90,0,0) | rot(0,0,90) | intersect(box(10, 60, 23) | move(78.5, 0, 11.5)))
+  | cut(box(3, 12, 10) | move(78.5, 14, 18.01))
   | add(cyl(3.5, 23, segs=32) | align_z0(0) | move(100, 21, 0)) | add(box(7, 3, 23) | move(100, 23.5, 11.5))
   | cut(cyl(1.35, 12, segs=20) | align_z0(11.5) | move(100, 21, 0))
   | add(_bl) | add(extrude2d([(-25.5,17),(-28,20),(-28,23),(-25,23)], 92, 108) | rot(90,0,0) | rot(0,0,90))
