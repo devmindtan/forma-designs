@@ -66,6 +66,8 @@ out.append(f"_go_ngoai = extrude2d({fmt(contour(sdf,2.7))}, -2, 0)")
 out.append(f"_go_cau = extrude2d({fmt(contour(sdf,1.9))}, 0, 1.5)")
 out.append(f"_go_trong = extrude2d({fmt(contour(sdf,3.9))}, -3, 2)")
 # u tay nam mat sau: vom thap xuong z -19
-zg=[-12,-14,-15.5,-17,-18.2,-19]; rg=[0,0.6,1.6,3.4,5.6,8.0]
+# vom bat dau tu z -8 (cho vo bat dau bo R5) -> thanh ben lien mach, mat cat 1/4 elip sau 11, thu vao 9
+import math as _m
+zg=[-8,-10,-12,-14,-15.5,-17,-18,-18.7,-19]; rg=[round(9*(1-_m.sqrt(max(0,1-((-8-z)/11.2)**2))),3) for z in zg]
 out.append("_u = loft(["+",".join(f"({z},{fmt(contour(grip,o,160,(55,-15)))})" for z,o in zip(zg,rg))+"]) | mirror(\"x\")")
 print("\n".join(out))
