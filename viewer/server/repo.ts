@@ -176,7 +176,7 @@ export function scanProduct(id: string): Product | null {
 /** Thoi diem sua gan nhat (giay): max(commit git cuoi, mtime file trong src/ va work/). */
 function lastChange(dir: string): number {
   let t = 0;
-  try { t = Number(execFileSync("git", ["log", "-1", "--format=%ct", "--", dir], { cwd: REPO }).toString().trim()) || 0; } catch {}
+  try { t = Number(execFileSync("git", ["log", "-1", "--all", "--format=%ct", "--", dir], { cwd: REPO }).toString().trim()) || 0; } catch {}
   for (const f of [...walk(path.join(dir, "src"), () => true, 2), ...walk(path.join(dir, "work"), (f) => f.endsWith(".forma"), 1)])
     t = Math.max(t, Math.floor(fs.statSync(f).mtimeMs / 1000));
   return t;
