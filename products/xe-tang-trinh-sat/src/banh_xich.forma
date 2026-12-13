@@ -108,7 +108,7 @@ truc_noi = cyl(4.25, 19.7, segs=64) | align_z0(0) | intersect(box(7, 20, 40)) | 
 #   phan cam x 76..122 cao 44 (nguoi dung 2026-12-13: dai them 12 ra truoc, nho qua mep nap 110 len tren mui nghieng, cach mui >= 9; san 1 mm x 108..122 (+ de ranh U 6.5) do ranh U;
 #   sau ESP con ~36 mm cho dau dupont 14.5 + cho uon day, khong cham pin x 75). ESP32-CAM (27 x 40.5, x 112.2) DUNG trong RANH CHU U (nguoi dung 2026-12-12; thay 2 ray ben cu): de 6.5 x 32 cao 6, long 4.8 x 27.6 sau 5, day ranh z 1;
 #   KEP GIUA (nguoi dung 2026-12-13): mat sau mach chi tua vao 1 SUON GIUA 3 x 14 cao 20 (|y|<7, giua 2 hang chan y +-12.2, duoi khe the nho), mat truoc tua 2 go mong 1.9 tu vach ben an 0.7 vao mep mach;
-#   ranh U o day; khe mach 4.8 (ESP32-CAM day 4.5 ca linh kien - nguoi dung 2026-12-13; mach x 108.4..112.9). Dinh mach cach tran 1.5.
+#   ranh U o day; khe mach 4.8 (ESP32-CAM day 4.5 ca linh kien - nguoi dung 2026-12-13; mach x 112.4..116.9 - DOI TOI +4 sat vach truoc, ong che sang 1 mm quanh cam 9x9 va flash 4.5 tu vach toi sat mach: den flash khong lot vao trong lam nhoe cam, nguoi dung 2026-12-13). Dinh mach cach tran 1.5.
 #   ray dut o mat cat z 23 (than / dau dan lien). Ho 3 x 3.5 o ray phai cho LED flash.
 #   vach sau ranh chi o giua |y|<9 de 2 hang chan y +-12.2 khong cham; dinh mach z 41.5 cach tran 1.5 (chan lac);
 #   chan dupont 2 hang doc o y +-12.2 cam thang ra sau ~22 (toi x ~77), khong vuong tru y 0. Vach truoc kin, chi khoet cam 10 x 10
@@ -234,12 +234,14 @@ _thap = extrude2d([(23.5,0),(23.5,3.0),(23.65,4.25),(24.09,5.5),(24.73,6.75),(25
   | add(cyl(4, 26, segs=32) | align_z0(0) | move(-6.5, 0, 0)) | add(cyl(4, 23, segs=32) | align_z0(0) | move(79.5, 0, 0))
   | cut(cyl(1.7, 100, segs=20) | move(-6.5, 0, 0)) | cut(cyl(1.7, 50, segs=20) | move(79.5, 0, 0))
   | cut(cyl(3.1, 30, segs=32) | align_z0(20) | move(-6.5, 0, 0)) | cut(cyl(3.1, 7, segs=32) | align_z0(17) | move(79.5, 0, 0))
-  | add(box(9, 32, 6) | move(110.5, 0, 3) | bevel(vertical, 1, segs=3) | bevel(top_rim, 0.5, segs=2)
-      | cut(box(4.8, 27.6, 10) | move(110.65, 0, 6)) | cut(box(4, 33, 10) | move(106, 0, 6) | cut(box(4, 18, 10) | move(106, 0, 6))))
-  | add(box(1.9, 12.8, 45) | move(114.0, 19.2, 22.5) | add(box(1.9, 12.8, 45) | move(114.0, -19.2, 22.5)) | intersect(_dau))
-  | add(box(3, 14, 20) | bevel(vertical, 1, segs=3) | bevel(top_rim, 1, segs=3) | move(106.75, 0, 10))
-  | cut(box(3, 3.5, 6) | move(114.4, 13.2, 11.5))
-  | cut(box(10, 10, 10) | move(120.5, 0.75, 32.25)) | cut(box(10, 4.5, 4.5) | move(120.5, 12, 11.5))
+  | add(box(9, 32, 6) | move(114.5, 0, 3) | bevel(vertical, 1, segs=3) | bevel(top_rim, 0.5, segs=2)
+      | cut(box(4.8, 27.6, 10) | move(114.65, 0, 7.5)) | cut(box(4, 33, 10) | move(110, 0, 6) | cut(box(4, 18, 10) | move(110, 0, 6))))
+  | cut(box(4.8, 27.6, 10) | move(114.65, 0, 7.5))
+  | add(box(1.9, 12.8, 45) | move(118.0, 19.2, 22.5) | add(box(1.9, 12.8, 45) | move(118.0, -19.2, 22.5)) | intersect(_dau))
+  | add(box(3, 14, 20) | bevel(vertical, 1, segs=3) | bevel(top_rim, 1, segs=3) | move(110.75, 0, 10))
+  | cut(box(3, 3.5, 6) | move(118.4, 13.2, 13))
+  | add(box(4.6, 11, 11) | move(119.9, 0.75, 33.75) | bevel(vertical, 0.5, segs=2)) | add(box(4.6, 6.5, 6.5) | move(119.9, 12, 13) | bevel(vertical, 0.5, segs=2))
+  | cut(box(10, 9, 9) | move(120.5, 0.75, 33.75)) | cut(box(10, 4.5, 4.5) | move(120.5, 12, 13))
   | cut(box(12, 60, 2) | move(89.5, 0, 30)) | cut(box(12, 60, 2) | move(89.5, 0, 34)) | cut(box(12, 60, 2) | move(89.5, 0, 38))
   | cut(box(1.6, 12.4, 12.4) | move(-10.7, 11.5, 10.5)) | cut(box(1.6, 8, 6) | move(-10.7, 11.5, 2))
   | cut(cyl(3.0, 10, segs=40) | rot(0, 90, 0) | move(-12.5, 11.5, 10.5))
