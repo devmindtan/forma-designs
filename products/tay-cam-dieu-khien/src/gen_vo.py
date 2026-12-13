@@ -69,5 +69,5 @@ out.append(f"_go_trong = extrude2d({fmt(contour(sdf,3.9))}, -3, 2)")
 # vom bat dau tu z -8 (cho vo bat dau bo R5) -> thanh ben lien mach, mat cat 1/4 elip sau 11, thu vao 9
 import math as _m
 zg=[-8,-10,-12,-14,-15.5,-17,-18,-18.7,-19]; rg=[round(9*(1-_m.sqrt(max(0,1-((-8-z)/11.2)**2))),3) for z in zg]
-out.append("_u = loft(["+",".join(f"({z},{fmt(contour(grip,o,160,(55,-15)))})" for z,o in zip(zg,rg))+"]) | mirror(\"x\")")
+out.append("_u = loft(["+",".join(f"({z},{fmt(contour(grip,o-0.6,160,(55,-15)))})" for z,o in zip(zg,rg))+f"]) | mirror(\"x\") | intersect(extrude2d({fmt(contour(sdf,0))}, -20, -7.9))")
 print("\n".join(out))
