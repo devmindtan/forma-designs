@@ -64,3 +64,10 @@ Không đọc được (chặn truy cập tự động, HTTP 403): Printables, M
 - UZH FDM guideline — https://www.amf.uzh.ch/dam/jcr:fd1ee024-1a98-488b-89ec-ffd85befa786/Design-Guideline-FDM.pdf
 - Số chốt: thành ≥ 2 đường in (0.8), gân ≥ 1.2–1.5; overhang ≤ 45°; cầu ≤ 10 mm an toàn (≤ 20 nếu quạt tốt);
   dung sai chung ±0.3–0.5 → lỗ lắp ghép in thử hoặc khoan lại; fillet hướng XUỐNG bàn in tránh (thay bằng vát 45°).
+
+## Hộp pin 18650 in 3D (đọc 2026-12-14, hop-pin-18650-2s)
+- Khe quanh cell: **0.2 quá chặt với PLA**, 0.6 lỏng → dùng 0.4 (theo nhận xét người in trên MakerWorld).
+- Vát mép trên khe giúp đưa cell vào; khuyên PETG + 4 viền cho phần lò xo/khe chịu nhiệt.
+- Lấy pin: cửa sổ đáy (đẩy từ dưới) nếu đáy hở; hộp nằm trong khoang → khuyết lõm hai bên + ruy băng luồn dưới cell.
+- Lá tiếp điểm AA dùng được cho 18650 (lá 12–13 mm); lá đôi AA không dùng làm cầu nối được vì bước cell 18650 ~20 mm.
+- Dòng lớn: lò xo cực − nóng → dây cầu nối hàn, không dựa vào lò xo mảnh cho tải motor lâu.
