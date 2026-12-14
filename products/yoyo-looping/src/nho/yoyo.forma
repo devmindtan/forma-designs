@@ -1,6 +1,8 @@
 units("mm")
 # YOYO LOOPING v0.4 — VONG BI R188 (Size C chuan, 1/4 x 1/2 x 3/16 in = 6.35 x 12.7 x 4.762 mm).
 #   (v0.1-0.3 dung so lam tron trong PDF "13 x 6.1 x 3" cho Size C nua — sai: ban that 6.35 x 12.7 x 3.175.)
+# VIT CHU THAP (nguoi dung 2026-12-14): M4x25 dau tron chu thap (ISO 7045, dau O8 x 3.1) -> nua B hoc tron O8.7 sau 5
+#   (dau vit chim 1.9); nua A giu hoc luc giac cho dai oc. Vit M4x30 DAI QUA: thua 5 mm -> loi 3.6 khoi mat A, phai cat bot.
 # THAO RA DUOC: 2 nua giong het nhau + vit M4x25 dau tru (ISO 4762) + 1 dai oc M4 (ISO 4032).
 #   Hoc luc giac mat ngoai 7.2 AF sau 5: nua A giu dai oc (khe 0.1/phia), nua B chua dau vit O7.
 #   Vit an het 3.2 mm dai oc (dau vit tu z=1.38 < day dai oc 1.78).
@@ -21,13 +23,13 @@ nua_a = revolve([(0,0),(20,0),(20.585,0.058),(21.148,0.228),(21.667,0.506),(22.1
   | cut(cyl(4.157, 5, segs=6) | align_z0(-0.01))
   | cut(pipe(10.2, 7.5, 1.9, segs=96) | align_z0(11.3))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-nua_b = nua_a | rot(180, 0, 0) | align_z0(16.062)
+nua_b = nua_a | cut(cyl(4.35, 5.01, segs=64) | align_z0(-0.01)) | rot(180, 0, 0) | align_z0(16.062)
 # --- BO PHAN MUA SAN (mo hinh minh hoa de kiem tra lap) ---
 vong_bi = pipe(6.35, 5.3, 4.762, segs=48) | align_z0(13.3)
   | add(pipe(4.3, 3.175, 4.762, segs=48) | align_z0(13.3))
   | add(pipe(5.35, 4.25, 3.9, segs=48) | align_z0(13.73))
   | mat("thep", color=(0.6, 0.62, 0.65), metallic=0.8, roughness=0.3)
-vit = cyl(2, 25, segs=32) | align_z0(1.38) | add(cyl(3.5, 4, segs=32) | align_z0(26.38)) | cut(cyl(1.5, 2.6, segs=6) | align_z0(27.9))
+vit = cyl(2, 25, segs=32) | align_z0(1.38) | add(cyl(4, 3.1, segs=32) | align_z0(26.38) | bevel(top_rim, 1.2, segs=4)) | cut(box(4.6, 1, 2) | align_z0(28.2)) | cut(box(1, 4.6, 2) | align_z0(28.2))
   | mat("thep2", color=(0.3, 0.3, 0.32), metallic=0.8, roughness=0.3)
 dai_oc = cyl(4.04, 3.2, segs=6) | cut(cyl(2, 4, segs=32) | align_z0(-0.4)) | align_z0(1.78) | mat("thep3", color=(0.45, 0.45, 0.48), metallic=0.8, roughness=0.3)
 day = torus(6.85, 0.5) | align(z, center, 15.69) | add(tube([(0,6.85,15.69),(0,40,15.69),(0,80,15.69)], r=0.5)) | mat("day", color=(0.9, 0.9, 0.92), roughness=0.8)

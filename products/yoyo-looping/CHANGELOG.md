@@ -1,5 +1,9 @@
 # CHANGELOG — yoyo-looping
 
+## Nháp sau v1.1.0 — 2026-12-14 (nhánh `yoyo-looping/vit-chu-thap`)
+- Đổi vít đầu trụ lục giác chìm → **vít M4×25 đầu tròn chữ thập** (ISO 7045, đầu Ø8 × 3.1). Nửa B: hốc tròn Ø8.7 sâu 5 cho đầu vít; nửa A giữ hốc lục giác cho đai ốc → 2 nửa **không còn giống hệt**, in 2 file `nua_a`, `nua_b`.
+- Vít M4×30 dài quá 5 mm → lòi 3.6 mm khỏi mặt nửa A; phải cắt còn 25 hoặc mua M4×25.
+
 ## [1.1.0] — 2026-12-14
 
 - Bỏ khoét mặt ngoài (cả 2 biến thể): in úp mặt ngoài cần support → trần khoét bị sần. Mặt ngoài giờ phẳng.
