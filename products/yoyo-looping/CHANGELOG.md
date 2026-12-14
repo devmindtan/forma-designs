@@ -1,5 +1,9 @@
 # CHANGELOG — yoyo-looping
 
+## Nháp sau v1.1.1 — 2026-12-14 (nhánh `yoyo-looping/quay-lau`)
+- Phản hồi in thử: thả xuống là giật lên ngay, không quay tại chỗ. Nguyên nhân: O-ring nhô 0.7 → khe giữa 2 O-ring 3.96 < vòng bi 4.76 → kẹp dây.
+- Rãnh O-ring sâu 2.2 (cũ 1.7): O-ring chỉ nhô 0.2, khe 4.96 → dây không chạm khi quay; giật lên bằng động tác bind. Lắp lẫn vòng bi/vít/O-ring cũ.
+
 ## [1.1.1] — 2026-12-14
 - Đổi vít đầu trụ lục giác chìm → **vít M4×25 đầu tròn chữ thập** (ISO 7045, đầu Ø8 × 3.1). Nửa B: hốc tròn Ø8.7 sâu 5 cho đầu vít; nửa A giữ hốc lục giác cho đai ốc → 2 nửa **không còn giống hệt**, in 2 file `nua_a`, `nua_b`.
 - Vít M4×30 dài quá 5 mm → lòi 3.6 mm khỏi mặt nửa A; phải cắt còn 25 hoặc mua M4×25.

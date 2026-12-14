@@ -10,6 +10,8 @@ units("mm")
 # GO DEM r3.15..4.0 cao 0.3 chi cham VONG TRONG (vong ngoai R188 trong ~O10.6 -> khong cham).
 #   Khoang giua 2 go dem = 4.762 = be day vong bi -> vit xiet kep vong trong.
 # GAP: 4.76 tai vong bi; mat trong phang 5.36 (r 4..11) roi loe cong ra vanh.
+# QUAY LAU (nguoi dung 2026-12-14: tha xuong la giat len ngay): ranh O-ring sau 2.2 -> O-ring chi nho 0.2, khe giua 2 O-ring 4.96 > vong bi 4.76
+#   -> day khong bi kep khi quay tai cho (unresponsive); giat len bang "bind". (Truoc: nho 0.7, khe 3.96 -> kep day.)
 # DEM PHAN HOI O-RING (nguoi dung 2026-12-13: phai giat len duoc, giu vong bi R188 da mua): ranh r7.5..10.2 sau 1.7 moi mat trong,
 #   lap O-ring 20 x 2.4 (OD x day, ID 15.2 -> ep cang 0.1 vao vach trong r7.5); O-ring nho 0.7 -> khe giua 2 dem ~4.0 (mat phang 5.36).
 #   Day co sat 2 dem khi yoyo quay cham -> giat la len. Chua du nhay: dan them 1 lop bang keo duoi O-ring (nho 0.9).
@@ -21,7 +23,7 @@ units("mm")
 nua_a = revolve([(0,0),(20,0),(20.585,0.058),(21.148,0.228),(21.667,0.506),(22.121,0.879),(22.494,1.333),(22.772,1.852),(22.942,2.415),(23.0,3.0),(23,7),(22.934,7.624),(22.741,8.22),(22.427,8.763),(22.007,9.229),(21.5,9.598),(20.927,9.853),(19.761,10.199),(18.633,10.538),(17.544,10.87),(16.494,11.195),(15.482,11.513),(14.508,11.824),(13.573,12.129),(12.677,12.426),(11.819,12.717),(11.0,13.0),(4.0,13.0),(4.0,13.3),(3.15,13.3),(3.15,15.3),(0,15.3)], segs=128)
   | cut(cyl(2.1, 20, segs=40) | align_z0(-1))
   | cut(cyl(4.157, 5, segs=6) | align_z0(-0.01))
-  | cut(pipe(10.2, 7.5, 1.9, segs=96) | align_z0(11.3))
+  | cut(pipe(10.2, 7.5, 2.4, segs=96) | align_z0(10.8))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 nua_b = nua_a | cut(cyl(4.35, 5.01, segs=64) | align_z0(-0.01)) | rot(180, 0, 0) | align_z0(16.062)
 # --- BO PHAN MUA SAN (mo hinh minh hoa de kiem tra lap) ---
@@ -33,5 +35,5 @@ vit = cyl(2, 25, segs=32) | align_z0(1.38) | add(cyl(4, 3.1, segs=32) | align_z0
   | mat("thep2", color=(0.3, 0.3, 0.32), metallic=0.8, roughness=0.3)
 dai_oc = cyl(4.04, 3.2, segs=6) | cut(cyl(2, 4, segs=32) | align_z0(-0.4)) | align_z0(1.78) | mat("thep3", color=(0.45, 0.45, 0.48), metallic=0.8, roughness=0.3)
 day = torus(6.85, 0.5) | align(z, center, 15.69) | add(tube([(0,6.85,15.69),(0,40,15.69),(0,80,15.69)], r=0.5)) | mat("day", color=(0.9, 0.9, 0.92), roughness=0.8)
-oring_a = torus(8.85, 1.2) | align(z, center, 12.5) | mat("cao_su", color=(0.1, 0.1, 0.1), roughness=0.9)
-oring_b = oring_a | rot(180, 0, 0) | align(z, center, 18.862) | mat("cao_su", color=(0.1, 0.1, 0.1), roughness=0.9)
+oring_a = torus(8.85, 1.2) | align(z, center, 12.0) | mat("cao_su", color=(0.1, 0.1, 0.1), roughness=0.9)
+oring_b = oring_a | rot(180, 0, 0) | align(z, center, 19.362) | mat("cao_su", color=(0.1, 0.1, 0.1), roughness=0.9)
