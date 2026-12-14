@@ -1,0 +1,33 @@
+# Hộp pin 2 × 18650 nối tiếp (hop-pin-18650-2s)
+
+Hộp pin tự in cho **2 cell 18650 nối tiếp (2S, 7.4 V, đầy 8.4 V)**, vừa khoang hộp pin của [xe-tang-trinh-sat](../xe-tang-trinh-sat/) (77 × 41 × 20).
+
+- **Phiên bản hiện hành:** _(chưa phát hành)_
+- **Trạng thái:** nháp (nhánh `hop-pin-18650-2s/nhap`)
+- **Mã nguồn:** [src/hop_pin_18650_2s.forma](src/hop_pin_18650_2s.forma)
+
+## Vật tư
+| Thứ | SL | Ghi chú |
+|---|---|---|
+| Hộp in `vo` | 1 | 77 × 41 × 19.7, in đứng, không support |
+| Pin 18650 **đầu bằng/núm, không mạch bảo vệ** (dài 65) | 2 | pin có mạch bảo vệ dài 68–69 → **không vừa** |
+| Lá tiếp điểm pin 18650 (bản + và bản lò xo −) | 2 bộ | **GIẢ ĐỊNH** 14 × 16 × 0.3; cắm vào khe 0.9 × 15 |
+| Dây 22 AWG đỏ/đen | ~20 cm | |
+
+## Nối dây
+```
+  đầu −x (cầu nối)                         đầu +x (2 dây ra)
+  [A: lò xo −]──┐                    ┌──[A: bản +] ───── dây ĐỎ (+7.4 V)
+                │ dây ngắn trong rãnh │
+  [B: bản +] ───┘                    └──[B: lò xo −] ─── dây ĐEN (−)
+```
+Pin A: cực + về phía +x. Pin B: cực + về phía −x (lắp ngược chiều nhau). Hàn dây vào chân lá tiếp điểm **trước** khi cắm lá vào khe.
+
+## Đấu vào xe tăng
+```
+dây ĐỎ ── công tắc ── L298N "12V" ─┬─ (jumper 5V GẮN) ── L298N "5V" ── ESP32-CAM 5V
+dây ĐEN ─────────────── L298N GND ─┴──────────────────────────────── ESP32-CAM GND
+```
+- L298N nhận 7–8.4 V tốt; giữ jumper 5V để mạch ổn áp trên L298N cấp 5 V cho ESP32-CAM.
+- **Sạc:** lấy từng cell ra sạc bằng TP4056 như cũ. Muốn sạc ngay trong hộp phải thêm mạch bảo vệ **BMS 2S** + sạc 8.4 V.
+- **Không** để hai cell lệch áp quá 0.1 V khi lắp (sạc đầy cả hai trước).
