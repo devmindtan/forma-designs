@@ -6,6 +6,13 @@ Hộp pin tự in cho **2 cell 18650 nối tiếp (2S, 7.4 V, đầy 8.4 V)**, v
 - **Trạng thái:** nháp (nhánh `hop-pin-18650-2s/nhap`)
 - **Mã nguồn:** [src/hop_pin_18650_2s.forma](src/hop_pin_18650_2s.forma)
 
+## Tham khảo đã xem (2026-12-14)
+- [MakerWorld 844159 — 18650 case 2S/3S](https://www.makerworld.com/en/models/844159): cửa sổ đáy để đẩy pin ra (không dùng: hộp nằm trong khoang xe, đáy bị che → dùng ruy băng).
+- [MakerWorld 1374728 — holder 2.0](https://www.makerworld.com/en/models/1374728): lá lò xo 10 / 12–13 / 18.5 mm.
+- [Thingiverse 2S qua STLFinder](https://stlfinder.com/model/18650-battery-holder-2s-K88R6i83/3137454): dùng lá tiếp điểm AA, khuyên PETG, 4 viền.
+- [Printables 671264](https://www.printables.com/model/671264-18650-battery-holdersled-x1234): dòng lớn làm lò xo cực − nóng.
+- [Printables 541519 — Ultimate Parametric Battery Box](https://www.printables.com/model/541519-the-ultimate-parametric-battery-box): vát mép khe, khe hở tham số.
+
 ## Vật tư
 | Thứ | SL | Ghi chú |
 |---|---|---|

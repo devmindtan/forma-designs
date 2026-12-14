@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14: tối ưu theo mẫu tham khảo
+- Khe quanh pin 0.2 → 0.4 (mẫu MakerWorld: 0.2 quá chặt với PLA); vát 45° mép trên để đưa pin vào; vách giữa/thành ngoài 0.8; khuyên in PETG.
+- Kiểm: giao = 0; vỏ 1 khối; vẫn 77 × 41 × 19.7.
+
 ### Nháp — 2026-12-14: dễ lấy pin
 - Khuyết lõm R13 giữa 2 thành bên + vách giữa; 4 khe 1.4 × 12 dưới đáy luồn ruy băng kéo pin. Kiểm: giao = 0, vỏ 1 khối.
 

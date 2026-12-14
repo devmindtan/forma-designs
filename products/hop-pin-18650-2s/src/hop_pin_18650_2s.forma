@@ -7,24 +7,26 @@
 # LAY PIN (nguoi dung 2026-12-14: kho lay ra vao): KHUYET LOM R13 giua 2 thanh ben + vach giua (xuong z 10.5 = ngang tam pin)
 #   -> 2 ngon tay kep than pin; DAY VAI/RUY BANG luon qua 2 khe 1.4 x 12 o day moi mang, vong duoi pin -> keo 2 dau la pin bat len.
 #   LAP: ti dau - vao LO XO, nen roi ha dau + xuong.
-# KICH THUOC: 77 x 41 x 19.7; mang tron r9.45 (khe 0.2 quanh pin); vach giua 1.0; thanh ngoai 1.1; vach dau 2.0.
+# KICH THUOC: 77 x 41 x 19.7; mang tron r9.65 (khe 0.4 quanh pin: mau tham khao bao 0.2 qua chat voi PLA); vach giua 0.8; thanh ngoai 0.8;
+#   vat 45 do mep tren thanh ngoai de dua pin vao; vach dau 2.0. Nen in PETG (lo xo/khe chiu nhiet + uon tot hon PLA).
 # CHI TIEU: lot khoang 77 x 41 x 20; pin + la tiep diem khong cham vo (tru tiep xuc); khoang lo xo 70.7 - 65 = 5.7 (nen ~0.7 -> 4-6 mm OK);
 #   in duoc (dung, mang ngua len), 1 khoi.
 vo = box(77, 41, 19.7) | align_z0(0) | bevel(vertical, 2, segs=3) | bevel(bottom_rim, 0.4, segs=1)
-  | cut(cyl(9.45, 70.7, segs=64) | rot(0, 90, 0) | move(0, 9.95, 10.65)) | cut(box(70.7, 18.9, 12) | align_z0(10.65) | move(0, 9.95, 0))
-  | cut(cyl(9.45, 70.7, segs=64) | rot(0, 90, 0) | move(0, -9.95, 10.65)) | cut(box(70.7, 18.9, 12) | align_z0(10.65) | move(0, -9.95, 0))
-  | cut(box(0.9, 15, 18) | align_z0(3) | move(35.8, 9.95, 0)) | cut(box(0.9, 15, 18) | align_z0(3) | move(35.8, -9.95, 0))
-  | cut(box(0.9, 15, 18) | align_z0(3) | move(-35.8, 9.95, 0)) | cut(box(0.9, 15, 18) | align_z0(3) | move(-35.8, -9.95, 0))
-  | cut(box(5, 2.6, 2.6) | move(37.5, 9.95, 6)) | cut(box(5, 2.6, 2.6) | move(37.5, -9.95, 6))
+  | cut(cyl(9.65, 70.7, segs=64) | rot(0, 90, 0) | move(0, 10.05, 10.65)) | cut(box(70.7, 19.3, 12) | align_z0(10.65) | move(0, 10.05, 0))
+  | cut(cyl(9.65, 70.7, segs=64) | rot(0, 90, 0) | move(0, -10.05, 10.65)) | cut(box(70.7, 19.3, 12) | align_z0(10.65) | move(0, -10.05, 0))
+  | cut(box(0.9, 15, 18) | align_z0(3) | move(35.8, 10.05, 0)) | cut(box(0.9, 15, 18) | align_z0(3) | move(35.8, -10.05, 0))
+  | cut(box(0.9, 15, 18) | align_z0(3) | move(-35.8, 10.05, 0)) | cut(box(0.9, 15, 18) | align_z0(3) | move(-35.8, -10.05, 0))
+  | cut(box(5, 2.6, 2.6) | move(37.5, 10.05, 6)) | cut(box(5, 2.6, 2.6) | move(37.5, -10.05, 6))
   | cut(box(1.6, 22, 2.5) | align_z0(17.3) | move(-37.2, 0, 0))
+  | cut(box(70.7, 1.6, 1.6) | rot(45, 0, 0) | move(0, 19.7, 19.7)) | cut(box(70.7, 1.6, 1.6) | rot(45, 0, 0) | move(0, -19.7, 19.7))
   | cut(cyl(13, 60, segs=64) | rot(90, 0, 0) | move(0, 0, 23.5))
-  | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(-12, 9.95, 0)) | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(12, 9.95, 0))
-  | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(-12, -9.95, 0)) | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(12, -9.95, 0))
+  | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(-12, 10.05, 0)) | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(12, 10.05, 0))
+  | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(-12, -10.05, 0)) | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(12, -10.05, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 # --- linh kien mua (GIA DINH) ---
-pin_a = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(2.65, 9.95, 10.65) | add(cyl(3.5, 0.52, segs=24) | rot(0, 90, 0) | move(35.39, 9.95, 10.65)) | mat("pin_a", color=(0.2, 0.45, 0.85), roughness=0.4)
-pin_b = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(-2.65, -9.95, 10.65) | add(cyl(3.5, 0.52, segs=24) | rot(0, 90, 0) | move(-35.39, -9.95, 10.65)) | mat("pin_b", color=(0.85, 0.3, 0.25), roughness=0.4)
-tiep_diem = box(0.3, 14, 16) | align_z0(3.2) | move(35.8, 9.95, 0) | add(box(0.3, 14, 16) | align_z0(3.2) | move(35.8, -9.95, 0))
-  | add(box(0.3, 14, 16) | align_z0(3.2) | move(-35.8, 9.95, 0)) | add(box(0.3, 14, 16) | align_z0(3.2) | move(-35.8, -9.95, 0))
-  | add(cyl(3.5, 5.78, segs=24) | rot(0, 90, 0) | move(-32.75, 9.95, 10.65)) | add(cyl(3.5, 5.78, segs=24) | rot(0, 90, 0) | move(32.75, -9.95, 10.65))
+pin_a = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(2.65, 10.05, 10.65) | add(cyl(3.5, 0.52, segs=24) | rot(0, 90, 0) | move(35.39, 10.05, 10.65)) | mat("pin_a", color=(0.2, 0.45, 0.85), roughness=0.4)
+pin_b = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(-2.65, -10.05, 10.65) | add(cyl(3.5, 0.52, segs=24) | rot(0, 90, 0) | move(-35.39, -10.05, 10.65)) | mat("pin_b", color=(0.85, 0.3, 0.25), roughness=0.4)
+tiep_diem = box(0.3, 14, 16) | align_z0(3.2) | move(35.8, 10.05, 0) | add(box(0.3, 14, 16) | align_z0(3.2) | move(35.8, -10.05, 0))
+  | add(box(0.3, 14, 16) | align_z0(3.2) | move(-35.8, 10.05, 0)) | add(box(0.3, 14, 16) | align_z0(3.2) | move(-35.8, -10.05, 0))
+  | add(cyl(3.5, 5.78, segs=24) | rot(0, 90, 0) | move(-32.75, 10.05, 10.65)) | add(cyl(3.5, 5.78, segs=24) | rot(0, 90, 0) | move(32.75, -10.05, 10.65))
   | mat("niken", color=(0.8, 0.8, 0.82), metallic=0.8, roughness=0.3)
