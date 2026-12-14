@@ -2,6 +2,7 @@
 
 ## Nháp sau v1.1.1 — 2026-12-14 (nhánh `yoyo-looping/quay-lau`)
 - Phản hồi in thử: thả xuống là giật lên ngay, không quay tại chỗ. Nguyên nhân: O-ring nhô 0.7 → khe giữa 2 O-ring 3.96 < vòng bi 4.76 → kẹp dây.
+- Người dùng: chưa lắp O-ring đã giật lên + rung → mặt trong chỉ cách vành ngoài vòng bi 0.3/phía, bản in vênh là chạm → hãm vòng bi. **Gờ đệm cao 0.6** (cũ 0.3): mặt trong cách vòng bi 0.6/phía, yoyo rộng thêm 0.6; vít ăn đai ốc 3.0.
 - Rãnh O-ring sâu 2.2 (cũ 1.7): O-ring chỉ nhô 0.2, khe 4.96 → dây không chạm khi quay; giật lên bằng động tác bind. Lắp lẫn vòng bi/vít/O-ring cũ.
 
 ## [1.1.1] — 2026-12-14
