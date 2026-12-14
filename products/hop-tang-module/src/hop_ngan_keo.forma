@@ -1,0 +1,39 @@
+# TU NGAN KEO MODULE (nhap 2 - 2026-12-14, nguoi dung: "moi o deu phai co ngan keo... in nhieu hop nho roi rap lai,
+#   mo rong len tren va sang ngang"). Sinh tu gen_hop_ngan_keo.py — SUA FILE .py, KHONG sua tay file nay.
+# O don vi 60 x 30 x 90 (rong x cao x sau). Bien the: o1x1 (oc, vit, linh kien nho), o1x2 (60 x 60: mach, module).
+# GHEP: truot duoi en tu mat truoc; luoi o mat TREN + PHAI, ranh o mat DUOI + TRAI (khe 0.2/phia, mieng 11 chan 8 cao 2.5).
+#   1 luoi/ranh moi o don vi -> moi bien the khop voi nhau theo luoi 60 x 30. Ngan keo khe 0.4/phia.
+# HUONG IN: vo dung tren MAT SAU (mat truoc ngua len) -> duoi en thang dung, khong support; ngan keo dung tren MAT TRUOC.
+# MAT TRUOC ngan keo: lo moc tay O18 o mep tren, khe nhan 26 x 0.6.
+# CHI TIEU: ngan keo khong cham vo; o ghep canh nhau (ngang + dung) khong giao; luoi vua ranh (khe 0.2); in duoc, 1 khoi;
+#   moi chi tiet <= 220 x 220 x 250.
+# --- 1x1: 1 x 1 o (60 x 30 x 90) ---
+vo_1x1 = box(60.0, 90.0, 30.0) | move(30.0, 0, 15.0)
+  | cut(box(54.4, 88.41000000000001, 24.4) | move(31.2, -0.805, 16.2))
+  | add(extrude2d([(-4.0,0),(4.0,0),(5.5,2.5),(-5.5,2.5)], -45.0, 45.0) | rot(90, 0, 0) | rot(0, 0, 0) | move(30.0, 0, 29.99))
+  | cut(extrude2d([(-4.2,0),(4.2,0),(5.7,2.7),(-5.7,2.7)], -46.0, 46.0) | rot(90, 0, 0) | move(30.0, 0, -0.01))
+  | add(extrude2d([(-4.0,0),(4.0,0),(5.5,2.5),(-5.5,2.5)], -45.0, 45.0) | rot(90, 0, 0) | rot(0, 90, 0) | move(59.99, 0, 15.0))
+  | cut(extrude2d([(-4.2,0),(4.2,0),(5.7,2.7),(-5.7,2.7)], -46.0, 46.0) | rot(90, 0, 0) | rot(0, 90, 0) | move(-0.01, 0, 15.0))
+  | mat("vo_1x1", color=(0.78, 0.79, 0.81), roughness=0.5)
+nk_1x1 = box(53.6, 88.0, 24.0) | move(31.2, -1.0, 16.0) | bevel(vertical, 1, segs=2)
+  | cut(box(51.2, 85.6, 24.0) | move(31.2, -1.0, 17.2) | bevel(vertical, 0.5, segs=2))
+  | add(box(59.0, 2.0, 29.0) | move(30.0, -46.0, 15.0) | bevel(vertical, 1.5, segs=3))
+  | cut(cyl(9, 6, segs=48) | rot(90, 0, 0) | move(30.0, -46.0, 29.0))
+  | cut(box(26, 0.6, 7) | move(30.0, -47.0, 11.4))
+  | mat("nk_1x1", color=(0.9, 0.55, 0.2), roughness=0.5)
+# --- 1x2: 1 x 2 o (60 x 60 x 90) ---
+vo_1x2 = box(60.0, 90.0, 60.0) | move(30.0, 0, 30.0)
+  | cut(box(54.4, 88.41000000000001, 54.4) | move(31.2, -0.805, 31.2))
+  | add(extrude2d([(-4.0,0),(4.0,0),(5.5,2.5),(-5.5,2.5)], -45.0, 45.0) | rot(90, 0, 0) | rot(0, 0, 0) | move(30.0, 0, 59.99))
+  | cut(extrude2d([(-4.2,0),(4.2,0),(5.7,2.7),(-5.7,2.7)], -46.0, 46.0) | rot(90, 0, 0) | move(30.0, 0, -0.01))
+  | add(extrude2d([(-4.0,0),(4.0,0),(5.5,2.5),(-5.5,2.5)], -45.0, 45.0) | rot(90, 0, 0) | rot(0, 90, 0) | move(59.99, 0, 15.0))
+  | cut(extrude2d([(-4.2,0),(4.2,0),(5.7,2.7),(-5.7,2.7)], -46.0, 46.0) | rot(90, 0, 0) | rot(0, 90, 0) | move(-0.01, 0, 15.0))
+  | add(extrude2d([(-4.0,0),(4.0,0),(5.5,2.5),(-5.5,2.5)], -45.0, 45.0) | rot(90, 0, 0) | rot(0, 90, 0) | move(59.99, 0, 45.0))
+  | cut(extrude2d([(-4.2,0),(4.2,0),(5.7,2.7),(-5.7,2.7)], -46.0, 46.0) | rot(90, 0, 0) | rot(0, 90, 0) | move(-0.01, 0, 45.0))
+  | mat("vo_1x2", color=(0.55, 0.57, 0.6), roughness=0.5)
+nk_1x2 = box(53.6, 88.0, 54.0) | move(31.2, -1.0, 31.0) | bevel(vertical, 1, segs=2)
+  | cut(box(51.2, 85.6, 54.0) | move(31.2, -1.0, 32.2) | bevel(vertical, 0.5, segs=2))
+  | add(box(59.0, 2.0, 59.0) | move(30.0, -46.0, 30.0) | bevel(vertical, 1.5, segs=3))
+  | cut(cyl(9, 6, segs=48) | rot(90, 0, 0) | move(30.0, -46.0, 59.0))
+  | cut(box(26, 0.6, 7) | move(30.0, -47.0, 22.8))
+  | mat("nk_1x2", color=(0.2, 0.55, 0.85), roughness=0.5)

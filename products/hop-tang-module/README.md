@@ -1,25 +1,29 @@
-# Hộp tầng module (hop-tang-module)
+# Tủ ngăn kéo module (hop-tang-module)
 
-Hộp đựng ốc vít và mạch điện tử **xếp chồng nhiều tầng** và **ghép ngang không giới hạn** — mỗi chi tiết vừa bàn in 220 × 220.
+Tủ đựng ốc vít và mạch ghép từ **nhiều ô nhỏ in riêng**, mỗi ô có **ngăn kéo**. Ghép **lên trên và sang ngang không giới hạn** bằng đuôi én trượt từ mặt trước.
 
 - **Phiên bản hiện hành:** _(chưa phát hành)_
-- **Trạng thái:** nháp (nhánh `hop-tang-module/nhap`)
-- **Mã nguồn đang làm:** [src/hop_tang_module.forma](src/hop_tang_module.forma) · cảnh lắp `work/lap.forma`
+- **Trạng thái:** nháp 2 (nhánh `hop-tang-module/nhap`); bản tầng chồng 105 mm cũ: `archive/v0.1_tang-chong-105.forma`
+- **Mã nguồn:** [src/gen_hop_ngan_keo.py](src/gen_hop_ngan_keo.py) → sinh [src/hop_ngan_keo.forma](src/hop_ngan_keo.forma) (sửa file .py) · cảnh lắp `work/lap.forma`
 
 ## Chi tiết (số khớp `work/tach_roi.png`)
-| # | Chi tiết | Kích thước | Ghi chú |
+| # | Chi tiết | Kích thước (rộng × cao × sâu) | Dùng cho |
 |---|---|---|---|
-| 1 | `de` — đế | 105 × 105 × 6 | 2 lưỡi đuôi én +x/+y, 2 rãnh −x/−y → ghép đế thành lưới 1×2, 2×2, 3×3… |
-| 2 | `tang_oc` — tầng ốc | 105 × 105 × 28 | 16 ô 25 × 25 cố định |
-| 3 | `tang_mach` — tầng mạch | 105 × 105 × 48 | trống, rãnh cắm vách mỗi 20 mm |
-| 4 | `nap` — nắp | 105 × 105 × 5.4 | vấu nạy phía trước |
-| 5 | `vach` — vách rời | 101 × 39 × 1.4 | cắm/rút để chia ngăn tầng mạch |
+| 1 | `vo_1x1` — vỏ ô đơn | 60 × 30 × 90 | ốc, vít, linh kiện nhỏ |
+| 2 | `nk_1x1` — ngăn kéo ô đơn | lòng 51 × 23 × 85 | |
+| 3 | `vo_1x2` — vỏ ô cao | 60 × 60 × 90 | mạch, module |
+| 4 | `nk_1x2` — ngăn kéo ô cao | lòng 51 × 53 × 85 | |
 
-## Mở rộng
-- **Lên cao:** đáy mỗi tầng có váy cắm sâu 3 mm vào miệng tầng dưới (khe 0.25) → chồng bao nhiêu tầng cũng được, thứ tự tuỳ ý.
-- **Sang ngang:** đế ghép đuôi én (khe 0.2) — trượt đế mới vào từ trên xuống.
-- **Thêm loại tầng mới:** chỉ cần giữ ô 105 × 105, váy 101.3 cao 3, miệng trong 101.8.
+## Ghép
+- Lưới ô 60 × 30. Mỗi vỏ có **lưỡi đuôi én ở mặt trên + mặt phải**, **rãnh ở mặt dưới + mặt trái** (khe 0.2/phía).
+- Ghép: đặt vỏ mới thẳng hàng, **trượt từ trước ra sau** cho lưỡi vào rãnh. Ô cao (1×2) có 2 lưỡi bên → khớp với 2 ô đơn cạnh nó.
+- Thêm cỡ ô khác (vd 2×1 rộng 120 cho mạch to): đổi `unit(...)` trong file .py, vẫn khớp lưới.
 
 ## In
-PLA, lớp 0.2, 2–3 viền. Đế/tầng: đáy xuống bàn; nắp: úp mặt xuống; vách: nằm. Không cần support.
-Mỗi tầng có khe nhãn 40 × 0.8 ở mặt trước để cài/dán nhãn.
+PLA, lớp 0.2. **Vỏ đứng trên mặt sau** (đuôi én thẳng đứng → không support, cao 90). **Ngăn kéo đứng trên mặt trước.**
+Mặt trước ngăn kéo: lỗ móc tay Ø18 ở mép trên, khe nhãn 26 × 0.6.
+
+## Việc tiếp theo
+- [ ] In thử 2 ô đơn: kiểm đuôi én 0.2 (chặt quá → 0.25), ngăn kéo trơn
+- [ ] Gờ chặn ngăn kéo không rơi ra (nếu cần)
+- [ ] Nắp bịt lưỡi/rãnh lộ ở mép ngoài (tuỳ chọn)
