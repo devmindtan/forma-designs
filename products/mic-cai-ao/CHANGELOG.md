@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14: chuyển sang KHÔNG DÂY
+- Hộp 50 × 42 × 20: ESP32 + INMP441 + microSD + LiPo + TP4056; nắp có ống dẫn âm; kẹp áo sau lưng ε 1.07 %.
+- Kiểm: mọi cặp chi tiết/linh kiện giao = 0; 4 chi tiết kín, 1 khối. Bản có dây lưu `archive/`.
+
 ### Nháp — 2026-12-14 (nhánh `mic-cai-ao/nhap`)
 - Bản đầu: thân Ø14 × 26, capsule Ø9.7 lõm 0.3, lưới cách capsule 1.0, kẹp áo ε 0.8 %, vòng C mở 7.5 bóp vào thân Ø10.
 - Kiểm: các chi tiết không chạm nhau; thân/lưới/kẹp kín, 1 khối. Capsule và dây **GIẢ ĐỊNH**.

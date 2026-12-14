@@ -1,24 +1,25 @@
-# Mic cài áo (mic-cai-ao)
+# Mic cài áo không dây (mic-cai-ao)
 
-Mic rời kẹp ve áo: capsule electret Ø9.7 trong thân in, lưới chắn trước, kẹp cà vạt liền vòng C; dây 3.5 mm TRRS cắm điện thoại.
+Hộp mic kẹp áo không dây 50 × 42 × 20: **ghi âm** WAV 48 kHz vào thẻ microSD và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
 
 - **Phiên bản hiện hành:** _(chưa phát hành)_
 - **Trạng thái:** nháp (nhánh `mic-cai-ao/nhap`)
-- **Mã nguồn đang làm:** [src/mic_cai_ao.forma](src/mic_cai_ao.forma)
+- **Mã nguồn đang làm:** [src/mic_cai_ao.forma](src/mic_cai_ao.forma) — bản có dây cũ: `archive/v0.1_co-day-electret.forma`
+- **Firmware:** repo riêng `~/Documents/code/mic-cai-ao-firmware` (do session firmware phụ trách; chưa tạo)
 
 ## Chi tiết
 | # | Chi tiết | SL | Nguồn |
 |---|---|---|---|
-| 1 | `than` — thân Ø14 × 26, ổ capsule, khoang hàn, lỗ dây | 1 | in (đứng) |
-| 2 | `luoi` — nắp lưới 7 lỗ, ép khít đầu thân | 1 | in (úp) |
-| 3 | `kep` — kẹp áo + vòng C bóp vào thân | 1 | in (nằm) |
-| — | Capsule electret Ø9.7 × 6.7 (**GIẢ ĐỊNH**), dây mic 3.5 mm TRRS (Ø3.5) ~1.5 m, mút chắn gió lav (tuỳ chọn), keo nóng | | mua |
+| 1 | `than` — hộp, lỗ USB-C sạc + khe thẻ nhớ ở thành trái | 1 | in |
+| 2 | `nap` — mặt trước: lỗ mic + ống dẫn âm tới INMP441, lỗ nút | 1 | in |
+| 3 | `chup` — chụp nút | 1 | in |
+| 4 | `kep` — kẹp áo sau lưng, 2 chốt cắm + keo | 1 | in |
+| — | ESP32 D1 Mini (WROOM-32, **không dùng S3** — S3 không có Bluetooth Classic để gọi), mic I2S INMP441, microSD breakout, LiPo 502030 250 mAh, sạc TP4056 USB-C, nút 6 × 6 — tất cả **GIẢ ĐỊNH** kích thước | | mua |
 
-## Đấu dây (điện thoại cấp nguồn cho electret)
-TRRS chuẩn CTIA (iPhone/Android mới): đầu = L, vòng 1 = R, vòng 2 = **GND**, thân = **MIC**.
-Capsule 2 chân: chân nối vỏ capsule → GND; chân còn lại → MIC. Điện thoại chỉ có USB-C → dùng adapter USB-C sang 3.5 **có hỗ trợ mic**.
-Cố định capsule bằng một chút keo nóng ở mép, nhỏ keo vào lỗ dây để chống giật dây.
+## Mạch (giao tiếp cho firmware)
+INMP441: SCK GPIO26, WS GPIO25, SD GPIO33, L/R → GND. microSD (SPI): CS 5, SCK 18, MISO 19, MOSI 23. Nút GPIO27 → GND.
+LiPo → TP4056 (B+/B−) → OUT+ → chân 3V3 qua LDO của D1 Mini (5V pin). Chức năng nút: bấm = bắt đầu/dừng ghi; giữ 2 s = nghe/ngắt cuộc gọi.
 
 ## Việc tiếp theo
-- [ ] Đo capsule và dây thật → chỉnh ổ, lỗ dây
-- [ ] In thử, nghe thử; nếu ù gió thì thêm mút
+- [ ] Đo linh kiện thật → chỉnh hộp
+- [ ] Repo firmware riêng (session khác)
