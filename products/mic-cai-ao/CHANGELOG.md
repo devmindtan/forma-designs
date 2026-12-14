@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14: bo tròn
+- Góc R12, mặt trước vòm R2.6, lưng bo R3 (54 × 46 × 21); sắp lại linh kiện cho vừa góc bo (sạc USB-C giữa thành trái, pin dọc bên phải). Kiểm: giao = 0, 4 chi tiết 1 khối.
+
 ### Nháp — 2026-12-14: chuyển sang KHÔNG DÂY
 - Hộp 50 × 42 × 20: ESP32 + INMP441 + microSD + LiPo + TP4056; nắp có ống dẫn âm; kẹp áo sau lưng ε 1.07 %.
 - Kiểm: mọi cặp chi tiết/linh kiện giao = 0; 4 chi tiết kín, 1 khối. Bản có dây lưu `archive/`.

@@ -1,6 +1,6 @@
 # Mic cài áo không dây (mic-cai-ao)
 
-Hộp mic kẹp áo không dây 50 × 42 × 20: **ghi âm** WAV 48 kHz vào thẻ microSD và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
+Hộp mic kẹp áo không dây bo tròn 54 × 46 × 21 (góc R12, mặt trước vòm): **ghi âm** WAV 48 kHz vào thẻ microSD và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
 
 - **Phiên bản hiện hành:** _(chưa phát hành)_
 - **Trạng thái:** nháp (nhánh `mic-cai-ao/nhap`)
