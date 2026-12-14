@@ -4,6 +4,9 @@
 #   lo xo nen ~5 mm. Cam la vao KHE 0.9 x 15 tu tren xuong o hai dau.
 # DAU +x: kenh A = ban + (day DUONG ra), kenh B = lo xo - (day AM ra) -> 2 day ra cung mot dau, qua 2 lo O2.6.
 # DAU -x: kenh A lo xo -, kenh B ban + -> NOI TIEP bang 1 doan day ngan (han) luon trong ranh ngang sau 2 o vach dau.
+# LAY PIN (nguoi dung 2026-12-14: kho lay ra vao): KHUYET LOM R13 giua 2 thanh ben + vach giua (xuong z 10.5 = ngang tam pin)
+#   -> 2 ngon tay kep than pin; DAY VAI/RUY BANG luon qua 2 khe 1.4 x 12 o day moi mang, vong duoi pin -> keo 2 dau la pin bat len.
+#   LAP: ti dau - vao LO XO, nen roi ha dau + xuong.
 # KICH THUOC: 77 x 41 x 19.7; mang tron r9.45 (khe 0.2 quanh pin); vach giua 1.0; thanh ngoai 1.1; vach dau 2.0.
 # CHI TIEU: lot khoang 77 x 41 x 20; pin + la tiep diem khong cham vo (tru tiep xuc); khoang lo xo 70.7 - 65 = 5.7 (nen ~0.7 -> 4-6 mm OK);
 #   in duoc (dung, mang ngua len), 1 khoi.
@@ -14,6 +17,9 @@ vo = box(77, 41, 19.7) | align_z0(0) | bevel(vertical, 2, segs=3) | bevel(bottom
   | cut(box(0.9, 15, 18) | align_z0(3) | move(-35.8, 9.95, 0)) | cut(box(0.9, 15, 18) | align_z0(3) | move(-35.8, -9.95, 0))
   | cut(box(5, 2.6, 2.6) | move(37.5, 9.95, 6)) | cut(box(5, 2.6, 2.6) | move(37.5, -9.95, 6))
   | cut(box(1.6, 22, 2.5) | align_z0(17.3) | move(-37.2, 0, 0))
+  | cut(cyl(13, 60, segs=64) | rot(90, 0, 0) | move(0, 0, 23.5))
+  | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(-12, 9.95, 0)) | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(12, 9.95, 0))
+  | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(-12, -9.95, 0)) | cut(box(1.4, 12, 4) | align_z0(-0.5) | move(12, -9.95, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 # --- linh kien mua (GIA DINH) ---
 pin_a = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(2.65, 9.95, 10.65) | add(cyl(3.5, 0.52, segs=24) | rot(0, 90, 0) | move(35.39, 9.95, 10.65)) | mat("pin_a", color=(0.2, 0.45, 0.85), roughness=0.4)

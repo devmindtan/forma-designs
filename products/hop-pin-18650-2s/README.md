@@ -14,6 +14,11 @@ Hộp pin tự in cho **2 cell 18650 nối tiếp (2S, 7.4 V, đầy 8.4 V)**, v
 | Lá tiếp điểm pin 18650 (bản + và bản lò xo −) | 2 bộ | **GIẢ ĐỊNH** 14 × 16 × 0.3; cắm vào khe 0.9 × 15 |
 | Dây 22 AWG đỏ/đen | ~20 cm | |
 
+## Lấy pin ra / lắp vào
+- **Khuyết lõm giữa hộp** (2 thành bên + vách giữa hạ xuống ngang tâm pin): 2 ngón tay kẹp thân pin nhấc ra.
+- **Dây vải/ruy băng** (rộng ≤ 10) luồn qua 2 khe dưới đáy mỗi máng, vòng dưới pin → kéo 2 đầu là pin bật lên.
+- **Lắp:** tì đầu − vào lò xo, nén nhẹ rồi hạ đầu + xuống.
+
 ## Nối dây
 ![Sơ đồ nối tiếp](docs/so_do_noi_tiep.png) (nguồn: `docs/so_do_noi_tiep.svg`)
 
