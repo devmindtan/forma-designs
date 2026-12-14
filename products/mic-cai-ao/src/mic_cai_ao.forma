@@ -3,7 +3,7 @@
 # MACH: ESP32 (WROOM-32, co Bluetooth Classic -> che do tai nghe HFP de goi dien) + mic I2S INMP441
 #   + GHI AM TRUYEN QUA WI-FI (nguoi dung 2026-12-14: khong dung the nho) + LiPo 502030 3.7 V 250 mAh + sac TP4056 USB-C. 1 nut: bam = ghi/dung, giu = goi/ngat.
 # LINH KIEN (GIA DINH - chua do): ESP32 D1 Mini 39 x 31 x 5; INMP441 module 14 x 13 x 2.6 (lo am o mat tren);
-#   microSD breakout 20 x 18 x 2.5; LiPo 30 x 20 x 5; TP4056 USB-C 26 x 17 x 3.5; nut 6 x 6 x 5.
+#   LiPo 30 x 20 x 5; TP4056 USB-C 26 x 17 x 3.5; nut 6 x 6 x 5.
 # CHI TIET: than (hop, in up day xuong), nap (mat truoc: lo mic, nut; in up mat xuong), chup (nut), kep (kep ao sau lung, in NAM NGHIENG).
 # KEP: ham L 26, t 1.6, mo 3 cho vai: eps = 1.5*1.6*3/26^2 = 1.07 % (<= 2 %), uon trong mat ban in. Gan than bang 2 chot O3 + keo.
 # CHI TIEU: giao = 0 moi cap; in duoc, 1 khoi; lo USB-C ho ra thanh; ong dan am tu nap toi INMP441 kin.
