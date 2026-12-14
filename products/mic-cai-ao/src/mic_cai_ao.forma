@@ -1,25 +1,35 @@
-# MIC CAI AO (nhap 2026-12-14): capsule electret O9.7 x 6.7 (GIA DINH, loai pho bien) + cap 3.5 mm TRRS cam dien thoai
-#   (dien thoai cap nguon phan cuc cho electret; dien thoai chi co USB-C -> them adapter USB-C sang 3.5 co ho tro mic).
-# CHI TIET: than (in DUNG, duoi xuong ban), luoi (nap luoi truoc, in UP mat luoi xuong), kep (in NAM, bien dang trong mat ban).
-# KEP: kep ca vat (2 ham + khuc U) lien vong C om than O10. Ham sau L 22, t 1.6, mo 1.6 cho vai:
-#   eps = 1.5*1.6*1.6/22^2 = 0.8 % (PLA <= 2 %) -> ham uon trong mat XY. Vong C mo 7.5 < O10 -> bop vao than "tach".
-#   Huong mic: truc mic nam NGANG song song mat vai (kep thang dung tren ve ao).
-# LUOI: ep khit len dau than (khe 0.1/phia), luoi 7 lo O1.6, cach capsule 1.0; boc them mut chan gio (mua) neu ngoai troi.
-# CHI TIEU: giao giua cac chi tiet = 0 (tru kep ep than <= 0.1); in duoc, 1 khoi; capsule va day GIA DINH.
-than = revolve([(0,0),(4.2,0),(5,0.8),(5,12),(7,14),(7,25.4),(6.6,26),(0,26)], segs=96)
-  | cut(cyl(4.95, 7.1, segs=64) | align_z0(19)) | cut(cyl(3.5, 6.1, segs=48) | align_z0(13)) | cut(cyl(1.9, 13.2, segs=24) | align_z0(-0.1))
+# MIC CAI AO KHONG DAY (nhap 2026-12-14, nguoi dung: khong day, vua GHI AM vua GOI DIEN).
+# MACH: ESP32 (WROOM-32, co Bluetooth Classic -> che do tai nghe HFP de goi dien) + mic I2S INMP441
+#   + microSD (ghi WAV 48 kHz khi thu am) + LiPo 502030 3.7 V 250 mAh + sac TP4056 USB-C. 1 nut: bam = ghi/dung, giu = goi/ngat.
+# LINH KIEN (GIA DINH - chua do): ESP32 D1 Mini 39 x 31 x 5; INMP441 module 14 x 13 x 2.6 (lo am o mat tren);
+#   microSD breakout 20 x 18 x 2.5; LiPo 30 x 20 x 5; TP4056 USB-C 26 x 17 x 3.5; nut 6 x 6 x 5.
+# CHI TIET: than (hop, in up day xuong), nap (mat truoc: lo mic, nut; in up mat xuong), chup (nut), kep (kep ao sau lung, in NAM NGHIENG).
+# KEP: ham L 26, t 1.6, mo 3 cho vai: eps = 1.5*1.6*3/26^2 = 1.07 % (<= 2 %), uon trong mat ban in. Gan than bang 2 chot O3 + keo.
+# CHI TIEU: giao = 0 moi cap; in duoc, 1 khoi; lo USB-C, khe the nho ho ra thanh; ong dan am tu nap toi INMP441 kin.
+than = box(50, 42, 18) | align_z0(0) | bevel(vertical, 6, segs=8) | bevel(bottom_rim, 1, segs=2)
+  | cut(box(46, 38, 17) | align_z0(1.6) | bevel(vertical, 1.5, segs=3))
+  | cut(box(6, 10, 4.6) | move(-24, 10.4, 4.2))
+  | cut(box(6, 13, 2.4) | move(-24, -9, 13.45))
+  | cut(cyl(1.55, 2.1, segs=16) | align_z0(-0.5) | move(-10, 0, 0)) | cut(cyl(1.55, 2.1, segs=16) | align_z0(-0.5) | move(10, 0, 0))
   | mat("pla", color=(0.2, 0.2, 0.22), roughness=0.5)
-luoi = pipe(7.9, 7.1, 4, segs=96) | align_z0(23) | add(cyl(7.9, 0.8, segs=96) | align_z0(27) | bevel(top_rim, 0.4, segs=2))
-  | cut(cyl(0.8, 3, segs=16) | align_z0(26)) 
-  | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(3, 0, 0)) | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(-3, 0, 0))
-  | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(1.5, 2.6, 0)) | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(-1.5, 2.6, 0))
-  | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(1.5, -2.6, 0)) | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(-1.5, -2.6, 0))
+nap = box(50, 42, 2) | align_z0(18) | bevel(vertical, 6, segs=8) | bevel(top_rim, 1, segs=2)
+  | add(box(45.6, 37.6, 2) | align_z0(16) | bevel(vertical, 3.8, segs=6) | cut(box(43.2, 35.2, 3) | align_z0(15.5) | bevel(vertical, 2.6, segs=6)))
+  | add(pipe(2.8, 1.0, 2.0, segs=32) | align_z0(16.0) | move(12, 8, 0))
+  | cut(cyl(1.0, 4, segs=16) | align_z0(17) | move(12, 8, 0))
+  | cut(cyl(3.2, 4, segs=32) | align_z0(17) | move(-15, 10, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-kep = pipe(6.6, 5.1, 8, segs=64) | align_z0(3) | cut(box(8, 7.5, 10) | move(6, 0, 7))
-  | add(box(1.6, 26, 8) | move(-7.0, 10, 7)) | add(box(1.6, 22, 8) | move(-10.2, 12, 7))
-  | add(pipe(2.4, 0.8, 8, segs=32) | align_z0(3) | intersect(box(6, 3, 10) | move(0, 1.5, 7)) | move(-8.6, 23, 0))
-  | add(cyl(0.8, 8, segs=16) | align_z0(3) | move(-9.0, 2, 0))
-  | mat("pla3", color=(0.78, 0.79, 0.81), roughness=0.5)
+chup = cyl(2.8, 3.2, segs=32) | align_z0(17.4) | bevel(top_rim, 0.5) | add(cyl(4.2, 0.9, segs=32) | align_z0(16.5)) | move(-15, 10, 0)
+  | mat("pla3", color=(0.9, 0.35, 0.2), roughness=0.5)
+kep = box(30, 20, 1.6) | move(0, 0, -0.8)
+  | add(pipe(3.2, 1.6, 20, segs=32) | rot(90, 0, 0) | intersect(box(4, 22, 7) | move(2, 0, 0)) | move(15, 0, -3.2))
+  | add(box(28, 20, 1.6) | move(1, 0, -5.6))
+  | add(cyl(1.0, 20, segs=16) | rot(90, 0, 0) | move(-12.5, 0, -4.6))
+  | add(cyl(1.4, 1.59, segs=16) | align_z0(-0.01) | move(-10, 0, 0)) | add(cyl(1.4, 1.59, segs=16) | align_z0(-0.01) | move(10, 0, 0))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 # --- linh kien mua (GIA DINH) ---
-capsule = cyl(4.85, 6.7, segs=48) | align_z0(19) | mat("cap", color=(0.6, 0.6, 0.62), metallic=0.7, roughness=0.3)
-day = cyl(1.75, 42, segs=24) | align_z0(-30) | mat("day", color=(0.05, 0.05, 0.05))
+pin = box(30, 20, 5) | align_z0(1.6) | move(6, -8.2, 0) | mat("pin", color=(0.75, 0.75, 0.8), metallic=0.5)
+sac = box(26, 17, 1.6) | align_z0(1.6) | move(-8.7, 10.4, 0) | add(box(7.5, 9, 3.2) | align_z0(3.2) | move(-17.95, 10.4, 0)) | mat("sac", color=(0.1, 0.3, 0.6))
+esp32 = box(39, 31, 1.6) | align_z0(7.0) | move(2, 0, 0) | add(box(18, 25, 3.2) | align_z0(8.6) | move(8, 0, 0)) | mat("esp", color=(0.1, 0.1, 0.12))
+the_nho = box(20, 18, 2.5) | align_z0(12.2) | move(-12.7, -9, 0) | mat("sd", color=(0.1, 0.4, 0.2))
+mic = box(14, 13, 1.0) | align_z0(15.0) | move(12, 8, 0) | add(box(4, 3, 1) | align_z0(14.0) | move(12, 8, 0)) | mat("mic", color=(0.1, 0.1, 0.5))
+nut = box(6, 6, 3.5) | align_z0(12.2) | move(-15, 10, 0) | add(cyl(1.75, 0.8, segs=16) | align_z0(15.7) | move(-15, 10, 0)) | mat("nut", color=(0.15, 0.15, 0.15))

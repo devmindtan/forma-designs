@@ -1,0 +1,25 @@
+# MIC CAI AO (nhap 2026-12-14): capsule electret O9.7 x 6.7 (GIA DINH, loai pho bien) + cap 3.5 mm TRRS cam dien thoai
+#   (dien thoai cap nguon phan cuc cho electret; dien thoai chi co USB-C -> them adapter USB-C sang 3.5 co ho tro mic).
+# CHI TIET: than (in DUNG, duoi xuong ban), luoi (nap luoi truoc, in UP mat luoi xuong), kep (in NAM, bien dang trong mat ban).
+# KEP: kep ca vat (2 ham + khuc U) lien vong C om than O10. Ham sau L 22, t 1.6, mo 1.6 cho vai:
+#   eps = 1.5*1.6*1.6/22^2 = 0.8 % (PLA <= 2 %) -> ham uon trong mat XY. Vong C mo 7.5 < O10 -> bop vao than "tach".
+#   Huong mic: truc mic nam NGANG song song mat vai (kep thang dung tren ve ao).
+# LUOI: ep khit len dau than (khe 0.1/phia), luoi 7 lo O1.6, cach capsule 1.0; boc them mut chan gio (mua) neu ngoai troi.
+# CHI TIEU: giao giua cac chi tiet = 0 (tru kep ep than <= 0.1); in duoc, 1 khoi; capsule va day GIA DINH.
+than = revolve([(0,0),(4.2,0),(5,0.8),(5,12),(7,14),(7,25.4),(6.6,26),(0,26)], segs=96)
+  | cut(cyl(4.95, 7.1, segs=64) | align_z0(19)) | cut(cyl(3.5, 6.1, segs=48) | align_z0(13)) | cut(cyl(1.9, 13.2, segs=24) | align_z0(-0.1))
+  | mat("pla", color=(0.2, 0.2, 0.22), roughness=0.5)
+luoi = pipe(7.9, 7.1, 4, segs=96) | align_z0(23) | add(cyl(7.9, 0.8, segs=96) | align_z0(27) | bevel(top_rim, 0.4, segs=2))
+  | cut(cyl(0.8, 3, segs=16) | align_z0(26)) 
+  | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(3, 0, 0)) | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(-3, 0, 0))
+  | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(1.5, 2.6, 0)) | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(-1.5, 2.6, 0))
+  | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(1.5, -2.6, 0)) | cut(cyl(0.8, 3, segs=16) | align_z0(26) | move(-1.5, -2.6, 0))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+kep = pipe(6.6, 5.1, 8, segs=64) | align_z0(3) | cut(box(8, 7.5, 10) | move(6, 0, 7))
+  | add(box(1.6, 26, 8) | move(-7.0, 10, 7)) | add(box(1.6, 22, 8) | move(-10.2, 12, 7))
+  | add(pipe(2.4, 0.8, 8, segs=32) | align_z0(3) | intersect(box(6, 3, 10) | move(0, 1.5, 7)) | move(-8.6, 23, 0))
+  | add(cyl(0.8, 8, segs=16) | align_z0(3) | move(-9.0, 2, 0))
+  | mat("pla3", color=(0.78, 0.79, 0.81), roughness=0.5)
+# --- linh kien mua (GIA DINH) ---
+capsule = cyl(4.85, 6.7, segs=48) | align_z0(19) | mat("cap", color=(0.6, 0.6, 0.62), metallic=0.7, roughness=0.3)
+day = cyl(1.75, 42, segs=24) | align_z0(-30) | mat("day", color=(0.05, 0.05, 0.05))
