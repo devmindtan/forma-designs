@@ -62,7 +62,7 @@ led = cyl(2.5, 8, segs=24) | align_z0(3) | add(cyl(2.9, 1, segs=24) | align_z0(1
 #   1) Mat kinh: VHB dan kin quanh khe sang (da co).
 #   2) Moi ghep de-nap: GIOANG DAY SILICONE O1.5 (mua, dai ~290 mm, noi 2 dau bang keo) trong ranh r 45.3..46.7 sau 1.3 tren de (de O95 lo 0.5 lam chan vien);
 #      nap ep 0.2 (13 %). Bo O-ring trong bo kit nho nhat chi toi O30 -> khong du cho O92.
-#   3) Lo vom PIR: O-RING ID 20 x 3 (GIA DINH co trong bo kit nguoi dung da mua) nam trong ranh trong lo nap (r 11.6..13.4, cao 2.5),
+#   3) Lo vom PIR: O-RING 26 x 3 (OD x day, ID 20; CO trong hop 200 gioang nguoi dung da mua, 5 chiec) nam trong ranh trong lo nap (r 11.6..13.4, cao 2.5),
 #      om sat vom PIR (O~21.2 tai z 33, cang 6 %). Dong nap: vom luon qua O-ring.
 #   4) Bo khe nay (lo ho) -> thay bang VAU KEO nho ngoai canh duoi (nay bang mong tay).
 #   Muc tieu: chiu am + nuoc bat (~IPX4), khong ngam nuoc.
