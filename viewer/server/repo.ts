@@ -12,7 +12,7 @@ export interface FileRef { label: string; path: string }
 export interface Release { version: string; images: FileRef[]; downloads: FileRef[]; readme?: string }
 export interface Product {
   id: string; title: string; status: string; current?: string; updated: number;
-  readme?: string; changelog?: string;
+  readme?: string; changelog?: string; firmware?: { text: string; url?: string };
   scenes: Scene[]; releases: Release[]; draftImages: FileRef[]; draftDownloads: FileRef[];
 }
 
@@ -101,6 +101,9 @@ export function scanProduct(id: string): Product | null {
   const readme = exists(readmeP) ? fs.readFileSync(readmeP, "utf8") : "";
   const title = (readme.match(/^#\s+(.+)$/m)?.[1] ?? id).trim();
   const status = (readme.match(/\*\*(Trạng thái|Phiên bản hiện hành):\*\*\s*(.+)$/m)?.[2] ?? "").trim();
+  // Firmware o repo rieng (nguoi dung 2026-12-14): README co dong "**Firmware:** ..." -> hien tren viewer
+  const fwLine = readme.match(/\*\*Firmware:\*\*\s*(.+)$/m)?.[1]?.trim();
+  const firmware = fwLine ? { text: fwLine, url: fwLine.match(/https?:\/\/[^\s)>\]]+/)?.[0] } : undefined;
 
   const scenes: Scene[] = [];
   const releases: Release[] = [];
@@ -167,6 +170,7 @@ export function scanProduct(id: string): Product | null {
     current: relDirs[0],
     readme: exists(readmeP) ? rel(readmeP) : undefined,
     changelog: exists(path.join(dir, "CHANGELOG.md")) ? rel(path.join(dir, "CHANGELOG.md")) : undefined,
+    firmware,
     scenes, releases,
     draftImages: walk(work, isImg, 2).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
     draftDownloads: walk(path.join(work, "in"), isDl, 3).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
