@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Arial, sans-serif">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Nối tiếp 2 cell 18650 trong hộp (nhìn từ trên)</text>
+  <!-- hop -->
+  <rect x="120" y="80" width="560" height="300" rx="14" fill="#eceef1" stroke="#6b7078" stroke-width="3"/>
+  <line x1="190" y1="230" x2="670" y2="230" stroke="#6b7078" stroke-width="3"/>
+  <!-- cell A -->
+  <rect x="190" y="105" width="420" height="105" rx="10" fill="#2f6fd0"/>
+  <rect x="610" y="140" width="14" height="35" rx="3" fill="#2f6fd0"/>
+  <text x="400" y="150" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">CELL A  3.7 V</text>
+  <text x="590" y="190" text-anchor="end" font-size="40" fill="#fff" font-weight="bold">+</text>
+  <text x="210" y="190" font-size="40" fill="#fff" font-weight="bold">−</text>
+  <!-- cell B -->
+  <rect x="190" y="250" width="420" height="105" rx="10" fill="#d0473a"/>
+  <rect x="176" y="285" width="14" height="35" rx="3" fill="#d0473a"/>
+  <text x="400" y="295" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">CELL B  3.7 V</text>
+  <text x="210" y="338" font-size="40" fill="#fff" font-weight="bold">+</text>
+  <text x="590" y="338" text-anchor="end" font-size="40" fill="#fff" font-weight="bold">−</text>
+  <!-- tiep diem -->
+  <rect x="628" y="110" width="8" height="95" fill="#9aa0a6"/>            <!-- A + la phang -->
+  <path d="M190 157 l-12 -14 l-12 28 l-12 -28 l-12 28 l-6 -14" stroke="#9aa0a6" stroke-width="5" fill="none"/> <!-- A - lo xo -->
+  <rect x="136" y="110" width="8" height="95" fill="#9aa0a6"/>
+  <rect x="164" y="255" width="8" height="95" fill="#9aa0a6"/>            <!-- B + la phang -->
+  <path d="M610 302 l12 -14 l12 28 l12 -28 l6 14" stroke="#9aa0a6" stroke-width="5" fill="none"/> <!-- B - lo xo -->
+  <rect x="656" y="255" width="8" height="95" fill="#9aa0a6"/>
+  <!-- day cau noi -->
+  <path d="M140 205 L140 232 L168 232 L168 255" stroke="#e8a317" stroke-width="7" fill="none"/>
+  <circle cx="140" cy="205" r="8" fill="#e8a317"/><circle cx="168" cy="255" r="8" fill="#e8a317"/>
+  <text x="70" y="236" text-anchor="middle" font-size="18" fill="#b07800" font-weight="bold">dây</text>
+  <text x="70" y="256" text-anchor="middle" font-size="18" fill="#b07800" font-weight="bold">cầu nối</text>
+  <!-- day ra -->
+  <path d="M636 157 L760 157 L760 160" stroke="#d62020" stroke-width="7" fill="none"/>
+  <circle cx="636" cy="157" r="8" fill="#d62020"/>
+  <path d="M664 302 L760 302" stroke="#222" stroke-width="7" fill="none"/>
+  <circle cx="664" cy="302" r="8" fill="#222"/>
+  <!-- cong tac + L298N -->
+  <rect x="760" y="135" width="70" height="44" rx="6" fill="#fff" stroke="#222" stroke-width="3"/>
+  <text x="795" y="163" text-anchor="middle" font-size="16">CÔNG TẮC</text>
+  <path d="M830 157 L880 157" stroke="#d62020" stroke-width="7"/>
+  <path d="M760 302 L880 302" stroke="#222" stroke-width="7"/>
+  <rect x="880" y="120" width="100" height="220" rx="8" fill="#1d4f8f"/>
+  <text x="930" y="110" text-anchor="middle" font-size="18" font-weight="bold">L298N</text>
+  <text x="930" y="162" text-anchor="middle" font-size="18" fill="#fff">12V</text>
+  <text x="930" y="307" text-anchor="middle" font-size="18" fill="#fff">GND</text>
+  <text x="930" y="225" text-anchor="middle" font-size="15" fill="#cfe">5V →</text><text x="930" y="245" text-anchor="middle" font-size="15" fill="#cfe">ESP32-CAM</text>
+  <!-- chu thich -->
+  <text x="642" y="132" font-size="16" fill="#d62020" font-weight="bold">ĐỎ +7.4 V</text>
+  <text x="690" y="294" font-size="16" fill="#222" font-weight="bold">ĐEN 0 V</text>
+  <circle cx="140" cy="420" r="8" fill="#e8a317"/><text x="160" y="426" font-size="18">● = mối hàn (3 mối): dây hàn vào CHÂN lá tiếp điểm, hàn trước khi cắm lá vào khe</text>
+  <text x="120" y="462" font-size="18">Đường dòng điện:  ĐỎ (A+) → công tắc → L298N → GND → ĐEN → lò xo B− → xuyên CELL B → B+ →</text>
+  <text x="120" y="490" font-size="18">dây cầu nối → lò xo A− → xuyên CELL A → A+ → ĐỎ.  Một vòng duy nhất nên dòng đi qua CẢ HAI cell.</text>
+  <text x="120" y="528" font-size="18">Điện áp cộng: 0 V (ĐEN) → +3.7 V qua cell B → +3.7 V qua cell A = 7.4 V (đầy 8.4 V) ở dây ĐỎ.</text>
+  <text x="120" y="566" font-size="18" fill="#b00000">Lưu ý: cell A đặt + sang PHẢI, cell B đặt + sang TRÁI (ngược nhau). Lắp sai chiều → 0 V, không chạy.</text>
+  <text x="120" y="598" font-size="18" fill="#b00000">Sạc đầy cả 2 cell trước khi lắp; dây 22 AWG; bọc co nhiệt mối hàn cầu nối.</text>
+</svg>

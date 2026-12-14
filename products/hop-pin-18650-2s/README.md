@@ -15,6 +15,8 @@ Hộp pin tự in cho **2 cell 18650 nối tiếp (2S, 7.4 V, đầy 8.4 V)**, v
 | Dây 22 AWG đỏ/đen | ~20 cm | |
 
 ## Nối dây
+![Sơ đồ nối tiếp](docs/so_do_noi_tiep.png) (nguồn: `docs/so_do_noi_tiep.svg`)
+
 ```
   đầu −x (cầu nối)                         đầu +x (2 dây ra)
   [A: lò xo −]──┐                    ┌──[A: bản +] ───── dây ĐỎ (+7.4 V)
