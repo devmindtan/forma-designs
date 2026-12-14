@@ -51,6 +51,31 @@ export const BRANCHES = path.resolve(import.meta.dirname, "../.cache/branches");
 
 /** Nhap tren NHANH KHAC (<san-pham>/<viec>, khac nhanh dang mo): hien canh lap rap cua nhanh do ma khong can checkout/gop.
  *  Chi hien khi hinh hoc src/ cua nhanh khac thu muc lam viec (nhanh da gop/giong het thi an). */
+// San pham chi co tren nhanh (chua gop): README/CHANGELOG/docs doc tu nhanh moi nhat -> .cache/branches/<sha>/
+function branchDocs(id: string): { readme?: string; changelog?: string; text: string } {
+  try {
+    const cur = git(["rev-parse", "--abbrev-ref", "HEAD"]).trim();
+    const refs = git(["for-each-ref", "--sort=-committerdate", "--format=%(refname:short)", "refs/heads/"]).split("\n")
+      .map((x) => x.trim()).filter((b) => b.startsWith(`${id}/`) && b !== cur);
+    for (const b of refs) {
+      const sha = git(["rev-parse", b]).trim();
+      const files = git(["ls-tree", "-r", "--name-only", sha, "--", `products/${id}/README.md`, `products/${id}/CHANGELOG.md`, `products/${id}/docs`])
+        .split("\n").filter(Boolean);
+      if (!files.some((f) => f.endsWith("/README.md"))) continue;
+      const base = path.join(BRANCHES, sha);
+      for (const f of files) {
+        const dst = path.join(base, f);
+        if (exists(dst)) continue;
+        fs.mkdirSync(path.dirname(dst), { recursive: true });
+        fs.writeFileSync(dst, execFileSync("git", ["show", `${sha}:${f}`], { cwd: REPO, maxBuffer: 64 << 20 }));
+      }
+      const r = path.join(base, `products/${id}/README.md`), c = path.join(base, `products/${id}/CHANGELOG.md`);
+      return { readme: rel(r), changelog: exists(c) ? rel(c) : undefined, text: fs.readFileSync(r, "utf8") };
+    }
+  } catch { /* bo qua */ }
+  return { text: "" };
+}
+
 function branchScenes(id: string, dir: string): Scene[] {
   let cur = "", refs: string[] = [];
   try {
@@ -98,7 +123,8 @@ export function scanProduct(id: string): Product | null {
   const dir = path.join(PRODUCTS, id);
   if (!exists(dir)) return null;
   const readmeP = path.join(dir, "README.md");
-  const readme = exists(readmeP) ? fs.readFileSync(readmeP, "utf8") : "";
+  const bd = exists(readmeP) ? undefined : branchDocs(id);
+  const readme = exists(readmeP) ? fs.readFileSync(readmeP, "utf8") : bd!.text;
   const title = (readme.match(/^#\s+(.+)$/m)?.[1] ?? id).trim();
   const status = (readme.match(/\*\*(Trạng thái|Phiên bản hiện hành):\*\*\s*(.+)$/m)?.[2] ?? "").trim();
   // Firmware o repo rieng (nguoi dung 2026-12-14): README co dong "**Firmware:** ..." -> hien tren viewer
@@ -168,8 +194,8 @@ export function scanProduct(id: string): Product | null {
   return {
     id, title, status, updated: lastChange(dir),
     current: relDirs[0],
-    readme: exists(readmeP) ? rel(readmeP) : undefined,
-    changelog: exists(path.join(dir, "CHANGELOG.md")) ? rel(path.join(dir, "CHANGELOG.md")) : undefined,
+    readme: exists(readmeP) ? rel(readmeP) : bd?.readme,
+    changelog: exists(path.join(dir, "CHANGELOG.md")) ? rel(path.join(dir, "CHANGELOG.md")) : bd?.changelog,
     firmware,
     scenes, releases,
     draftImages: walk(work, isImg, 2).map((f) => ({ label: path.relative(work, f), path: rel(f) })),
