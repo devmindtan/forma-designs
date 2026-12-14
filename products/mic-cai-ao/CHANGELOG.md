@@ -2,6 +2,9 @@
 
 ## [Chưa phát hành]
 
+### Nháp — 2026-12-14: bỏ thẻ nhớ, ghi âm truyền Wi-Fi
+- Bỏ microSD + khe thẻ ở thành trái; ghi âm stream Wi-Fi sang điện thoại/máy tính.
+
 ### Nháp — 2026-12-14: bo tròn
 - Góc R12, mặt trước vòm R2.6, lưng bo R3 (54 × 46 × 21); sắp lại linh kiện cho vừa góc bo (sạc USB-C giữa thành trái, pin dọc bên phải). Kiểm: giao = 0, 4 chi tiết 1 khối.
 
