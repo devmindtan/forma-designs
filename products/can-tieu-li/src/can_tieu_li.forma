@@ -1,0 +1,47 @@
+# CAN TIEU LI 500 g / 0.1 g (nhap 2026-12-14). Loadcell thanh 500 g + HX711 + Arduino Nano + OLED 0.96" I2C + nut TARE.
+# LINH KIEN MUA (GIA DINH - chua do): loadcell 80 x 12.7 x 12.7, 2 lo M4 moi dau cach 10 (tam 5/15 mm tu dau);
+#   HX711 24 x 16; Nano 45 x 18 (USB mini o dau); OLED 27.3 x 27.8, kinh 26.7 x 19.3, vung hien 21.7 x 10.9;
+#   nut bam 12 x 12 cao 7.3 (than 3.6). Nguon: cap USB vao Nano.
+# CO CAU: loadcell CONG-XON - dau co dinh vit xuong be (de), dau tu do mang dia can (dia + tru do lien khoi) xuyen lo nap.
+#   Dia can nam cach mat vo 1.0 -> CHAN QUA TAI (loadcell 500 g vong ~0.3 o tai dinh muc, cham vo truoc khi gay).
+# CHI TIEU: (1) moi cap chi tiet giao = 0; (2) tru do dia khong cham lo nap (khe >= 2 moi phia) -> do khong bi ma sat;
+#   (3) day/vo/dia/nut in duoc, 1 khoi, watertight; (4) cong USB ho ra thanh trai; (5) linh kien GIA DINH ghi ro.
+# HUONG IN: vo up mat tren xuong; de nam phang; dia up mat tren xuong (tru do huong len); nut dung (vanh xuong).
+vo = box(160, 110, 32) | align_z0(0) | bevel(top_rim, 3, segs=4) | cut(box(156, 106, 30) | align_z0(-0.01))
+  | cut(box(26, 19, 4) | move(50, 0, 31))
+  | cut(box(23, 13, 4) | move(-55, 12, 31))
+  | cut(cyl(4.2, 4, segs=48) | align_z0(29.5) | move(-55, -32, 0))
+  | cut(box(6, 10, 8) | move(-79, -15, 9.5))
+  | add(cyl(4, 27.5, segs=32) | align_z0(2.5) | move(72, 47, 0)) | add(cyl(4, 27.5, segs=32) | align_z0(2.5) | move(-72, 47, 0))
+  | add(cyl(4, 27.5, segs=32) | align_z0(2.5) | move(72, -47, 0)) | add(cyl(4, 27.5, segs=32) | align_z0(2.5) | move(-72, -47, 0))
+  | cut(cyl(1.25, 20, segs=16) | align_z0(2.4) | move(72, 47, 0)) | cut(cyl(1.25, 20, segs=16) | align_z0(2.4) | move(-72, 47, 0))
+  | cut(cyl(1.25, 20, segs=16) | align_z0(2.4) | move(72, -47, 0)) | cut(cyl(1.25, 20, segs=16) | align_z0(2.4) | move(-72, -47, 0))
+  | add(cyl(1.6, 1.6, segs=16) | align_z0(28.4) | move(-66.7, 0.1, 0)) | add(cyl(1.6, 1.6, segs=16) | align_z0(28.4) | move(-43.3, 0.1, 0))
+  | add(cyl(1.6, 1.6, segs=16) | align_z0(28.4) | move(-66.7, 23.9, 0)) | add(cyl(1.6, 1.6, segs=16) | align_z0(28.4) | move(-43.3, 23.9, 0))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+de = box(155.4, 105.4, 2.5) | align_z0(0) | bevel(bottom_rim, 0.4)
+  | cut(cyl(3, 1.5, segs=32) | align_z0(-0.01) | move(72, 47, 0)) | cut(cyl(1.7, 4, segs=16) | align_z0(-0.5) | move(72, 47, 0)) | cut(cyl(3, 1.5, segs=32) | align_z0(-0.01) | move(-72, 47, 0)) | cut(cyl(1.7, 4, segs=16) | align_z0(-0.5) | move(-72, 47, 0))
+  | cut(cyl(3, 1.5, segs=32) | align_z0(-0.01) | move(72, -47, 0)) | cut(cyl(1.7, 4, segs=16) | align_z0(-0.5) | move(72, -47, 0)) | cut(cyl(3, 1.5, segs=32) | align_z0(-0.01) | move(-72, -47, 0)) | cut(cyl(1.7, 4, segs=16) | align_z0(-0.5) | move(-72, -47, 0))
+  | add(box(20, 16, 9.5) | align_z0(2.5) | move(-10, 0, 0) | bevel(vertical, 1, segs=2))
+  | cut(cyl(2.25, 20, segs=24) | align_z0(-1) | move(-15, 0, 0)) | cut(cyl(2.25, 20, segs=24) | align_z0(-1) | move(-5, 0, 0))
+  | cut(cyl(4, 3.5, segs=24) | align_z0(-0.01) | move(-15, 0, 0)) | cut(cyl(4, 3.5, segs=24) | align_z0(-0.01) | move(-5, 0, 0))
+  | add(box(6, 4, 3.5) | align_z0(2.5) | move(-74.5, -15, 0)) | add(box(6, 4, 3.5) | align_z0(2.5) | move(-36.5, -15, 0))
+  | add(box(4, 8, 4) | align_z0(2.5) | move(-46, 30, 0)) | add(box(4, 8, 4) | align_z0(2.5) | move(-24, 30, 0))
+  | add(box(14, 14, 17.2) | align_z0(2.5) | move(-55, -32, 0) | bevel(vertical, 1, segs=2))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+dia = cyl(45, 2.5, segs=128) | align_z0(33) | bevel(top_rim, 1.2, segs=3) | move(20, 0, 0)
+  | add(box(20, 12.7, 8.31) | align_z0(24.7) | move(50, 0, 0))
+  | cut(cyl(2.25, 20, segs=24) | align_z0(20) | move(45, 0, 0)) | cut(cyl(2.25, 20, segs=24) | align_z0(20) | move(55, 0, 0))
+  | cut(cyl(4, 2.6, segs=24) | align_z0(33.5) | move(45, 0, 0)) | cut(cyl(4, 2.6, segs=24) | align_z0(33.5) | move(55, 0, 0))
+  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
+nut = cyl(3.8, 4.5, segs=32) | align_z0(28.2) | bevel(top_rim, 0.6) | add(cyl(5.5, 1.2, segs=32) | align_z0(27.0)) | move(-55, -32, 0)
+  | mat("pla3", color=(0.3, 0.55, 0.85), roughness=0.5)
+# --- linh kien mua (GIA DINH) ---
+loadcell = box(80, 12.7, 12.7) | align_z0(12) | move(20, 0, 0) | mat("nhom", color=(0.75, 0.76, 0.78), metallic=0.7, roughness=0.35)
+nano = box(45, 18, 1.6) | align_z0(6) | move(-55.5, -15, 0) | add(box(9, 7.5, 4) | align_z0(7.6) | move(-73.5, -15, 0))
+  | add(box(20, 14, 2.5) | align_z0(7.6) | move(-52, -15, 0)) | mat("pcb", color=(0.1, 0.35, 0.6))
+hx711 = box(24, 16, 1.6) | align_z0(6.5) | move(-35, 30, 0) | add(box(10, 6, 2) | align_z0(8.1) | move(-35, 30, 0)) | mat("pcb2", color=(0.1, 0.5, 0.2))
+oled = box(27.3, 27.8, 1.2) | align_z0(27.2) | move(-55, 12, 0) | add(box(26.7, 19.3, 1.59) | align_z0(28.4) | move(-55, 12.0, 0))
+  | mat("oled", color=(0.05, 0.05, 0.08))
+cong_tac = box(12, 12, 3.6) | align_z0(19.7) | move(-55, -32, 0) | add(cyl(1.75, 3.69, segs=16) | align_z0(23.3) | move(-55, -32, 0))
+  | mat("ct", color=(0.15, 0.15, 0.15))
