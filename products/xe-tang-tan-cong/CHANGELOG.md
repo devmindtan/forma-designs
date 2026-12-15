@@ -2,5 +2,28 @@
 
 Mới nhất ở trên.
 
+## v1.0.0 — 2026-12-15 — súng xoay tay
+- Phát hành module súng xoay tay (nhánh `xe-tang-tan-cong/sung-tay`). 17 chi tiết in.
+- Rà lắp ráp trước khi phát hành:
+  - Vỏ hộp số kín 2 mặt nhốt bánh răng → vỏ hở mặt sau + **tấm lưng rời** dày 0.95, lỗ Ø22.6 để luồn bánh răng khuyết.
+  - Tay quay liền bánh răng nằm 2 bên vách hộp → **tay quay rời**, cắm đầu lục giác 8.
+  - Trụ trục tay quay chuyển từ vỏ hộp số sang mặt thân. Vít cóc M3×30, vít tay quay M3×30.
+
+### Quá trình nháp
+- **Bản xoay tay có hộp số**: giữ hộp số 2 cấp 4.5:1 của bản servo, thay servo bằng **tay quay** (dài 18, chốt cầm Ø7) trên bánh răng 12 răng m1.25. Lực tay ~1 kg, xoay ~1.4 vòng mới lên đạn xong.
+- **Bánh cóc** 18 răng trên trục tay quay, ngoài mặt hộp số + **cóc giữ** (cần đỏ, trục là vít hộp số x 26, lò xo bút bi Ø4×9). Ấn đầu cần về phía sau để bắn; tay quay quay ngược khi bắn.
+- Bỏ servo, công tắc hành trình, 2 tai bắt vít servo trên hộp số; thêm trụ ren Ø2.7 trên tấm lưng hộp số làm trục tay quay (vít M3×28).
+- Đạn: lỗ đuôi Ø6 → **Ø4 sâu 3**, nhỏ hơn mũi ống đẩy Ø6 để ống đẩy không chui vào kẹt đuôi đạn.
+- Thử kéo-núm-lẫy-trượt lưu ở `archive/v0.3_keo-num.forma` (không dùng).
+
 ## Nháp — 2026-12-12
+- O-ring theo hàng đã mua: đầu piston **14 × 2.4** (rãnh đáy Ø14.1, rộng 3), đầu xi lanh **6 × 2** (rãnh Ø9.3, rộng 2.6), ép ~18%. Lò xo băng đạn **0.5 × OD7.3**: thêm núm định tâm Ø5.8 cao 1.5 dưới nắp băng và trên miếng đẩy đạn.
+- Bịt thêm (kiểm tra 6 hướng tô đỏ bên trong): nắp kéo tới x 8 che khe trước băng đạn; đáy trước hạ xuống -19 tới x 9 (đầu xi lanh không còn lòi ra dưới, mặt vát không thủng rãnh piston). Chỉ còn lỗ luồn dây công tắc ở đáy (cố ý).
+- Bịt kín: vỏ hộp số thêm tấm lưng (y 15..15.95) áp vào thân, chỉ chừa lỗ Ø11.2 cho moay-ơ trục A; vách vỏ dày 2 (trước 1.4); các bánh răng hộp số dời ra 0.4 cách tấm lưng. Bầu dưới thân nới rộng (x -44..-12, đáy -41) để hốc bánh răng không ăn thủng mặt vát.
+- Làm gọn hình dáng: thân súng theo biên dạng ôm sát bên trong (bỏ khối thừa dưới xi lanh và trước băng đạn, chỉ giữ bầu dưới cho bánh răng + công tắc), vát mép 1 đều; vỏ hộp số ôm theo hình các bánh răng (bao lồi), 3 điểm bắt vít dời vào chỗ có thân; nòng thon Ø10 có gờ chân + đầu nòng 2 rãnh; khoét chỗ đầu vít nắp.
+- **Hộp số 2 cấp 4.5:1** (`hop_so`, `banh_rang_kep`, `banh_rang_servo`) bên +y: servo P1 12 răng m1.25 → G2 36 răng m1.25 + P3 12 răng m1.5 (bánh răng kép) → G4 18 răng m1.5 liền bánh răng khuyết. Servo MG90S 360 kéo được lò xo Ø13 dây 1.5 (~6 kgf·cm ở bánh răng khuyết); ~2.5–3 s/phát. Bánh răng khuyết + G4 quay trên vít M3 × 40, bánh răng kép trên vít M3 × 20; hộp số bắt 3 vít M3 vào thân, servo bắt mặt ngoài hộp số. Đã canh pha răng, không va chạm.
+- Cảnh lắp ráp thêm vật tư không in: lò xo piston (xoắn thật), lò xo băng đạn, O-ring piston 14×2 + O-ring đầu xi lanh 6×1.5, 4 vít M3 × 8 nắp, 2 vít servo M2 + vít giữa trục servo; servo + công tắc hành trình đã có.
+- Sửa bánh răng: phần khuyết cắt đúng giữa khe răng (hết mảnh răng nhọn thừa), giữ 4 răng nguyên; công tắc hành trình chuyển xuống dưới bánh răng, vấu trên bánh răng gạt ở 110° (răng còn ăn chắc, mũi ống đẩy đã lùi qua băng đạn); ống đẩy ngắn 2 mm.
+- **Nháp 2 — piston nén khí, bắn từng viên, servo 360:** xi lanh Ø18 + piston gioăng O-ring 14×2, ống đẩy Ø6 liền piston vừa đẩy đạn vào nòng vừa dẫn khí; đạn mới có váy Ø7.5 kín nòng Ø7.7; servo quay liên tục 360 (MG90S/FS90R) quay bánh răng khuyết m1.5, công tắc hành trình dừng servo ở trạng thái lên đạn sẵn → bấm là bắn ngay 1 viên. Xi lanh in riêng (in đứng cho lòng tròn nhẵn).
 - Tạo sản phẩm, kế thừa khung từ `xe-tang-trinh-sat` v1.2.0.
+- Nháp 1 cơ chế bắn (`src/sung.forma`): piston lò xo + bánh răng khuyết 12 răng m1.5 (giữ 4) trên motor N20, 1 vòng = 1 phát, kéo 17 mm (đã kiểm ăn khớp 0–108°); băng đạn 5 viên tự nạp (2 môi giữ, lò xo đẩy), nòng Ø7.6 dài 75, viên đạn riêng Ø7 × 13 đáy khoét lõm.
