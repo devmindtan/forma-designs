@@ -2,7 +2,7 @@
 
 Mới nhất ở trên.
 
-## Nháp sau v1.1.0 — 2026-12-15 (sửa thẳng trên main theo yêu cầu)
+## v1.1.1 — 2026-12-15 — trụ + núm giữ lò xo cóc (in lại vỏ hộp số, cần cóc)
 - Trụ tựa lò xo cóc trên vỏ hộp số: hạ xuống và dời vào trong (tâm x 14, z 13.1, 4 × 8.6 × 5.4), nằm **trọn trong biên dạng vỏ**, chân vuông bám kín mặt vỏ (trước đó chìa ra ngoài mép xiên, chỉ bám một phần). Lò xo cóc dài ~8.
 - Cần cóc (đỏ): thêm **núm Ø2.4 dài 2.5** ở mặt đối diện trụ, xỏ vào lòng lò xo Ø4 → lò xo không tuột khi lắp và khi ấn.
 
