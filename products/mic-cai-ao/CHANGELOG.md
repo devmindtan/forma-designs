@@ -6,6 +6,7 @@
 - Bên trong 2 lớp: trước ESP32 D1 Mini đứng; sau TP4056 (USB-C ra đáy) + LiPo 502030. INMP441 trên nắp, thu âm lên đầu mic. Nút ở mặt trước. Kẹp áo sau lưng (ε 0.62 %).
 - Chi tiết mới `dau_mic` (in úp miệng xuống). Bản cũ lưu `archive/v0.3_hop-bo-tron-luoi.forma`. Mã sinh: `src/gen_mic.py`.
 - Kiểm: mọi cặp giao = 0; tất cả chi tiết kín, 1 khối.
+- Sửa (người dùng: "phần đầu trông rời rạc"): đầu mic to lên **Ø31** (gần bằng bề ngang thân 37), trụ 7 + vòm, đai Ø32 ôm chân; 5 vòng lỗ; nắp đổi cùng màu đen với thân, bo mép R1.6 → thân + đầu thành một khối liền. Cao tổng 88.5. Kiểm lại: giao = 0, kín.
 
 ## Nháp — 2026-12-15 (nhánh mic-cai-ao/nhap): trông giống mic hơn
 - Mặt trước có **lưới mic tròn Ø29**: lõm 0.6, viền nổi 0.9, 102 lỗ Ø1.2 xếp tổ ong bước 2.3.

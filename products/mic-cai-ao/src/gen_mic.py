@@ -13,9 +13,9 @@ def rrect(x0, y0, x1, y1, r, n=8):
 W, D, R = 37.0, 18.0, 8.0      # mat cat than (x, y), bo goc
 T = 1.6                         # thanh
 ZT = 64.0                       # dinh than
-RH = 12.0                       # ban kinh dau mic
+RH = 15.5                       # ban kinh dau mic
 ZH0 = ZT + 2.0                  # day dau mic (tren nap)
-ZH1 = ZH0 + 8.0                # het phan tru, bat dau vom
+ZH1 = ZH0 + 7.0                # het phan tru, bat dau vom
 out = rrect(-W/2, -D/2, W/2, D/2, R)
 inn = rrect(-W/2+T, -D/2+T, W/2-T, D/2-T, R-T)
 
@@ -26,8 +26,8 @@ for z in []:
     for i in range(n):
         a = 360*i/n + (5 if int((z-ZH0)/2.4) % 2 else 0)
         holes += f"  | cut(cyl(0.7, 4, segs=12) | rot(0, 90, 0) | move({RH - 0.8:.2f}, 0, {z:.2f}) | rot(0, 0, {a + 0.37:.2f}))\n"
-for k, lat in enumerate([4, 20, 36, 52]):
-    n = max(6, int(26*math.cos(math.radians(lat))))
+for k, lat in enumerate([6, 19, 32, 45, 58]):
+    n = max(6, int(34*math.cos(math.radians(lat))))
     for i in range(n):
         a = 360*i/n + (180/n if k % 2 else 0)
         # diem tren vom: tam (0,0,ZH1), ban kinh RH, vi do lat
@@ -50,14 +50,14 @@ than = extrude2d({P(out)}, 0, {ZT}) | bevel(bottom_rim, 2, segs=6)
   | cut(cyl(1.55, 4, segs=16) | rot(90, 0, 0) | move(0, -8.5, 18)) | cut(cyl(1.55, 4, segs=16) | rot(90, 0, 0) | move(0, -8.5, 42))
   | mat("pla", color=(0.2, 0.2, 0.22), roughness=0.5)
 # nap: tam {ZT}..{ZT+2} + go long vao than + coc O{2*RH-4} cao 2 cho dau mic up vao + 2 vau ke INMP441
-nap = extrude2d({P(out)}, {ZT}, {ZT + 2}) | bevel(top_rim, 1)
+nap = extrude2d({P(out)}, {ZT}, {ZT + 2}) | bevel(top_rim, 1.6, segs=6)
   | add(extrude2d({P(rrect(-W/2+T+0.2, -D/2+T+0.2, W/2-T-0.2, D/2-T-0.2, R-T-0.2))}, {ZT - 3}, {ZT}) | cut(extrude2d({P(rrect(-W/2+T+1.4, -D/2+T+1.4, W/2-T-1.4, D/2-T-1.4, R-T-1.4))}, {ZT - 4}, {ZT + 1})))
   | add(pipe({RH - 1.8}, {RH - 3.2}, 3, segs=64) | align_z0({ZT + 2}) | intersect(box(30, 6, 10) | move(0, 0, {ZT + 3})))
   | cut(box(8, 4, 6) | move(0, -2, {ZT + 1}))
-  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-dau_mic = cyl({RH}, 8, segs=96) | align_z0({ZH0}) | add(sphere({RH}, segs=96) | move(0, 0, {ZH1}) | cut(box(30, 30, 20) | move(0, 0, {ZH1 - 10})))
-  | cut(cyl({RH - 1.6}, 8.02, segs=96) | align_z0({ZH0 - 0.01})) | cut(sphere({RH - 1.6}, segs=96) | move(0, 0, {ZH1}))
-  | add(pipe({RH + 0.5}, {RH - 1}, 1.4, segs=96) | align_z0({ZH0 + 1.2}) | bevel(top_rim, 0.4) | bevel(bottom_rim, 0.4))
+  | mat("pla", color=(0.2, 0.2, 0.22), roughness=0.5)
+dau_mic = cyl({RH}, 7, segs=96) | align_z0({ZH0}) | add(sphere({RH}, segs=96) | move(0, 0, {ZH1}) | cut(box(40, 40, 20) | move(0, 0, {ZH1 - 10})))
+  | cut(cyl({RH - 1.6}, 7.02, segs=96) | align_z0({ZH0 - 0.01})) | cut(sphere({RH - 1.6}, segs=96) | move(0, 0, {ZH1}))
+  | add(pipe({RH + 0.6}, {RH - 1}, 2.2, segs=96) | align_z0({ZH0}) | bevel(top_rim, 0.5) | bevel(bottom_rim, 0.5))
 {holes}  | mat("luoi", color=(0.15, 0.15, 0.17), roughness=0.35, metallic=0.4)
 chup = cyl(2.8, 3.2, segs=32) | align_z0(0) | bevel(top_rim, 0.6) | add(cyl(4.2, 0.55, segs=32) | align_z0(0))
   | rot(-90, 0, 0) | move(0, 6.85, 51)

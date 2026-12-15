@@ -1,6 +1,6 @@
 # Mic cài áo không dây (mic-cai-ao)
 
-Mic cài áo không dây dáng **mic mini**: thân dẹt 37 × 18 × 64 + đầu mic tròn lưới Ø24, cao ~86: **ghi âm** truyền qua Wi-Fi sang điện thoại/máy tính (không thẻ nhớ) và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
+Mic cài áo không dây dáng **mic mini**: thân dẹt 37 × 18 × 64 + đầu mic tròn lưới Ø31, cao ~89: **ghi âm** truyền qua Wi-Fi sang điện thoại/máy tính (không thẻ nhớ) và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
 
 - **Phiên bản hiện hành:** _(chưa phát hành)_
 - **Trạng thái:** nháp (nhánh `mic-cai-ao/nhap`)
