@@ -2,6 +2,11 @@
 
 Mới nhất ở trên.
 
+## v1.0.1 — 2026-12-15 — tay quay + núm cầm rời
+- Lắp lẫn với v1.0.0, chỉ in lại tay quay + núm.
+- Núm cầm **rời** (`num_cam`), quay tự do quanh vít M3×16 vặn vào trụ ren Ø2.7 ở đầu cánh tay quay; khe 0.2 dưới núm, đầu vít chìm trong hốc Ø6.2.
+- Tay quay làm lại cho liền mạch: cánh **thon** từ đầu Ø14 (ôm trục) về đầu Ø10 (chân núm), bo vát 0.8; núm hình trống Ø8.8 cao 12 (thay khối hộp + trụ trơn).
+
 ## v1.0.0 — 2026-12-15 — súng xoay tay
 - Phát hành module súng xoay tay (nhánh `xe-tang-tan-cong/sung-tay`). 17 chi tiết in.
 - Rà lắp ráp trước khi phát hành:
