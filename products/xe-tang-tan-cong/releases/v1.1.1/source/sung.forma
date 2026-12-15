@@ -220,7 +220,12 @@ nap_sung = box(94.4, 30, 3) | move(-16.8, 0, 15.5) | bevel(vertical, 2) | bevel(
   | add(box(76, 18, 4.5) | move(-19, 0, 11.75) | cut(cyl(11.2, 80, segs=64) | rot(0, 90, 0) | move(-19, 0, 0)))
   | cut(cyl(1.7, 8, segs=24) | move(-58, 13.1, 15)) | cut(cyl(1.7, 8, segs=24) | move(-58, -13.1, 15))
   | cut(cyl(1.7, 8, segs=24) | move(-2, 13.1, 15)) | cut(cyl(1.7, 8, segs=24) | move(-2, -13.1, 15))
-  | add(box(2, 6.6, 6) | move(31.25, 0, 17))
+  | cut(box(4.2, 6.8, 1.5) | move(28.3, 0, 16.25))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# VAU NAP (vau_nap): in roi, DAN vao hoc 4.2 x 6.8 sau 1.5 o dau nap than (x 26.2..30.4). Vau 2 x 6.6 bit khe ong day tren vach truoc.
+#   Lam phang mat tren nap. In: ngam (tab) nam ban, vau dung len -> khong overhang.
+vau_nap = box(1.85, 6.6, 6) | move(31.325, 0, 17)
+  | add(box(4.1, 6.6, 1.5) | move(28.35, 0, 16.25))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # --- canh: LEN DAN SAN (piston lui het, vien dan nam tren moi giu, coc giu moc rang banh coc) ---
 pis = piston | move(-17.28, 0, 0)

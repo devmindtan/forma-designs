@@ -1,7 +1,8 @@
 # xe-tang-tan-cong v1.1.1 — module súng xoay tay
 
-Sửa so với v1.1.0 (in lại **vỏ hộp số (4)**, **cần cóc (18)**, in thêm **trụ lò xo (19)**; còn lại dùng chung v1.1.0):
+Sửa so với v1.1.0 (in lại **vỏ hộp số (4)**, **cần cóc (18)**, in thêm **trụ lò xo (19)**, **vấu nắp (20)**, in lại **nắp thân (2)**; còn lại dùng chung v1.1.0):
 - **Trụ tựa lò xo cóc in rời (19)**, **chân dán giữ nguyên vuông 4.4 × 5.8** (diện tích dán tối đa), chỉ vát 1.2 quanh đầu ngoài. Chốt Ø2.4 cắm vào lỗ Ø2.8 trên mặt vỏ hộp số để canh vị trí, rồi **dán** (keo 502/epoxy). Vỏ hộp số in phẳng hơn, không còn khối nhô.
+- **Vấu nắp thân in rời (20)**, dán vào hốc 4.2 × 6.8 sâu 1.5 ở đầu nắp → nắp in phẳng, không còn vấu treo.
 - Cần cóc có núm Ø2.4 dài 2.5 xỏ vào lò xo; trụ có lỗ Ø4.6 giữ đầu kia (hình: trụ lò xo, trái nhìn phía chân dán + chốt, phải nhìn phía đầu vát) → lò xo không tuột.
 
 ![](images/09_lo_xo_coc.png)
@@ -55,6 +56,7 @@ Súng khí nén bắn từng viên cho tháp pháo xe tăng: **xoay tay quay đ�
 | 17 | Núm cầm (quay tự do) | `num_cam` | 1 | úp, hốc đầu ốc xuống bàn | PLA |
 | 18 | Cóc giữ / cần bắn | `coc_giu` | 1 | mặt ngoài xuống bàn | PETG |
 | 19 | Trụ lò xo cóc (dán) | `tru_lo_xo` | 1 | mặt có lỗ lò xo xuống, chốt lên | PLA |
+| 20 | Vấu nắp thân (dán) | `vau_nap` | 1 | nằm nghiêng (mặt 6.6 xuống bàn) | PLA |
 
 Thông số in: lớp 0.2, 4 đường viền, độ đặc 40% cho bánh răng và piston, 20% cho phần còn lại.
 
@@ -94,7 +96,7 @@ File in nằm trong `print/stl/` và `print/3mf/`, đã xoay sẵn theo hướng
 9. **Cóc giữ (18):** đặt lên góc trên vỏ hộp số, vặn vít M3×30 xuyên qua cóc và vỏ vào thân. Nhét lò xo cóc giữa trụ trên vỏ và cần đỏ.
 10. **Băng đạn:** cắm vào giếng trên thân, nạp đạn, rồi đặt đế đẩy, lò xo và nắp băng đạn.
 10b. **Trụ lò xo (19):** cắm chốt vào lỗ Ø2.8 trên mặt vỏ hộp số (lỗ lò xo quay về phía cần đỏ), nhỏ keo, giữ 1 phút. Sau đó mới đặt lò xo và lắp cần.
-11. **Nắp thân:** vấu nhỏ ở đầu nắp lọt vào khe trên vách trước. 4 vít M3×8.
+11. **Nắp thân:** dán vấu (20) vào hốc ở đầu nắp (mặt phẳng ngang mặt nắp, phần vấu thò ra khỏi đầu nắp). Đậy nắp: vấu lọt vào khe trên vách trước. 4 vít M3×8.
 
 ![](images/08_thu_tu_lap.png)
 
