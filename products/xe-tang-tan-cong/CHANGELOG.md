@@ -3,8 +3,10 @@
 Mới nhất ở trên.
 
 ## Nháp — 2026-12-15 (nhánh xe-tang-tan-cong/sung-tay)
-- Thêm bản **kích hoạt thủ công** `src/sung_tay.forma`: kéo núm ra sau 20 mm để lên đạn, lẫy tự bắt vào khấc trên thanh piston; bấm nút bên hông để bắn. Bỏ servo, hộp số, bánh răng khuyết, công tắc hành trình.
-- Đạn: lỗ đuôi Ø6 → **Ø4 sâu 3**, nhỏ hơn mũi ống đẩy Ø6 để ống đẩy không chui vào và kẹt đuôi đạn.
+- **Bản xoay tay**: thay servo + hộp số bằng **tay quay** (dài 24, chốt cầm Ø7) gắn liền bánh răng khuyết. Bánh cóc 18 răng + **cóc giữ** (cần đỏ, lò xo bút bi) giữ lại sau mỗi 20°. Xoay tới tiếng tách ~110° là lên đạn xong; **ấn đầu cần về phía sau** để bắn.
+- Bỏ servo, hộp số, bánh răng kép, công tắc hành trình; thân bỏ hốc công tắc, thêm trụ tựa lò xo cóc; lỗ trục A thành lỗ ren Ø2.7 (vít M3×40 bắt từ phía tay quay).
+- Đạn: lỗ đuôi Ø6 → **Ø4 sâu 3**, nhỏ hơn mũi ống đẩy Ø6 để ống đẩy không chui vào kẹt đuôi đạn.
+- Thử kéo-núm-lẫy-trượt lưu ở `archive/v0.3_keo-num.forma` (không dùng).
 
 ## Nháp — 2026-12-12
 - O-ring theo hàng đã mua: đầu piston **14 × 2.4** (rãnh đáy Ø14.1, rộng 3), đầu xi lanh **6 × 2** (rãnh Ø9.3, rộng 2.6), ép ~18%. Lò xo băng đạn **0.5 × OD7.3**: thêm núm định tâm Ø5.8 cao 1.5 dưới nắp băng và trên miếng đẩy đạn.
