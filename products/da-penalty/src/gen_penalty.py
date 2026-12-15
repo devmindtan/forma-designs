@@ -49,7 +49,7 @@ def kprof():
     for d, h in [(0, 3.6), (6, 3.6), (12, 6.0), (18, 8.0), (23, 10.0), (28, 10.0), (30, 8.0)]:
         L.append((h, ZP + d)); L.insert(0, (-h, ZP + d))
     return L
-km = circ(0, ZP, 4.1, 40)
+km = circ(0, ZP, 5.5, 40)
 kb = rrect(-6, ZP + 20, 6, ZP + 28, 2)
 kl = kprof()
 src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/thiet-ke)
@@ -57,25 +57,19 @@ src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/t
 #
 # LINH KIEN MUA (GIA DINH theo so lieu pho bien — chua do that, can nguoi dung xac nhan):
 #   - Bi ve O16.
-#   - Cang servo 1 nhanh: hub O7, dai 15 tu tam, ngon 4, day 1.6.
-#   - Servo SG90: than 22.5 x 12.2 x 22.7, tai 32.2 x 2.5 (tu day 15.9..18.4), lo tai cach 27.8, truc cach dau than 6,
-#     dinh truc + cang (horn) cach day ~33. Horn chu thap 20 x 6 x 1.6 + vit tam.
-#   - Joystick KY-023: PCB 26 x 34 x 1.6, vom O19 cao ~16 tren PCB (lay tam PCB).
-#   - Arduino Nano: 18 x 45, chan header xuong (nhua 2.5 + chan 6), cong mini USB o dau ngan.
-#     Do tren 2 be o 2 DAU NGAN (vung khong co header), mat duoi PCB z 17 -> du cho cam dau Dupont cai duoi chan.
-#     Dau xa: vach chan + 2 got z 18.8..20 (luon dau PCB vao duoi got roi ha dau USB xuong); dau USB: 2 vach ke.
+#   BAN CO: khong servo / joystick / Nano. Thu mon dieu khien bang can gat phia sau khung thanh.
 #   - Lo xo nen can sut: trong >= 5.4, ngoai <= 9, dai tu do ~25, day 0.6.
-#   - Vit: M3 x 8 (xoay mam, nap che, mai, nap hop), M2 x 6 (servo kem theo).
+#   - Vit: M3 x 8 (xoay mam, nap che, mai), M3 x 10 + long den (can gat).
 #
 # CHI TIEU NGHIEM THU:
 #   C1 Bong lot giua cac thanh mang sut (khe 1/phia), can sut cham sau bong luc nghi.
 #   C2 Mam sut xoay 3 nac -{AIM:.0f} / 0 / +{AIM:.0f} do; bong toi khung thanh lech y ~ -30 / 0 / +30 (dung giua 3 vung, mieng thanh 90).
 #   C3 Nap che: tu phia khung thanh khong thay mang (chi thay khe mieng truoc); mam xoay het nac khong cham nap.
-#   C4 Thu mon xoay quanh truc o CHAN (servo duoi) +-70 do: khong cham cot, thanh ben, mai, san; nghieng 70 chan bong tai y 30.
+#   C4 Thu mon xoay quanh truc o CHAN (truc D + can gat phia sau, CO hoan toan) +-70 do: khong cham cot, thanh ben, mai, san; nghieng 70 chan bong tai y 30.
 #   C5 Moi cap chi tiet giao = 0 (tru vit vao lo ren).
 #   C6 In duoc: kin 1 khoi; thanh >= 1.2 cho cho chiu luc; khong overhang > 45 theo huong in ghi duoi.
 #
-# HUONG IN: san, de_thanh, mai_thanh, nap_hop, mam_sut: mat day xuong. nap_che: dung (noc bac cau 44).
+# HUONG IN: san, de_thanh, mai_thanh, mam_sut: mat day xuong. nap_che: dung (noc bac cau 44).
 #   thu_mon: nam, mat truoc xuong. mai_thanh: phang. can_sut: dung, num xuong. dau_sut: mat phang xuong.
 
 # ---------- SAN: 2 tam day {T} (in nhanh, vua ban 220): san_1 x -55..40 (cho da), san_2 x 40..130; noi duoi en ----------
@@ -132,29 +126,16 @@ nap_che = box(60, 48, 24) | move(-16, 0, 12) | bevel(vertical, 3)
 
 # ---------- DE KHUNG THANH (de_thanh): x 130..195; mieng thanh 90 x 40; hop dien x 148..195 ----------
 #   Servo SG90 nam DUOI: than tua ban (day than z -2.4), truc doc x huong ve san tai (y 0, z {ZP}); khe san cho truc/cang/thu mon.
-de_thanh = box(65, 120, {T}) | move(162.5, 0, -{T/2}) | bevel(vertical, 4)
-  | cut(extrude2d({P(dove(30, 0.15))}, -5, 1)) | cut(extrude2d({P(dove(-30, 0.15))}, -5, 1))
+de_thanh = box(38.5, 120, 2.4) | move(149.25, 0, -1.2) | bevel(vertical, 4)
+  | cut(extrude2d([(129.00,25.85),(138.15,23.85),(138.15,36.15),(129.00,34.15)], -5, 1)) | cut(extrude2d([(129.00,-34.15),(138.15,-36.15),(138.15,-23.85),(129.00,-25.85)], -5, 1))
   | add(box(6, 6, 40) | move(133, 48, 20)) | add(box(6, 6, 40) | move(133, -48, 20))
   | add(box(12, 2, 40) | move(142, 50, 20)) | add(box(12, 2, 40) | move(142, -50, 20))
-  | add(box(47, 120, 40) | move(171.5, 0, 20) | bevel(vertical, 4) | cut(box(43, 116, 46) | move(171.5, 0, 23)))
   | add(box(4, 4, 40) | move(152, 56, 20)) | add(box(4, 4, 40) | move(152, -56, 20))
-  | add(box(4, 4, 40) | move(191, 56, 20)) | add(box(4, 4, 40) | move(191, -56, 20))
-  | add(box(4, 4, 40) | move(180, 56, 20)) | add(box(4, 4, 40) | move(180, -56, 20))
   | cut(cyl(1.35, 12, segs=24) | move(133, 48, 36)) | cut(cyl(1.35, 12, segs=24) | move(133, -48, 36))
   | cut(cyl(1.35, 12, segs=24) | move(152, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(152, -56, 36))
-  | cut(cyl(1.35, 12, segs=24) | move(191, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(191, -56, 36))
-  | cut(cyl(1.35, 12, segs=24) | move(180, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(180, -56, 36))
-  | add(box(16, 3.3, 17) | move(163, -55.85, 8.5)) | add(box(2.5, 1.2, 21) | move(156.5, -58.0, 10.5)) | add(box(2.5, 1.2, 21) | move(169.5, -58.0, 10.5))
-  | add(box(16, 2.6, 17) | move(163, -13.3, 8.5)) | add(box(16, 1.0, 21) | move(163, -11.5, 10.5))
-  | add(box(3, 3.2, 1.2) | move(156.5, -12.4, 19.4)) | add(box(3, 3.2, 1.2) | move(169.5, -12.4, 19.4))
-  | cut(box(12, 4, 8) | move(163, -60, 20.6))
-  | add(box(3, 34, 14) | move(158.6, 5.5, 7))
-  | cut(box(23.4, 23.1, 30) | move(161.85, 5.25, 0)) | cut(box(3, 33, 30) | move(155.85, 5.25, 0))
-  | cut(cyl(0.9, 6, segs=16) | rot(0, 90, 0) | move(158.6, -8.65, {ZP})) | cut(cyl(0.9, 6, segs=16) | rot(0, 90, 0) | move(158.6, 19.15, {ZP}))
-  | cut(box(14, 14, 20) | move(143.5, 0, 0))
-  | cut(box(3, 15, 11) | move(149, 0, 4.5))
-  | add(box(3, 3, 27.9) | move(160, 25.5, 13.95)) | add(box(3, 3, 27.9) | move(191, 25.5, 13.95))
-  | add(box(3, 3, 27.9) | move(160, 48.5, 13.95)) | add(box(3, 3, 27.9) | move(191, 48.5, 13.95))
+  | cut(box(5, 14, 20) | move(138.25, 0, 0))
+  | add(box(4, 16, 9.5) | move(142.5, 0, 4.75) | bevel(top_rim, 1.5)) | add(box(4, 16, 9.5) | move(166.5, 0, 4.75) | bevel(top_rim, 1.5))
+  | cut(cyl(3.2, 40, segs=40) | rot(0, 90, 0) | move(155, 0, {ZP}))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
 # ---------- MAI THANH (mai_thanh): xa ngang + mai z 40..42, x 130..156 ----------
@@ -163,34 +144,27 @@ mai_thanh = extrude2d([(130,-51),(148,-51),(148,-60),(156,-60),(156,60),(148,60)
   | cut(cyl(1.7, 6, segs=24) | move(152, 56, 41)) | cut(cyl(1.7, 6, segs=24) | move(152, -56, 41))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
-# ---------- NAP HOP (nap_hop): z 40..42, x 156..195; lo vom joystick O18 (vom O19 tam z 36 -> o z 40 vom chi con O17.2, khe 0.4; vat mieng tren) tai (175.5, 37); 4 chan ep PCB ----------
-nap_hop = box(39, 120, 2) | move(175.5, 0, 41) | bevel(vertical, 4) | bevel(top_rim, 0.6)
-  | cut(cyl(9.0, 6, segs=64) | move(175.5, 37, 41)) | cut(cone(9.0, 9.8, 0.81) | move(175.5, 37, 41.2))
-  | add(box(3, 3, 10.5) | move(160, 25.5, 34.75)) | add(box(3, 3, 10.5) | move(191, 25.5, 34.75))
-  | add(box(3, 3, 10.5) | move(160, 48.5, 34.75)) | add(box(3, 3, 10.5) | move(191, 48.5, 34.75))
-  | cut(cyl(1.7, 6, segs=24) | move(191, 56, 41)) | cut(cyl(1.7, 6, segs=24) | move(191, -56, 41))
-  | cut(cyl(1.7, 6, segs=24) | move(180, 56, 41)) | cut(cyl(1.7, 6, segs=24) | move(180, -56, 41))
-  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-
-# ---------- THU MON (thu_mon): tam day 3 (x 137..140), truc o chan (y 0, z {ZP}); hoc cang servo 1 nhanh (huong len) mat sau ----------
+# ---------- THU MON (thu_mon): tam day 3 (x 137..140), truc o chan (y 0, z {ZP}); lo D (O6.3, mat phang z +2.2) lap truc, dan keo ----------
 thu_mon = extrude2d({P(km)}, 0, 3) | add(extrude2d({P(kl)}, 0, 3)) | add(extrude2d({P(kb)}, 0, 3))
   | add(extrude2d({P(circ(0, ZP + 30.3, 5))}, 0, 3))
   | bevel(top_rim, 0.6)
-  | cut(extrude2d({P(hull(circ(0, ZP, 3.6) + circ(0, ZP + 15, 2.1)))}, 1.3, 4))
-  | cut(cyl(1.1, 10, segs=16) | move(0, {ZP}, 0))
   | rot(90, 0, 0) | rot(0, 0, 90) | move(137, 0, 0)
+  | cut(cyl(3.15, 10, segs=40) | rot(0, 90, 0) | move(138, 0, {ZP}) | cut(box(12, 10, 4) | move(138, 0, {ZP} + 2.2 + 2)))
   | mat("tm", color=(0.95, 0.55, 0.15), roughness=0.5)
 
-# ---------- MUA SAN (hien thi) ----------
-servo = box(22.7, 22.5, 12.2) | move(161.65, 5.25, {ZP}) | add(box(2.5, 32.2, 12) | move(155.85, 5.25, {ZP}))
-  | add(cyl(2.5, 10, segs=24) | rot(0, 90, 0) | move(145.3, 0, {ZP}))
-  | add(extrude2d({P(hull(circ(0, ZP, 3.5) + circ(0, ZP + 15, 2)))}, 0, 1.6) | rot(90, 0, 0) | rot(0, 0, 90) | move(140, 0, 0))
-  | mat("servo", color=(0.2, 0.3, 0.8))
-nano = box(18, 45, 1.6) | move(163, -34.5, 17.8) | add(box(7.5, 4, 4) | move(163, -57.5, 20.6))
-  | add(box(2.5, 38.1, 2.5) | move(155.37, -34.5, 15.75)) | add(box(2.5, 38.1, 2.5) | move(170.63, -34.5, 15.75))
-  | add(box(0.64, 36, 6) | move(155.37, -34.5, 11.5)) | add(box(0.64, 36, 6) | move(170.63, -34.5, 11.5)) | mat("pcb", color=(0.1, 0.3, 0.6))
-joystick = box(34, 26, 1.6) | move(175.5, 37, 28.7) | add(box(20, 20, 9) | move(175.5, 37, 34)) | add(sphere(9.5) | move(175.5, 37, 36) | cut(box(30, 30, 30) | move(175.5, 37, 21)))
-  | add(cyl(2, 12, segs=16) | move(175.5, 37, 48)) | mat("js", color=(0.12, 0.12, 0.14))
+# ---------- TRUC THU MON (truc_tm): truc D O6 (mat phang tren, cach tam 2.2) x 137..174.5, qua 2 goi O6.4 (x 140.5..144.5, 164.5..168.5)
+#   In NAM tren mat phang D. Dau sau lo O2.5 sau 8 cho vit M3 x 10 giu can gat.
+truc_tm = cyl(3, 37.5, segs=40) | align_z0(0) | rot(0, 90, 0) | move(137, 0, {ZP}) | cut(box(50, 10, 4) | move(156, 0, {ZP} + 2.2 + 2))
+  | cut(cyl(1.25, 8, segs=20) | align_z0(0) | rot(0, -90, 0) | move(174.5, 0, {ZP}))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# ---------- CAN GAT (can_gat): moay O11 x 169..175.5 (day moay z -1.8, cao hon mat ban 0.6) lo D, tay dung 6 x 6 toi z 44, num cau O14. Nghieng can trai/phai = thu mon do trai/phai.
+#   Day sau 1 (x 174.5..175.5) lo O3.4: vit M3 x 10 + long den ep can vao dau truc. In: nam, mat x 175.5 xuong.
+can_gat = cyl(5.5, 6.5, segs=48) | align_z0(0) | rot(0, 90, 0) | move(169, 0, {ZP})
+  | add(box(6, 6, 38) | move(172.25, 0, {ZP} + 19))
+  | add(sphere(7) | move(172.25, 0, 46))
+  | cut(cyl(3.15, 5.6, segs=40) | rot(0, 90, 0) | move(171.7, 0, {ZP}) | cut(box(12, 10, 4) | move(171.7, 0, {ZP} + 2.2 + 2)))
+  | cut(cyl(1.7, 4, segs=24) | rot(0, 90, 0) | move(175, 0, {ZP}))
+  | mat("tm", color=(0.95, 0.55, 0.15), roughness=0.5)
 '''
 open(os.path.join(H, "da_penalty.forma"), "w").write(src)
 print("ok")

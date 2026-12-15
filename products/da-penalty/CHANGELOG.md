@@ -8,4 +8,5 @@
 - **Nano không còn lơ lửng:** bỏ 2 ray dọc (đâm vào hàng header), thay bằng 2 bệ đỡ ở 2 đầu ngắn của mạch (chỗ không có chân), mặt dưới PCB cao 17 → đủ chỗ cắm dây Dupont cái vào chân. Đầu xa có vách chặn + 2 gót đè; đầu USB có 2 vách kê, lỗ USB trên vách hộp nâng lên theo.
 - **Lỗ joystick nhỏ lại:** Ø20.6 → Ø18 (khe 0.4 quanh vòm ở mặt dưới nắp), vát miệng trên → không còn nhìn thấy bên trong hộp.
 - **Mâm sút liền khối:** tấm đáy thành hình chữ nhật thẳng hàng với 2 vách bên (trước phình ra ở trục, lòi gờ), vát mép trên chung.
+- **Thủ môn chuyển sang cơ hoàn toàn** (người dùng: phản ứng nhanh hơn): bỏ servo SG90, joystick, Nano, hộp điện và nắp hộp. Thủ môn dán vào **trục chữ D Ø6** chạy qua 2 gối trên đế, đầu sau gắn **cần gạt** (núm cầu Ø14, cao 46) bắt vít M3 — nghiêng cần là thủ môn đổ theo. Đế khung thành ngắn lại còn x 130..168.5. Kiểm: thủ môn ±70° cách gối/sàn ≥ 0.5, trục cách gối 0.2, cần cách gối 0.5.
 - Linh kiện mua: kích thước GIẢ ĐỊNH theo số liệu phổ biến, chờ người dùng đo.
