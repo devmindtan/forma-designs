@@ -2,6 +2,9 @@
 
 Mới nhất ở trên.
 
+## Nháp sau v1.0.0 — 2026-12-15 (nhánh xe-tang-tan-cong/tay-quay-dep)
+- Tay quay làm lại cho liền mạch: cánh **thon** từ đầu Ø14 (ôm trục) về đầu Ø10 (chân núm), bo vát 0.8; núm cầm **hình trống** Ø8.8 cao 13 (thay khối hộp + trụ trơn).
+
 ## v1.0.0 — 2026-12-15 — súng xoay tay
 - Phát hành module súng xoay tay (nhánh `xe-tang-tan-cong/sung-tay`). 17 chi tiết in.
 - Rà lắp ráp trước khi phát hành:
