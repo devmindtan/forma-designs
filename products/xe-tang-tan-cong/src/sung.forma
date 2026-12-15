@@ -15,6 +15,8 @@
 #
 # VIEN DAN (dan): dai 13: vay sau O7.5 dai 3 (khoet coc O4 sau 3: NHO HON mui ong day O6 -> ong day ty vao vanh duoi, khong chui vao duoc), than O7.0, mui vom.
 #     In dung, day xuong ban.
+# ONG DAY (tren piston) dai 28.8: mui toi x 48.5 (vua qua gieng bang dan, day vien dan vao nong), lui het x 28.5.
+# THAN: khe 6.8 tu tren xuong truc o vach x 26.8..32.3 de ha cum xi lanh + piston tu tren xuong (ong day lot qua); nap than dai toi x 30.4 + vau 2 x 6.6 bit khe o khoi gieng bang dan.
 # NONG (nong): ong O12 / long O7.7, dai 60, cam ep hoc O12.2 sau 8.
 # XI LANH (xi_lanh) [nhap sau v1.0.1: doi len truoc 20, x -38..21.5]: ong O22/O18 lien dau xi lanh day 5 (x 1.5..6.5), lo ong day O6.2
 #     + ranh O-ring 6 x 2 (day ranh O9.3, rong 2.6 -> ep 18%). Khe day 6.4 cho thanh rang CHI o x -38..-5.6 (ho duoi de luon piston tu sau), luon nam SAU gioang piston ke ca khi lui het (gioang -4.5) -> buong nen kin.
@@ -67,8 +69,8 @@ _rang = extrude2d([(-1.76,-12.9),(-0.63,-16),(0.63,-16),(1.76,-12.9)], -3, 3) | 
 piston = cyl(8.85, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
   | cut(pipe(9.5, 7.05, 3) | align_z0(0) | rot(0, 90, 0) | move(-4.8, 0, 0))
   | add(pipe(8.6, 7.3, 26.1) | align_z0(0) | rot(0, 90, 0) | move(-32.3, 0, 0))
-  | add(cyl(3, 30.3, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-0.3, 0, 0))
-  | cut(cyl(1.5, 31, segs=24) | align_z0(0) | rot(0, 90, 0) | move(-0.5, 0, 0))
+  | add(cyl(3, 28.8, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-0.3, 0, 0))
+  | cut(cyl(1.5, 29.5, segs=24) | align_z0(0) | rot(0, 90, 0) | move(-0.5, 0, 0))
   | cut(cyl(0.6, 8, segs=16) | rot(90, 0, 0) | move(0.6, 0, 0))
   | cut(cyl(0.6, 8, segs=16) | move(0.6, 0, 0))
   | move(20, 0, 0)
@@ -187,6 +189,7 @@ than_sung = extrude2d([(-62,14),(51,14),(57,8),(57,-8),(32,-8),(29,-19),(9,-19),
   | cut(cyl(11.2, 88.9, segs=64) | rot(0, 90, 0) | move(-17.65, 0, 0))
   | cut(box(88.9, 22.4, 20) | move(-17.65, 0, 10))
   | cut(cyl(3.3, 7, segs=40) | rot(0, 90, 0) | move(29.5, 0, 0))
+  | cut(box(5.9, 6.8, 23.6) | move(29.55, 0, 8.4))
   | cut(cyl(3.95, 17, segs=40) | rot(0, 90, 0) | move(40.5, 0, 0))
   | cut(box(16.4, 10.7, 30) | move(40.5, 0, 11.85))
   | cut(cyl(6.1, 8.2, segs=64) | rot(0, 90, 0) | move(53.1, 0, 0))
@@ -200,10 +203,11 @@ than_sung = extrude2d([(-62,14),(51,14),(57,8),(57,-8),(32,-8),(29,-19),(9,-19),
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-58, -13.1, 0))
   | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, 13.1, 0)) | cut(cyl(1.35, 8, segs=24) | align_z0(7) | move(-2, -13.1, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-nap_sung = box(92, 30, 3) | move(-18, 0, 15.5) | bevel(vertical, 2) | bevel(top_rim, 0.6)
+nap_sung = box(94.4, 30, 3) | move(-16.8, 0, 15.5) | bevel(vertical, 2) | bevel(top_rim, 0.6)
   | add(box(76, 18, 4.5) | move(-19, 0, 11.75) | cut(cyl(11.2, 80, segs=64) | rot(0, 90, 0) | move(-19, 0, 0)))
   | cut(cyl(1.7, 8, segs=24) | move(-58, 13.1, 15)) | cut(cyl(1.7, 8, segs=24) | move(-58, -13.1, 15))
   | cut(cyl(1.7, 8, segs=24) | move(-2, 13.1, 15)) | cut(cyl(1.7, 8, segs=24) | move(-2, -13.1, 15))
+  | add(box(2, 6.6, 6) | move(31.25, 0, 17))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # --- canh: LEN DAN SAN (piston lui het, vien dan nam tren moi giu, coc giu moc rang banh coc) ---
 pis = piston | move(-17.28, 0, 0)

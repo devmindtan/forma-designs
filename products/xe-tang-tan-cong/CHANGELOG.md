@@ -6,6 +6,12 @@ Mới nhất ở trên.
 - **Sửa lỗi xì hơi + không lắp được piston:** v1.0.x có khe thanh răng ở đáy xi lanh chạy tới x −4, nằm **trước** giooăng piston khi lên đạn → khí thoát qua khe suốt 16 mm đầu hành trình; khe còn bị vách kín 4 mm ở đuôi nên không luồn piston vào được.
 - Dời xi lanh, nút xi lanh, đầu + váy + ống đẩy piston, nòng, băng đạn lên trước 20 mm; thanh răng + hộp số giữ nguyên. Khe xi lanh chỉ còn x −38…−5.6, **hở ra đuôi** để luồn thanh răng; luôn nằm sau giooăng (−4.5 khi lùi hết).
 - Nút xi lanh khoét rãnh cho thanh răng chạy qua. Thân dài thêm 20 ở phía trước, nắp thân dài 92.
+- **Thứ tự lắp không vướng** (kiểm bằng thả cụm từ z +25 xuống 0 và trượt bánh răng theo trục y, giao = 0 mọi bước):
+  1. Luồn piston vào xi lanh từ đuôi (thanh răng theo khe), bỏ lò xo, cắm nút → được **cụm xi lanh**.
+  2. Thả cụm xi lanh từ trên xuống thân, piston ở vị trí tới (chưa có bánh răng nên thanh răng không vướng). Ống đẩy lọt qua **khe 6.8 mới** trên vách trước.
+  3. Luồn bánh răng khuyết từ mặt +y theo trục vào lỗ Ø22 (răng trượt vào giữa các răng thanh răng), xỏ vít trục A.
+  4. Nắp thân (dài tới x 30.4 + vấu 2 × 6.6 bịt khe).
+- Ống đẩy ngắn 1.5 (mũi tới x 48.5) để không đâm vách trước giếng băng đạn khi thả.
 - Không lắp lẫn với v1.0.x (thân, nắp, xi lanh, piston, nút xi lanh).
 
 ## v1.0.1 — 2026-12-15 — tay quay + núm cầm rời
