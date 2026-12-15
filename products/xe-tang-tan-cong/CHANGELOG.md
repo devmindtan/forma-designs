@@ -3,8 +3,9 @@
 Mới nhất ở trên.
 
 ## Nháp — 2026-12-15 (nhánh xe-tang-tan-cong/sung-tay)
-- **Bản xoay tay**: thay servo + hộp số bằng **tay quay** (dài 24, chốt cầm Ø7) gắn liền bánh răng khuyết. Bánh cóc 18 răng + **cóc giữ** (cần đỏ, lò xo bút bi) giữ lại sau mỗi 20°. Xoay tới tiếng tách ~110° là lên đạn xong; **ấn đầu cần về phía sau** để bắn.
-- Bỏ servo, hộp số, bánh răng kép, công tắc hành trình; thân bỏ hốc công tắc, thêm trụ tựa lò xo cóc; lỗ trục A thành lỗ ren Ø2.7 (vít M3×40 bắt từ phía tay quay).
+- **Bản xoay tay có hộp số**: giữ hộp số 2 cấp 4.5:1 của bản servo, thay servo bằng **tay quay** (dài 18, chốt cầm Ø7) trên bánh răng 12 răng m1.25. Lực tay ~1 kg, xoay ~1.4 vòng mới lên đạn xong.
+- **Bánh cóc** 18 răng trên trục tay quay, ngoài mặt hộp số + **cóc giữ** (cần đỏ, trục là vít hộp số x 26, lò xo bút bi Ø4×9). Ấn đầu cần về phía sau để bắn; tay quay quay ngược khi bắn.
+- Bỏ servo, công tắc hành trình, 2 tai bắt vít servo trên hộp số; thêm trụ ren Ø2.7 trên tấm lưng hộp số làm trục tay quay (vít M3×28).
 - Đạn: lỗ đuôi Ø6 → **Ø4 sâu 3**, nhỏ hơn mũi ống đẩy Ø6 để ống đẩy không chui vào kẹt đuôi đạn.
 - Thử kéo-núm-lẫy-trượt lưu ở `archive/v0.3_keo-num.forma` (không dùng).
 
