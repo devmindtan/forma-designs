@@ -4,6 +4,14 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-tan-cong v1.0.0 — 2026-12-15
+- **Rà theo thứ tự lắp trước khi phát hành:** chi tiết liền khối nằm hai bên một vách (bánh răng trong hộp + tay quay ngoài hộp) → không lắp được; tách rời, nối bằng đầu lục giác + vít. Vỏ kín 2 mặt nhốt bánh răng → hở 1 mặt + tấm che rời.
+- Lỗ tấm che phải đủ to để luồn chi tiết đã lắp trước (bánh răng khuyết Ø21 qua lỗ Ø22.6).
+- Cơ cấu cóc: kiểm bằng `intersect` khi quay ngược vài độ (phải chạm = chặn) và nghiêng cóc (phải không chạm = nhả).
+- Đuôi đạn có lỗ: lỗ phải **nhỏ hơn** mũi ống đẩy, nếu không ống đẩy chui vào kẹt đạn (người dùng phát hiện).
+- "Xoay nạp bằng tay" = giữ hộp số, thay servo bằng tay quay; không tự đổi sang cơ cấu khác (kéo núm). Kéo thẳng không hộp số thì quá nặng (~2.5 kg).
+- Một thư mục `src/` chỉ một file `.forma` có cảnh lắp, nếu không web mở nhầm file.
+
 ## xe-tang-tan-cong (nháp) — 2026-12-12
 - **Kiểm tra hở bắt buộc trước khi gửi:** tô đỏ mọi chi tiết bên trong, render vỏ từ 6 hướng + lật úp (front/back/left/right/top/bottom/iso). Chỗ nào thấy đỏ là hở. Lint không bắt lỗi này. Người dùng bắt được 3 lần liên tiếp trước khi có bước này (script mẫu: `products/xe-tang-tan-cong/src/kiem_tra_ho.py`).
 - Gọt thân theo biên dạng → rà lại MỌI hốc bên trong (hốc bánh răng, rãnh piston, xi lanh) xem còn ≥ 1.5 vách; nắp phải phủ hết rãnh mở phía trên.

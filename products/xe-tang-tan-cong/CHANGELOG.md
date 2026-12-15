@@ -2,7 +2,14 @@
 
 Mới nhất ở trên.
 
-## Nháp — 2026-12-15 (nhánh xe-tang-tan-cong/sung-tay)
+## v1.0.0 — 2026-12-15 — súng xoay tay
+- Phát hành module súng xoay tay (nhánh `xe-tang-tan-cong/sung-tay`). 17 chi tiết in.
+- Rà lắp ráp trước khi phát hành:
+  - Vỏ hộp số kín 2 mặt nhốt bánh răng → vỏ hở mặt sau + **tấm lưng rời** dày 0.95, lỗ Ø22.6 để luồn bánh răng khuyết.
+  - Tay quay liền bánh răng nằm 2 bên vách hộp → **tay quay rời**, cắm đầu lục giác 8.
+  - Trụ trục tay quay chuyển từ vỏ hộp số sang mặt thân. Vít cóc M3×30, vít tay quay M3×30.
+
+### Quá trình nháp
 - **Bản xoay tay có hộp số**: giữ hộp số 2 cấp 4.5:1 của bản servo, thay servo bằng **tay quay** (dài 18, chốt cầm Ø7) trên bánh răng 12 răng m1.25. Lực tay ~1 kg, xoay ~1.4 vòng mới lên đạn xong.
 - **Bánh cóc** 18 răng trên trục tay quay, ngoài mặt hộp số + **cóc giữ** (cần đỏ, trục là vít hộp số x 26, lò xo bút bi Ø4×9). Ấn đầu cần về phía sau để bắn; tay quay quay ngược khi bắn.
 - Bỏ servo, công tắc hành trình, 2 tai bắt vít servo trên hộp số; thêm trụ ren Ø2.7 trên tấm lưng hộp số làm trục tay quay (vít M3×28).
