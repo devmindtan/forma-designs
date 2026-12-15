@@ -4,6 +4,10 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## 2026-12-15 — xe-tang-tan-cong v1.1.2
+- Piston PETG trong xi lanh in: khe 0.15/bên ở vành đầu và 0.4/bên ở váy là **quá chật** (cạ, không mượt). Dùng ≥ 0.5/bên cho vành có O-ring (O-ring lo kín), ≥ 0.6–0.7/bên cho váy dài; răng trong rãnh ≥ 0.6/bên.
+- Ống/trụ dài nhô khỏi chi tiết lớn: **in rời + chốt dán** (in nằm ngang cho chắc) thay vì in đứng liền. Lỗ dẫn khí nhỏ Ø1.2 khó in sạch → thay bằng rãnh dọc hở trên mặt trụ.
+
 ## xe-tang-tan-cong v1.1.0 — 2026-12-15
 - **Xi lanh có khe cho thanh răng:** khe phải luôn nằm SAU giooăng piston ở mọi vị trí hành trình, kể cả lùi hết — nếu không khí thoát qua khe (v1.0.x mất 16/20 mm nén). Kiểm bằng dò `box(1,1,1) ∩ xi_lanh` dọc trục phía trước giooăng.
 - Khe phải hở ra tới đầu mà chi tiết luồn vào, nếu không thanh răng bị chặn.

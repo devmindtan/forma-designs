@@ -2,7 +2,7 @@
 
 Mới nhất ở trên.
 
-## Nháp sau v1.1.1 — 2026-12-15 (nhánh xe-tang-tan-cong/khe-piston)
+## v1.1.2 — 2026-12-15 — piston trơn, ống đẩy in rời (in lại piston, nút xi lanh; in thêm ống đẩy)
 - Người dùng: piston chật, ống có răng cạ vào vỏ xi lanh; lòng chứa lò xo thì ổn; đế đỡ lò xo cần dày hơn.
 - Đầu piston Ø17.7 → **Ø17.4** (khe 0.15 → 0.3/bên). **Váy có răng Ø17.2 → Ø16.6** (khe 0.4 → **0.7**/bên), cả đoạn nối dài. Lòng váy giữ **Ø14.6**; váy dày 1.0.
 - **Thanh răng + răng rộng 6 → 5.2** (khe 0.2 → **0.6**/bên trong rãnh 6.4).
