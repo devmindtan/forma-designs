@@ -2,6 +2,16 @@
 
 Mới nhất ở trên.
 
+## Nháp sau v1.1.1 — 2026-12-15 (nhánh xe-tang-tan-cong/khe-piston)
+- Người dùng: piston chật, ống có răng cạ vào vỏ xi lanh; lòng chứa lò xo thì ổn; đế đỡ lò xo cần dày hơn.
+- Đầu piston Ø17.7 → **Ø17.4** (khe 0.15 → 0.3/bên). **Váy có răng Ø17.2 → Ø16.6** (khe 0.4 → **0.7**/bên), cả đoạn nối dài. Lòng váy giữ **Ø14.6**; váy dày 1.0.
+- **Thanh răng + răng rộng 6 → 5.2** (khe 0.2 → **0.6**/bên trong rãnh 6.4).
+- **Đĩa đế lò xo** trên nút xi lanh dày **1.5 → 2.5** (dày về phía sau, mặt tựa lò xo giữ nguyên).
+- **Vành đầu piston Ø17.4 → Ø17.0** (khe 0.5/bên) để không cạ thành; rãnh O-ring giữ nguyên → O-ring vẫn ép 18 %, buồng nén kín.
+- **Ống đẩy tách rời** (`ong_day`, chi tiết mới): trụ **đặc** Ø6 dài 28.8, chốt Ø4 dài 4.3 **dán** vào lỗ Ø4.3 sâu 4.6 trên mặt piston. Bỏ lỗ dọc Ø3 và 2 lỗ ngang Ø1.2; thay bằng **2 rãnh dọc 1.0 × 0.8** trên/dưới thân trụ để hơi vẫn qua gioăng đầu xi lanh ra nòng. In nằm ngang.
+- In lại **piston (5)**, **nút xi lanh (6)**, in thêm **ống đẩy**.
+- Kiểm: piston, ống đẩy, nút xi lanh kín 1 khối; giao với mọi chi tiết = 0 ở vị trí lùi; piston + ống đẩy ở vị trí tới với xi lanh, nút xi lanh, thân, nắp = 0.
+
 ## v1.1.1 — 2026-12-15 — trụ + núm giữ lò xo cóc (in lại vỏ hộp số, cần cóc)
 - (Sửa thẳng vào v1.1.1) Vấu đầu nắp thân **tách thành `vau_nap` (20)**: ngàm 4.1 × 6.6 × 1.5 dán vào hốc 4.2 × 6.8 sâu 1.5 trên nắp, mặt trên phẳng.
 - (Sửa thẳng vào v1.1.1 theo yêu cầu người dùng) Trụ lò xo cóc **tách thành chi tiết rời `tru_lo_xo` (19)**, chân dán vuông 4.4 × 5.8 nguyên diện tích, chỉ vát 1.2 đầu ngoài, chốt Ø2.4 × 1.5 vào lỗ Ø2.8 sâu 1.8 trên vỏ hộp số, dán keo.
