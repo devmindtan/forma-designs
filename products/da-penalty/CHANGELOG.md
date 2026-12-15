@@ -12,5 +12,5 @@
 - **Khung thành có lưới + mái hở:** lưới sau (x 154..155.2, 102 × 40) và 2 lưới bên (x 136..154.6) ô vuông 5 × 5, nan 1.5, liền đế; chừa ô trống quanh trục. Mái chỉ còn xà ngang + 2 thanh bên, khoét giữa → nhìn thấy thủ môn từ trên. Cần gạt thấp lại: núm tâm z 26 (trước 46), thấp hơn đầu thủ môn.
 - **Bóng in** thay bi ve (người dùng: bi nặng, sút mạnh quá): 2 nửa cầu rỗng Ø16 dán lại, gờ định vị khe 0.15, ~1.4 g.
 - **Sân rộng 200** (trước 120), dài 205, **chia 4 tấm** (100/105 × 140/60, dày 2.4) ghép đuôi én 2 chiều. Khung thành **150 × 72**, thủ môn to theo (tầm với ~66 từ trục chân).
-- **Sút 6+ góc:** mâm 2 tầng — mâm xoay **tự do** (bỏ 3 nấc) + máng nghiêng quanh trục ngang: con trượt đẩy vào = chúi 6° (sệt), kéo ra = ngóc 11° (bổng, tựa 2 ray). **Gờ cao 2.6 ở mũi máng** giữ bóng khi chúi. Kiểm: xoay ±25° cả 2 độ cao không chạm nắp che/sân.
+- **Sút 6+ góc:** mâm 2 tầng — mâm xoay **tự do** (bỏ 3 nấc) + máng nghiêng quanh trục ngang: con trượt đẩy vào = chúi 6° (sệt), kéo ra = ngóc 11° (bổng, tựa 2 ray). ~~gờ 2.6 ở mũi máng~~ → **lỗ Ø4.4 dưới chỗ đặt bóng** (người dùng: gờ làm lệch góc bay): bóng lún 0.3, mép lỗ giữ tới dốc 16° > chúi 6°; khi sút bóng chỉ nhấc 0.3. Kiểm: xoay ±25° cả 2 độ cao không chạm nắp che/sân.
 - Linh kiện mua: kích thước GIẢ ĐỊNH theo số liệu phổ biến, chờ người dùng đo.

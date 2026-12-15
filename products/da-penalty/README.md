@@ -5,7 +5,7 @@
 - **Firmware:** không cần — bản cơ hoàn toàn, không vi điều khiển.
 
 Hai người chơi:
-- **Người đá:** thả bóng in Ø16 vào lỗ trên nắp che. Xoay mâm sút **tự do** sang trái/phải (tới ~±18°, bóng tới sát cột). Chọn độ cao bằng **con trượt** phía sau: đẩy vào = sút sệt (máng chúi 6°, gờ ở mũi giữ bóng), kéo ra = sút bổng (máng ngóc 11°). Kéo núm lùi ~10 mm rồi thả. Nắp che giấu hướng và độ cao.
+- **Người đá:** thả bóng in Ø16 vào lỗ trên nắp che. Xoay mâm sút **tự do** sang trái/phải (tới ~±18°, bóng tới sát cột). Chọn độ cao bằng **con trượt** phía sau: đẩy vào = sút sệt (máng chúi 6°, lỗ nhỏ dưới bóng giữ bóng không lăn ra), kéo ra = sút bổng (máng ngóc 11°). Kéo núm lùi ~10 mm rồi thả. Nắp che giấu hướng và độ cao.
 - **Thủ môn:** ngồi sau khung thành, nghiêng **cần gạt** trái/phải — cần nối thẳng với thủ môn qua trục chữ D Ø6 nằm sát sàn, thủ môn đổ người ±70° quanh trục ở **chân** theo đúng tay người chơi (cơ hoàn toàn, phản ứng tức thì).
 
 ## Chi tiết
@@ -20,7 +20,7 @@ Hai người chơi:
 | 6 | Xà ngang + khung mái | `mai_thanh` | 1 | phẳng |
 | 7 | Nắp che mâm sút | `nap_che` | 1 | đứng |
 | 8 | Mâm xoay (2 cột trục nghiêng, 2 ray) | `mam_xoay` | 1 | đáy xuống |
-| 9 | Máng sút (gờ giữ bóng ở mũi) | `mang_sut` | 1 | đáy xuống |
+| 9 | Máng sút (lỗ giữ bóng Ø4.4) | `mang_sut` | 1 | đáy xuống |
 | 10 | Con trượt chọn độ cao | `con_truot` | 1 | nằm |
 | 11 | Cần sút + núm | `can_sut` | 1 | đứng, núm xuống |
 | 12 | Đầu sút (dán vào cần) | `dau_sut` | 1 | mặt phẳng xuống |

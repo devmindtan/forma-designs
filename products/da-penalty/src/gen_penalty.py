@@ -124,7 +124,8 @@ src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/t
 {t1}{t2}{t3}{t4}
 # ---------- MAM SUT: 2 tang ----------
 #   mam_xoay: xoay ngang (yaw) TU DO quanh vit M3 tai ({PIV[0]}, 0) (khong nac — ngam goc bat ky, nap che chan o ~+-{AIM:.0f} do = cot khung thanh).
-#   mang_sut co GO CHAN BONG o mui (x 9..11, cao 2.6 tren day mang): bong khong lan ra khi chui mui; cu sut day bong vuot go.
+#   mang_sut: LO O4.4 duoi cho dat bong (khong go chan -> khong lam lech duong bay). Bong lun 0.3 vao lo, mep lo giu bong
+#     toi doc asin(2.2/8) = 16 do > chui 6 do -> khong lan ra. Khi sut bong chi nhac 0.3 -> gan nhu khong doi goc bay.
 #     2 cot truoc giu truc nghieng (vit M3 x 8 moi ben, lo O3.4 tren cot, O2.7 ren tren tai mang) tai (x {PX}, z {PZ}).
 #     2 ray dan con truot. Vit xoay siet vua tay -> mam dung yen o goc da chinh (ma sat).
 #   mang_sut: mang bong + vach sau + vach dan huong, nghieng (pitch) quanh truc ({PX}, {PZ}):
@@ -140,14 +141,14 @@ mam_xoay = extrude2d({P(rrect(-56, -11, 8, 11, 3))}, 0.2, 2.2) | add(extrude2d({
 con_truot = box(12, 12, {ZK - 2.4}) | move(-46, 0, {2.4 + (ZK - 2.4)/2}) | bevel(vertical, 1)
   | add(box(20, 6, 6) | move(-62, 0, 5.4) | bevel(vertical, 1)) | add(sphere(4) | move(-72, 0, 6))
   | mat("tm", color=(0.95, 0.55, 0.15), roughness=0.5)
-mang_sut = box(61, 22, 2) | move(-19.5, 0, {FZ + 1})
-  | add(box(2, 18, 2.6) | move(10, 0, {FZ + 3.3}) | bevel(top_rim, 0.8))
+mang_sut = box(56, 22, 2) | move(-22, 0, {FZ + 1})
   | add(box(54, 2, 8) | move(-23, 10, {FZ + 6})) | add(box(54, 2, 8) | move(-23, -10, {FZ + 6}))
   | add(box(3, 22, 16) | move(-48.5, 0, {FZ + 8})) | add(box(2, 22, 14) | move(-33, 0, {FZ + 9}))
   | add(box(8, 2, 8) | move({PX}, 12, {PZ})) | add(box(8, 2, 8) | move({PX}, -12, {PZ}))
   | bevel(top_rim, 0.5)
   | cut(cyl(2.9, 30, segs=32) | rot(0, 90, 0) | move(-40, 0, {ZB}))
   | cut(cyl(1.35, 40, segs=24) | rot(90, 0, 0) | move({PX}, 0, {PZ}))
+  | cut(cyl(2.2, 6, segs=32) | move(0, 0, {FZ + 1}) | bevel(top_rim, 0.3))
   {TR_LOW}
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
