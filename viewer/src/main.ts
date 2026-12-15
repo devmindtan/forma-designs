@@ -11,7 +11,7 @@ interface FileRef { label: string; path: string }
 interface Scene { id: string; label: string; kind: "nhap" | "lap-rap" | "phat-hanh"; version?: string; path: string }
 interface Release { version: string; images: FileRef[]; downloads: FileRef[]; readme?: string }
 interface Product {
-  id: string; title: string; status: string; current?: string; readme?: string; changelog?: string;
+  id: string; title: string; status: string; current?: string; readme?: string; changelog?: string; firmware?: { text: string; url?: string };
   updated: number; scenes: Scene[]; releases: Release[]; draftImages: FileRef[]; draftDownloads: FileRef[];
 }
 
@@ -394,7 +394,7 @@ function renderProducts() {
   for (const p of products.filter((p) => !q || (p.id + p.title).toLowerCase().includes(q))) {
     const li = document.createElement("li");
     li.className = p.id === currentProduct?.id ? "on" : "";
-    li.innerHTML = `<div class="t">${p.id}</div><div class="s"><span class="badge ${p.current ? "rel" : "draft"}">${p.current ?? "nháp"}</span>${p.current && p.scenes.some((s) => s.kind === "nhap") ? ` <span class="badge draft">nháp</span>` : ""} ${p.scenes.length} cảnh · ${ago(p.updated)}</div>`;
+    li.innerHTML = `<div class="t">${p.id}</div><div class="s"><span class="badge ${p.current ? "rel" : "draft"}">${p.current ?? "nháp"}</span>${p.current && p.scenes.some((s) => s.kind === "nhap") ? ` <span class="badge draft">nháp</span>` : ""} ${p.firmware ? ` <span class="badge rel" title="Firmware: ${p.firmware.text.replace(/"/g, "&quot;")}">FW</span>` : ""} ${p.scenes.length} cảnh · ${ago(p.updated)}</div>`;
     li.onclick = () => selectProduct(p);
     ul.append(li);
   }
@@ -443,6 +443,10 @@ async function openInfo() {
   const p = currentProduct;
   if (!p) return;
   const tabs: [string, () => Promise<string> | string][] = [];
+  if (p.firmware) {
+    const fw = p.firmware;
+    tabs.push(["Firmware", async () => `<h3>Firmware</h3>${await marked.parse(fw.text)}${fw.url ? `<p><a href="${fw.url}" target="_blank">Mở repo firmware ↗</a></p>` : ""}`]);
+  }
   if (p.readme) tabs.push(["README", () => md(p.readme!)]);
   if (p.changelog) tabs.push(["CHANGELOG", () => md(p.changelog!)]);
   if (p.draftImages.length || p.draftDownloads.length)

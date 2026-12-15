@@ -64,3 +64,28 @@ Không đọc được (chặn truy cập tự động, HTTP 403): Printables, M
 - UZH FDM guideline — https://www.amf.uzh.ch/dam/jcr:fd1ee024-1a98-488b-89ec-ffd85befa786/Design-Guideline-FDM.pdf
 - Số chốt: thành ≥ 2 đường in (0.8), gân ≥ 1.2–1.5; overhang ≤ 45°; cầu ≤ 10 mm an toàn (≤ 20 nếu quạt tốt);
   dung sai chung ±0.3–0.5 → lỗ lắp ghép in thử hoặc khoan lại; fillet hướng XUỐNG bàn in tránh (thay bằng vát 45°).
+
+## Hộp pin 18650 in 3D (đọc 2026-12-14, hop-pin-18650-2s)
+- Khe quanh cell: **0.2 quá chặt với PLA**, 0.6 lỏng → dùng 0.4 (theo nhận xét người in trên MakerWorld).
+- Vát mép trên khe giúp đưa cell vào; khuyên PETG + 4 viền cho phần lò xo/khe chịu nhiệt.
+- Lấy pin: cửa sổ đáy (đẩy từ dưới) nếu đáy hở; hộp nằm trong khoang → khuyết lõm hai bên + ruy băng luồn dưới cell.
+- Lá tiếp điểm AA dùng được cho 18650 (lá 12–13 mm); lá đôi AA không dùng làm cầu nối được vì bước cell 18650 ~20 mm.
+- Dòng lớn: lò xo cực − nóng → dây cầu nối hàn, không dựa vào lò xo mảnh cho tải motor lâu.
+
+## Cơ cấu bắn & bánh răng in FDM (đọc 2026-12-12, cho xe-tang-tan-cong)
+
+- **Bánh răng in FDM** — Sovol (https://www.sovol3d.com/blogs/news/3d-printing-gears-that-actually-work-backlash-orientation-and-material-tips), Instructables "A Practical Guide to FDM 3D Printing Gears", HowToMechatronics "How To 3D Print Gears", QIDI "Fix gears that bind".
+  Module **1.5–2** cho béc 0.4 (m < 1 in không ra răng); **≥ 12 răng** (ít hơn răng bị cắt chân); bề rộng răng 8–15 × m;
+  bắt buộc có khe răng (backlash) ~0.15 — cách dễ nhất: **tăng khoảng tâm 0.3–0.4**; khoảng tâm chuẩn = m(z1+z2)/2.
+  → Đã áp dụng: sung nháp 1 đổi m1 → m1.5, 12 răng, khoảng tâm +0.4.
+- **Bánh răng khuyết (sector gear) in nhựa** — các dự án gel blaster: bánh răng khuyết in bằng nhựa dễ toè sau 2–3 băng; ép trục kim loại
+  vào bánh răng. → Nên in PETG/PLA+ infill 100 %, răng đầu tiên chịu va đập lớn nhất (khi vào khớp) — có thể làm răng đầu thấp hơn.
+- **Băng đạn in** (MakerWorld SURE.T halfDart/Talon mag; Finisher 3.0, Breacher shotgun trên Printables): lò xo băng đạn
+  lực đều, lò xo quá cứng làm kẹt cơ cấu tự nạp; thiết kế chừa nhiều khe lò xo để chỉnh lực.
+
+## Công cụ CAD cho agent (đọc 2026-12-12, chưa cài)
+
+- **build123d-mcp** (PyPI, Apache 2.0) — MCP chạy build123d, đo hình, render; kho `bd_warehouse` có bánh răng, ren, vòng bi, ốc vít tham số.
+- **agentcad** (github jdilla1277/agentcad, Apache 2.0) — agent viết CadQuery/build123d, tool lo xuất STEP, render, đo.
+- **vibe-cading** (CadQuery, AGPLv3, 2026-06) — thư viện bộ sinh tham số, bánh răng trụ chuẩn ISO `SpurGear.from_iso(...)`, có MCP.
+- Forma 0.4.6 đã có sẵn `gear(z,m,h,bore)`, `revolve`, `thread`, `loft`, `spec --topic ...` — dùng trước; chỉ thêm tool ngoài khi Forma thiếu.

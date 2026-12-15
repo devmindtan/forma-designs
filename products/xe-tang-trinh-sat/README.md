@@ -6,7 +6,7 @@ Xe tăng xích dài khoảng 18 cm, leo được địa hình. Gồm 2 motor TT 
 
 Đầy đủ BOM, vít, cách in, lắp ráp: xem README trong từng thư mục phát hành.
 
-- Firmware: `~/Documents/code/xe-tang-robot-firmware`.
+- **Firmware:** [devmindtan/xe-tang-robot-firmware](https://github.com/devmindtan/xe-tang-robot-firmware) — máy này: `~/Documents/code/xe-tang-robot-firmware`
 - Tên cũ: `xe-tang-robot` (đổi 2026-12-12; tag `xe-tang-robot/v1.0.0..v1.2.0` vẫn giữ), trước nữa `banh-xich-robot`.
 - Bản kế tiếp có vũ khí: [`xe-tang-tan-cong`](../xe-tang-tan-cong/).
 

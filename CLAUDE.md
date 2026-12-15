@@ -93,6 +93,12 @@ chạy kiểm từng chỉ tiêu, báo bảng **Chỉ tiêu | Cách kiểm | K�
    xác nhận xong. Kèm ảnh render cận cảnh chỗ vừa sửa (mặt cắt nếu là chi tiết bên trong).
 6. **Phản hồi in thử**: ghi vào CHANGELOG mục "Phản hồi in thử" của phiên bản đó → bản vá PATCH.
 
+## Firmware (người dùng 2026-12-14)
+
+Sản phẩm có vi điều khiển: **không viết firmware trong repo này và không viết firmware trong session thiết kế** — firmware ở
+repo riêng (`~/Documents/code/<san-pham>-firmware`, do session khác làm). README sản phẩm phải có dòng `- **Firmware:** <đường dẫn repo>`
+và mục "Mạch" ghi chân nối (giao tiếp cho firmware).
+
 ## Web xem 3D (viewer/)
 
 Mọi phiên bản hiện ở **trạng thái lắp ráp** (người dùng 2026-12-11), mặc định mở bản mới nhất:

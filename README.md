@@ -14,7 +14,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [ke-camera-ban](products/ke-camera-ban/) | Kê webcam kẹp mép bàn, ống lồng chỉnh cao, đầu nghiêng | [v1.0.0](products/ke-camera-ban/releases/v1.0.0/) | Chờ in thử |
 | [den-bao-toilet](products/den-bao-toilet/) | Đèn báo có người dán kính mờ toilet, tròn Ø94, PIR tự động, 4 pin AA | [v1.0.0](products/den-bao-toilet/releases/v1.0.0/) | Chờ in thử |
 | [vo-pi4-nhom](products/vo-pi4-nhom/) | Vỏ mini PC bọc hộp nhôm Pi 4 (2 quạt), chống bụi | [v1.0.0](products/vo-pi4-nhom/releases/v1.0.0/) | Chờ in thử |
-| [xe-tang-tan-cong](products/xe-tang-tan-cong/) | Xe tăng tấn công: khung xe trinh sát + tháp pháo, nòng, cơ chế bắn | — | Đang nghiên cứu |
+| [xe-tang-tan-cong](products/xe-tang-tan-cong/) | Xe tăng tấn công: module súng khí nén xoay tay lên đạn, ấn cần bắn (tháp pháo chưa làm) | [v1.1.1](products/xe-tang-tan-cong/releases/v1.1.1/) | Đã phát hành |
 | [xe-tang-trinh-sat](products/xe-tang-trinh-sat/) | Xe tăng trinh sát ~18 cm leo địa hình: xích mắt rời, 2 motor TT, trục thép xuyên thân, ESP32-CAM + L298N, nắp pin trượt | [v2.1.0](products/xe-tang-trinh-sat/releases/v2.1.0/) / [v1.3.0](products/xe-tang-trinh-sat/releases/v1.3.0/) | Đã phát hành |
 | [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh 58 × 19, trang trí bông tuyết | [v1.0.0](products/gia-remote/releases/v1.0.0/) | Chờ in thử |
 | [moc-treo-gio-meo](products/moc-treo-gio-meo/) | Móc treo giỏ bắt vít hình đầu mèo, móc J dẹt bo lõm gốc, 5 kg | [v1.0.0](products/moc-treo-gio-meo/releases/v1.0.0/) | Chờ in thử |

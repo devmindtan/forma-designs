@@ -4,6 +4,31 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-tan-cong v1.1.0 — 2026-12-15
+- **Xi lanh có khe cho thanh răng:** khe phải luôn nằm SAU giooăng piston ở mọi vị trí hành trình, kể cả lùi hết — nếu không khí thoát qua khe (v1.0.x mất 16/20 mm nén). Kiểm bằng dò `box(1,1,1) ∩ xi_lanh` dọc trục phía trước giooăng.
+- Khe phải hở ra tới đầu mà chi tiết luồn vào, nếu không thanh răng bị chặn.
+- Rà lắp bằng **mô phỏng đường lắp**: dời chi tiết theo hướng lắp (thả theo z, trượt theo trục) nhiều bước, `intersect` = 0 từng bước. Chi tiết nhô ra (ống đẩy) hay vướng vách khi thả.
+- Bánh răng ăn với thanh răng: lắp **bánh răng sau cùng, trượt theo trục** — răng tự lọt vào khe răng, không cần canh góc.
+- Rãnh O-ring trong lỗ (rãnh kín) khó lắp với chi tiết in liền: làm **hốc mở ở mặt đầu** + chi tiết kế bên giữ lại.
+- Chi tiết chịu kéo nối vào thành mỏng: kiểm chiều dài bám (v1.1.0 thanh răng bám 7.8 → 26 mm).
+- Người dùng xin số phiên bản nhảy bậc (1.1.1) → vẫn theo quy ước một bậc (1.1.0) và nói rõ lý do.
+
+## xe-tang-tan-cong v1.0.0 — 2026-12-15
+- **Rà theo thứ tự lắp trước khi phát hành:** chi tiết liền khối nằm hai bên một vách (bánh răng trong hộp + tay quay ngoài hộp) → không lắp được; tách rời, nối bằng đầu lục giác + vít. Vỏ kín 2 mặt nhốt bánh răng → hở 1 mặt + tấm che rời.
+- Lỗ tấm che phải đủ to để luồn chi tiết đã lắp trước (bánh răng khuyết Ø21 qua lỗ Ø22.6).
+- Cơ cấu cóc: kiểm bằng `intersect` khi quay ngược vài độ (phải chạm = chặn) và nghiêng cóc (phải không chạm = nhả).
+- Đuôi đạn có lỗ: lỗ phải **nhỏ hơn** mũi ống đẩy, nếu không ống đẩy chui vào kẹt đạn (người dùng phát hiện).
+- "Xoay nạp bằng tay" = giữ hộp số, thay servo bằng tay quay; không tự đổi sang cơ cấu khác (kéo núm). Kéo thẳng không hộp số thì quá nặng (~2.5 kg).
+- Một thư mục `src/` chỉ một file `.forma` có cảnh lắp, nếu không web mở nhầm file.
+
+## xe-tang-tan-cong (nháp) — 2026-12-12
+- **Kiểm tra hở bắt buộc trước khi gửi:** tô đỏ mọi chi tiết bên trong, render vỏ từ 6 hướng + lật úp (front/back/left/right/top/bottom/iso). Chỗ nào thấy đỏ là hở. Lint không bắt lỗi này. Người dùng bắt được 3 lần liên tiếp trước khi có bước này (script mẫu: `products/xe-tang-tan-cong/src/kiem_tra_ho.py`).
+- Gọt thân theo biên dạng → rà lại MỌI hốc bên trong (hốc bánh răng, rãnh piston, xi lanh) xem còn ≥ 1.5 vách; nắp phải phủ hết rãnh mở phía trên.
+- Vỏ hộp số gắn ngoài phải kín cả mặt áp vào thân — thân có thể không che hết.
+- Bánh răng khuyết: mép cắt đặt ở **giữa khe răng** (răng ở k·360/z), không cắt ngang răng.
+- Bánh răng ăn khớp: kiểm bằng `intersect` quét theo góc; dời thử thanh răng ±1.2 để chứng minh có ăn (vol > 0), không chỉ "empty".
+- Cảnh lắp ráp cho web phải tên `work/lap*.forma` / `xe*.forma`, không thì web hiện file src (chi tiết ở tư thế gốc).
+
 ## 2026-12-14 · tổng hợp từ tay-cam-dieu-khien / yoyo / viewer
 
 - **Linh kiện mua: lấy BẢN VẼ NHÀ SX trước khi vẽ, và hỏi đúng mã hàng.** Tay cầm vẽ theo Waveshare 2.8" nhưng người dùng
