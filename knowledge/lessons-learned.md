@@ -4,6 +4,15 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+## xe-tang-tan-cong v1.1.0 — 2026-12-15
+- **Xi lanh có khe cho thanh răng:** khe phải luôn nằm SAU giooăng piston ở mọi vị trí hành trình, kể cả lùi hết — nếu không khí thoát qua khe (v1.0.x mất 16/20 mm nén). Kiểm bằng dò `box(1,1,1) ∩ xi_lanh` dọc trục phía trước giooăng.
+- Khe phải hở ra tới đầu mà chi tiết luồn vào, nếu không thanh răng bị chặn.
+- Rà lắp bằng **mô phỏng đường lắp**: dời chi tiết theo hướng lắp (thả theo z, trượt theo trục) nhiều bước, `intersect` = 0 từng bước. Chi tiết nhô ra (ống đẩy) hay vướng vách khi thả.
+- Bánh răng ăn với thanh răng: lắp **bánh răng sau cùng, trượt theo trục** — răng tự lọt vào khe răng, không cần canh góc.
+- Rãnh O-ring trong lỗ (rãnh kín) khó lắp với chi tiết in liền: làm **hốc mở ở mặt đầu** + chi tiết kế bên giữ lại.
+- Chi tiết chịu kéo nối vào thành mỏng: kiểm chiều dài bám (v1.1.0 thanh răng bám 7.8 → 26 mm).
+- Người dùng xin số phiên bản nhảy bậc (1.1.1) → vẫn theo quy ước một bậc (1.1.0) và nói rõ lý do.
+
 ## xe-tang-tan-cong v1.0.0 — 2026-12-15
 - **Rà theo thứ tự lắp trước khi phát hành:** chi tiết liền khối nằm hai bên một vách (bánh răng trong hộp + tay quay ngoài hộp) → không lắp được; tách rời, nối bằng đầu lục giác + vít. Vỏ kín 2 mặt nhốt bánh răng → hở 1 mặt + tấm che rời.
 - Lỗ tấm che phải đủ to để luồn chi tiết đã lắp trước (bánh răng khuyết Ø21 qua lỗ Ø22.6).
