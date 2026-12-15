@@ -1,5 +1,9 @@
 # Changelog — mic-cai-ao
 
+## Nháp — 2026-12-15 (nhánh mic-cai-ao/nhap): trông giống mic hơn
+- Mặt trước có **lưới mic tròn Ø29**: lõm 0.6, viền nổi 0.9, 102 lỗ Ø1.2 xếp tổ ong bước 2.3.
+- Lỗ âm INMP441 (Ø2 + ống dẫn âm) dời về **tâm lưới** (9, 0); module mic dời theo. Kiểm: mọi cặp giao = 0, nắp 1 khối kín, viền nằm trong đường bao.
+
 ## [Chưa phát hành]
 
 ### Nháp — 2026-12-14: bỏ thẻ nhớ, ghi âm truyền Wi-Fi
