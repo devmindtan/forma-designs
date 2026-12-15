@@ -7,6 +7,7 @@
 - **Đầu mic khóa vào nắp**: 4 ngón lẫy trên nắp, vấu 0.15 ăn vào rãnh trong đầu mic (ε 1.1 %, ngón in dọc Z ≤ giới hạn giảm 50 %).
 - **Pin chốt LiPo 602030** (30 × 20 × 6, người dùng chốt). ESP32 chọn: ESP32-WROOM-32 D1 Mini Type-C (kích thước chưa đo, giả định 39 × 31).
 - Kiểm: các cặp giao = 0; mọi chi tiết kín, 1 khối; không lòi ra ngoài thân (sai số đa giác < 0.1).
+- **Vòng đáy không tuột** (người dùng hỏi): 6 ngón lẫy, vấu trong 0.25 ăn vào rãnh quanh đáy thân (z 4.6–5.4); gờ đáy 1.2 đỡ dưới thân. ε 1.4 % (ngón in dọc Z). Kéo xuống phải bẻ ngón ra bằng móng tay.
 
 ## Nháp — 2026-12-15 (nhánh mic-cai-ao/nhap): dáng mic mini
 - Người dùng: hộp vuông có lưới vẫn "không giống mic", muốn **gọn lại giống mic**, **giữ pin LiPo**.
