@@ -31,10 +31,10 @@ DX = G - 130.0              # khung thanh doi so voi ban cu
 YS = 40.0                   # duong ghep doc san (y)
 XS = 45.0                   # duong ghep ngang san (x)
 # MANG SUT nghieng (pitch) quanh truc y tai (PX, PZ): SET = chui mui 6 do (bong lan sat dat), BONG = ngoc mui len
-PX, PZ = 2.0, 18.0
+PX, PZ = -15.0, 11.0          # TAM KHOP CAU (x, z), y 0
 FZ = 20.0                   # day mang (mat duoi) khi nam ngang
 ZB = FZ + 2 + 8             # tam bong / truc can sut khi nam ngang = 30
-LOW, HIGH = 6.0, -11.0      # goc rot(0, a, 0): + = chui mui, - = ngoc mui
+LOW, HIGH = 6.0, -11.0      # tu the hien thi (chui 6) / vi du ngoc 11 — khop cau cho moi goc giua      # goc rot(0, a, 0): + = chui mui, - = ngoc mui
 def rotp(x, y, a):
     a = math.radians(a); dx, dy = x-PIV[0], y-PIV[1]
     return (PIV[0]+dx*math.cos(a)-dy*math.sin(a), PIV[1]+dx*math.sin(a)+dy*math.cos(a))
@@ -69,7 +69,7 @@ def tile(name, x0, x1, y0, y1, extra):
 hood_holes = "".join(f"  | cut(cyl(1.35, 10, segs=24) | move({x}, {y}, 0))\n" for x in (-38, 6) for y in (31, -31))
 t1 = tile("san_1", -55, XS, -100, YS,
     tongue(dove(-60, 0, XS)) + tongue(dove(0, 0, XS)) + tongue(doveY(0)) +
-    f"  | cut(cyl(1.35, 10, segs=24) | move({PIV[0]}, 0, 0))\n" + hood_holes)
+    f"  | cut(cyl(1.35, 10, segs=24) | move({PX}, 12, 0)) | cut(cyl(1.35, 10, segs=24) | move({PX}, -12, 0))\n" + hood_holes)
 t2 = tile("san_2", -55, XS, YS, 100, tongue(dove(70, 0, XS)) + pocket(doveY(0, 0.15)))
 t3 = tile("san_3", XS, G, -100, YS,
     pocket(dove(-60, 0.15, XS)) + pocket(dove(0, 0.15, XS)) + tongue(dove(-60, 0, G)) + tongue(dove(20, 0, G)) + tongue(doveY(100)))
@@ -116,39 +116,43 @@ src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/t
 #   C7 Bong in: 2 nua khop go dinh vi, khong giao nhau; tong O16.
 #   C6 In duoc: kin 1 khoi; thanh >= 1.2 cho cho chiu luc; khong overhang > 45 theo huong in ghi duoi.
 #
-# HUONG IN: san_1..4, de_thanh, mai_thanh, mam_xoay, mang_sut (nam ngang), con_truot: mat day xuong. nap_che: dung (noc bac cau 44).
+# HUONG IN: san_1..4, de_thanh, mai_thanh, de_khop, mang_sut (nam ngang), chot_cau (mat cat day bi xuong): mat day xuong. nap_che: dung (noc bac cau 44).
 #   thu_mon: nam, mat truoc xuong. mai_thanh: phang. can_sut: dung, num xuong. dau_sut: mat phang xuong.
 
 # ---------- SAN: 4 tam day {T}, ghep duoi en tha tu tren xuong. Duong ghep x {XS}, y {YS} (tranh truc xoay + nac o y 0) ----------
 #   san_1 100 x 140 (cho da: truc mam, 3 nac, 4 lo vit nap che), san_2 100 x 60, san_3 105 x 140, san_4 105 x 60.
 {t1}{t2}{t3}{t4}
-# ---------- MAM SUT: 2 tang ----------
-#   mam_xoay: xoay ngang (yaw) TU DO quanh vit M3 tai ({PIV[0]}, 0) (khong nac — ngam goc bat ky, nap che chan o ~+-{AIM:.0f} do = cot khung thanh).
-#   mang_sut: LO O4.4 duoi cho dat bong (khong go chan -> khong lam lech duong bay). Bong lun 0.3 vao lo, mep lo giu bong
-#     toi doc asin(2.2/8) = 16 do > chui 6 do -> khong lan ra. Khi sut bong chi nhac 0.3 -> gan nhu khong doi goc bay.
-#     2 cot truoc giu truc nghieng (vit M3 x 8 moi ben, lo O3.4 tren cot, O2.7 ren tren tai mang) tai (x {PX}, z {PZ}).
-#     2 ray dan con truot. Vit xoay siet vua tay -> mam dung yen o goc da chinh (ma sat).
-#   mang_sut: mang bong + vach sau + vach dan huong, nghieng (pitch) quanh truc ({PX}, {PZ}):
-#     con truot DAY VAO -> ke duoi mang -> chui mui {LOW} do: bong lan sat dat -> GOC DUOI.
-#     con truot KEO RA -> duoi mang ha xuong tua 2 ray (z 10) -> ngoc mui {-HIGH} do -> GOC TREN.
-#   ==> 3 huong x 2 do cao = 6 goc. Tat ca nam duoi nap che, thu mon khong thay.
-mam_xoay = extrude2d({P(rrect(-56, -11, 8, 11, 3))}, 0.2, 2.2) | add(extrude2d({P(rrect(-6, -16.5, 8, 16.5, 3))}, 0.2, 2.2)) | bevel(bottom_rim, 0.4) | bevel(top_rim, 0.5)
-  | add(box(8, 2.8, 20) | move({PX}, 14.6, 12.2) | bevel(top_rim, 1)) | add(box(8, 2.8, 20) | move({PX}, -14.6, 12.2) | bevel(top_rim, 1))
-  | cut(cyl(1.7, 40, segs=24) | rot(90, 0, 0) | move({PX}, 0, {PZ}))
-  | add(box(20, 2, 7.8) | move(-46, 7.2, 6.1)) | add(box(20, 2, 7.8) | move(-46, -7.2, 6.1))
-  | cut(cyl(1.7, 10, segs=24) | move({PIV[0]}, 0, 0))
+# ---------- KHOP CAU: mang sut xoay TU DO moi huong (trai/phai + len/xuong), ma sat giu goc ----------
+#   de_khop: de tron r14 (2 vit M3 x 8 xuong san_1) + coc cau ngam bi O16: long r7.9 (ep 0.1 -> ma sat giu goc),
+#     mieng coc tai z {PZ}+2.5 (bom bi 18 do tren xich dao) -> mieng r7.6, 6 ranh xe -> 6 ngon dai ~10, day 1.6:
+#     vao bi: ngon mo 0.4 -> eps = 1.5*1.6*0.4/10^2 = 1.0% (PLA <= 2%).
+#   chot_cau: bi O16 + co O6 len toi day mang (z {FZ}), lo O2.7 sau 8: vit M3 x 10 tu trong mang xuong (lo O3.4 tren day mang).
+#     In: mat phang day bi (cat 1.5) xuong ban, can support nho.
+#   Tam khop ({PX}, 0, {PZ}). Gioi han: co O6 cham mieng coc o ~+-30 do; nap che chan trai/phai ~+-25 do.
+de_khop = cyl(14, 3, segs=64) | align_z0(0) | move({PX}, 0, 0) | bevel(top_rim, 0.8)
+  | add(cyl(9.5, {PZ + 2.5 - 3}, segs=64) | align_z0(3) | move({PX}, 0, 0))
+  | cut(sphere(7.9, segs=64) | move({PX}, 0, {PZ}))
+  | cut(cyl(7.6, 10, segs=48) | align_z0({PZ}) | move({PX}, 0, 0))
+  | cut(box(1.2, 30, 10) | move({PX}, 0, {PZ + 2.5})) | cut(box(1.2, 30, 10) | rot(0, 0, 60) | move({PX}, 0, {PZ + 2.5}))
+  | cut(box(1.2, 30, 10) | rot(0, 0, -60) | move({PX}, 0, {PZ + 2.5}))
+  | cut(cyl(1.7, 10, segs=24) | move({PX}, 12, 0)) | cut(cyl(1.7, 10, segs=24) | move({PX}, -12, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-con_truot = box(12, 12, {ZK - 2.4}) | move(-46, 0, {2.4 + (ZK - 2.4)/2}) | bevel(vertical, 1)
-  | add(box(20, 6, 6) | move(-62, 0, 5.4) | bevel(vertical, 1)) | add(sphere(4) | move(-72, 0, 6))
+chot_cau = sphere(8, segs=64) | move({PX}, 0, {PZ}) | cut(box(20, 20, 3) | move({PX}, 0, {PZ - 8}))
+  | add(cyl(3, {FZ - PZ}, segs=40) | align_z0({PZ}) | move({PX}, 0, 0))
+  | cut(cyl(1.35, 8, segs=24) | align_z0({FZ - 8}) | move({PX}, 0, 0))
+  {TR_LOW}
   | mat("tm", color=(0.95, 0.55, 0.15), roughness=0.5)
+# MANG SUT: + 2 NGON KEP bong o mui (dam cong-xon x -6..4, day 0.6, vau trong x 0.5..2.5 toi y +-7.7 ngang xich dao bong):
+#   bong r8 -> ep 0.3 moi ben, doi xung -> giu bong khi chui mui, khong lech huong. Sut: ngon mo 0.3 -> eps = 1.5*0.6*0.3/10^2 = 0.3%.
 mang_sut = box(56, 22, 2) | move(-22, 0, {FZ + 1})
-  | add(box(54, 2, 8) | move(-23, 10, {FZ + 6})) | add(box(54, 2, 8) | move(-23, -10, {FZ + 6}))
+  | add(box(42, 2, 8) | move(-29, 10, {FZ + 6})) | add(box(42, 2, 8) | move(-29, -10, {FZ + 6}))
+  | add(box(2, 2, 12) | move(-7, 10, {FZ + 8})) | add(box(2, 2, 12) | move(-7, -10, {FZ + 8}))
+  | add(box(10, 0.6, 8) | move(-1, 9.7, {FZ + 10})) | add(box(10, 0.6, 8) | move(-1, -9.7, {FZ + 10}))
+  | add(box(2, 1.7, 4) | move(1.5, 8.55, {FZ + 10}) | bevel(vertical, 0.6)) | add(box(2, 1.7, 4) | move(1.5, -8.55, {FZ + 10}) | bevel(vertical, 0.6))
   | add(box(3, 22, 16) | move(-48.5, 0, {FZ + 8})) | add(box(2, 22, 14) | move(-33, 0, {FZ + 9}))
-  | add(box(8, 2, 8) | move({PX}, 12, {PZ})) | add(box(8, 2, 8) | move({PX}, -12, {PZ}))
   | bevel(top_rim, 0.5)
   | cut(cyl(2.9, 30, segs=32) | rot(0, 90, 0) | move(-40, 0, {ZB}))
-  | cut(cyl(1.35, 40, segs=24) | rot(90, 0, 0) | move({PX}, 0, {PZ}))
-  | cut(cyl(2.2, 6, segs=32) | move(0, 0, {FZ + 1}) | bevel(top_rim, 0.3))
+  | cut(cyl(1.7, 6, segs=24) | move({PX}, 0, {FZ + 1}))
   {TR_LOW}
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 

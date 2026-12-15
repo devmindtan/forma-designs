@@ -13,4 +13,6 @@
 - **Bóng in** thay bi ve (người dùng: bi nặng, sút mạnh quá): 2 nửa cầu rỗng Ø16 dán lại, gờ định vị khe 0.15, ~1.4 g.
 - **Sân rộng 200** (trước 120), dài 205, **chia 4 tấm** (100/105 × 140/60, dày 2.4) ghép đuôi én 2 chiều. Khung thành **150 × 72**, thủ môn to theo (tầm với ~66 từ trục chân).
 - **Sút 6+ góc:** mâm 2 tầng — mâm xoay **tự do** (bỏ 3 nấc) + máng nghiêng quanh trục ngang: con trượt đẩy vào = chúi 6° (sệt), kéo ra = ngóc 11° (bổng, tựa 2 ray). ~~gờ 2.6 ở mũi máng~~ → **lỗ Ø4.4 dưới chỗ đặt bóng** (người dùng: gờ làm lệch góc bay): bóng lún 0.3, mép lỗ giữ tới dốc 16° > chúi 6°; khi sút bóng chỉ nhấc 0.3. Kiểm: xoay ±25° cả 2 độ cao không chạm nắp che/sân.
+- **Khớp cầu** (người dùng: "joint tròn xoay thoải mái"): bỏ mâm xoay + trục nghiêng + con trượt. Máng tựa trên bi Ø16 (`chot_cau`, vít M3 từ trong máng) cắm trong cốc 6 ngón (`de_khop`, ép 0.1 → ma sát giữ góc, ε vào bi 1%). Ngắm mọi hướng trái/phải/lên/xuống liên tục. Kiểm: xoay ±22°, ngóc 17°, ngóc + xoay, chúi 6° → chỉ ép bi–cốc có chủ đích.
+- **2 ngón kẹp bóng** ở mũi máng (thay lỗ Ø4.4): dầm 0.6 × 8 dài 10, vấu trong ngang xích đạo bóng, ép 0.3 mỗi bên, đối xứng → giữ bóng khi chúi, không lệch hướng bay (ε khi bóng đi qua 0.3%).
 - Linh kiện mua: kích thước GIẢ ĐỊNH theo số liệu phổ biến, chờ người dùng đo.

@@ -16,7 +16,7 @@
 #   C7 Bong in: 2 nua khop go dinh vi, khong giao nhau; tong O16.
 #   C6 In duoc: kin 1 khoi; thanh >= 1.2 cho cho chiu luc; khong overhang > 45 theo huong in ghi duoi.
 #
-# HUONG IN: san_1..4, de_thanh, mai_thanh, mam_xoay, mang_sut (nam ngang), con_truot: mat day xuong. nap_che: dung (noc bac cau 44).
+# HUONG IN: san_1..4, de_thanh, mai_thanh, de_khop, mang_sut (nam ngang), chot_cau (mat cat day bi xuong): mat day xuong. nap_che: dung (noc bac cau 44).
 #   thu_mon: nam, mat truoc xuong. mai_thanh: phang. can_sut: dung, num xuong. dau_sut: mat phang xuong.
 
 # ---------- SAN: 4 tam day 2.4, ghep duoi en tha tu tren xuong. Duong ghep x 45.0, y 40.0 (tranh truc xoay + nac o y 0) ----------
@@ -26,7 +26,7 @@ san_1 = box(100.0, 140.0, 2.4) | move(-5.0, -30.0, -1.2) | bevel(vertical, 2)
   | add(extrude2d([(44.00,-64.00),(53.00,-66.00),(53.00,-54.00),(44.00,-56.00)], -2.4, 0))
   | add(extrude2d([(44.00,-4.00),(53.00,-6.00),(53.00,6.00),(44.00,4.00)], -2.4, 0))
   | add(extrude2d([(-4.00,39.00),(-6.00,48.00),(6.00,48.00),(4.00,39.00)], -2.4, 0))
-  | cut(cyl(1.35, 10, segs=24) | move(-20.0, 0, 0))
+  | cut(cyl(1.35, 10, segs=24) | move(-15.0, 12, 0)) | cut(cyl(1.35, 10, segs=24) | move(-15.0, -12, 0))
   | cut(cyl(1.35, 10, segs=24) | move(-38, 31, 0))
   | cut(cyl(1.35, 10, segs=24) | move(-38, -31, 0))
   | cut(cyl(1.35, 10, segs=24) | move(6, 31, 0))
@@ -52,54 +52,58 @@ san_4 = box(105.0, 60.0, 2.4) | move(97.5, 70.0, -1.2) | bevel(vertical, 2)
   | add(extrude2d([(149.00,66.00),(158.00,64.00),(158.00,76.00),(149.00,74.00)], -2.4, 0))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
-# ---------- MAM SUT: 2 tang ----------
-#   mam_xoay: xoay ngang (yaw) TU DO quanh vit M3 tai (-20.0, 0) (khong nac — ngam goc bat ky, nap che chan o ~+-18 do = cot khung thanh).
-#   mang_sut: LO O4.4 duoi cho dat bong (khong go chan -> khong lam lech duong bay). Bong lun 0.3 vao lo, mep lo giu bong
-#     toi doc asin(2.2/8) = 16 do > chui 6 do -> khong lan ra. Khi sut bong chi nhac 0.3 -> gan nhu khong doi goc bay.
-#     2 cot truoc giu truc nghieng (vit M3 x 8 moi ben, lo O3.4 tren cot, O2.7 ren tren tai mang) tai (x 2.0, z 18.0).
-#     2 ray dan con truot. Vit xoay siet vua tay -> mam dung yen o goc da chinh (ma sat).
-#   mang_sut: mang bong + vach sau + vach dan huong, nghieng (pitch) quanh truc (2.0, 18.0):
-#     con truot DAY VAO -> ke duoi mang -> chui mui 6.0 do: bong lan sat dat -> GOC DUOI.
-#     con truot KEO RA -> duoi mang ha xuong tua 2 ray (z 10) -> ngoc mui 11.0 do -> GOC TREN.
-#   ==> 3 huong x 2 do cao = 6 goc. Tat ca nam duoi nap che, thu mon khong thay.
-mam_xoay = extrude2d([(5.00,-11.00),(5.78,-10.90),(6.50,-10.60),(7.12,-10.12),(7.60,-9.50),(7.90,-8.78),(8.00,-8.00),(8.00,8.00),(7.90,8.78),(7.60,9.50),(7.12,10.12),(6.50,10.60),(5.78,10.90),(5.00,11.00),(-53.00,11.00),(-53.78,10.90),(-54.50,10.60),(-55.12,10.12),(-55.60,9.50),(-55.90,8.78),(-56.00,8.00),(-56.00,-8.00),(-55.90,-8.78),(-55.60,-9.50),(-55.12,-10.12),(-54.50,-10.60),(-53.78,-10.90),(-53.00,-11.00)], 0.2, 2.2) | add(extrude2d([(5.00,-16.50),(5.78,-16.40),(6.50,-16.10),(7.12,-15.62),(7.60,-15.00),(7.90,-14.28),(8.00,-13.50),(8.00,13.50),(7.90,14.28),(7.60,15.00),(7.12,15.62),(6.50,16.10),(5.78,16.40),(5.00,16.50),(-3.00,16.50),(-3.78,16.40),(-4.50,16.10),(-5.12,15.62),(-5.60,15.00),(-5.90,14.28),(-6.00,13.50),(-6.00,-13.50),(-5.90,-14.28),(-5.60,-15.00),(-5.12,-15.62),(-4.50,-16.10),(-3.78,-16.40),(-3.00,-16.50)], 0.2, 2.2)) | bevel(bottom_rim, 0.4) | bevel(top_rim, 0.5)
-  | add(box(8, 2.8, 20) | move(2.0, 14.6, 12.2) | bevel(top_rim, 1)) | add(box(8, 2.8, 20) | move(2.0, -14.6, 12.2) | bevel(top_rim, 1))
-  | cut(cyl(1.7, 40, segs=24) | rot(90, 0, 0) | move(2.0, 0, 18.0))
-  | add(box(20, 2, 7.8) | move(-46, 7.2, 6.1)) | add(box(20, 2, 7.8) | move(-46, -7.2, 6.1))
-  | cut(cyl(1.7, 10, segs=24) | move(-20.0, 0, 0))
+# ---------- KHOP CAU: mang sut xoay TU DO moi huong (trai/phai + len/xuong), ma sat giu goc ----------
+#   de_khop: de tron r14 (2 vit M3 x 8 xuong san_1) + coc cau ngam bi O16: long r7.9 (ep 0.1 -> ma sat giu goc),
+#     mieng coc tai z 11.0+2.5 (bom bi 18 do tren xich dao) -> mieng r7.6, 6 ranh xe -> 6 ngon dai ~10, day 1.6:
+#     vao bi: ngon mo 0.4 -> eps = 1.5*1.6*0.4/10^2 = 1.0% (PLA <= 2%).
+#   chot_cau: bi O16 + co O6 len toi day mang (z 20.0), lo O2.7 sau 8: vit M3 x 10 tu trong mang xuong (lo O3.4 tren day mang).
+#     In: mat phang day bi (cat 1.5) xuong ban, can support nho.
+#   Tam khop (-15.0, 0, 11.0). Gioi han: co O6 cham mieng coc o ~+-30 do; nap che chan trai/phai ~+-25 do.
+de_khop = cyl(14, 3, segs=64) | align_z0(0) | move(-15.0, 0, 0) | bevel(top_rim, 0.8)
+  | add(cyl(9.5, 10.5, segs=64) | align_z0(3) | move(-15.0, 0, 0))
+  | cut(sphere(7.9, segs=64) | move(-15.0, 0, 11.0))
+  | cut(cyl(7.6, 10, segs=48) | align_z0(11.0) | move(-15.0, 0, 0))
+  | cut(box(1.2, 30, 10) | move(-15.0, 0, 13.5)) | cut(box(1.2, 30, 10) | rot(0, 0, 60) | move(-15.0, 0, 13.5))
+  | cut(box(1.2, 30, 10) | rot(0, 0, -60) | move(-15.0, 0, 13.5))
+  | cut(cyl(1.7, 10, segs=24) | move(-15.0, 12, 0)) | cut(cyl(1.7, 10, segs=24) | move(-15.0, -12, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-con_truot = box(12, 12, 21.8) | move(-46, 0, 13.3) | bevel(vertical, 1)
-  | add(box(20, 6, 6) | move(-62, 0, 5.4) | bevel(vertical, 1)) | add(sphere(4) | move(-72, 0, 6))
+chot_cau = sphere(8, segs=64) | move(-15.0, 0, 11.0) | cut(box(20, 20, 3) | move(-15.0, 0, 3.0))
+  | add(cyl(3, 9.0, segs=40) | align_z0(11.0) | move(-15.0, 0, 0))
+  | cut(cyl(1.35, 8, segs=24) | align_z0(12.0) | move(-15.0, 0, 0))
+  | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0)
   | mat("tm", color=(0.95, 0.55, 0.15), roughness=0.5)
+# MANG SUT: + 2 NGON KEP bong o mui (dam cong-xon x -6..4, day 0.6, vau trong x 0.5..2.5 toi y +-7.7 ngang xich dao bong):
+#   bong r8 -> ep 0.3 moi ben, doi xung -> giu bong khi chui mui, khong lech huong. Sut: ngon mo 0.3 -> eps = 1.5*0.6*0.3/10^2 = 0.3%.
 mang_sut = box(56, 22, 2) | move(-22, 0, 21.0)
-  | add(box(54, 2, 8) | move(-23, 10, 26.0)) | add(box(54, 2, 8) | move(-23, -10, 26.0))
+  | add(box(42, 2, 8) | move(-29, 10, 26.0)) | add(box(42, 2, 8) | move(-29, -10, 26.0))
+  | add(box(2, 2, 12) | move(-7, 10, 28.0)) | add(box(2, 2, 12) | move(-7, -10, 28.0))
+  | add(box(10, 0.6, 8) | move(-1, 9.7, 30.0)) | add(box(10, 0.6, 8) | move(-1, -9.7, 30.0))
+  | add(box(2, 1.7, 4) | move(1.5, 8.55, 30.0) | bevel(vertical, 0.6)) | add(box(2, 1.7, 4) | move(1.5, -8.55, 30.0) | bevel(vertical, 0.6))
   | add(box(3, 22, 16) | move(-48.5, 0, 28.0)) | add(box(2, 22, 14) | move(-33, 0, 29.0))
-  | add(box(8, 2, 8) | move(2.0, 12, 18.0)) | add(box(8, 2, 8) | move(2.0, -12, 18.0))
   | bevel(top_rim, 0.5)
   | cut(cyl(2.9, 30, segs=32) | rot(0, 90, 0) | move(-40, 0, 30.0))
-  | cut(cyl(1.35, 40, segs=24) | rot(90, 0, 0) | move(2.0, 0, 18.0))
-  | cut(cyl(2.2, 6, segs=32) | move(0, 0, 21.0) | bevel(top_rim, 0.3))
-  | move(-2.0, 0, -18.0) | rot(0, 6.0, 0) | move(2.0, 0, 18.0)
+  | cut(cyl(1.7, 6, segs=24) | move(-15.0, 0, 21.0))
+  | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
 # ---------- CAN SUT (can_sut) + DAU SUT (dau_sut) + lo xo, theo mang ----------
 can_sut = cyl(2.5, 42, segs=32) | align_z0(0) | rot(0, 90, 0) | move(-54, 0, 30.0)
   | add(cyl(6, 8, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-58, 0, 30.0) | bevel(top_rim, 1) | bevel(bottom_rim, 1))
-  | move(-2.0, 0, -18.0) | rot(0, 6.0, 0) | move(2.0, 0, 18.0)
+  | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 dau_sut = cyl(5, 4, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-12, 0, 30.0) | bevel(top_rim, 0.6)
   | cut(cyl(2.6, 3.2, segs=32) | align_z0(0) | rot(0, 90, 0) | move(-12.01, 0, 30.0))
-  | move(-2.0, 0, -18.0) | rot(0, 6.0, 0) | move(2.0, 0, 18.0)
+  | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 lo_xo = tube([(-32.00,3.60,30.00),(-31.79,3.12,31.80),(-31.58,1.80,33.12),(-31.38,0.00,33.60),(-31.17,-1.80,33.12),(-30.96,-3.12,31.80),(-30.75,-3.60,30.00),(-30.54,-3.12,28.20),(-30.33,-1.80,26.88),(-30.12,-0.00,26.40),(-29.92,1.80,26.88),(-29.71,3.12,28.20),(-29.50,3.60,30.00),(-29.29,3.12,31.80),(-29.08,1.80,33.12),(-28.88,0.00,33.60),(-28.67,-1.80,33.12),(-28.46,-3.12,31.80),(-28.25,-3.60,30.00),(-28.04,-3.12,28.20),(-27.83,-1.80,26.88),(-27.62,-0.00,26.40),(-27.42,1.80,26.88),(-27.21,3.12,28.20),(-27.00,3.60,30.00),(-26.79,3.12,31.80),(-26.58,1.80,33.12),(-26.38,0.00,33.60),(-26.17,-1.80,33.12),(-25.96,-3.12,31.80),(-25.75,-3.60,30.00),(-25.54,-3.12,28.20),(-25.33,-1.80,26.88),(-25.12,0.00,26.40),(-24.92,1.80,26.88),(-24.71,3.12,28.20),(-24.50,3.60,30.00),(-24.29,3.12,31.80),(-24.08,1.80,33.12),(-23.88,0.00,33.60),(-23.67,-1.80,33.12),(-23.46,-3.12,31.80),(-23.25,-3.60,30.00),(-23.04,-3.12,28.20),(-22.83,-1.80,26.88),(-22.62,0.00,26.40),(-22.42,1.80,26.88),(-22.21,3.12,28.20),(-22.00,3.60,30.00),(-21.79,3.12,31.80),(-21.58,1.80,33.12),(-21.38,0.00,33.60),(-21.17,-1.80,33.12),(-20.96,-3.12,31.80),(-20.75,-3.60,30.00),(-20.54,-3.12,28.20),(-20.33,-1.80,26.88),(-20.12,-0.00,26.40),(-19.92,1.80,26.88),(-19.71,3.12,28.20),(-19.50,3.60,30.00),(-19.29,3.12,31.80),(-19.08,1.80,33.12),(-18.88,-0.00,33.60),(-18.67,-1.80,33.12),(-18.46,-3.12,31.80),(-18.25,-3.60,30.00),(-18.04,-3.12,28.20),(-17.83,-1.80,26.88),(-17.62,-0.00,26.40),(-17.42,1.80,26.88),(-17.21,3.12,28.20),(-17.00,3.60,30.00),(-16.79,3.12,31.80),(-16.58,1.80,33.12),(-16.38,-0.00,33.60),(-16.17,-1.80,33.12),(-15.96,-3.12,31.80),(-15.75,-3.60,30.00),(-15.54,-3.12,28.20),(-15.33,-1.80,26.88),(-15.12,-0.00,26.40),(-14.92,1.80,26.88),(-14.71,3.12,28.20),(-14.50,3.60,30.00),(-14.29,3.12,31.80),(-14.08,1.80,33.12),(-13.88,0.00,33.60),(-13.67,-1.80,33.12),(-13.46,-3.12,31.80),(-13.25,-3.60,30.00),(-13.04,-3.12,28.20),(-12.83,-1.80,26.88),(-12.62,-0.00,26.40),(-12.42,1.80,26.88),(-12.21,3.12,28.20),(-12.00,3.60,30.00)], 0.3)
-  | move(-2.0, 0, -18.0) | rot(0, 6.0, 0) | move(2.0, 0, 18.0)
+  | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0)
   | mat("thep", color=(0.6, 0.6, 0.65))
 # BONG IN: 2 nua cau O16 rong, dan lai. Nua A (long r5.8) co go dinh vi cao 1 (r 5.8..6.45) lot vao long nua B (r 6.6, khe 0.15). ~1.4 g.
 bong_a = sphere(8, segs=64) | cut(box(20, 20, 10) | move(0, 0, -5)) | cut(sphere(5.8, segs=48))
   | add(pipe(6.45, 5.8, 1) | align_z0(-1))
-  | rot(180, 0, 0) | move(0, 0, 30.0) | move(-2.0, 0, -18.0) | rot(0, 6.0, 0) | move(2.0, 0, 18.0) | mat("bong", color=(0.95, 0.95, 0.95), roughness=0.4)
+  | rot(180, 0, 0) | move(0, 0, 30.0) | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0) | mat("bong", color=(0.95, 0.95, 0.95), roughness=0.4)
 bong_b = sphere(8, segs=64) | cut(box(20, 20, 10) | move(0, 0, -5)) | cut(sphere(6.6, segs=48))
-  | move(0, 0, 30.0) | move(-2.0, 0, -18.0) | rot(0, 6.0, 0) | move(2.0, 0, 18.0) | mat("bong2", color=(0.15, 0.15, 0.18), roughness=0.4)
+  | move(0, 0, 30.0) | move(15.0, 0, -11.0) | rot(0, 6.0, 0) | move(-15.0, 0, 11.0) | mat("bong2", color=(0.15, 0.15, 0.18), roughness=0.4)
 
 # ---------- NAP CHE (nap_che): x -48..16, y +-28, cao 48; ho phia sau (nguoi da). Khe truoc y +-21, z 18..46 vua 6 duong bong. Lo nap bong O18. ----------
 nap_che = box(64, 56, 48) | move(-16, 0, 24) | bevel(vertical, 3)
