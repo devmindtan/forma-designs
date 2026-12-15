@@ -68,7 +68,7 @@ src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/t
 # Don vi mm. Truc: x tu cho nguoi da (x<0) toi khung thanh (x 130), y ngang, z len. Mat san z 0.
 #
 # LINH KIEN MUA (GIA DINH theo so lieu pho bien — chua do that, can nguoi dung xac nhan):
-#   - Bi ve O16.
+#   - Bong: IN 2 nua (bong_a, bong_b) dan lai, O16, nhe ~1.3 g (nguoi dung: bi sat/ve qua nang va manh).
 #   BAN CO: khong servo / joystick / Nano. Thu mon dieu khien bang can gat phia sau khung thanh.
 #   - Lo xo nen can sut: trong >= 5.4, ngoai <= 9, dai tu do ~25, day 0.6.
 #   - Vit: M3 x 8 (xoay mam, nap che, mai), M3 x 10 + long den (can gat).
@@ -79,6 +79,7 @@ src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/t
 #   C3 Nap che: tu phia khung thanh khong thay mang (chi thay khe mieng truoc); mam xoay het nac khong cham nap.
 #   C4 Thu mon xoay quanh truc o CHAN (truc D + can gat phia sau, CO hoan toan) +-70 do: khong cham cot, thanh ben, mai, san; nghieng 70 chan bong tai y 30.
 #   C5 Moi cap chi tiet giao = 0 (tru vit vao lo ren).
+#   C7 Bong in: 2 nua khop go dinh vi, khong giao nhau; tong O16.
 #   C6 In duoc: kin 1 khoi; thanh >= 1.2 cho cho chiu luc; khong overhang > 45 theo huong in ghi duoi.
 #
 # HUONG IN: san, de_thanh, mai_thanh, mam_sut: mat day xuong. nap_che: dung (noc bac cau 44).
@@ -123,7 +124,14 @@ dau_sut = cyl(5, 4, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-12, 0, {ZB}) 
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 lo_xo = tube([{",".join("(%.2f,%.2f,%.2f)" % (-32+20*i/96, 3.6*math.cos(2*math.pi*i/12), ZB+3.6*math.sin(2*math.pi*i/12)) for i in range(97))}], 0.3)
   | mat("thep", color=(0.6, 0.6, 0.65))
-bong = sphere(8) | move(0, 0, {ZB}) | mat("bi", color=(0.3, 0.6, 0.9), roughness=0.1)
+# BONG IN (nhe, thay bi ve): 2 nua cau O16 rong ruot (vo 1.4), dan lai. Nua A (long r5.8) co go dinh vi cao 1 (r 5.8..6.45) lot vao long nua B (r 6.6, khe 0.15).
+#   In: mat phang xuong ban, khong can support (cau tu mat cat: overhang tang dan toi dinh, 2 nua giong nhau).
+#   Khoi luong ~1.3 g (PLA, vo 1.4) so voi bi ve O16 ~5.5 g.
+bong_a = sphere(8, segs=64) | cut(box(20, 20, 10) | move(0, 0, -5)) | cut(sphere(5.8, segs=48))
+  | add(pipe(6.45, 5.8, 1) | align_z0(-1))
+  | rot(180, 0, 0) | move(0, 0, {ZB}) | mat("bong", color=(0.95, 0.95, 0.95), roughness=0.4)
+bong_b = sphere(8, segs=64) | cut(box(20, 20, 10) | move(0, 0, -5)) | cut(sphere(6.6, segs=48))
+  | move(0, 0, {ZB}) | mat("bong2", color=(0.15, 0.15, 0.18), roughness=0.4)
 
 # ---------- NAP CHE (nap_che): che mam sut, ho phia sau cho nguoi da; khe mieng truoc + lo nap bong O18 ----------
 nap_che = box(60, 48, 24) | move(-16, 0, 12) | bevel(vertical, 3)

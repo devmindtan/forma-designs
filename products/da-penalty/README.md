@@ -5,7 +5,7 @@
 - **Firmware:** không cần — bản cơ hoàn toàn, không vi điều khiển.
 
 Hai người chơi:
-- **Người đá:** đặt bi ve Ø16 vào lỗ trên nắp che, đẩy núm sang trái / giữa / phải (3 nấc, ±13°), kéo núm lùi ~10 mm rồi thả. Nắp che giấu hướng mâm sút với thủ môn.
+- **Người đá:** đặt bóng in Ø16 vào lỗ trên nắp che, đẩy núm sang trái / giữa / phải (3 nấc, ±13°), kéo núm lùi ~10 mm rồi thả. Nắp che giấu hướng mâm sút với thủ môn.
 - **Thủ môn:** ngồi sau khung thành, nghiêng **cần gạt** trái/phải — cần nối thẳng với thủ môn qua trục chữ D Ø6 nằm sát sàn, thủ môn đổ người ±70° quanh trục ở **chân** theo đúng tay người chơi (cơ hoàn toàn, phản ứng tức thì).
 
 ## Chi tiết
