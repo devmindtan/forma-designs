@@ -15,7 +15,7 @@ Tủ đựng ốc vít và mạch ghép từ **nhiều ô nhỏ in riêng**, m�
 | 4 | `nk_1x2` — ngăn kéo ô cao | lòng 51 × 53 × 85 | |
 
 ## Ghép
-- Lưới ô 60 × 30. Mỗi vỏ có **lưỡi đuôi én ở mặt trên + mặt phải**, **rãnh ở mặt dưới + mặt trái** (khe 0.2/phía).
+- Lưới ô 60 × 30. Mỗi vỏ có **lưỡi đuôi én ở mặt trên + mặt phải**, **rãnh ở mặt dưới + mặt trái** (khe 0.3/phía, trượt nhẹ tay; đầu lưỡi ở mặt sau ngắn 0.8 và miệng rãnh mặt sau loe 1 mm để lớp đầu phình không làm kẹt).
 - Ghép: đặt vỏ mới thẳng hàng, **trượt từ trước ra sau** cho lưỡi vào rãnh. Ô cao (1×2) có 2 lưỡi bên → khớp với 2 ô đơn cạnh nó.
 - Thêm cỡ ô khác (vd 2×1 rộng 120 cho mạch to): đổi `unit(...)` trong file .py, vẫn khớp lưới.
 
@@ -24,6 +24,6 @@ PLA, lớp 0.2. **Vỏ đứng trên mặt sau** (đuôi én thẳng đứng →
 Mặt trước ngăn kéo: lỗ móc tay Ø18 ở mép trên, khe nhãn 26 × 0.6.
 
 ## Việc tiếp theo
-- [ ] In thử 2 ô đơn: kiểm đuôi én 0.2 (chặt quá → 0.25), ngăn kéo trơn
+- [ ] In thử 2 ô đơn: kiểm đuôi én 0.3 (lỏng quá → 0.25, vẫn chặt → 0.35), ngăn kéo trơn
 - [ ] Gờ chặn ngăn kéo không rơi ra (nếu cần)
 - [ ] Nắp bịt lưỡi/rãnh lộ ở mép ngoài (tuỳ chọn)

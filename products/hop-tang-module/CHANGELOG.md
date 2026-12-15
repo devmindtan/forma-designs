@@ -2,6 +2,12 @@
 
 ## [Chưa phát hành]
 
+### Nháp 3 — 2026-12-15: nới đuôi én cho khỏi cứng
+- Người dùng: "các đốt đừng có bị cứng quá".
+- Khe đuôi én 0.2 → 0.3/phía (trượt dài 90 mm, ma sát lớn).
+- Vỏ in đứng trên mặt sau → lớp đầu phình: lưỡi ngắn 0.8 ở mặt sau, rãnh loe thêm 0.25/phía trong 1 mm cuối.
+- Kiểm: cảnh 5 vỏ + 5 ngăn kéo — 45 cặp giao = 0; 4 chi tiết kín, 1 khối.
+
 ### Nháp 2 — 2026-12-14: đổi sang TỦ NGĂN KÉO MODULE
 - Người dùng: in nhiều ô nhỏ rồi ráp, mỗi ô có ngăn kéo, mở rộng lên trên + sang ngang.
 - Ô 60 × 30 × 90 (1×1) và 60 × 60 × 90 (1×2); đuôi én trượt từ trước (lưỡi trên/phải, rãnh dưới/trái, khe 0.2); ngăn kéo khe 0.4.
