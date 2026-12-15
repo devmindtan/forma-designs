@@ -165,8 +165,8 @@ hop_so = extrude2d([(-61.5,-15.0),(-61.42,-15.96),(-61.17,-16.88),(-60.76,-17.75
   | cut(box(200, 10, 200) | move(0, 10.95, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # TRU LO XO COC (tru_lo_xo): in roi, DAN vao mat vo hop so (y 31). Chot O2.4 dai 1.5 vao lo O2.8 sau 1.8 de canh vi tri.
-#   Bo tron canh dung R1.5, vat mep 0.6. In: mat dan (y 31) up xuong ban, chot huong len -> lat: in chot huong len, mat dan xuong.
-tru_lo_xo = box(4.4, 8.6, 5.8) | bevel(vertical, 1.5) | bevel(top_rim, 0.6) | bevel(bottom_rim, 0.6) | move(14, 35.3, 13.1)
+#   CHAN (mat dan y 31) GIU NGUYEN 4.4 x 5.8 vuong (dien tich dan toi da); chi vat 1.2 quanh dau ngoai (y 39.6). In: mat dan (y 31) up xuong ban, chot huong len -> lat: in chot huong len, mat dan xuong.
+tru_lo_xo = box(4.4, 5.8, 8.6) | bevel(top_rim, 1.2) | rot(-90, 0, 0) | move(14, 35.3, 13.1)
   | add(cyl(1.2, 1.5, segs=24) | rot(90, 0, 0) | move(14, 30.25, 13.1))
   | cut(cyl(2.3, 2.4, segs=24) | rot(0, 90, 0) | move(16.2, 37, 13.6))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)

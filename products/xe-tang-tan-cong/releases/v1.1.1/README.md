@@ -1,8 +1,8 @@
 # xe-tang-tan-cong v1.1.1 — module súng xoay tay
 
 Sửa so với v1.1.0 (in lại **vỏ hộp số (4)**, **cần cóc (18)**, in thêm **trụ lò xo (19)**; còn lại dùng chung v1.1.0):
-- **Trụ tựa lò xo cóc in rời (19)**, bo tròn cạnh R1.5, vát mép 0.6. Chốt Ø2.4 cắm vào lỗ Ø2.8 trên mặt vỏ hộp số để canh vị trí, rồi **dán** (keo 502/epoxy). Vỏ hộp số in phẳng hơn, không còn khối nhô.
-- Cần cóc có núm Ø2.4 dài 2.5 xỏ vào lò xo; trụ có lỗ Ø4.6 giữ đầu kia (hình: trụ màu xanh tách ra bên trái) → lò xo không tuột.
+- **Trụ tựa lò xo cóc in rời (19)**, **chân dán giữ nguyên vuông 4.4 × 5.8** (diện tích dán tối đa), chỉ vát 1.2 quanh đầu ngoài. Chốt Ø2.4 cắm vào lỗ Ø2.8 trên mặt vỏ hộp số để canh vị trí, rồi **dán** (keo 502/epoxy). Vỏ hộp số in phẳng hơn, không còn khối nhô.
+- Cần cóc có núm Ø2.4 dài 2.5 xỏ vào lò xo; trụ có lỗ Ø4.6 giữ đầu kia (hình: trụ lò xo, trái nhìn phía chân dán + chốt, phải nhìn phía đầu vát) → lò xo không tuột.
 
 ![](images/09_lo_xo_coc.png)
 
