@@ -52,6 +52,18 @@ def kprof():
 km = circ(0, ZP, 5.5, 40)
 kb = rrect(-6, ZP + 20, 6, ZP + 28, 2)
 kl = kprof()
+# luoi khung thanh: o vuong 5 x 5, nan 1.5 (buoc 6.5), z 2..38
+ZL = [2 + 6.5*k for k in range(6) if 2 + 6.5*k + 5 <= 38.5]
+net = ""
+for z in ZL:
+    for k in range(15):
+        y = -45.5 + 6.5*k
+        if abs(y) < 9 and z < 9: continue
+        net += f"  | cut(box(4, 5, 5) | move(154.6, {y:.2f}, {z+2.5:.2f}))\n"
+    for sy in (1, -1):
+        for k in range(3):
+            x = 139 + 6*k
+            net += f"  | cut(box(4.5, 4, 5) | move({x:.2f}, {sy*50}, {z+2.5:.2f}))\n"
 src = f'''# DA PENALTY — tro choi da phat de ban (nhap dau, nhanh da-penalty/thiet-ke)
 # Don vi mm. Truc: x tu cho nguoi da (x<0) toi khung thanh (x 130), y ngang, z len. Mat san z 0.
 #
@@ -129,17 +141,19 @@ nap_che = box(60, 48, 24) | move(-16, 0, 12) | bevel(vertical, 3)
 de_thanh = box(38.5, 120, 2.4) | move(149.25, 0, -1.2) | bevel(vertical, 4)
   | cut(extrude2d([(129.00,25.85),(138.15,23.85),(138.15,36.15),(129.00,34.15)], -5, 1)) | cut(extrude2d([(129.00,-34.15),(138.15,-36.15),(138.15,-23.85),(129.00,-25.85)], -5, 1))
   | add(box(6, 6, 40) | move(133, 48, 20)) | add(box(6, 6, 40) | move(133, -48, 20))
-  | add(box(12, 2, 40) | move(142, 50, 20)) | add(box(12, 2, 40) | move(142, -50, 20))
+  | add(box(18.6, 2, 40) | move(145.3, 50, 20)) | add(box(18.6, 2, 40) | move(145.3, -50, 20))
+  | add(box(1.2, 102, 40) | move(154.6, 0, 20))
   | add(box(4, 4, 40) | move(152, 56, 20)) | add(box(4, 4, 40) | move(152, -56, 20))
   | cut(cyl(1.35, 12, segs=24) | move(133, 48, 36)) | cut(cyl(1.35, 12, segs=24) | move(133, -48, 36))
   | cut(cyl(1.35, 12, segs=24) | move(152, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(152, -56, 36))
   | cut(box(5, 14, 20) | move(138.25, 0, 0))
   | add(box(4, 16, 9.5) | move(142.5, 0, 4.75) | bevel(top_rim, 1.5)) | add(box(4, 16, 9.5) | move(166.5, 0, 4.75) | bevel(top_rim, 1.5))
   | cut(cyl(3.2, 40, segs=40) | rot(0, 90, 0) | move(155, 0, {ZP}))
+{net}  | cut(box(4, 12, 9) | move(154.6, 0, 4.5))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
-# ---------- MAI THANH (mai_thanh): xa ngang + mai z 40..42, x 130..156 ----------
-mai_thanh = extrude2d([(130,-51),(148,-51),(148,-60),(156,-60),(156,60),(148,60),(148,51),(130,51)], 40, 42) | bevel(top_rim, 0.6)
+# ---------- MAI THANH (mai_thanh): xa ngang x 130..136 + 2 thanh ben + tai vit; HO o giua -> nhin thay thu mon tu tren ----------
+mai_thanh = extrude2d([(130,-51),(148,-51),(148,-60),(156,-60),(156,60),(148,60),(148,51),(130,51)], 40, 42, holes=[[(136,-46),(153.5,-46),(153.5,46),(136,46)]]) | bevel(top_rim, 0.6)
   | cut(cyl(1.7, 6, segs=24) | move(133, 48, 41)) | cut(cyl(1.7, 6, segs=24) | move(133, -48, 41))
   | cut(cyl(1.7, 6, segs=24) | move(152, 56, 41)) | cut(cyl(1.7, 6, segs=24) | move(152, -56, 41))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
@@ -157,11 +171,11 @@ thu_mon = extrude2d({P(km)}, 0, 3) | add(extrude2d({P(kl)}, 0, 3)) | add(extrude
 truc_tm = cyl(3, 37.5, segs=40) | align_z0(0) | rot(0, 90, 0) | move(137, 0, {ZP}) | cut(box(50, 10, 4) | move(156, 0, {ZP} + 2.2 + 2))
   | cut(cyl(1.25, 8, segs=20) | align_z0(0) | rot(0, -90, 0) | move(174.5, 0, {ZP}))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-# ---------- CAN GAT (can_gat): moay O11 x 169..175.5 (day moay z -1.8, cao hon mat ban 0.6) lo D, tay dung 6 x 6 toi z 44, num cau O14. Nghieng can trai/phai = thu mon do trai/phai.
+# ---------- CAN GAT (can_gat): moay O11 x 169..175.5 (day moay z -1.8, cao hon mat ban 0.6) lo D, tay dung 6 x 6, num cau O14 tam z 26 (thap hon thu mon 39). Nghieng can trai/phai = thu mon do trai/phai.
 #   Day sau 1 (x 174.5..175.5) lo O3.4: vit M3 x 10 + long den ep can vao dau truc. In: nam, mat x 175.5 xuong.
 can_gat = cyl(5.5, 6.5, segs=48) | align_z0(0) | rot(0, 90, 0) | move(169, 0, {ZP})
-  | add(box(6, 6, 38) | move(172.25, 0, {ZP} + 19))
-  | add(sphere(7) | move(172.25, 0, 46))
+  | add(box(6, 6, 18) | move(172.25, 0, {ZP} + 9))
+  | add(sphere(7) | move(172.25, 0, 26))
   | cut(cyl(3.15, 5.6, segs=40) | rot(0, 90, 0) | move(171.7, 0, {ZP}) | cut(box(12, 10, 4) | move(171.7, 0, {ZP} + 2.2 + 2)))
   | cut(cyl(1.7, 4, segs=24) | rot(0, 90, 0) | move(175, 0, {ZP}))
   | mat("tm", color=(0.95, 0.55, 0.15), roughness=0.5)

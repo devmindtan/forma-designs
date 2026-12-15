@@ -14,9 +14,9 @@ Hai người chơi:
 |---|---|---|---|---|
 | 1 | Sân tấm 1 (phía người đá) 95 × 120 × 2.4 | `san_1` | 1 | đáy xuống |
 | 2 | Sân tấm 2 90 × 120 × 2.4 | `san_2` | 1 | đáy xuống |
-| 3 | Đế khung thành + 2 gối trục | `de_thanh` | 1 | đáy xuống |
+| 3 | Đế khung thành + lưới + 2 gối trục | `de_thanh` | 1 | đáy xuống |
 | 4 | Nắp che mâm sút | `nap_che` | 1 | đứng (nóc bắc cầu) |
-| 5 | Xà ngang + mái | `mai_thanh` | 1 | phẳng |
+| 5 | Xà ngang + khung mái (hở giữa) | `mai_thanh` | 1 | phẳng |
 | 6 | Mâm sút | `mam_sut` | 1 | đáy xuống |
 | 7 | Cần sút + núm | `can_sut` | 1 | đứng, núm xuống |
 | 8 | Đầu sút (dán vào đầu cần) | `dau_sut` | 1 | mặt phẳng xuống |

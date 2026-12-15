@@ -9,4 +9,5 @@
 - **Lỗ joystick nhỏ lại:** Ø20.6 → Ø18 (khe 0.4 quanh vòm ở mặt dưới nắp), vát miệng trên → không còn nhìn thấy bên trong hộp.
 - **Mâm sút liền khối:** tấm đáy thành hình chữ nhật thẳng hàng với 2 vách bên (trước phình ra ở trục, lòi gờ), vát mép trên chung.
 - **Thủ môn chuyển sang cơ hoàn toàn** (người dùng: phản ứng nhanh hơn): bỏ servo SG90, joystick, Nano, hộp điện và nắp hộp. Thủ môn dán vào **trục chữ D Ø6** chạy qua 2 gối trên đế, đầu sau gắn **cần gạt** (núm cầu Ø14, cao 46) bắt vít M3 — nghiêng cần là thủ môn đổ theo. Đế khung thành ngắn lại còn x 130..168.5. Kiểm: thủ môn ±70° cách gối/sàn ≥ 0.5, trục cách gối 0.2, cần cách gối 0.5.
+- **Khung thành có lưới + mái hở:** lưới sau (x 154..155.2, 102 × 40) và 2 lưới bên (x 136..154.6) ô vuông 5 × 5, nan 1.5, liền đế; chừa ô trống quanh trục. Mái chỉ còn xà ngang + 2 thanh bên, khoét giữa → nhìn thấy thủ môn từ trên. Cần gạt thấp lại: núm tâm z 26 (trước 46), thấp hơn đầu thủ môn.
 - Linh kiện mua: kích thước GIẢ ĐỊNH theo số liệu phổ biến, chờ người dùng đo.
