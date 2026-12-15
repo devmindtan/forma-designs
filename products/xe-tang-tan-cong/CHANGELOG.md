@@ -12,6 +12,8 @@ Mới nhất ở trên.
   3. Luồn bánh răng khuyết từ mặt +y theo trục vào lỗ Ø22 (răng trượt vào giữa các răng thanh răng), xỏ vít trục A.
   4. Nắp thân (dài tới x 30.4 + vấu 2 × 6.6 bịt khe).
 - Ống đẩy ngắn 1.5 (mũi tới x 48.5) để không đâm vách trước giếng băng đạn khi thả.
+- **O-ring 6×2 đầu xi lanh dễ lắp:** rãnh kín trong lỗ → hốc mở ở mặt trước đầu xi lanh (Ø9.4 sâu 2.7); thả O-ring vào từ phía trước, vách thân giữ lại (khe 0.3).
+- **Thanh răng chắc hơn:** váy piston kéo dài ra sau tới x −31.5 (dài 45) → thanh răng bám suốt 26 mm thay vì 7.8 mm. Xi lanh dài lại −56…21.5; nút xi lanh có trụ Ø6 + đĩa đế lò xo Ø12.6 thụt vào trong váy (lòng Ø14.6), lò xo giữ nguyên.
 - Không lắp lẫn với v1.0.x (thân, nắp, xi lanh, piston, nút xi lanh).
 
 ## v1.0.1 — 2026-12-15 — tay quay + núm cầm rời
