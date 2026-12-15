@@ -1,6 +1,6 @@
 # Mic cài áo không dây (mic-cai-ao)
 
-Mic cài áo không dây dáng **mic mini**: thân dẹt 37 × 18 × 64 + đầu mic tròn lưới Ø31, cao ~89: **ghi âm** truyền qua Wi-Fi sang điện thoại/máy tính (không thẻ nhớ) và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
+Mic cài áo không dây dáng **mic mini**: thân trụ Ø36 mở 2 nửa + đầu mic tròn lưới Ø38, cao ~92: **ghi âm** truyền qua Wi-Fi sang điện thoại/máy tính (không thẻ nhớ) và **gọi điện** (điện thoại nhận như tai nghe Bluetooth).
 
 - **Phiên bản hiện hành:** _(chưa phát hành)_
 - **Trạng thái:** nháp (nhánh `mic-cai-ao/nhap`)
@@ -10,12 +10,14 @@ Mic cài áo không dây dáng **mic mini**: thân dẹt 37 × 18 × 64 + đầu
 ## Chi tiết
 | # | Chi tiết | SL | Nguồn |
 |---|---|---|---|
-| 1 | `than` — thân, USB-C sạc ở đáy, lỗ nút mặt trước | 1 | in |
-| 2 | `nap` — nắp trên, đỡ INMP441, cốc giữ đầu mic | 1 | in |
+| 1 | `than_truoc` — nửa trước: ray ESP32, lỗ nút, thanh đỡ nút | 1 | in |
+| 1b | `than_sau` — nửa sau: kệ pin, rãnh mạch sạc, USB-C ở đáy, lỗ chốt kẹp | 1 | in |
+| 1c | `vong_day` — vòng ôm đáy | 1 | in |
+| 2 | `nap` — nắp trên, 2 vấu giữ INMP441, 4 ngón lẫy khóa đầu mic | 1 | in |
 | 3 | `dau_mic` — đầu mic tròn lưới lỗ | 1 | in úp |
 | 4 | `chup` — chụp nút | 1 | in |
 | 5 | `kep` — kẹp áo sau lưng, 2 chốt cắm + keo | 1 | in |
-| — | ESP32 D1 Mini (WROOM-32, **không dùng S3** — S3 không có Bluetooth Classic để gọi), mic I2S INMP441, LiPo 502030 250 mAh, sạc TP4056 USB-C, nút 6 × 6 — tất cả **GIẢ ĐỊNH** kích thước | | mua |
+| — | ESP32 D1 Mini (WROOM-32, **không dùng S3** — S3 không có Bluetooth Classic để gọi), mic I2S INMP441, LiPo **602030** (chốt), vít M2×20 ×2, sạc TP4056 USB-C, nút 6 × 6 — tất cả **GIẢ ĐỊNH** kích thước | | mua |
 
 ## Mạch (giao tiếp cho firmware)
 INMP441: SCK GPIO26, WS GPIO25, SD GPIO33, L/R → GND. Nút GPIO27 → GND.

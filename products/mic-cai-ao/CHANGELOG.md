@@ -1,5 +1,13 @@
 # Changelog — mic-cai-ao
 
+## Nháp — 2026-12-15 (tiếp): thân trụ tròn, giữ linh kiện, thân 2 nửa, khóa đầu mic
+- Thân **trụ tròn Ø36** + đầu mic **Ø38** (người dùng: đầu tròn trên thân dẹt trông lệch).
+- **Giữ linh kiện**: ray 2 bên cho ESP32 (rãnh 2.1, trượt từ trên); rãnh đáy cho mạch sạc; kệ + 2 gân giữ pin, nắp ép đỉnh; thanh ngang đỡ lưng nút; 2 vấu giữ INMP441 trên nắp.
+- **Thân mở làm 2** (`than_truoc`, `than_sau`, cắt mặt y = 0): 2 vít M2×20 từ lưng (trụ Ø5 z56), gờ nắp nằm trong rãnh miệng thân nên nắp bị kẹp; **vòng đáy** `vong_day` ôm 2 nửa ở đáy (ép nhẹ, có thể nhỏ keo).
+- **Đầu mic khóa vào nắp**: 4 ngón lẫy trên nắp, vấu 0.15 ăn vào rãnh trong đầu mic (ε 1.1 %, ngón in dọc Z ≤ giới hạn giảm 50 %).
+- **Pin chốt LiPo 602030** (30 × 20 × 6, người dùng chốt). ESP32 chọn: ESP32-WROOM-32 D1 Mini Type-C (kích thước chưa đo, giả định 39 × 31).
+- Kiểm: các cặp giao = 0; mọi chi tiết kín, 1 khối; không lòi ra ngoài thân (sai số đa giác < 0.1).
+
 ## Nháp — 2026-12-15 (nhánh mic-cai-ao/nhap): dáng mic mini
 - Người dùng: hộp vuông có lưới vẫn "không giống mic", muốn **gọn lại giống mic**, **giữ pin LiPo**.
 - Đổi dáng: thân dẹt đứng 37 × 18 × 64 (R8) + **đầu mic tròn Ø24** (trụ 8 + vòm) màu đen ánh kim, 4 vòng lỗ Ø1.4, đai nổi ở chân → cao tổng ~86.
