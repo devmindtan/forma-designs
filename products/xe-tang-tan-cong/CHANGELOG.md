@@ -2,6 +2,12 @@
 
 Mới nhất ở trên.
 
+## Nháp sau v1.0.1 — 2026-12-15 (nhánh xe-tang-tan-cong/xi-lanh-kin)
+- **Sửa lỗi xì hơi + không lắp được piston:** v1.0.x có khe thanh răng ở đáy xi lanh chạy tới x −4, nằm **trước** giooăng piston khi lên đạn → khí thoát qua khe suốt 16 mm đầu hành trình; khe còn bị vách kín 4 mm ở đuôi nên không luồn piston vào được.
+- Dời xi lanh, nút xi lanh, đầu + váy + ống đẩy piston, nòng, băng đạn lên trước 20 mm; thanh răng + hộp số giữ nguyên. Khe xi lanh chỉ còn x −38…−5.6, **hở ra đuôi** để luồn thanh răng; luôn nằm sau giooăng (−4.5 khi lùi hết).
+- Nút xi lanh khoét rãnh cho thanh răng chạy qua. Thân dài thêm 20 ở phía trước, nắp thân dài 92.
+- Không lắp lẫn với v1.0.x (thân, nắp, xi lanh, piston, nút xi lanh).
+
 ## v1.0.1 — 2026-12-15 — tay quay + núm cầm rời
 - Lắp lẫn với v1.0.0, chỉ in lại tay quay + núm.
 - Núm cầm **rời** (`num_cam`), quay tự do quanh vít M3×16 vặn vào trụ ren Ø2.7 ở đầu cánh tay quay; khe 0.2 dưới núm, đầu vít chìm trong hốc Ø6.2.
