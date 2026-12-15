@@ -1,5 +1,12 @@
 # Changelog — mic-cai-ao
 
+## Nháp — 2026-12-15 (nhánh mic-cai-ao/nhap): dáng mic mini
+- Người dùng: hộp vuông có lưới vẫn "không giống mic", muốn **gọn lại giống mic**, **giữ pin LiPo**.
+- Đổi dáng: thân dẹt đứng 37 × 18 × 64 (R8) + **đầu mic tròn Ø24** (trụ 8 + vòm) màu đen ánh kim, 4 vòng lỗ Ø1.4, đai nổi ở chân → cao tổng ~86.
+- Bên trong 2 lớp: trước ESP32 D1 Mini đứng; sau TP4056 (USB-C ra đáy) + LiPo 502030. INMP441 trên nắp, thu âm lên đầu mic. Nút ở mặt trước. Kẹp áo sau lưng (ε 0.62 %).
+- Chi tiết mới `dau_mic` (in úp miệng xuống). Bản cũ lưu `archive/v0.3_hop-bo-tron-luoi.forma`. Mã sinh: `src/gen_mic.py`.
+- Kiểm: mọi cặp giao = 0; tất cả chi tiết kín, 1 khối.
+
 ## Nháp — 2026-12-15 (nhánh mic-cai-ao/nhap): trông giống mic hơn
 - Mặt trước có **lưới mic tròn Ø29**: lõm 0.6, viền nổi 0.9, 102 lỗ Ø1.2 xếp tổ ong bước 2.3.
 - Lỗ âm INMP441 (Ø2 + ống dẫn âm) dời về **tâm lưới** (9, 0); module mic dời theo. Kiểm: mọi cặp giao = 0, nắp 1 khối kín, viền nằm trong đường bao.
