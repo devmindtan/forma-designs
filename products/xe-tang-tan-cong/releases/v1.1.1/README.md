@@ -1,8 +1,8 @@
 # xe-tang-tan-cong v1.1.1 — module súng xoay tay
 
-Sửa so với v1.1.0 (chỉ in lại **vỏ hộp số (4)** và **cần cóc (18)**, còn lại dùng chung v1.1.0):
-- Trụ tựa lò xo cóc nằm trọn trên mặt vỏ hộp số, chân vuông bám kín (trước chìa ra ngoài mép xiên).
-- Cần cóc có núm Ø2.4 dài 2.5 xỏ vào lò xo; trụ có lỗ Ø4.6 giữ đầu kia → lò xo không tuột.
+Sửa so với v1.1.0 (in lại **vỏ hộp số (4)**, **cần cóc (18)**, in thêm **trụ lò xo (19)**; còn lại dùng chung v1.1.0):
+- **Trụ tựa lò xo cóc in rời (19)**, bo tròn cạnh R1.5, vát mép 0.6. Chốt Ø2.4 cắm vào lỗ Ø2.8 trên mặt vỏ hộp số để canh vị trí, rồi **dán** (keo 502/epoxy). Vỏ hộp số in phẳng hơn, không còn khối nhô.
+- Cần cóc có núm Ø2.4 dài 2.5 xỏ vào lò xo; trụ có lỗ Ø4.6 giữ đầu kia (hình: trụ màu xanh tách ra bên trái) → lò xo không tuột.
 
 ![](images/09_lo_xo_coc.png)
 
@@ -54,6 +54,7 @@ Súng khí nén bắn từng viên cho tháp pháo xe tăng: **xoay tay quay đ�
 | 16 | Tay quay + bánh cóc | `tay_quay` | 1 | bánh cóc xuống, **cần support** dưới cánh tay quay | PETG/PLA |
 | 17 | Núm cầm (quay tự do) | `num_cam` | 1 | úp, hốc đầu ốc xuống bàn | PLA |
 | 18 | Cóc giữ / cần bắn | `coc_giu` | 1 | mặt ngoài xuống bàn | PETG |
+| 19 | Trụ lò xo cóc (dán) | `tru_lo_xo` | 1 | mặt có lỗ lò xo xuống, chốt lên | PLA |
 
 Thông số in: lớp 0.2, 4 đường viền, độ đặc 40% cho bánh răng và piston, 20% cho phần còn lại.
 
@@ -92,6 +93,7 @@ File in nằm trong `print/stl/` và `print/3mf/`, đã xoay sẵn theo hướng
    - **Núm cầm (17):** xỏ vít M3×16 từ đỉnh núm (đầu ốc chìm trong hốc), vặn vào trụ ren ở đầu cánh tay quay. Vặn tới khi núm còn xoay tự do (khe 0.2).
 9. **Cóc giữ (18):** đặt lên góc trên vỏ hộp số, vặn vít M3×30 xuyên qua cóc và vỏ vào thân. Nhét lò xo cóc giữa trụ trên vỏ và cần đỏ.
 10. **Băng đạn:** cắm vào giếng trên thân, nạp đạn, rồi đặt đế đẩy, lò xo và nắp băng đạn.
+10b. **Trụ lò xo (19):** cắm chốt vào lỗ Ø2.8 trên mặt vỏ hộp số (lỗ lò xo quay về phía cần đỏ), nhỏ keo, giữ 1 phút. Sau đó mới đặt lò xo và lắp cần.
 11. **Nắp thân:** vấu nhỏ ở đầu nắp lọt vào khe trên vách trước. 4 vít M3×8.
 
 ![](images/08_thu_tu_lap.png)
