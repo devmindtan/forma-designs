@@ -7,7 +7,9 @@
 #   - Servo SG90: than 22.5 x 12.2 x 22.7, tai 32.2 x 2.5 (tu day 15.9..18.4), lo tai cach 27.8, truc cach dau than 6,
 #     dinh truc + cang (horn) cach day ~33. Horn chu thap 20 x 6 x 1.6 + vit tam.
 #   - Joystick KY-023: PCB 26 x 34 x 1.6, vom O19 cao ~16 tren PCB (lay tam PCB).
-#   - Arduino Nano: 18 x 45, chan header xuong (~9), cong mini USB o dau ngan.
+#   - Arduino Nano: 18 x 45, chan header xuong (nhua 2.5 + chan 6), cong mini USB o dau ngan.
+#     Do tren 2 be o 2 DAU NGAN (vung khong co header), mat duoi PCB z 17 -> du cho cam dau Dupont cai duoi chan.
+#     Dau xa: vach chan + 2 got z 18.8..20 (luon dau PCB vao duoi got roi ha dau USB xuong); dau USB: 2 vach ke.
 #   - Lo xo nen can sut: trong >= 5.4, ngoai <= 9, dai tu do ~25, day 0.6.
 #   - Vit: M3 x 8 (xoay mam, nap che, mai, nap hop), M2 x 6 (servo kem theo).
 #
@@ -45,9 +47,10 @@ san_2 = box(90, 120, 2.4) | move(85, 0, -1.2) | bevel(vertical, 4)
 #   Mang bong rong 18 (bong 16 -> khe 1/phia). Vach sau x -50..-47 + vach dan huong x -34..-32 co lo O5.8 cho can O5.
 #   Vau nac cau r1.2 nho 0.6 duoi mam tai ban kinh 27 sau truc -> lot vao 3 hoc nac tren san.
 #   Uon mam khi vuot nac: eps = 1.5*2*0.6/27^2 = 0.25% (PLA cho phep 2%).
-mam_sut = extrude2d([(-50.00,-9.00),(-49.93,-9.52),(-49.73,-10.00),(-49.41,-10.41),(-49.00,-10.73),(-48.52,-10.93),(-48.00,-11.00),(-20.00,-12.00),(4.00,-11.00),(4.52,-10.93),(5.00,-10.73),(5.41,-10.41),(5.73,-10.00),(5.93,-9.52),(6.00,-9.00),(6.00,9.00),(5.93,9.52),(5.73,10.00),(5.41,10.41),(5.00,10.73),(4.52,10.93),(4.00,11.00),(-20.00,12.00),(-48.00,11.00),(-48.52,10.93),(-49.00,10.73),(-49.41,10.41),(-49.73,10.00),(-49.93,9.52),(-50.00,9.00)], 0.2, 2.2) | bevel(top_rim, 0.5)
+mam_sut = extrude2d([(-50,-11),(6,-11),(6,11),(-50,11)], 0.2, 2.2) | bevel(bottom_rim, 0.4)
   | add(box(54, 2, 7.8) | move(-23, 10, 6.1)) | add(box(54, 2, 7.8) | move(-23, -10, 6.1))
   | add(box(3, 22, 13.8) | move(-48.5, 0, 9.1)) | add(box(2, 22, 13.8) | move(-33, 0, 9.1))
+  | bevel(top_rim, 0.5)
   | cut(cyl(2.9, 30, segs=32) | rot(0, 90, 0) | move(-40, 0, 10.2))
   | add(sphere(1.2) | move(-47.0, 0, 0.8))
   | cut(cyl(1.7, 10, segs=24) | move(-20.0, 0, 0))
@@ -90,8 +93,10 @@ de_thanh = box(65, 120, 2.4) | move(162.5, 0, -1.2) | bevel(vertical, 4)
   | cut(cyl(1.35, 12, segs=24) | move(152, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(152, -56, 36))
   | cut(cyl(1.35, 12, segs=24) | move(191, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(191, -56, 36))
   | cut(cyl(1.35, 12, segs=24) | move(180, 56, 36)) | cut(cyl(1.35, 12, segs=24) | move(180, -56, 36))
-  | add(box(1.5, 45, 9) | move(154.75, -34.5, 4.5)) | add(box(1.5, 45, 9) | move(171.25, -34.5, 4.5))
-  | cut(box(12, 8, 8) | move(163, -59, 12.6))
+  | add(box(16, 3.3, 17) | move(163, -55.85, 8.5)) | add(box(2.5, 1.2, 21) | move(156.5, -58.0, 10.5)) | add(box(2.5, 1.2, 21) | move(169.5, -58.0, 10.5))
+  | add(box(16, 2.6, 17) | move(163, -13.3, 8.5)) | add(box(16, 1.0, 21) | move(163, -11.5, 10.5))
+  | add(box(3, 3.2, 1.2) | move(156.5, -12.4, 19.4)) | add(box(3, 3.2, 1.2) | move(169.5, -12.4, 19.4))
+  | cut(box(12, 4, 8) | move(163, -60, 20.6))
   | add(box(3, 34, 14) | move(158.6, 5.5, 7))
   | cut(box(23.4, 23.1, 30) | move(161.85, 5.25, 0)) | cut(box(3, 33, 30) | move(155.85, 5.25, 0))
   | cut(cyl(0.9, 6, segs=16) | rot(0, 90, 0) | move(158.6, -8.65, 3.7)) | cut(cyl(0.9, 6, segs=16) | rot(0, 90, 0) | move(158.6, 19.15, 3.7))
@@ -107,9 +112,9 @@ mai_thanh = extrude2d([(130,-51),(148,-51),(148,-60),(156,-60),(156,60),(148,60)
   | cut(cyl(1.7, 6, segs=24) | move(152, 56, 41)) | cut(cyl(1.7, 6, segs=24) | move(152, -56, 41))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
-# ---------- NAP HOP (nap_hop): z 40..42, x 156..195; lo vom joystick O20.6 tai (175.5, 37); 4 chan ep PCB ----------
+# ---------- NAP HOP (nap_hop): z 40..42, x 156..195; lo vom joystick O18 (vom O19 tam z 36 -> o z 40 vom chi con O17.2, khe 0.4; vat mieng tren) tai (175.5, 37); 4 chan ep PCB ----------
 nap_hop = box(39, 120, 2) | move(175.5, 0, 41) | bevel(vertical, 4) | bevel(top_rim, 0.6)
-  | cut(cyl(10.3, 6, segs=64) | move(175.5, 37, 41))
+  | cut(cyl(9.0, 6, segs=64) | move(175.5, 37, 41)) | cut(cone(9.0, 9.8, 0.81) | move(175.5, 37, 41.2))
   | add(box(3, 3, 10.5) | move(160, 25.5, 34.75)) | add(box(3, 3, 10.5) | move(191, 25.5, 34.75))
   | add(box(3, 3, 10.5) | move(160, 48.5, 34.75)) | add(box(3, 3, 10.5) | move(191, 48.5, 34.75))
   | cut(cyl(1.7, 6, segs=24) | move(191, 56, 41)) | cut(cyl(1.7, 6, segs=24) | move(191, -56, 41))
@@ -130,6 +135,8 @@ servo = box(22.7, 22.5, 12.2) | move(161.65, 5.25, 3.7) | add(box(2.5, 32.2, 12)
   | add(cyl(2.5, 10, segs=24) | rot(0, 90, 0) | move(145.3, 0, 3.7))
   | add(extrude2d([(-3.50,3.70),(-3.43,3.02),(-3.23,2.36),(-2.91,1.76),(-2.48,1.23),(-1.94,0.79),(-1.34,0.47),(-0.68,0.27),(-0.00,0.20),(0.68,0.27),(1.34,0.47),(1.94,0.79),(2.48,1.23),(2.91,1.76),(3.23,2.36),(3.43,3.02),(3.50,3.70),(3.43,4.38),(1.96,19.09),(1.85,19.46),(1.66,19.81),(1.41,20.11),(1.11,20.36),(0.77,20.55),(0.39,20.66),(0.00,20.70),(-0.39,20.66),(-0.77,20.55),(-1.11,20.36),(-1.41,20.11),(-1.66,19.81),(-1.85,19.46),(-1.96,19.09),(-3.43,4.38)], 0, 1.6) | rot(90, 0, 0) | rot(0, 0, 90) | move(140, 0, 0))
   | mat("servo", color=(0.2, 0.3, 0.8))
-nano = box(18, 45, 1.6) | move(163, -34.5, 9.8) | add(box(7.5, 4, 4) | move(163, -57.5, 12.6)) | mat("pcb", color=(0.1, 0.3, 0.6))
+nano = box(18, 45, 1.6) | move(163, -34.5, 17.8) | add(box(7.5, 4, 4) | move(163, -57.5, 20.6))
+  | add(box(2.5, 38.1, 2.5) | move(155.37, -34.5, 15.75)) | add(box(2.5, 38.1, 2.5) | move(170.63, -34.5, 15.75))
+  | add(box(0.64, 36, 6) | move(155.37, -34.5, 11.5)) | add(box(0.64, 36, 6) | move(170.63, -34.5, 11.5)) | mat("pcb", color=(0.1, 0.3, 0.6))
 joystick = box(34, 26, 1.6) | move(175.5, 37, 28.7) | add(box(20, 20, 9) | move(175.5, 37, 34)) | add(sphere(9.5) | move(175.5, 37, 36) | cut(box(30, 30, 30) | move(175.5, 37, 21)))
   | add(cyl(2, 12, segs=16) | move(175.5, 37, 48)) | mat("js", color=(0.12, 0.12, 0.14))
