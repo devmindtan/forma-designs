@@ -14,7 +14,8 @@
 #     khong phai cu dap).
 #
 # KHE PISTON (nhap sau v1.1.1, nguoi dung 'offset them 1 xiu'): dau piston O17.4 (khe 0.3/ben, truoc 0.15), vay O16.9 (khe 0.55/ben, truoc 0.4)
-#   trong long xi lanh O18; O-ring 14 x 2.4 van ep 18% (ranh khong doi) -> kin, truot nhe hon, de in lech van lap duoc.
+#   trong long xi lanh O18 (ca doan vay noi dai); LONG VAY O14.6 -> O14.9 (lo xo O13 ho 0.95/ben, vay day 1.0); RANG thanh rang rong 6 -> 5.6 (khe 0.4/ben trong ranh 6.4);
+#   O-ring 14 x 2.4 van ep 18% (ranh khong doi) -> kin, truot nhe hon, de in lech van lap duoc.
 # VIEN DAN (dan): dai 13: vay sau O7.5 dai 3 (khoet coc O4 sau 3: NHO HON mui ong day O6 -> ong day ty vao vanh duoi, khong chui vao duoc), than O7.0, mui vom.
 #     In dung, day xuong ban.
 # ONG DAY (tren piston) dai 28.8: mui toi x 48.5 (vua qua gieng bang dan, day vien dan vao nong), lui het x 28.5.
@@ -73,16 +74,16 @@ nap_xi_lanh = cyl(8.9, 4, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-56, 0, 
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- PISTON (vi tri: toi) ----------
-_rang = extrude2d([(-1.76,-12.9),(-0.63,-16),(0.63,-16),(1.76,-12.9)], -3, 3) | rot(90,0,0)
+_rang = extrude2d([(-1.76,-12.9),(-0.63,-16),(0.63,-16),(1.76,-12.9)], -2.8, 2.8) | rot(90,0,0)
 piston = cyl(8.7, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
   | cut(pipe(9.5, 7.05, 3) | align_z0(0) | rot(0, 90, 0) | move(-4.8, 0, 0))
-  | add(pipe(8.45, 7.3, 26.1) | align_z0(0) | rot(0, 90, 0) | move(-32.3, 0, 0))
+  | add(pipe(8.45, 7.45, 26.1) | align_z0(0) | rot(0, 90, 0) | move(-32.3, 0, 0))
   | add(cyl(3, 28.8, segs=48) | align_z0(0) | rot(0, 90, 0) | move(-0.3, 0, 0))
   | cut(cyl(1.5, 29.5, segs=24) | align_z0(0) | rot(0, 90, 0) | move(-0.5, 0, 0))
   | cut(cyl(0.6, 8, segs=16) | rot(90, 0, 0) | move(0.6, 0, 0))
   | cut(cyl(0.6, 8, segs=16) | move(0.6, 0, 0))
   | move(20, 0, 0)
-  | add(pipe(8.6, 7.3, 19.3) | align_z0(0) | rot(0, 90, 0) | move(-31.5, 0, 0))
+  | add(pipe(8.45, 7.45, 19.3) | align_z0(0) | rot(0, 90, 0) | move(-31.5, 0, 0))
   | add(box(26.3, 5.6, 4.9) | move(-19.15, 0, -10.45))
   | add(_rang | move(-30.25, 0, 0)) | add(_rang | move(-25.54, 0, 0)) | add(_rang | move(-20.82, 0, 0))
   | add(_rang | move(-16.11, 0, 0)) | add(_rang | move(-11.4, 0, 0)) | add(_rang | move(-6.69, 0, 0))

@@ -4,7 +4,8 @@ Mới nhất ở trên.
 
 ## Nháp sau v1.1.1 — 2026-12-15 (nhánh xe-tang-tan-cong/khe-piston)
 - Người dùng: "piston offset thêm 1 xíu". Đầu piston Ø17.7 → **Ø17.4** (khe 0.15 → **0.3**/bên), váy Ø17.2 → **Ø16.9** (khe 0.4 → **0.55**/bên) trong lòng xi lanh Ø18. Rãnh O-ring giữ nguyên → O-ring 14 × 2.4 vẫn ép 18 %, buồng nén vẫn kín. Chỉ in lại **piston**.
-- Kiểm: piston kín 1 khối; giao với xi lanh, nút xi lanh, thân, bánh răng, lò xo = 0.
+- Thêm (người dùng: "phần bên trong hơi chật"): **lòng váy Ø14.6 → Ø14.9** (lò xo Ø13 hở 0.95/bên, váy dày 1.0); đoạn váy nối dài cũng Ø16.9; **răng thanh răng rộng 6 → 5.6** (khe 0.4/bên trong rãnh 6.4).
+- Kiểm: piston kín 1 khối; giao với xi lanh, nút xi lanh, thân, bánh răng, lò xo = 0 (piston chỉ nhỏ đi, không chỗ nào to ra).
 
 ## v1.1.1 — 2026-12-15 — trụ + núm giữ lò xo cóc (in lại vỏ hộp số, cần cóc)
 - (Sửa thẳng vào v1.1.1) Vấu đầu nắp thân **tách thành `vau_nap` (20)**: ngàm 4.1 × 6.6 × 1.5 dán vào hốc 4.2 × 6.8 sâu 1.5 trên nắp, mặt trên phẳng.
