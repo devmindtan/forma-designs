@@ -2,6 +2,21 @@
 
 Ngày 2026-12-16. Trạng thái: **kế hoạch, chưa vẽ**. Súng (v1.1.2) vẫn đang thử song song.
 
+## 0. Linh kiện đã chốt (người dùng 2026-12-16)
+| Linh kiện | SL | Ghi chú / kích thước giả định (đo lại khi có hàng) |
+|---|---|---|
+| Motor JGA25-370 có encoder Hall (6 dây) | 2 | thân Ø25, dài ~65 cả encoder, trục D 4 mm; chọn 6 V ~200–300 rpm hoặc 12 V tuỳ pin |
+| TB6612FNG | 1 | 2 kênh 1.2 A (đỉnh 3.2 A), mạch ~20 × 20 |
+| ESP32 WROOM-32 D1 mini (ESP32 thứ 2: motor + cảm biến) | 1 | ~39 × 31; nối ESP32-CAM qua UART |
+| ESP32-CAM AI Thinker (giữ từ xe trinh sát) | 1 | trong tháp, nhìn theo nòng |
+| Pin 2 × 18650 (7.4 V) + BMS/sạc 2S | 1 bộ | hộp pin đặt sát sàn, giữa 2 xích |
+| INA219 | 1 | đường nguồn chính: dòng kẹt, áp pin |
+| MPU6050 | 1 | giữa xe, gần trọng tâm |
+| VL53L0X | 1 | mũi xe |
+| Buck 5 V ≥ 3 A (cấp ESP32 + servo) | 1 | |
+
+Điều khiển: PID tốc độ từng xích (encoder) + giữ hướng (MPU6050) — viết ở repo firmware.
+
 ## 1. Mục tiêu
 - Chở được module súng (~173 × 73 × 97, nặng hơn tháp camera nhiều) và cho tháp pháo **xoay 360°**.
 - **Linh hoạt và mạnh hơn** xe trinh sát: kéo tải nặng hơn, leo dốc tốt hơn, không lật khi bắn.
