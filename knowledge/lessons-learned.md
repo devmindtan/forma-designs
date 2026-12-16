@@ -5,6 +5,10 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+
+## xe-tang-tan-cong súng v1.1.3 (2026-12-16)
+- Xuất bản phát hành bằng cách chép bản cũ rồi xuất đè chi tiết đổi: lệnh xuất lỗi (tên đã `del` trong nguồn) bị lọc mất → file cũ nằm lại. **Sau khi xuất, so md5 với bản trước — chi tiết đổi phải khác**; không lọc bỏ dòng ERR.
+
 ## xe-tang-tan-cong vi-sai-kep v1.0.0 (2026-12-16)
 - Kiểm va chạm với **mặt bàn** ở **tư thế đặt thật**: tay quay xanh xuyên đáy 3 mm mà cảnh nằm nghiêng không lộ. Cảnh lắp ráp luôn xoay về tư thế dùng, thêm khối `dat` vào bộ kiểm.
 - Chi tiết chữ L (đế + vách) khó in → tách tấm phẳng, bắt vít vào lỗ mồi Ø2.5.
