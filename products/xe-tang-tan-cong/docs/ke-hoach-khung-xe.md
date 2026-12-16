@@ -101,7 +101,7 @@ Nguồn: [khung_xe_bo_cuc_nhap1.forma](khung_xe_bo_cuc_nhap1.forma) (khối gi�
 - Còn mở: module súng cao 97 → xe cao, trọng tâm cao; cân nhắc hạ súng thấp vào tháp.
 
 ## Nháp 2 — chi tiết thân dưới (2026-12-16)
-Nguồn: `src/gen_khung.py` → `src/khung_xe.forma`; cảnh lắp `work/xe_khung.forma`. Súng tạm ẩn (người dùng: súng còn đang nghiên cứu).
+Nguồn: `src/khung-xe/gen_khung.py` → `src/khung-xe/khung_xe.forma`; cảnh lắp `work/khung-xe/xe_khung.forma`. Súng tạm ẩn (người dùng: súng còn đang nghiên cứu).
 
 ![](khung_xe_nhap2_lap.png)
 ![](khung_xe_nhap2_tach_roi.png)
@@ -136,7 +136,7 @@ Nguồn: `src/gen_khung.py` → `src/khung_xe.forma`; cảnh lắp `work/xe_khun
 
 ## Hộp vi sai kép — bản thử quay tay (nháp 1, 2026-12-16)
 Người dùng chọn 1 motor chạy + 1 motor lái qua vi sai kép (như xe tăng thật). In thử bộ này trước, chạy ổn mới làm thân.
-Nguồn: `src/gen_vi_sai.py` → `src/vi_sai_kep.forma`.
+Nguồn: `src/vi-sai-kep/gen_vi_sai.py` → `src/vi-sai-kep/vi_sai_kep.forma`.
 
 ![](vi_sai_kep_nhap1_mo.png)
 ![](vi_sai_kep_nhap1_tach_roi.png)

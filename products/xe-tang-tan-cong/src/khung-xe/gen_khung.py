@@ -3,7 +3,7 @@
 #   mat_xich (buoc 10.04, rong 20), banh_sao, banh_dan, banh_do, nap_truc, nap_sao.
 import math, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCOUT = os.path.join(HERE, "../../xe-tang-trinh-sat/releases/v2.1.0/source/banh_xich.forma")
+SCOUT = os.path.join(HERE, "../../../xe-tang-trinh-sat/releases/v2.1.0/source/banh_xich.forma")
 
 def take(src, name):  # lay dinh nghia 'name = ...' + cac dong '  |' theo sau
     lines = src.split("\n"); out = []; on = False
@@ -155,4 +155,4 @@ S.append(f"pin = box(77, 41, 20) | move(95, 0, {ZF+TF+10}) | mat(\"pin\", color=
 for k, (cx, cy, w, h) in BOARDS.items():
     S.append(f"m_{k} = box({w}, {h}, 1.6) | move({cx}, {cy}, {ZF+TF+5.8}) | mat(\"mach\", color=(0.1,0.4,0.2))")
 S += ['del("mat_xich")', 'del("banh_sao")', 'del("banh_dan")', 'del("banh_do")', 'del("nap_truc")', 'del("nap_sao")', 'del("truc_noi_jga")']
-open(os.path.join(HERE, "../work/xe_khung.forma"), "w").write("\n".join(S) + "\n")
+open(os.path.join(HERE, "../../work/khung-xe/xe_khung.forma"), "w").write("\n".join(S) + "\n")
