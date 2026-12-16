@@ -122,3 +122,6 @@ Lắp ráp nhiều chi tiết: chi tiết thứ hai dùng xám đậm `(0.55, 0.
 ## Quy tắc máy
 
 Export/render nặng tuân thủ quy tắc 10% tài nguyên trong CLAUDE.md toàn máy. Không có Blender → không xuất `.blend`.
+
+## Kho chi tiết thừa (người dùng 2026-12-16)
+Chi tiết đã in nhưng bị thay bởi bản mới (trước hết là bánh răng) ghi vào `kho/linh-kien-thua.json` kèm thông số (số răng, module, dày, lỗ, khoảng tâm đã chạy, file STL). Xem/sửa số lượng ở trang **📦 Kho thừa** của viewer (`viewer/kho.html`). Khi thiết kế mới, xem kho trước để dùng lại.

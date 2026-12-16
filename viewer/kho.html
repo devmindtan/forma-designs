@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kho chi tiết thừa — Forma</title>
+  <style>
+    body { margin: 0; background: #14171b; color: #dde3ea; font: 14px system-ui, sans-serif; }
+    header { padding: 14px 20px; border-bottom: 1px solid #2c333d; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    h1 { font-size: 18px; margin: 0; color: #4da3ff; }
+    input, select, textarea { background: #1d232a; color: #dde3ea; border: 1px solid #3a4552; border-radius: 6px; padding: 5px 8px; font: inherit; }
+    button { background: #26303b; color: #dde3ea; border: 1px solid #3a4552; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+    button:hover { background: #31404f; }
+    main { padding: 16px 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #2c333d; vertical-align: top; }
+    th { color: #9aa6b2; font-weight: 600; font-size: 12px; position: sticky; top: 0; background: #14171b; }
+    .muted { color: #9aa6b2; font-size: 12px; }
+    .tag { display: inline-block; background: #22303d; border-radius: 4px; padding: 1px 6px; margin: 1px 2px 1px 0; font-size: 12px; }
+    .qty { display: flex; gap: 4px; align-items: center; } .qty b { min-width: 22px; text-align: center; }
+    .zero { opacity: 0.45; }
+    #status { color: #7fd17f; font-size: 12px; }
+    details { margin-top: 18px; } summary { cursor: pointer; color: #4da3ff; }
+    .form { display: grid; grid-template-columns: 140px 1fr; gap: 6px 10px; max-width: 720px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📦 Kho chi tiết thừa</h1>
+    <input id="q" placeholder="Tìm: m1.5, 12 răng, súng…" size="28" />
+    <select id="loai"><option value="">Mọi loại</option></select>
+    <label class="muted"><input id="con" type="checkbox" checked /> chỉ cái còn hàng</label>
+    <span id="status"></span>
+  </header>
+  <main>
+    <table><thead><tr><th>Chi tiết</th><th>Bánh răng (số răng · module · dày)</th><th>Lỗ / kích thước</th><th>Ăn khớp đã chạy</th><th>Nguồn</th><th>Số lượng</th></tr></thead><tbody id="rows"></tbody></table>
+    <details><summary>➕ Thêm chi tiết thừa</summary>
+      <div class="form">
+        <label>Tên</label><input id="f-ten" />
+        <label>Loại</label><input id="f-loai" placeholder="banh-rang, banh-coc, truc, vo…" value="banh-rang" />
+        <label>Bánh răng</label><input id="f-banh" placeholder="12 m1.5 d6; 36 m1.25 d5" />
+        <label>Lỗ</label><input id="f-lo" placeholder="Ø3.3 xuyên" />
+        <label>Ăn khớp</label><input id="f-ak" />
+        <label>Nguồn</label><input id="f-nguon" placeholder="sản phẩm + phiên bản" />
+        <label>File STL</label><input id="f-stl" placeholder="products/…/print/stl/….stl" />
+        <label>Số lượng</label><input id="f-sl" type="number" value="1" min="0" />
+        <label>Ghi chú</label><input id="f-ghi" />
+        <span></span><button id="f-add">Thêm</button>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="/src/kho.ts"></script>
+</body>
+</html>

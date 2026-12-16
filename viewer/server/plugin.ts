@@ -112,6 +112,18 @@ export function formaPlugin(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? "/", "http://x");
         try {
+          if (url.pathname === "/api/kho") {
+            const f = path.join(REPO, "kho", "linh-kien-thua.json");
+            if (req.method === "POST") {
+              const chunks: Buffer[] = [];
+              for await (const c of req) chunks.push(c as Buffer);
+              const data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+              if (!data || !Array.isArray(data.items)) return send(res, 400, '{"error":"sai dinh dang"}');
+              fs.writeFileSync(f, JSON.stringify(data, null, 2) + "\n");
+              return send(res, 200, '{"ok":true}');
+            }
+            return send(res, 200, fs.existsSync(f) ? fs.readFileSync(f) : '{"items":[]}');
+          }
           if (url.pathname === "/api/manifest") return send(res, 200, JSON.stringify(scanAll()));
           if (url.pathname === "/api/model") {
             const abs = safePath(url.searchParams.get("path") ?? "");
