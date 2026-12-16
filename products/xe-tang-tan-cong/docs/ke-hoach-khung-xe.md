@@ -163,3 +163,20 @@ Nguồn: `src/vi-sai-kep/gen_vi_sai.py` → `src/vi-sai-kep/vi_sai_kep.forma`.
 | Ăn khớp đúng | khoảng cách tâm tính theo module, pha răng đặt theo đường tâm | Đạt (giao = 0 với khe 0.2) |
 | In được | 22 chi tiết kín, 1 khối; bánh răng in nằm phẳng | Đạt |
 | Chạy thật (ma sát, rơ) | cần in thử | Chưa |
+
+## Hộp vi sai kép + motor + bánh sao (nháp 2, 2026-12-16)
+Cảnh: `work/vi-sai-kep/lap_dong_co.forma` (viewer: "Nháp · vi-sai-kep").
+
+![](vi_sai_kep_nhap2_dong_co.png)
+
+- **Motor chạy** JGA25-370 (đỏ/vàng): nằm song song trục, xuyên 2 vách (lỗ Ø25.4 vách phải đỡ thân; mặt hộp số ốp mặt trong vách trái, 2 vít M3 — lỗ cách 17 GIẢ ĐỊNH). Bánh 24T trên trục motor → 26T ngoài vách trái → trục đẩy → 28T trong hộp → bánh vào 44T.
+- **Motor lái** N20 có encoder: nằm trong hộp trên giá `gia_n20`, bánh 12T trên trục D Ø3 ăn A2.
+- **Bánh sao** trinh sát v2.1.0 cắm thẳng vào trục 2 mặt vát của cần (như khớp nối cũ), vít M3 × 8 + nắp sao.
+- Tỉ số: motor chạy → bánh sao 0.147 (JGA25 1000 v/ph 12 V: ~147 v/ph ≈ 0.25 m/s). Motor lái → chênh mỗi bên ±0.205 × tốc N20 (qua A2 16T/12T: ±0.27).
+- Rộng bánh sao–bánh sao 129 mm; motor chạy lòi khỏi vách phải 13 mm (về phía sau bánh sao, ngoài vòng xích).
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm | 30 khối (cả motor giả, bánh sao), 435 cặp | 0 — Đạt |
+| Thân motor không chạm bánh răng | motor chạy cách tâm 45.4 (vành 28.75 + 12.5), cách 28T 31.45 | Đạt |
+| Kích thước motor | chưa có hàng | GIẢ ĐỊNH |

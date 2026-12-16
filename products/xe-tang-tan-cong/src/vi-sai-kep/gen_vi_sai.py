@@ -17,7 +17,10 @@ S1 = (D_S, 0.0); S2 = (D_S*math.cos(math.radians(th2)), D_S*math.sin(math.radian
 ZIN, ZPD = 44, 28            # banh vao (tren truc luc giac) / banh day (motor chay; ban thu: num quay)
 D_PD = (ZIN+ZPD)*M/2 + BL; ang_pd = 120
 PD = (D_PD*math.cos(math.radians(ang_pd)), D_PD*math.sin(math.radians(ang_pd)))
-ZPL = 12                     # banh lai (motor lai; ban thu: num quay) an A2
+ZPL = 12                     # banh lai tren truc motor lai N20 (D O3 / 2.5) an A2
+ZPO, ZPM = 26, 24            # banh ngoai vach tren truc day / banh tren truc motor chay JGA25 (D O4 / 3.5)
+D_M = (ZPO+ZPM)*M/2 + BL     # 31.45: than motor (r12.5) tranh banh 28T trong hop
+ang_m = 230
 d_pl = (Z2+ZPL)*M/2 + BL
 # huong A2 -> B2
 dirAB = math.degrees(math.atan2(S2[1]-S1[1], S2[0]-S1[0]))
@@ -33,6 +36,9 @@ phA = 180 - 180/ZA                            # khe A huong ve truc (180)
 phB = (th2+180) - 180/ZA
 phIN = ang_pd - round(ang_pd/(360/ZIN))*360/ZIN
 phPD = (ang_pd+180) - 180/ZPD
+MC = (PD[0]+D_M*math.cos(math.radians(ang_m)), PD[1]+D_M*math.sin(math.radians(ang_m)))
+phPO = ang_m
+phPM = (ang_m+180) - 180/ZPM
 A_HW = 30.0                                   # mat ngoai vach (a = +-30), vach day 3
 
 def g(z, h, a0, u=0, v=0, ph=0, cut_hex=False, bore=None):
@@ -58,9 +64,9 @@ def side(sg):  # sg=+1 ben trai (a>0), -1 ben phai
   | mat("hanh", color=(0.95, 0.85, 0.3), roughness=0.5)""")
     pins = "".join(f"\n  | cut(cyl(1.45, 30, segs=24) | align_z0({lo(3,16)}) | move({RO*math.cos(math.radians(120*i)):.3f},{RO*math.sin(math.radians(120*i)):.3f},0))" for i in range(3))
     L.append(f"""can_{n} = cyl(19, 3, segs=96) | align_z0({lo(14.5,3)})
-  | add(cyl(6, 15.5, segs=64) | align_z0({lo(17.5,15.5)}))
-  | add(box(3, 14, 3) | move(0, 12, 0) | align_z0({lo(30,3)}) | bevel(vertical, 1, segs=2)){pins}
-  | cut(cyl(1.7, 12, segs=24) | align_z0({lo(26,10)}))
+  | add(cyl(6, 13.1, segs=64) | align_z0({lo(17.45,13.1)}))
+  | add(cyl(4.25, 14.5, segs=64) | intersect(box(7, 20, 100)) | align_z0({lo(30.5,14.5)}) | bevel({'top_rim' if sg>0 else 'bottom_rim'}, 0.4)){pins}
+  | cut(cyl(1.35, 7, segs=24) | align_z0({lo(38.5,7)}))
   | mat("can", color=(0.25, 0.55, 0.85), roughness=0.5)
 can_trong_{n} = cyl(19, 2, segs=96) | align_z0({lo(4,2)})
   | cut(cyl(5.3, 10, segs=48) | align_z0({lo(2,8)})){pins}
@@ -101,19 +107,32 @@ s2 = gear({ZA}, m={M}, h=8) | align_z0(-14) | rot(0,0,{phB:.3f}) | move({S2[0]:.
   | add(gear({Z2}, m={M}, h=7) | align_z0(19) | rot(0,0,{phB2:.3f}) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | cut(cyl(1.65, 60, segs=32) | align_z0(-20) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | mat("s", color=(0.55, 0.57, 0.6), roughness=0.5)
-num_day = gear({ZPD}, m={M}, h=7) | align_z0(-3.5) | rot(0,0,{phPD:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0)
-  | add(cyl(4, 27, segs=48) | align_z0(3.45) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | add(cyl(10, 6, segs=12) | align_z0(30.4) | bevel(top_rim, 1) | move({PD[0]:.3f},{PD[1]:.3f},0))
+truc_day = gear({ZPD}, m={M}, h=7) | align_z0(-3.5) | rot(0,0,{phPD:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0)
+  | add(cyl(4, 27.6, segs=48) | align_z0(3.45) | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | add(gear({ZPO}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPO:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | cut(cyl(1.65, 60, segs=32) | align_z0(-10) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | mat("num_day", color=(0.85, 0.15, 0.15), roughness=0.5)
-num_lai = gear({ZPL}, m={M}, h=7) | align_z0(19) | rot(0,0,{phPL:.3f}) | move({PL[0]:.3f},{PL[1]:.3f},0)
-  | add(cyl(4, 11.5, segs=48) | align_z0(25.95) | move({PL[0]:.3f},{PL[1]:.3f},0))
-  | add(cyl(8, 6, segs=12) | align_z0(37.4) | bevel(top_rim, 1) | move({PL[0]:.3f},{PL[1]:.3f},0))
-  | cut(cyl(1.65, 60, segs=32) | align_z0(10) | move({PL[0]:.3f},{PL[1]:.3f},0))
-  | mat("num_lai", color=(0.2, 0.7, 0.3), roughness=0.5)""")
+  | mat("truc_day", color=(0.85, 0.15, 0.15), roughness=0.5)
+banh_lai = gear({ZPL}, m={M}, h=7) | align_z0(19) | rot(0,0,{phPL:.3f}) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | cut(cyl(1.6, 20, segs=32) | intersect(box(2.8, 10, 40)) | align_z0(15) | move({PL[0]:.3f},{PL[1]:.3f},0))
+  | mat("banh_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
+banh_motor = gear({ZPM}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPM:.3f}) | move({MC[0]:.3f},{MC[1]:.3f},0)
+  | cut(cyl(2.15, 20, segs=32) | intersect(box(3.8, 10, 40)) | align_z0(25) | move({MC[0]:.3f},{MC[1]:.3f},0))
+  | mat("banh_motor", color=(0.85, 0.15, 0.15), roughness=0.5)
+gia_n20 = box(18, 14, 9) | move({PL[0]:.3f}, {-31+7+0.02:.3f}, 11.5)
+  | cut(box(12.4, 10.4, 20) | move({PL[0]:.3f},{PL[1]:.3f},11.5))
+  | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+# --- linh kien mua (khoi gia, kich thuoc GIA DINH) ---
+motor_chay = cyl(12.5, 70, segs=64) | align_z0(-43) | move({MC[0]:.3f},{MC[1]:.3f},0)
+  | add(cyl(3.5, 2, segs=32) | align_z0(27) | move({MC[0]:.3f},{MC[1]:.3f},0))
+  | add(cyl(2, 12, segs=24) | intersect(box(3.5, 10, 100)) | align_z0(29) | move({MC[0]:.3f},{MC[1]:.3f},0))
+  | mat("motor", color=(0.85, 0.7, 0.3), roughness=0.4)
+motor_lai = box(12, 10, 9) | align_z0(7) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | add(cyl(6, 25, segs=48) | intersect(box(12, 10, 100)) | align_z0(-18) | move({PL[0]:.3f},{PL[1]:.3f},0))
+  | add(cyl(1.5, 10, segs=24) | intersect(box(2.5, 10, 100)) | align_z0(16) | move({PL[0]:.3f},{PL[1]:.3f},0))
+  | mat("motor", color=(0.85, 0.7, 0.3), roughness=0.4)""")
 # vo: de (v -37..-31, a -30..27) + vach phai (a -30..-27) ; vach trai rieng (a 27..30)
-U0, U1, V0, V1 = -45, 58, -37, 61
-rods = [S1, S2, PD, PL]
+U0, U1, V0, V1 = -58, 58, -37, 61
+rods = [S1, S2, PD]
 def wall(a0, rod_r, name, with_base):
     s = f"{name} = box({U1-U0}, {V1-V0}, 3) | move({(U0+U1)/2}, {(V0+V1)/2}, {a0+1.5}) | bevel(vertical, 4, segs=3)"
     if with_base:
@@ -126,10 +145,34 @@ def wall(a0, rod_r, name, with_base):
         s += f"\n  | cut(cyl({rod_r}, 10, segs=24) | align_z0({a0-1}) | move({u:.3f},{v:.3f},0))"
     if not with_base:
         s += f"\n  | cut(cyl(4.3, 10, segs=48) | align_z0({a0-1}) | move({PD[0]:.3f},{PD[1]:.3f},0))"
-        s += f"\n  | cut(cyl(4.3, 10, segs=48) | align_z0({a0-1}) | move({PL[0]:.3f},{PL[1]:.3f},0))"
+        s += f"\n  | cut(cyl(4.2, 10, segs=48) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
+        s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move({MC[0]-8.5:.3f},{MC[1]:.3f},0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move({MC[0]+8.5:.3f},{MC[1]:.3f},0))"
+    if with_base:
+        s += f"\n  | cut(cyl(12.7, 10, segs=64) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
     s += '\n  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
     return s
 S.append(wall(-30, 1.6, "vo_phai", True))
 S.append(wall(27, 1.45, "vach_trai", False))
 open("vi_sai_kep.forma", "w").write("\n".join(S) + "\n")
+# canh lap voi banh sao (tan dung xe-tang-trinh-sat v2.1.0) -> work/vi-sai-kep/lap_dong_co.forma
+import re, os
+sc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../xe-tang-trinh-sat/releases/v2.1.0/source/banh_xich.forma")).read()
+def take(name):
+    out = []; on = False
+    for ln in sc.split("\n"):
+        if re.match(rf"^{name} = ", ln): on = True; out.append(ln); continue
+        if on:
+            if ln.startswith("  "): out.append(ln)
+            else: break
+    return "\n".join(out)
+A = 30.5 + 0.5 + 33.68     # mat ngoai banh sao (moay-o cach dau truc can 0.5)
+lap = ["\n".join(S), "# --- banh sao (trinh sat v2.1.0), cam truc 2 mat vat cua can, vit M3 x 8 ---",
+       take("_hom"), take("banh_sao"), take("nap_sao"),
+       f"banh_sao_t = banh_sao | rot(180,0,0) | move(0,0,{A})",
+       f"banh_sao_p = banh_sao | move(0,0,{-A})",
+       f"nap_sao_t = nap_sao | move(0,0,{A})",
+       f"nap_sao_p = nap_sao | rot(180,0,0) | move(0,0,{-A})",
+       'del("banh_sao")', 'del("nap_sao")']
+os.makedirs("../../work/vi-sai-kep", exist_ok=True)
+open("../../work/vi-sai-kep/lap_dong_co.forma", "w").write("\n".join(lap) + "\n")
 print("S1", S1, "S2", S2, "PD", PD, "PL", PL, "th2", th2)
