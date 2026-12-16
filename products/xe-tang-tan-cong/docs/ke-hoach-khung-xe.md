@@ -225,3 +225,8 @@ Người dùng: dùng vòng bi phổ thông, dễ mua (danh sách shop: 608, 623
 - Núm đỏ (Ø24) trên trục đẩy, núm xanh (Ø18) ép trên trục lái — cả hai ngoài vách trái.
 - Thép Ø3: 2 × 58 (S1, S2), 67 (đẩy), 66 (lái), 6 × 13.5 (chốt hành tinh).
 - Kiểm: 47 khối, 1081 cặp — chỉ còn các mối ép trục thép trong lỗ / vòng trong vòng bi (có chủ đích); bản siết thêm 0.25: 253 cặp bánh răng giao 0.
+
+### Tay quay (2026-12-16, người dùng: "quay thủ công thì phải có cánh tay quay")
+![](vi_sai_kep_tay_quay.png)
+- **Tay quay chạy (đỏ)**: liền khối với trục đẩy; **tay quay lái (xanh)**: ép trên trục thép lái. Cánh tay 18, tay cầm Ø10 dài 18 (đen) xoay trên vít M3 × 20 (lỗ mồi Ø2.5).
+- Vòng quét R 23 quanh mỗi trục: cách bánh sao ≥ 1.3. Kiểm xoay 12 góc (mỗi 30°) × 2 tay quay + 2 tay cầm với bánh sao, nắp sao, vách trái: 144 cặp giao = 0.

@@ -25,6 +25,8 @@ ZIN, ZPD = 44, 28            # banh vao (tren truc luc giac) / banh day (motor c
 D_PD = (ZIN+ZPD)*M/2 + BL; ang_pd = 120
 PD = (D_PD*math.cos(math.radians(ang_pd)), D_PD*math.sin(math.radians(ang_pd)))
 ZPL = 12                     # banh lai tren truc motor lai N20 (D O3 / 2.5) an A2
+LQ = 18.0                    # TAY QUAY (ban quay tay): canh tay 18, tay cam O10 dai 18 xoay tren vit M3 x 20 (lo moi O2.5 o canh tay);
+#   quet tron R 23 quanh truc: cach banh sao (R 19.7) >= 1.3
 ZPO, ZPM = 26, 24            # banh ngoai vach tren truc day / banh tren truc motor chay JGA25 (D O4 / 3.5)
 D_M = (ZPO+ZPM)*M/2 + BL     # 31.45: than motor (r12.5) tranh banh 28T trong hop
 ang_m = 230
@@ -118,15 +120,19 @@ s2 = gear({ZA}, m={M}, h=8.8) | align_z0(-14.4) | rot(0,0,{phB:.3f}) | move({S2[
 truc_day = gear({ZPD}, m={M}, h=7) | align_z0(-3.5) | rot(0,0,{phPD:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0)
   | add(cyl(4, 21.15, segs=48) | align_z0(3.45) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | add(cyl(2.45, 6.5, segs=48) | align_z0(24.55) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | add({(f"gear({ZPO}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPO:.3f})" if MOTOR else "cyl(12, 7, segs=16) | align_z0(31) | bevel(top_rim, 1.2, segs=2)")} | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | add({(f"gear({ZPO}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPO:.3f})" if MOTOR else f"cyl(7, 6, segs=48) | align_z0(31) | add(box(10, {LQ}, 6) | move(0, {LQ/2}, 34) | bevel(vertical, 2, segs=2)) | add(cyl(5, 6, segs=48) | align_z0(31) | move(0, {LQ}, 0)) | cut(cyl(1.25, 7, segs=24) | align_z0(31.5) | move(0, {LQ}, 0))")} | move({PD[0]:.3f},{PD[1]:.3f},0))
   | cut(cyl(1.5, 60, segs=32) | align_z0(-10) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | mat("truc_day", color=(0.85, 0.15, 0.15), roughness=0.5)
 banh_lai = gear({ZPL}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phPL:.3f}) | move({PL[0]:.3f},{PL[1]:.3f},0)
   | cut({"cyl(1.6, 20, segs=32) | intersect(box(2.8, 10, 40))" if MOTOR else "cyl(1.5, 20, segs=32)"} | align_z0(15) | move({PL[0]:.3f},{PL[1]:.3f},0))
   | mat("banh_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
-{"" if MOTOR else f'''num_lai = cyl(9, 6, segs=16) | align_z0(31) | bevel(top_rim, 1.2, segs=2) | move({PL[0]:.3f},{PL[1]:.3f},0)
+{"" if MOTOR else f'''tay_quay_lai = cyl(6, 6, segs=48) | align_z0(31) | add(box({LQ}, 10, 6) | move({LQ/2}, 0, 34) | bevel(vertical, 2, segs=2)) | add(cyl(5, 6, segs=48) | align_z0(31) | move({LQ}, 0, 0)) | cut(cyl(1.25, 7, segs=24) | align_z0(31.5) | move({LQ}, 0, 0)) | move({PL[0]:.3f},{PL[1]:.3f},0)
   | cut(cyl(1.5, 20, segs=32) | align_z0(30) | move({PL[0]:.3f},{PL[1]:.3f},0))
   | mat("num_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
+cam_lai = cyl(5, 18, segs=32) | align_z0(37.3) | bevel(top_rim, 1.5, segs=2) | cut(cyl(1.7, 30, segs=24) | align_z0(30)) | cut(cyl(3.1, 3.5, segs=32) | align_z0(51.85)) | move({PL[0]+LQ:.3f},{PL[1]:.3f},0)
+  | mat("cam", color=(0.15, 0.15, 0.15), roughness=0.6)
+cam_day = cyl(5, 18, segs=32) | align_z0(37.3) | bevel(top_rim, 1.5, segs=2) | cut(cyl(1.7, 30, segs=24) | align_z0(30)) | cut(cyl(3.1, 3.5, segs=32) | align_z0(51.85)) | move({PD[0]:.3f},{PD[1]+LQ:.3f},0)
+  | mat("cam", color=(0.15, 0.15, 0.15), roughness=0.6)
 thep_lai = cyl(1.5, 66, segs=24) | align_z0(-29) | move({PL[0]:.3f},{PL[1]:.3f},0)
   | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
 vb_lai_t = pipe(5, 1.5, 4) | align_z0(25) | move({PL[0]:.3f},{PL[1]:.3f},0)
