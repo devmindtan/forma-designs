@@ -162,7 +162,8 @@ export function scanProduct(id: string): Product | null {
       return !exists(twin) || geom(fs.readFileSync(twin, "utf8")) !== geom(fs.readFileSync(f, "utf8"));
     });
     if (!changed) continue;
-    const after = comp ? ` (sau ${sub} ${comp[0]})` : relDirs[0] ? ` (sau ${relDirs[0]})` : "";
+    const multi = srcFiles.some((f) => path.dirname(f) === path.join(dir, "src")) && bySub.size > 1;
+    const after = sub && !comp && multi ? "" : comp ? ` (sau ${sub} ${comp[0]})` : relDirs[0] ? ` (sau ${compRel.size && !sub ? path.basename(files[0], ".forma") + " " : ""}${relDirs[0]})` : "";
     const wdir = path.join(dir, "work", sub);
     const asm = ls(wdir).filter((e) => e.isFile() && /^(lap|xe)[^/]*\.forma$/.test(e.name)).map((e) => e.name)
       .sort((a, b) => a.length - b.length || a.localeCompare(b))[0];
@@ -198,8 +199,12 @@ export function scanProduct(id: string): Product | null {
       readme: exists(path.join(rd, "README.md")) ? rel(path.join(rd, "README.md")) : undefined,
     });
   };
-  for (const v of relDirs) addRelease(path.join(dir, "releases", v), v, "");
-  for (const [c, vs] of compRel) for (const v of vs) addRelease(path.join(dir, "releases", c, v), v, c);
+  // Nguoi dung 2026-12-16: moi bo phan chi hien 3 phien ban gan nhat; day releases/vX phang cua san pham nhieu bo phan
+  // mang ten bo phan dau tien = ten file .forma nam thang trong src/ (vd sung.forma -> "sung").
+  const MAX_VER = 3;
+  const flatName = compRel.size ? (srcFiles.find((f) => path.dirname(f) === path.join(dir, "src")) ?? "").replace(/^.*\//, "").replace(/\.forma$/, "") : "";
+  for (const v of relDirs.slice(0, MAX_VER)) addRelease(path.join(dir, "releases", v), v, flatName);
+  for (const [c, vs] of compRel) for (const v of vs.slice(0, MAX_VER)) addRelease(path.join(dir, "releases", c, v), v, c);
   const work = path.join(dir, "work");
   return {
     id, title, status, updated: lastChange(dir),
