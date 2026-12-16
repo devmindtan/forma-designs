@@ -2,6 +2,10 @@
 
 Mới nhất ở trên.
 
+
+## Nháp khung xe — 2026-12-16 (nhánh `xe-tang-tan-cong/khung-xe`)
+- Thân dưới mới cho JGA25-370 encoder + TB6612 + ESP32 thứ 2; dùng lại bánh, xích của trinh sát v2.1.0. Chi tiết: [docs/ke-hoach-khung-xe.md](docs/ke-hoach-khung-xe.md).
+
 ## v1.1.2 — 2026-12-15 — piston trơn, ống đẩy in rời (in lại piston, nút xi lanh; in thêm ống đẩy)
 - Người dùng: piston chật, ống có răng cạ vào vỏ xi lanh; lòng chứa lò xo thì ổn; đế đỡ lò xo cần dày hơn.
 - Đầu piston Ø17.7 → **Ø17.4** (khe 0.15 → 0.3/bên). **Váy có răng Ø17.2 → Ø16.6** (khe 0.4 → **0.7**/bên), cả đoạn nối dài. Lòng váy giữ **Ø14.6**; váy dày 1.0.

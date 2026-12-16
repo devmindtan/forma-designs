@@ -99,3 +99,37 @@ Nguồn: [khung_xe_bo_cuc_nhap1.forma](khung_xe_bo_cuc_nhap1.forma) (khối gi�
 - Pin nằm sàn giữa xe dưới tháp; MPU6050 trên pin (gần trọng tâm); ESP32 sau pin; TB6612 + VL53L0X ở mũi.
 - Kiểm: 16 khối, 120 cặp giao = 0.
 - Còn mở: module súng cao 97 → xe cao, trọng tâm cao; cân nhắc hạ súng thấp vào tháp.
+
+## Nháp 2 — chi tiết thân dưới (2026-12-16)
+Nguồn: `src/gen_khung.py` → `src/khung_xe.forma`; cảnh lắp `work/xe_khung.forma`. Súng tạm ẩn (người dùng: súng còn đang nghiên cứu).
+
+![](khung_xe_nhap2_lap.png)
+![](khung_xe_nhap2_tach_roi.png)
+
+| # | Chi tiết | SL | Nguồn |
+|---|---|---|---|
+| 1 | `than` — thân dưới 219 × 160 × 44.5 | 1 | mới |
+| 2 | `nap_than` — nắp + cánh che xích, lỗ vòng tháp Ø80 | 1 | mới |
+| 3 | `noi_motor` — nôi 2 motor | 1 | mới |
+| 4 | `dai_motor` — đai ép motor (4 × M3 × 16) | 1 | mới |
+| 5 | `truc_noi_jga` — khớp nối trục D Ø4 | 2 | mới (ngoài giống trinh sát) |
+| 6 | `banh_sao` | 2 | trinh sát v2.1.0 |
+| 7 | `banh_dan` | 2 | trinh sát v2.1.0 |
+| 8 | `banh_do` (5 bánh tì/bên) | 10 | trinh sát v2.1.0 |
+| 9 | `nap_truc` | 12 | trinh sát v2.1.0 |
+| 10 | `mat_xich` (48/bên) | 96 | trinh sát v2.1.0 |
+
+- 2 motor đồng trục ở đuôi, giữ bằng nôi + đai (không cần biết lỗ vít mặt motor). Trục ra JGA25 giả định lệch tâm 7.5 → motor đặt lệch ngang.
+- Trục bánh: thép Ø3 cắm lỗ kín Ø3.2 sâu 14 trong vấu thành. Bánh dẫn x 189 → 48 mắt xích/bên.
+- Pin sàn giữa dưới vòng tháp (4 vấu định vị); trụ mạch cho ESP32, TB6612, buck, INA219, MPU6050 (lỗ giả định).
+- Mũi: cửa sổ VL53L0X 14 × 6, 2 lỗ đèn pha Ø5. Đuôi: lỗ công tắc Ø6, lỗ USB-C 10 × 4.
+- Xe: dài ~233, rộng ~232 (cả nắp trục), cao 61 (chưa tháp).
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Va chạm | 38 chi tiết cảnh lắp, mọi cặp giao | 0 — Đạt |
+| Xích cách nắp | nắp hạ 2 mm vẫn không chạm xích | Đạt |
+| In được | thân, nắp, nôi, đai, khớp nối: kín, 1 khối | Đạt |
+| Vừa bàn 220 | thân 219 × 160, nắp 207 × 219 | Đạt (sát) |
+| Kích thước linh kiện | chưa có hàng | GIẢ ĐỊNH |
+| Giảm xóc | chưa làm (bánh cứng) | Chưa |
