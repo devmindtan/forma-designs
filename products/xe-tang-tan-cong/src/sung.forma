@@ -31,10 +31,6 @@
 #     + ranh O-ring 6 x 2 (day ranh O9.3, rong 2.6 -> ep 18%). Khe day 6.4 cho thanh rang CHI o x -38..-5.6 (ho duoi de luon piston tu sau), luon nam SAU gioang piston ke ca khi lui het (gioang -4.5) -> buong nen kin.
 #     (v1.0.x: khe -54..-4 nam truoc gioang khi lui -> xi hoi 16 mm dau hanh trinh; va kin 4 mm cuoi khe -> khong luon piston vao duoc.) In dung, dau xuong ban.
 # NAP XI LANH (nap_xi_lanh): nut bit duoi + chot dan huong lo xo O6 dai 25.
-# CHONG TRUOT RANG (nhap sau v1.1.3, nguoi dung: luc nen lon -> banh rang khuyet day thanh rang len, nhay rang, khong rut piston duoc):
-#   - 3 GO DAN HUONG doc vay piston (rong 2.4, dinh r 8.75 -> khe 0.25 voi long O18; vay ho 0.7): 1 go tren lung (0 do) + 2 go duoi o +-135 do
-#     (tranh khe thanh rang). Piston bi day len toi da 0.25 (truoc ~0.7) -> rang van an ~2.3 / 2.6; 2 go duoi dinh r 8.85 (khe 0.15) -> ha xuong toi da ~0.2 (rang con khe ~0.1, khong ket).
-#     Go hep -> it ma sat (nguoi dung tung che vay ca thanh).
 # PISTON (piston): dau O17.7 dai 6, ranh O-ring 14 x 2.4 (day O14.1, rong 3 -> ep 18% trong long O18); vay O17.2/14.6 dai 26;
 #     thanh rang 6 rang m1.5 duoi vay; ong day O6 dai 30.3, long O3, 2 lo ngang O1.2 sat mat piston.
 #     Hanh trinh 20: mat truoc piston x -0.3 (toi) / -20.3 (lui); mui ong day x 30 (vao nong 1) / 9.5.
@@ -95,9 +91,7 @@ piston = cyl(8.5, 6, segs=64) | align_z0(0) | rot(0, 90, 0) | move(-6.3, 0, 0)
   | cut(cyl(2.15, 4.6, segs=32) | align_z0(0) | rot(0, 90, 0) | move(-4.6, 0, 0))
   | move(20, 0, 0)
   | add(pipe(8.3, 7.3, 19.3) | align_z0(0) | rot(0, 90, 0) | move(-31.5, 0, 0))
-  | add(box(26.3, 5.2, 5.2) | move(-19.15, 0, -10.6))
-  | add(box(25.3, 2.4, 0.8) | move(-18.85, 0, 8.35))
-  | add(box(25.3, 2.4, 0.9) | move(-18.85, 0, 8.4) | rot(135, 0, 0)) | add(box(25.3, 2.4, 0.9) | move(-18.85, 0, 8.4) | rot(-135, 0, 0))
+  | add(box(26.3, 5.2, 4.9) | move(-19.15, 0, -10.45))
   | add(_rang | move(-30.25, 0, 0)) | add(_rang | move(-25.54, 0, 0)) | add(_rang | move(-20.82, 0, 0))
   | add(_rang | move(-16.11, 0, 0)) | add(_rang | move(-11.4, 0, 0)) | add(_rang | move(-6.69, 0, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
