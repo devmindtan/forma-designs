@@ -136,37 +136,44 @@ export function scanProduct(id: string): Product | null {
   const relDirs = ls(path.join(dir, "releases")).filter((e) => e.isDirectory() && /^v\d/.test(e.name))
     .map((e) => e.name).sort((a, b) => (verKey(a) < verKey(b) ? 1 : -1));
 
-  // Ban nhap: chi khi src/ khac nguon cua ban phat hanh moi nhat (hoac chua phat hanh). Hien dang LAP RAP:
-  // work/[bien-the/](lap|xe)*.forma neu co, khong thi chinh file src.
+  // Bo phan co phien ban rieng (nguoi dung 2026-12-16): releases/<bo-phan>/vX.Y.Z, nguon src/<bo-phan>/.
+  const compRel = new Map<string, string[]>();
+  for (const e of ls(path.join(dir, "releases"))) {
+    if (!e.isDirectory() || /^v\d/.test(e.name)) continue;
+    const vs = ls(path.join(dir, "releases", e.name)).filter((x) => x.isDirectory() && /^v\d/.test(x.name))
+      .map((x) => x.name).sort((a, b) => (verKey(a) < verKey(b) ? 1 : -1));
+    if (vs.length) compRel.set(e.name, vs);
+  }
+
+  // Ban nhap (tung bien the / bo phan): chi khi src/<sub> khac nguon ban phat hanh moi nhat cua no (hoac chua phat hanh).
+  // Hien dang LAP RAP: work/[sub/](lap|xe)*.forma neu co, khong thi chinh file src.
   const srcFiles = walk(path.join(dir, "src"), (f) => f.endsWith(".forma"));
-  const latestSrc = relDirs[0] ? path.join(dir, "releases", relDirs[0], "source") : "";
-  const changed = !relDirs[0] || srcFiles.some((f) => {
-    const twin = path.join(latestSrc, path.relative(path.join(dir, "src"), f));
-    return !exists(twin) || geom(fs.readFileSync(twin, "utf8")) !== geom(fs.readFileSync(f, "utf8"));
-  });
-  if (changed) {
-    const after = relDirs[0] ? ` (sau ${relDirs[0]})` : "";
-    const variants = new Map<string, string>(); // bien the -> canh
-    for (const f of srcFiles) {
-      const sub = path.relative(path.join(dir, "src"), path.dirname(f));
-      const key = sub || "";
-      if (variants.has(key)) continue;
-      const wdir = path.join(dir, "work", sub);
-      const asm = ls(wdir).filter((e) => e.isFile() && /^(lap|xe)[^/]*\.forma$/.test(e.name)).map((e) => e.name)
-        .sort((a, b) => a.length - b.length || a.localeCompare(b))[0];
-      variants.set(key, asm ? path.join(wdir, asm) : f);
-    }
-    for (const [v, f] of variants) {
-      const r = rel(f);
-      scenes.push({ id: r, label: `Nháp${after}${v ? ` · ${v}` : ""}`, kind: "nhap", path: r });
-    }
+  const bySub = new Map<string, string[]>();
+  for (const f of srcFiles) {
+    const sub = path.relative(path.join(dir, "src"), path.dirname(f));
+    bySub.set(sub, [...(bySub.get(sub) ?? []), f]);
+  }
+  for (const [sub, files] of bySub) {
+    const comp = sub && compRel.get(sub);
+    const base = comp ? path.join(dir, "releases", sub, comp[0], "source")
+      : relDirs[0] ? path.join(dir, "releases", relDirs[0], "source") : "";
+    const changed = !base || files.some((f) => {
+      const twin = comp ? path.join(base, path.basename(f)) : path.join(base, path.relative(path.join(dir, "src"), f));
+      return !exists(twin) || geom(fs.readFileSync(twin, "utf8")) !== geom(fs.readFileSync(f, "utf8"));
+    });
+    if (!changed) continue;
+    const after = comp ? ` (sau ${sub} ${comp[0]})` : relDirs[0] ? ` (sau ${relDirs[0]})` : "";
+    const wdir = path.join(dir, "work", sub);
+    const asm = ls(wdir).filter((e) => e.isFile() && /^(lap|xe)[^/]*\.forma$/.test(e.name)).map((e) => e.name)
+      .sort((a, b) => a.length - b.length || a.localeCompare(b))[0];
+    const r = rel(asm ? path.join(wdir, asm) : files[0]);
+    scenes.push({ id: r, label: `Nháp${after}${sub && !comp ? ` · ${sub}` : ""}`, kind: "nhap", path: r });
   }
 
   scenes.push(...branchScenes(id, dir));
 
   // Ban phat hanh: canh lap rap = GLB trong cad/ (hoac <bien-the>/cad/); thieu thi dung nguon .forma.
-  for (const v of relDirs) {
-    const rd = path.join(dir, "releases", v);
+  const addRelease = (rd: string, v: string, prefix: string) => {
     const glbs = walk(rd, (f) => f.endsWith(".glb") && path.basename(path.dirname(f)) === "cad", 2);
     const pick = new Map<string, string>();
     for (const g of glbs) {
@@ -175,21 +182,24 @@ export function scanProduct(id: string): Product | null {
       const score = (x: string) => (/lap_rap/.test(path.basename(x)) ? 0 : 1);
       if (!cur || score(g) < score(cur)) pick.set(sub, g);
     }
+    const ver = prefix ? `${prefix} ${v}` : v;
     if (pick.size) for (const [sub, g] of pick) {
       const r = rel(g);
-      scenes.push({ id: r, label: `${v}${sub ? ` · ${sub}` : ""}`, kind: "phat-hanh", version: v, path: r });
+      scenes.push({ id: r, label: `${ver}${sub ? ` · ${sub}` : ""}`, kind: "phat-hanh", version: ver, path: r });
     }
     else for (const f of walk(path.join(rd, "source"), (f) => f.endsWith(".forma"))) {
       const r = rel(f);
-      scenes.push({ id: r, label: `${v} · ${path.relative(path.join(rd, "source"), f)}`, kind: "phat-hanh", version: v, path: r });
+      scenes.push({ id: r, label: `${ver} · ${path.relative(path.join(rd, "source"), f)}`, kind: "phat-hanh", version: ver, path: r });
     }
     releases.push({
-      version: v,
+      version: ver,
       images: walk(rd, isImg).map((f) => ({ label: path.relative(rd, f), path: rel(f) })),
       downloads: walk(rd, isDl).map((f) => ({ label: path.relative(rd, f), path: rel(f) })),
       readme: exists(path.join(rd, "README.md")) ? rel(path.join(rd, "README.md")) : undefined,
     });
-  }
+  };
+  for (const v of relDirs) addRelease(path.join(dir, "releases", v), v, "");
+  for (const [c, vs] of compRel) for (const v of vs) addRelease(path.join(dir, "releases", c, v), v, c);
   const work = path.join(dir, "work");
   return {
     id, title, status, updated: lastChange(dir),

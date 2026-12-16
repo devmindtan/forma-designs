@@ -1,6 +1,15 @@
 # CHANGELOG — xe-tang-tan-cong
 
-Mới nhất ở trên.
+Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.Z`; không ghi = súng.
+
+## vi-sai-kep v1.0.0 — 2026-12-16 — hộp vi sai kép quay tay (bản đầu)
+- 2 bộ hành tinh (12/12×3/36 trong + 44 ngoài, m1.25), tay quay đỏ chạy thẳng, tay quay xanh lái. Vòng bi phổ thông 2×608ZZ, 7×623ZZ, 1×695ZZ; trục thép Ø3.
+- So với nháp: đế tách khỏi vách phải (bắt 4 vít M3×12); tay quay lái dời lên, cách bàn 5.5; tay quay đỏ in rời, lắp vào đầu lục giác trục đẩy; S1/S2 bỏ gờ treo (vát 45°) để in không support.
+- Kiểm: 1275 cặp giao = 0 (trừ ép thép); siết thêm 0.25 không kẹt; quét tay quay 12 góc = 0. Chi tiết: [releases/vi-sai-kep/v1.0.0](releases/vi-sai-kep/v1.0.0/).
+
+
+## Nháp khung xe — 2026-12-16 (nhánh `xe-tang-tan-cong/khung-xe`)
+- Thân dưới mới cho JGA25-370 encoder + TB6612 + ESP32 thứ 2; dùng lại bánh, xích của trinh sát v2.1.0. Chi tiết: [docs/ke-hoach-khung-xe.md](docs/ke-hoach-khung-xe.md).
 
 ## v1.1.2 — 2026-12-15 — piston trơn, ống đẩy in rời (in lại piston, nút xi lanh; in thêm ống đẩy)
 - Người dùng: piston chật, ống có răng cạ vào vỏ xi lanh; lòng chứa lò xo thì ổn; đế đỡ lò xo cần dày hơn.
