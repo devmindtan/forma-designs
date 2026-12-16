@@ -1,0 +1,41 @@
+# KHUNG XE TANG TAN CONG — PHAC BO CUC (nhap 1, 2026-12-16). x truoc, y trai, z len, mat dat z=0. Don vi mm.
+# Linh kien: JGA25-370 encoder (gia dinh O25 x 70), TB6612, ESP32 D1 mini, pin 2x18650, INA219, MPU6050, VL53L0X, buck 5V.
+# Than duoi rong 100 giua 2 xich (xich rong 30, khe 3); sàn tren (sponson) rong 166 phu len xich, vong thap O90 o giua.
+than_duoi = extrude2d([(-122,14),(110,14),(128,38),(118,58),(-122,58)], -50, 50) | rot(90,0,0)
+  | cut(extrude2d([(-120,16),(108,16),(124,38),(115,58.1),(-120,58.1)], -48, 48) | rot(90,0,0))
+  | mat("than_duoi", color=(0.36,0.4,0.28), roughness=0.7)
+san_tren = extrude2d([(-122,58),(112,58),(126,64),(-118,66)], -83, 83) | rot(90,0,0)
+  | cut(cyl(46, 20) | move(0,0,50))
+  | mat("san_tren", color=(0.42,0.46,0.32), roughness=0.7)
+vong_thap = pipe(48, 44, 4) | move(0,0,68)
+  | mat("vong_thap", color=(0.2,0.2,0.2), roughness=0.4)
+# xich (bao hinh) moi ben: banh sao sau O36, banh dan truoc O30, 7 banh ti O24
+xich_trai = extrude2d([(-133,30),(-125,14),(-100,0),(95,0),(118,14),(125,32),(110,46),(-115,48)], -83, -53) | rot(90,0,0)
+  | mat("xich", color=(0.15,0.15,0.15), roughness=0.9)
+xich_phai = extrude2d([(-133,30),(-125,14),(-100,0),(95,0),(118,14),(125,32),(110,46),(-115,48)], 53, 83) | rot(90,0,0)
+  | mat("xich", color=(0.15,0.15,0.15), roughness=0.9)
+# vay che xich
+vay_trai = box(220, 2, 22) | move(-5, 84.5, 48)
+  | mat("vay", color=(0.42,0.46,0.32), roughness=0.7)
+vay_phai = box(220, 2, 22) | move(-5, -84.5, 48)
+  | mat("vay", color=(0.42,0.46,0.32), roughness=0.7)
+# THAP = module sung v1.1.2 (bao 173 x 73 x 97) tren de xoay
+thap = box(173, 73, 97) | move(20, 0, 72+48.5)
+  | mat("thap_gia", color=(0.5,0.55,0.38), roughness=0.6, opacity=0.35)
+# --- linh kien (gia) ---
+motor_trai = cyl(12.5, 70) | rot(90,0,0) | move(-105, 13, 30)
+  | mat("motor", color=(0.75,0.75,0.78))
+motor_phai = cyl(12.5, 70) | rot(90,0,0) | move(-77, -13, 30)
+  | mat("motor", color=(0.75,0.75,0.78))
+pin = box(77, 41, 21) | move(5, 0, 27)
+  | mat("pin", color=(0.2,0.45,0.85))
+esp32 = box(39, 31, 6) | move(-38, 0, 47)
+  | mat("esp32", color=(0.1,0.3,0.15))
+tb6612 = box(20, 20, 6) | move(85, 0, 30)
+  | mat("tb6612", color=(0.6,0.1,0.1))
+buck_ina = box(43, 21, 10) | move(55, 0, 48)
+  | mat("buck", color=(0.1,0.2,0.6))
+mpu = box(21, 16, 3) | move(5, 0, 40.5)
+  | mat("mpu", color=(0.3,0.3,0.6))
+vl53 = box(3, 25, 13) | move(118, 0, 40)
+  | mat("vl53", color=(0.6,0.2,0.6))

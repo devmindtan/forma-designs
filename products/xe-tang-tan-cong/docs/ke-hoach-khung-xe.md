@@ -90,3 +90,12 @@ Khuyến nghị: ESP32 thứ 2 — tách việc rõ, dễ debug, chân thoải m
 - [RoboTank-ESP32 (L298N, HC-SR04, WS2812B)](https://github.com/rmaryan/RoboTank-ESP32)
 - [Wi-Fi tank với ESP32-CAM + MPU6050 — DFRobot](https://community.dfrobot.com/makelog-312668.html)
 - [Fully 3D Printed Tank — HowToMechatronics](https://howtomechatronics.com/projects/fully-3d-printed-tank-tracked-robot-platform/)
+
+## Nháp 1 — bố cục (2026-12-16)
+![](khung_xe_bo_cuc_nhap1.png)
+Nguồn: [khung_xe_bo_cuc_nhap1.forma](khung_xe_bo_cuc_nhap1.forma) (khối giả, chưa phải chi tiết in).
+- Bao: dài ~261 (cả xích), rộng 172 (cả váy), cao ~167 (cả súng). Thân dưới rộng 100, sàn trên 166, vòng tháp Ø96.
+- 2 motor ngang ở đuôi **so le 28 mm** (2 motor dài 70 không đặt thẳng hàng được trong lòng rộng 96).
+- Pin nằm sàn giữa xe dưới tháp; MPU6050 trên pin (gần trọng tâm); ESP32 sau pin; TB6612 + VL53L0X ở mũi.
+- Kiểm: 16 khối, 120 cặp giao = 0.
+- Còn mở: module súng cao 97 → xe cao, trọng tâm cao; cân nhắc hạ súng thấp vào tháp.
