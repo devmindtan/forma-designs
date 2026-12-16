@@ -2,6 +2,10 @@
 
 Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.Z`; không ghi = súng.
 
+## v1.1.4 — 2026-12-16 — súng: bánh kép ăn sâu hơn với br (chỉ in lại banh_rang_kep)
+- Người dùng: khi chịu lực, br bị đẩy xuống vì trục chỉ đỡ một bên, 2 răng lỏng rồi trượt.
+- Bánh 12 răng của banh_rang_kep phóng 1.035 (đỉnh R10.87), ăn sâu thêm 0.37; giao nhau = 0. Đây là cách tạm; gối chặn hoặc đỡ trục br hai bên để sau.
+
 ## v1.1.3 — 2026-12-16 — súng: trục A êcu chìm + ống lót kẹp (in lại thân, bánh răng khuyết; in thêm ống lót)
 - Người dùng: trục bánh răng khuyết (trục A) lỏng — vít M3 × 40 chỉ xỏ qua lỗ Ø3.4 trên thân, không bám vào đâu.
 - Người dùng chỉ có vít đầu trụ (lục giác chìm), muốn êcu chìm một bên, bên kia siết được, trục không bị đẩy ra.
