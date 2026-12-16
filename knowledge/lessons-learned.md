@@ -4,6 +4,12 @@ Mới nhất ở trên. Mỗi mục: ngày · sản phẩm/phiên bản · bài 
 Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint`.
 
 
+
+## xe-tang-tan-cong vi-sai-kep v1.0.0 (2026-12-16)
+- Kiểm va chạm với **mặt bàn** ở **tư thế đặt thật**: tay quay xanh xuyên đáy 3 mm mà cảnh nằm nghiêng không lộ. Cảnh lắp ráp luôn xoay về tư thế dùng, thêm khối `dat` vào bộ kiểm.
+- Chi tiết chữ L (đế + vách) khó in → tách tấm phẳng, bắt vít vào lỗ mồi Ø2.5.
+- Gờ/mặt bích nhô ngang trên chi tiết in đứng (S1/S2) → thay bằng côn 45°; kiểm lại biên siết vì côn có thể chạm chi tiết bên cạnh (s1–s2 chạm 0.018 khi siết, thu côn r9.3 → 9).
+
 ## 2026-12-15 — xe-tang-tan-cong v1.1.2
 - Piston PETG trong xi lanh in: khe 0.15/bên ở vành đầu và 0.4/bên ở váy là **quá chật** (cạ, không mượt). Dùng ≥ 0.5/bên cho vành có O-ring (O-ring lo kín), ≥ 0.6–0.7/bên cho váy dài; răng trong rãnh ≥ 0.6/bên.
 - Ống/trụ dài nhô khỏi chi tiết lớn: **in rời + chốt dán** (in nằm ngang cho chắc) thay vì in đứng liền. Lỗ dẫn khí nhỏ Ø1.2 khó in sạch → thay bằng rãnh dọc hở trên mặt trụ.

@@ -39,6 +39,13 @@ products/<san-pham>/
 ```
 
 Tên biến thể kebab-case không dấu. README sản phẩm có bảng "Biến thể". Sản phẩm một biến thể giữ cấu trúc phẳng.
+
+### Sản phẩm nhiều bộ phận — phiên bản riêng từng bộ phận (người dùng 2026-12-16)
+
+Sản phẩm lớn làm theo bộ phận (vd `xe-tang-tan-cong`: súng, `vi-sai-kep`, `khung-xe`): mỗi bộ phận `src/<bo-phan>/`, phát hành
+`releases/<bo-phan>/vX.Y.Z/` (cấu trúc như bản phẳng), **dãy số riêng** bắt đầu v1.0.0, tag `<san-pham>/<bo-phan>/vX.Y.Z`. Dãy
+`releases/vX.Y.Z` cũ giữ cho bộ phận đầu tiên. Viewer: nháp bộ phận so với `releases/<bo-phan>/` mới nhất.
+
 Chỉ phát hành khi người dùng nói rõ "chốt/phát hành"; "chọn phương án" chưa phải phát hành.
 
 Tên thư mục sản phẩm: kebab-case không dấu (`hop-ban-le`). Tên file xuất: tiếng Việt không dấu, gạch dưới.
