@@ -230,3 +230,9 @@ Người dùng: dùng vòng bi phổ thông, dễ mua (danh sách shop: 608, 623
 ![](vi_sai_kep_tay_quay.png)
 - **Tay quay chạy (đỏ)**: liền khối với trục đẩy; **tay quay lái (xanh)**: ép trên trục thép lái. Cánh tay 18, tay cầm Ø10 dài 18 (đen) xoay trên vít M3 × 20 (lỗ mồi Ø2.5).
 - Vòng quét R 23 quanh mỗi trục: cách bánh sao ≥ 1.3. Kiểm xoay 12 góc (mỗi 30°) × 2 tay quay + 2 tay cầm với bánh sao, nắp sao, vách trái: 144 cặp giao = 0.
+
+### Tách đế + tay quay xanh không chạm bàn (2026-12-16)
+- `vo_phai` (chữ L) tách thành **`vach_phai`** + **`de_hop`** (đế 122 × 6 × 54, in phẳng). 2 vách bắt vào 2 đầu đế bằng 4 vít M3 × 12 (lỗ mồi Ø2.5 sâu 12.5 trong đế).
+- Bánh lái + tay quay xanh dời lên (xoay quanh A2 thêm 2 răng): trục lái cách mặt bàn 28.5 → tay quay R23 thấp nhất **cách bàn 5.5**. Hộp rộng thêm 6 (U 64).
+- Cảnh viewer xoay về **tư thế đặt thật** (đế dưới, đáy z = 0).
+- Kiểm: 51 khối, 1275 cặp — chỉ còn mối ép trục thép (có chủ đích); không khối nào xuyên mặt bàn; quét 2 tay quay + tay cầm 12 góc với bánh sao, nắp sao, vách, mặt bàn: 192 cặp = 0.

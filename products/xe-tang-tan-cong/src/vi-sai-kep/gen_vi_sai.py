@@ -35,7 +35,7 @@ d_pl = (Z2+ZPL)*M/2 + BL
 dirAB = math.degrees(math.atan2(S2[1]-S1[1], S2[0]-S1[0]))
 phA2 = dirAB                                  # rang A2 huong ve B2
 phB2 = (dirAB+180) - 180/Z2                   # khe B2 huong ve A2
-ang_pl = phA2 + 360/Z2*8                      # dat banh lai dung huong 1 rang A2
+ang_pl = phA2 + 360/Z2*(8 if MOTOR else 10)   # quay tay: banh lai len cao (tay quay R23 khong cham mat ban)                      # dat banh lai dung huong 1 rang A2
 PL = (S1[0]+d_pl*math.cos(math.radians(ang_pl)), S1[1]+d_pl*math.sin(math.radians(ang_pl)))
 phPL = (ang_pl+180) - 180/ZPL
 # vanh: rang ngoai trai rang o 0 (huong S1); vanh phai rang ngoai o huong S2
@@ -192,15 +192,12 @@ motor_lai = box(12, 10, 9) | align_z0(7) | move({PL[0]:.3f},{PL[1]:.3f},0)
   | add(cyl(1.5, 10, segs=24) | intersect(box(2.5, 10, 100)) | align_z0(16) | move({PL[0]:.3f},{PL[1]:.3f},0))
   | mat("motor", color=(0.85, 0.7, 0.3), roughness=0.4)""")
 # vo: de (v -37..-31, a -30..27) + vach phai (a -30..-27) ; vach trai rieng (a 27..30)
-U0, U1, V0, V1 = -58, 58, -37, 61
+U0, U1, V0, V1 = -58, 64, -37, 61
 rods = [S1, S2, PD]
 def wall(a0, rod_r, name, with_base):
     s = f"{name} = box({U1-U0}, {V1-V0}, 3) | move({(U0+U1)/2}, {(V0+V1)/2}, {a0+1.5}) | bevel(vertical, 4, segs=3)"
-    if with_base:
-        s += f"\n  | add(box({U1-U0}, 6, 57) | move({(U0+U1)/2}, {V0+3}, {a0+28.5}))"
-        s += f"\n  | cut(cyl(1.35, 12, segs=24) | rot(0,0,0) | align_z0({a0+46}) | move(-30, {V0+3}, 0)) | cut(cyl(1.35, 12, segs=24) | align_z0({a0+46}) | move(47, {V0+3}, 0))"
-    else:
-        s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(-30, {V0+3}, 0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(47, {V0+3}, 0))"
+    # 2 vach bat vao DE (de_hop, in rieng) bang 2 vit M3 x 12 moi vach (nguoi dung 2026-12-16: tach de cho de in)
+    s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(-30, {V0+3}, 0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(50, {V0+3}, 0))"
     ai = a0+3 if a0 < 0 else a0          # mat trong vach
     sgn = 1 if a0 < 0 else -1               # huong vao trong hop
     bz = lambda h: ai if sgn > 0 else ai - h      # khoi day h tinh tu mat trong vao hop
@@ -221,7 +218,11 @@ def wall(a0, rod_r, name, with_base):
         s += f"\n  | cut(cyl(12.7, 10, segs=64) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
     s += '\n  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
     return s
-S.append(wall(-30, 1.65, "vo_phai", True))
+S.append(wall(-30, 1.65, "vach_phai", True))
+S.append(f"""de_hop = box({U1-U0}, 6, 54) | move({(U0+U1)/2}, {V0+3}, 0) | bevel(vertical, 4, segs=3)
+  | cut(cyl(1.25, 12.5, segs=24) | align_z0(15.5) | move(-30, {V0+3}, 0)) | cut(cyl(1.25, 12.5, segs=24) | align_z0(15.5) | move(50, {V0+3}, 0))
+  | cut(cyl(1.25, 12.5, segs=24) | align_z0(-28) | move(-30, {V0+3}, 0)) | cut(cyl(1.25, 12.5, segs=24) | align_z0(-28) | move(50, {V0+3}, 0))
+  | mat("pla", color=(0.55, 0.57, 0.6), roughness=0.5)""")
 S.append(wall(27, 1.5, "vach_trai", False))
 def strip(txt, names):
     out, skip = [], False
@@ -255,5 +256,9 @@ lap = ["\n".join(S), "# --- banh sao (trinh sat v2.1.0), cam truc 2 mat vat cua 
        f"nap_sao_p = nap_sao | rot(180,0,0) | move(0,0,{-A})",
        'del("banh_sao")', 'del("nap_sao")']
 os.makedirs("../../work/vi-sai-kep", exist_ok=True)
-open("../../work/vi-sai-kep/" + ("lap_dong_co.forma" if MOTOR else "lap_quay_tay.forma"), "w").write("\n".join(lap) + "\n")
+_txt = "\n".join(lap)
+_names = [n for n in re.findall(r"^([a-z][a-z0-9_]*) = ", _txt, re.M) if n not in ("banh_sao", "nap_sao")]
+# xoay ve tu the dat hop that: de nam duoi (v -> z), day de o z = 0
+_txt += "\n# --- tu the dat tren ban: truc chinh nam ngang, day de z = 0 ---\n" + "\n".join(f"{n} = {n} | rot(90,0,0) | move(0,0,{-V0})" for n in _names)
+open("../../work/vi-sai-kep/" + ("lap_dong_co.forma" if MOTOR else "lap_quay_tay.forma"), "w").write(_txt + "\n")
 print("S1", S1, "S2", S2, "PD", PD, "PL", PL, "th2", th2)
