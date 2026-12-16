@@ -192,3 +192,18 @@ Cảnh: `work/vi-sai-kep/lap_dong_co.forma` (viewer: "Nháp · vi-sai-kep").
 
 - Hốc vòng bi: Ø + 0.06 (ép nhẹ tay), sâu + 0.05. Lỗ qua trục Ø3.5 (không cọ thép).
 - Kiểm: 20 vòng bi giả trong cảnh lắp, giao với mọi chi tiết = 0.
+
+## Dung sai cho nhựa in (2026-12-16, người dùng: "nhựa in có sai số, tránh làm sát quá")
+| Chỗ | Trước | Nay |
+|---|---|---|
+| Khe ăn khớp bánh răng ngoài (cộng vào khoảng cách tâm) | 0.2 | **0.4** (backlash ~0.3) |
+| Vành răng trong (nới gear 36) | 0.8 % (~0.18) | **2.2 % (~0.5)** |
+| Khe dọc trục vành ↔ bích bánh A/B | 0 (cọ) | **0.4** mỗi bên |
+| Hốc vòng bi 683 / MR63 / 6701 | Ø +0.06 | **Ø +0.15** |
+| Trục cần trong 6701 | Ø12 | **Ø11.9** |
+| Lỗ chốt thép Ø3 (ép) | 2.9 | **3.0** (in ra ~2.85); vách phải 3.3 |
+| Lỗ lục giác | 8.3 | **8.4** (trục 7.9) |
+| Lỗ trục quay trong chi tiết | 3.3 | 3.5 (không cọ, vòng bi gánh) |
+
+**Kiểm biên an toàn:** sinh lại bản *siết thêm 0.25 mm* (khe 0.15, vành 1.1 %) — mọi cặp vẫn giao = 0 → còn ≥ 0.25 mm cho sai số in. Bản danh nghĩa: 1225 cặp (cả motor, bánh sao, vòng bi) giao = 0, mọi chi tiết kín 1 khối.
+Khe dọc trục còn lại: hành tinh/mặt trời ↔ đĩa cần 0.5; bánh vào ↔ đĩa cần trong 0.5; A2/B2 ↔ vách 1.0; bánh ngoài vách ↔ vách 1.0.
