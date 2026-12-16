@@ -1,0 +1,77 @@
+# Kế hoạch khung xe — xe-tang-tan-cong
+
+Ngày 2026-12-16. Trạng thái: **kế hoạch, chưa vẽ**. Súng (v1.1.2) vẫn đang thử song song.
+
+## 1. Mục tiêu
+- Chở được module súng (~173 × 73 × 97, nặng hơn tháp camera nhiều) và cho tháp pháo **xoay 360°**.
+- **Linh hoạt và mạnh hơn** xe trinh sát: kéo tải nặng hơn, leo dốc tốt hơn, không lật khi bắn.
+- **Tận dụng phần nhúng của xe trinh sát** (ESP32-CAM, cách đi dây dupont, firmware chung repo `xe-tang-robot-firmware`), chỉ thêm, không làm lại.
+
+## 2. Học từ xe tăng thật
+| Đặc điểm xe thật | Áp dụng cho bản in |
+|---|---|
+| Lái ở trước, tháp ở giữa, động cơ + truyền động ở sau (bố cục kiểu Renault FT, dùng trên Abrams, Leopard 2, T-90) | Pin + mạch ở trước/giữa thấp, tháp ở giữa, motor ở sau (bánh sao sau) → trọng tâm thấp, giữa xe |
+| Giáp mũi dốc (glacis), "mỏ" vát xuống (M1 Abrams) | Mũi vát 2 mặt: chống vấp khi leo, trông hầm hố hơn |
+| Thân sau nhô cao chứa động cơ | Gồ sau chứa motor + quạt/khe tản nhiệt giả |
+| Bánh tì trên giảm xóc riêng từng bánh, con lăn đỡ xích trên | Giữ giảm xóc tay đòn của trinh sát v2.x, tăng 6 → 7 bánh/bên, thêm 2 con lăn đỡ xích |
+| Váy che xích (side skirt) | Váy rời bắt vít, che xích và bánh, thay được khi gãy |
+| Tháp thấp, rộng, nòng dài vượt mũi xe | Vòng xoay tháp đường kính lớn (~90), nòng ló trước mũi |
+
+## 3. Phần tận dụng từ xe trinh sát (v2.1.0)
+| Giữ nguyên | Đổi |
+|---|---|
+| ESP32-CAM AI Thinker + ống che sáng, giữ bằng rãnh U (đặt trong tháp, nhìn theo nòng) | Motor TT 1:48 → **JGA25-370 (12 V hoặc 6 V, ~130–300 rpm)** hoặc N20 hộp số kim loại: mạnh hơn, bánh răng không mòn |
+| Pin 2 × 18650 (7.4 V), TP4056 → nên đổi mạch sạc 2S/BMS 2S | L298N (sụt ~2 V, nóng) → **TB6612FNG** (2 kênh 1.2 A) hoặc **DRV8871 × 2** nếu dùng JGA25 |
+| Công tắc 12 × 12, dupont, vít M3 | Giảm xóc tay đòn + lò xo: giữ, chỉnh độ cứng cho tải nặng |
+| Xích, bánh sao, trục thép Ø3: giữ kiểu ghép | Thân dài ~240–260, rộng ~160 (chứa vòng tháp) |
+
+**Giới hạn lớn:** ESP32-CAM chỉ còn rất ít chân trống (camera chiếm hầu hết). Hướng đề xuất:
+- Thêm **PCA9685** (I2C, 16 kênh PWM) cho servo/đèn; hoặc
+- Thêm **ESP32 thứ 2** (WROOM D1 mini) lo motor + cảm biến, ESP32-CAM chỉ phát hình; nối UART.
+Khuyến nghị: ESP32 thứ 2 — tách việc rõ, dễ debug, chân thoải mái.
+
+## 4. Cơ cấu cần điện hoá cho súng
+| Việc | Linh kiện đề xuất |
+|---|---|
+| Xoay tháp 360° | Motor N20 + bánh răng vòng trong + công tắc hành trình/cảm biến Hall để biết góc 0 |
+| Nâng hạ nòng | Servo SG90/MG90S (±10°) |
+| Lên đạn (thay tay quay) | Motor N20 1:100 kéo bánh răng khuyết, cảm biến công tắc nhỏ báo đã lên đạn |
+| Cò | Servo micro nhả cần đỏ |
+
+## 5. Cảm biến đề xuất
+| Ưu tiên | Cảm biến | Để làm gì |
+|---|---|---|
+| Cao | **MPU6050 / ICM-42688** (IMU) | Biết xe nghiêng/sắp lật, giữ hướng khi chạy thẳng, ổn định nòng |
+| Cao | **VL53L0X/VL53L1X** (ToF laser) ở mũi | Đo khoảng cách chướng ngại, đo cự ly mục tiêu khi ngắm |
+| Cao | Đo áp pin (cầu chia áp vào ADC) | Báo pin yếu, tự dừng trước khi pin 18650 xả sâu |
+| Vừa | **INA219** | Dòng motor → phát hiện kẹt xích/kẹt súng |
+| Vừa | Encoder Hall trên motor (JGA25 có sẵn bản encoder) | Chạy thẳng, quay đúng góc |
+| Vừa | Hall/công tắc hành trình tháp | Góc 0 của tháp |
+| Thấp | HC-SR04 sau đuôi | Lùi không đâm |
+| Thấp | Cảm biến IR nhận "trúng đạn" (TSOP38238) | Chơi đối kháng kiểu laser tag giữa 2 xe |
+
+## 6. Đèn đề xuất
+| Đèn | Vị trí | Ghi chú |
+|---|---|---|
+| 2 LED trắng 5 mm / 1 W (đèn pha) | Mũi | Bật qua MOSFET; tự bật khi camera tối |
+| LED đỏ (đèn hậu, sáng khi phanh/lùi) | Đuôi | |
+| **WS2812B** dải 4–6 bóng | Vòng tháp hoặc hai bên | Trạng thái: pin, kết nối, đã lên đạn |
+| LED đỏ/laser 5 mW dưới nòng | Nòng | Chấm ngắm hiện trên camera (**không chiếu vào mắt**) |
+| LED nháy đầu nòng | Đầu nòng | Hiệu ứng khi bắn |
+
+## 7. Lộ trình
+1. **Chốt linh kiện** (motor, driver, ESP32 thứ 2, pin) — cần người dùng xác nhận, có kích thước thật.
+2. Phác khung: bố cục, vòng tháp, chỗ pin/mạch, tính trọng tâm khi có súng.
+3. Hệ xích + giảm xóc 7 bánh, váy xích.
+4. Vòng xoay tháp + đế gắn module súng.
+5. Điện hoá lên đạn + cò (bản v2 của súng).
+6. Lỗ/hốc cho cảm biến + đèn, máng đi dây.
+7. Firmware: làm ở repo `xe-tang-robot-firmware` (không trong repo này).
+
+## Tham khảo
+- [Main battle tank — Wikipedia](https://en.wikipedia.org/wiki/Main_battle_tank)
+- [M1 Abrams — Tanks Encyclopedia](https://tanks-encyclopedia.com/coldwar/US/M1_Abrams.php)
+- [How M1 Tanks Work — HowStuffWorks](https://science.howstuffworks.com/m1-tank.htm)
+- [RoboTank-ESP32 (L298N, HC-SR04, WS2812B)](https://github.com/rmaryan/RoboTank-ESP32)
+- [Wi-Fi tank với ESP32-CAM + MPU6050 — DFRobot](https://community.dfrobot.com/makelog-312668.html)
+- [Fully 3D Printed Tank — HowToMechatronics](https://howtomechatronics.com/projects/fully-3d-printed-tank-tracked-robot-platform/)

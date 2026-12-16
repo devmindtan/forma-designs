@@ -4,6 +4,7 @@ Phát triển từ [`xe-tang-trinh-sat`](../xe-tang-trinh-sat/) v1.2.0: dùng l�
 
 **Trạng thái:** đã phát hành module súng xoay tay **[v1.1.2](releases/v1.1.2/)**. Tháp pháo và gắn lên xe chưa làm.
 
+- **Kế hoạch khung xe:** [docs/ke-hoach-khung-xe.md](docs/ke-hoach-khung-xe.md)
 - **Firmware:** [devmindtan/xe-tang-robot-firmware](https://github.com/devmindtan/xe-tang-robot-firmware) — máy này: `~/Documents/code/xe-tang-robot-firmware` (dùng chung với xe trinh sát; bản bắn bằng tay, không cần firmware)
 
 ![](releases/v1.1.2/images/01_lap_rap_iso.png)
