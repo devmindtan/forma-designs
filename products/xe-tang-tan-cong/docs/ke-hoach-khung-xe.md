@@ -207,3 +207,21 @@ Cảnh: `work/vi-sai-kep/lap_dong_co.forma` (viewer: "Nháp · vi-sai-kep").
 
 **Kiểm biên an toàn:** sinh lại bản *siết thêm 0.25 mm* (khe 0.15, vành 1.1 %) — mọi cặp vẫn giao = 0 → còn ≥ 0.25 mm cho sai số in. Bản danh nghĩa: 1225 cặp (cả motor, bánh sao, vòng bi) giao = 0, mọi chi tiết kín 1 khối.
 Khe dọc trục còn lại: hành tinh/mặt trời ↔ đĩa cần 0.5; bánh vào ↔ đĩa cần trong 0.5; A2/B2 ↔ vách 1.0; bánh ngoài vách ↔ vách 1.0.
+
+## Bản quay tay + vòng bi phổ thông (2026-12-16)
+Người dùng: dùng vòng bi phổ thông, dễ mua (danh sách shop: 608, 623, 624, 625, 626, 695, F6xx); hộp số **quay tay trước**, chưa gắn motor.
+`gen_vi_sai.py` mặc định quay tay; `MOTOR=1 python3 gen_vi_sai.py` sinh lại bản gắn motor. Cảnh viewer: `work/vi-sai-kep/lap_quay_tay.forma`.
+
+![](vi_sai_kep_quay_tay.png)
+
+| Vòng bi | Kích thước | SL | Vị trí |
+|---|---|---|---|
+| 608ZZ | 8 × 22 × 7 | 2 | trục cần (ra bánh sao) trong 2 vách; trục cần Ø7.95, vai Ø11 tì vòng trong |
+| 623ZZ | 3 × 10 × 4 | 7 | 2 vách × (S1, S2, trục lái) + vách phải × trục đẩy |
+| 695ZZ | 5 × 13 × 4 | 1 | trục đẩy ở vách trái (cổ Ø4.9) |
+
+- Kiểu mới: **trục thép quay trong vòng bi ở vách**, bánh răng ép chặt lên trục (lỗ Ø3.0) — vòng bi không nằm trong bánh răng nhỏ (623 Ø10 quá to cho bánh 12 răng).
+- Bánh hành tinh **không vòng bi** (quay chậm quanh chốt thép Ø3, lỗ Ø3.4 + mỡ) — không có vòng bi phổ thông đủ nhỏ.
+- Núm đỏ (Ø24) trên trục đẩy, núm xanh (Ø18) ép trên trục lái — cả hai ngoài vách trái.
+- Thép Ø3: 2 × 58 (S1, S2), 67 (đẩy), 66 (lái), 6 × 13.5 (chốt hành tinh).
+- Kiểm: 47 khối, 1081 cặp — chỉ còn các mối ép trục thép trong lỗ / vòng trong vòng bi (có chủ đích); bản siết thêm 0.25: 253 cặp bánh răng giao 0.

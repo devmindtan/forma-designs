@@ -6,6 +6,7 @@
 #   Lai: S1 an vanh trai (dao chieu), S1 -> A2/B2 (16T, dao chieu) -> S2 an vanh phai (dao chieu) => vanh trai = -vanh phai.
 import math
 import os as _os
+MOTOR = _os.environ.get("MOTOR", "0") == "1"   # 0 = ban QUAY TAY (nguoi dung 2026-12-16: quay thu bang tay truoc), 1 = gan motor
 M = 1.25
 BL = float(_os.environ.get("BL", 0.4))   # khe an khop cong vao khoang cach tam (FDM: backlash ~0.3; dung sai in +-0.15)
 RS = float(_os.environ.get("RS", 1.022)) # vanh rang trong: phong gear(36) 2.2% (~0.5 tai vong chia)
@@ -66,14 +67,13 @@ def side(sg):  # sg=+1 ben trai (a>0), -1 ben phai
     for i in range(3):
         t = 120*i; u, v = RO*math.cos(math.radians(t)), RO*math.sin(math.radians(t))
         L.append(f"""hanh_{n}{i+1} = gear({ZP}, m={M}, h=7) | align_z0({lo(6.5,7)}) | rot(0,0,15) | move({u:.3f},{v:.3f},0)
-  | cut(cyl(1.75, 20, segs=32) | align_z0({lo(5,10)}) | move({u:.3f},{v:.3f},0))
-  | cut(cyl(3.075, 2.55, segs=48) | align_z0({lo(6.5,7)-0.03:.2f}) | move({u:.3f},{v:.3f},0))
-  | cut(cyl(3.075, 2.55, segs=48) | align_z0({lo(6.5,7)+4.48:.2f}) | move({u:.3f},{v:.3f},0))
+  | cut(cyl(1.7, 20, segs=32) | align_z0({lo(5,10)}) | move({u:.3f},{v:.3f},0))
   | mat("hanh", color=(0.95, 0.85, 0.3), roughness=0.5)""")
     pins = "".join(f"\n  | cut(cyl(1.5, 30, segs=24) | align_z0({lo(3,16)}) | move({RO*math.cos(math.radians(120*i)):.3f},{RO*math.sin(math.radians(120*i)):.3f},0))" for i in range(3))
     L.append(f"""can_{n} = cyl(19, 3, segs=96) | align_z0({lo(14.5,3)})
-  | add(cyl(5.95, 13.1, segs=64) | align_z0({lo(17.45,13.1)}))
-  | add(cyl(4.25, 14.5, segs=64) | intersect(box(7, 20, 100)) | align_z0({lo(30.5,14.5)}) | bevel({'top_rim' if sg>0 else 'bottom_rim'}, 0.4)){pins}
+  | add(cyl(5.5, 4.15, segs=64) | align_z0({lo(17.45,4.15)}))
+  | add(cyl(3.975, 9.05, segs=64) | align_z0({lo(21.5,9.05)}))
+  | add(cyl(3.95, 14.5, segs=64) | intersect(box(7, 20, 100)) | align_z0({lo(30.5,14.5)}) | bevel({'top_rim' if sg>0 else 'bottom_rim'}, 0.4)){pins}
   | cut(cyl(1.35, 7, segs=24) | align_z0({lo(38.5,7)}))
   | mat("can", color=(0.25, 0.55, 0.85), roughness=0.5)
 can_trong_{n} = cyl(19, 2, segs=96) | align_z0({lo(4,2)})
@@ -104,31 +104,35 @@ banh_vao = gear({ZIN}, m={M}, h=7) | align_z0(-3.5) | rot(0,0,{phIN:.3f})
 S.append(f"""s1 = gear({ZA}, m={M}, h=8.8) | align_z0(5.6) | rot(0,0,{phA:.3f}) | move({S1[0]:.3f},{S1[1]:.3f},0)
   | add(cyl(10, 1, segs=64) | align_z0(4.6) | move({S1[0]:.3f},{S1[1]:.3f},0))
   | add(cyl(10, 1, segs=64) | align_z0(14.4) | move({S1[0]:.3f},{S1[1]:.3f},0))
-  | add(cyl(4, 3.7, segs=48) | align_z0(15.35) | move({S1[0]:.3f},{S1[1]:.3f},0))
-  | add(gear({Z2}, m={M}, h=7) | align_z0(19) | rot(0,0,{phA2:.3f}) | move({S1[0]:.3f},{S1[1]:.3f},0))
-  | cut(cyl(1.75, 40, segs=32) | align_z0(0) | move({S1[0]:.3f},{S1[1]:.3f},0))
-  | cut(cyl(3.575, 3.05, segs=48) | align_z0(4.57) | move({S1[0]:.3f},{S1[1]:.3f},0))
-  | cut(cyl(3.575, 3.05, segs=48) | align_z0(22.99) | move({S1[0]:.3f},{S1[1]:.3f},0))
+  | add(cyl(4, 2.6, segs=48) | align_z0(15.35) | move({S1[0]:.3f},{S1[1]:.3f},0))
+  | add(gear({Z2}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phA2:.3f}) | move({S1[0]:.3f},{S1[1]:.3f},0))
+  | cut(cyl(1.5, 40, segs=32) | align_z0(0) | move({S1[0]:.3f},{S1[1]:.3f},0))
   | mat("s", color=(0.55, 0.57, 0.6), roughness=0.5)
 s2 = gear({ZA}, m={M}, h=8.8) | align_z0(-14.4) | rot(0,0,{phB:.3f}) | move({S2[0]:.3f},{S2[1]:.3f},0)
   | add(cyl(10, 1, segs=64) | align_z0(-15.4) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | add(cyl(10, 1, segs=64) | align_z0(-5.6) | move({S2[0]:.3f},{S2[1]:.3f},0))
-  | add(cyl(4, 23.7, segs=48) | align_z0(-4.65) | move({S2[0]:.3f},{S2[1]:.3f},0))
-  | add(gear({Z2}, m={M}, h=7) | align_z0(19) | rot(0,0,{phB2:.3f}) | move({S2[0]:.3f},{S2[1]:.3f},0))
-  | cut(cyl(1.75, 60, segs=32) | align_z0(-20) | move({S2[0]:.3f},{S2[1]:.3f},0))
-  | cut(cyl(3.575, 3.05, segs=48) | align_z0(-15.43) | move({S2[0]:.3f},{S2[1]:.3f},0))
-  | cut(cyl(3.575, 3.05, segs=48) | align_z0(22.99) | move({S2[0]:.3f},{S2[1]:.3f},0))
+  | add(cyl(4, 22.6, segs=48) | align_z0(-4.65) | move({S2[0]:.3f},{S2[1]:.3f},0))
+  | add(gear({Z2}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phB2:.3f}) | move({S2[0]:.3f},{S2[1]:.3f},0))
+  | cut(cyl(1.5, 60, segs=32) | align_z0(-20) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | mat("s", color=(0.55, 0.57, 0.6), roughness=0.5)
 truc_day = gear({ZPD}, m={M}, h=7) | align_z0(-3.5) | rot(0,0,{phPD:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0)
-  | add(cyl(4, 27.6, segs=48) | align_z0(3.45) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | add(gear({ZPO}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPO:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | cut(cyl(1.75, 60, segs=32) | align_z0(-10) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | cut(cyl(3.575, 3.05, segs=48) | align_z0(-3.54) | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | cut(cyl(3.575, 3.05, segs=48) | align_z0(34.99) | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | add(cyl(4, 21.15, segs=48) | align_z0(3.45) | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | add(cyl(2.45, 6.5, segs=48) | align_z0(24.55) | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | add({(f"gear({ZPO}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPO:.3f})" if MOTOR else "cyl(12, 7, segs=16) | align_z0(31) | bevel(top_rim, 1.2, segs=2)")} | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | cut(cyl(1.5, 60, segs=32) | align_z0(-10) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | mat("truc_day", color=(0.85, 0.15, 0.15), roughness=0.5)
-banh_lai = gear({ZPL}, m={M}, h=7) | align_z0(19) | rot(0,0,{phPL:.3f}) | move({PL[0]:.3f},{PL[1]:.3f},0)
-  | cut(cyl(1.6, 20, segs=32) | intersect(box(2.8, 10, 40)) | align_z0(15) | move({PL[0]:.3f},{PL[1]:.3f},0))
+banh_lai = gear({ZPL}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phPL:.3f}) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | cut({"cyl(1.6, 20, segs=32) | intersect(box(2.8, 10, 40))" if MOTOR else "cyl(1.5, 20, segs=32)"} | align_z0(15) | move({PL[0]:.3f},{PL[1]:.3f},0))
   | mat("banh_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
+{"" if MOTOR else f'''num_lai = cyl(9, 6, segs=16) | align_z0(31) | bevel(top_rim, 1.2, segs=2) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | cut(cyl(1.5, 20, segs=32) | align_z0(30) | move({PL[0]:.3f},{PL[1]:.3f},0))
+  | mat("num_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
+thep_lai = cyl(1.5, 66, segs=24) | align_z0(-29) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+vb_lai_t = pipe(5, 1.5, 4) | align_z0(25) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
+vb_lai_p = pipe(5, 1.5, 4) | align_z0(-29) | move({PL[0]:.3f},{PL[1]:.3f},0)
+  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)'''}
 banh_motor = gear({ZPM}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPM:.3f}) | move({MC[0]:.3f},{MC[1]:.3f},0)
   | cut(cyl(2.15, 20, segs=32) | intersect(box(3.8, 10, 40)) | align_z0(25) | move({MC[0]:.3f},{MC[1]:.3f},0))
   | mat("banh_motor", color=(0.85, 0.15, 0.15), roughness=0.5)
@@ -136,46 +140,42 @@ gia_n20 = box(18, 14, 9) | move({PL[0]:.3f}, {-31+7+0.02:.3f}, 11.5)
   | cut(box(12.4, 10.4, 20) | move({PL[0]:.3f},{PL[1]:.3f},11.5))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # --- linh kien mua (khoi gia, kich thuoc GIA DINH) ---
-# VONG BI: 6701ZZ 12x18x4 (2, o can trong vach), 683ZZ 3x7x3 (6: S1, S2, truc day x 2 dau), MR63ZZ 3x6x2.5 (12: 2 moi hanh tinh)
-vb_can_t = pipe(9, 6, 4) | align_z0(24.99)
+# VONG BI (pho thong, mua le ~3-4k): 608ZZ 8x22x7 (2, can trong vach), 623ZZ 3x10x4 (5: S1, S2 hai vach; truc day vach phai),
+#   695ZZ 5x13x4 (1: truc day vach trai). Hanh tinh: KHONG vong bi (quay cham quanh chot thep O3 + mo).
+# TRUC THEP O3 (khoi gia): S1, S2 dai 58; truc day 67; truc lai 66 (ban quay tay); chot hanh tinh 13.5 x 6
+thep_s1 = cyl(1.5, 58, segs=24) | align_z0(-29) | move({S1[0]:.3f},{S1[1]:.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_s2 = cyl(1.5, 58, segs=24) | align_z0(-29) | move({S2[0]:.3f},{S2[1]:.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_day = cyl(1.5, 67, segs=24) | align_z0(-29) | move({PD[0]:.3f},{PD[1]:.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_ct0 = cyl(1.5, 13.5, segs=24) | align_z0(4) | move({RO*math.cos(math.radians(120*0)):.3f},{RO*math.sin(math.radians(120*0)):.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_ct1 = cyl(1.5, 13.5, segs=24) | align_z0(4) | move({RO*math.cos(math.radians(120*1)):.3f},{RO*math.sin(math.radians(120*1)):.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_ct2 = cyl(1.5, 13.5, segs=24) | align_z0(4) | move({RO*math.cos(math.radians(120*2)):.3f},{RO*math.sin(math.radians(120*2)):.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_cp0 = cyl(1.5, 13.5, segs=24) | align_z0(-17.5) | move({RO*math.cos(math.radians(120*0)):.3f},{RO*math.sin(math.radians(120*0)):.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_cp1 = cyl(1.5, 13.5, segs=24) | align_z0(-17.5) | move({RO*math.cos(math.radians(120*1)):.3f},{RO*math.sin(math.radians(120*1)):.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+thep_cp2 = cyl(1.5, 13.5, segs=24) | align_z0(-17.5) | move({RO*math.cos(math.radians(120*2)):.3f},{RO*math.sin(math.radians(120*2)):.3f},0)
+  | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
+vb_can_t = pipe(11, 4, 7) | align_z0(22)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_can_p = pipe(9, 6, 4) | align_z0(-28.99)
+vb_can_p = pipe(11, 4, 7) | align_z0(-29)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_s1_1 = pipe(3.5, 1.5, 3) | align_z0(4.6) | move({S1[0]:.3f},{S1[1]:.3f},0)
+vb_s1_t = pipe(5, 1.5, 4) | align_z0(25) | move({S1[0]:.3f},{S1[1]:.3f},0)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_s1_2 = pipe(3.5, 1.5, 3) | align_z0(23) | move({S1[0]:.3f},{S1[1]:.3f},0)
+vb_s1_p = pipe(5, 1.5, 4) | align_z0(-29) | move({S1[0]:.3f},{S1[1]:.3f},0)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_s2_1 = pipe(3.5, 1.5, 3) | align_z0(-15.4) | move({S2[0]:.3f},{S2[1]:.3f},0)
+vb_s2_t = pipe(5, 1.5, 4) | align_z0(25) | move({S2[0]:.3f},{S2[1]:.3f},0)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_s2_2 = pipe(3.5, 1.5, 3) | align_z0(23) | move({S2[0]:.3f},{S2[1]:.3f},0)
+vb_s2_p = pipe(5, 1.5, 4) | align_z0(-29) | move({S2[0]:.3f},{S2[1]:.3f},0)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_day_1 = pipe(3.5, 1.5, 3) | align_z0(-3.5) | move({PD[0]:.3f},{PD[1]:.3f},0)
+vb_day_t = pipe(6.5, 2.5, 4) | align_z0(25) | move({PD[0]:.3f},{PD[1]:.3f},0)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_day_2 = pipe(3.5, 1.5, 3) | align_z0(35) | move({PD[0]:.3f},{PD[1]:.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_ht01 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if 1>0 else -13.5)+0}) | move({RO*math.cos(math.radians(120*0)):.3f},{RO*math.sin(math.radians(120*0)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_ht02 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if 1>0 else -13.5)+4.5}) | move({RO*math.cos(math.radians(120*0)):.3f},{RO*math.sin(math.radians(120*0)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_ht11 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if 1>0 else -13.5)+0}) | move({RO*math.cos(math.radians(120*1)):.3f},{RO*math.sin(math.radians(120*1)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_ht12 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if 1>0 else -13.5)+4.5}) | move({RO*math.cos(math.radians(120*1)):.3f},{RO*math.sin(math.radians(120*1)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_ht21 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if 1>0 else -13.5)+0}) | move({RO*math.cos(math.radians(120*2)):.3f},{RO*math.sin(math.radians(120*2)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_ht22 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if 1>0 else -13.5)+4.5}) | move({RO*math.cos(math.radians(120*2)):.3f},{RO*math.sin(math.radians(120*2)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_hp01 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if -1>0 else -13.5)+0}) | move({RO*math.cos(math.radians(120*0)):.3f},{RO*math.sin(math.radians(120*0)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_hp02 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if -1>0 else -13.5)+4.5}) | move({RO*math.cos(math.radians(120*0)):.3f},{RO*math.sin(math.radians(120*0)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_hp11 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if -1>0 else -13.5)+0}) | move({RO*math.cos(math.radians(120*1)):.3f},{RO*math.sin(math.radians(120*1)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_hp12 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if -1>0 else -13.5)+4.5}) | move({RO*math.cos(math.radians(120*1)):.3f},{RO*math.sin(math.radians(120*1)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_hp21 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if -1>0 else -13.5)+0}) | move({RO*math.cos(math.radians(120*2)):.3f},{RO*math.sin(math.radians(120*2)):.3f},0)
-  | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
-vb_hp22 = pipe(3, 1.5, 2.5) | align_z0({(6.5 if -1>0 else -13.5)+4.5}) | move({RO*math.cos(math.radians(120*2)):.3f},{RO*math.sin(math.radians(120*2)):.3f},0)
+vb_day_p = pipe(5, 1.5, 4) | align_z0(-29) | move({PD[0]:.3f},{PD[1]:.3f},0)
   | mat("vong_bi", color=(0.75, 0.78, 0.82), roughness=0.2)
 motor_chay = cyl(12.5, 70, segs=64) | align_z0(-43) | move({MC[0]:.3f},{MC[1]:.3f},0)
   | add(cyl(3.5, 2, segs=32) | align_z0(27) | move({MC[0]:.3f},{MC[1]:.3f},0))
@@ -197,21 +197,37 @@ def wall(a0, rod_r, name, with_base):
         s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(-30, {V0+3}, 0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(47, {V0+3}, 0))"
     ai = a0+3 if a0 < 0 else a0          # mat trong vach
     sgn = 1 if a0 < 0 else -1               # huong vao trong hop
-    s += f"\n  | add(cyl(12, 2.01, segs=96) | align_z0({ai if sgn>0 else ai-2.01}))"
-    s += f"\n  | cut(cyl(6.3, 12, segs=64) | align_z0({a0-3}))"
-    s += f"\n  | cut(cyl(9.075, 4, segs=96) | align_z0({ai-1.99 if sgn>0 else ai-2.01}))"
-    for (u, v) in rods:
-        s += f"\n  | cut(cyl({rod_r}, 10, segs=24) | align_z0({a0-1}) | move({u:.3f},{v:.3f},0))"
-    if not with_base:
-        s += f"\n  | cut(cyl(4.3, 10, segs=48) | align_z0({a0-1}) | move({PD[0]:.3f},{PD[1]:.3f},0))"
+    bz = lambda h: ai if sgn > 0 else ai - h      # khoi day h tinh tu mat trong vao hop
+    # 608ZZ o truc can: gờ O28 day 5 phia trong, hoc O22.15 sau 7, lo vai O8.6
+    s += f"\n  | add(cyl(14, 5.01, segs=96) | align_z0({bz(5.01)}))"
+    s += f"\n  | cut(cyl(4.3, 12, segs=64) | align_z0({a0-3}))"
+    s += f"\n  | cut(cyl(11.075, 7.05, segs=96) | align_z0({ai-2.05 if sgn>0 else ai-5.01}))"
+    # 623ZZ (S1, S2; truc day vach phai) / 695ZZ (truc day vach trai): go O14/O17 day 2, hoc sau 4, lo lip
+    seats = [(S1, 5.075, 1.75), (S2, 5.075, 1.75), (PD, 5.075 if with_base else 6.575, 1.75 if with_base else 2.75)] + ([] if MOTOR else [(PL, 5.075, 1.75)])
+    for (u, v), ro_b, ri_lip in seats:
+        s += f"\n  | add(cyl({ro_b+2:.3f}, 2.01, segs=64) | align_z0({bz(2.01)}) | move({u:.3f},{v:.3f},0))"
+        s += f"\n  | cut(cyl({ro_b}, 4.05, segs=64) | align_z0({ai-2.05 if sgn>0 else ai-2.01}) | move({u:.3f},{v:.3f},0))"
+        s += f"\n  | cut(cyl({ri_lip}, 12, segs=32) | align_z0({a0-3}) | move({u:.3f},{v:.3f},0))"
+    if not with_base and MOTOR:
         s += f"\n  | cut(cyl(4.2, 10, segs=48) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
         s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move({MC[0]-8.5:.3f},{MC[1]:.3f},0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move({MC[0]+8.5:.3f},{MC[1]:.3f},0))"
-    if with_base:
+    if with_base and MOTOR:
         s += f"\n  | cut(cyl(12.7, 10, segs=64) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
     s += '\n  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
     return s
 S.append(wall(-30, 1.65, "vo_phai", True))
 S.append(wall(27, 1.5, "vach_trai", False))
+def strip(txt, names):
+    out, skip = [], False
+    for ln in txt.split("\n"):
+        m = re.match(r"^([a-z][a-z0-9_]*) = ", ln)
+        if m: skip = m.group(1) in names
+        elif not ln.startswith("  "): skip = False
+        if not skip: out.append(ln)
+    return "\n".join(out)
+import re
+if not MOTOR:
+    S = [strip(x, {"banh_motor", "gia_n20", "motor_chay", "motor_lai"}) for x in S]
 open("vi_sai_kep.forma", "w").write("\n".join(S) + "\n")
 # canh lap voi banh sao (tan dung xe-tang-trinh-sat v2.1.0) -> work/vi-sai-kep/lap_dong_co.forma
 import re, os
@@ -233,5 +249,5 @@ lap = ["\n".join(S), "# --- banh sao (trinh sat v2.1.0), cam truc 2 mat vat cua 
        f"nap_sao_p = nap_sao | rot(180,0,0) | move(0,0,{-A})",
        'del("banh_sao")', 'del("nap_sao")']
 os.makedirs("../../work/vi-sai-kep", exist_ok=True)
-open("../../work/vi-sai-kep/lap_dong_co.forma", "w").write("\n".join(lap) + "\n")
+open("../../work/vi-sai-kep/" + ("lap_dong_co.forma" if MOTOR else "lap_quay_tay.forma"), "w").write("\n".join(lap) + "\n")
 print("S1", S1, "S2", S2, "PD", PD, "PL", PL, "th2", th2)
