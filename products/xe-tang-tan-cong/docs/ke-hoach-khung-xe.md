@@ -180,3 +180,15 @@ Cảnh: `work/vi-sai-kep/lap_dong_co.forma` (viewer: "Nháp · vi-sai-kep").
 | Không va chạm | 30 khối (cả motor giả, bánh sao), 435 cặp | 0 — Đạt |
 | Thân motor không chạm bánh răng | motor chạy cách tâm 45.4 (vành 28.75 + 12.5), cách 28T 31.45 | Đạt |
 | Kích thước motor | chưa có hàng | GIẢ ĐỊNH |
+
+## Vòng bi (2026-12-16, người dùng: "dùng thêm nhiều vòng bi để giảm ma sát")
+![](vi_sai_kep_vong_bi.png)
+
+| Vòng bi | Kích thước (trong × ngoài × dày) | SL | Vị trí |
+|---|---|---|---|
+| 6701ZZ | 12 × 18 × 4 | 2 | Cần (trục ra bánh sao) trong 2 vách — gánh tải xích. Vách có gờ dày thêm 2 phía trong. |
+| 683ZZ | 3 × 7 × 3 | 6 | 2 đầu S1, S2, trục đẩy (quay trên thép Ø3 cố định) |
+| MR63ZZ | 3 × 6 × 2.5 | 12 | 2 mặt mỗi bánh hành tinh (quay trên chốt thép Ø3) |
+
+- Hốc vòng bi: Ø + 0.06 (ép nhẹ tay), sâu + 0.05. Lỗ qua trục Ø3.5 (không cọ thép).
+- Kiểm: 20 vòng bi giả trong cảnh lắp, giao với mọi chi tiết = 0.
