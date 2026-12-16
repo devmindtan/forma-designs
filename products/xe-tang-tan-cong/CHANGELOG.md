@@ -2,6 +2,12 @@
 
 Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.Z`; không ghi = súng.
 
+## Nháp sung sau v1.1.3 — 2026-12-16 (nhánh `xe-tang-tan-cong/sung-chong-truot`)
+- Phản hồi in thử v1.1.3: lực nén lớn → bánh răng khuyết đẩy thanh răng (piston) lên, nhảy răng, không rút được piston.
+- Nguyên nhân: váy piston hở 0.7/bên trong lòng Ø18 → piston nâng được ~0.7 trên tổng độ ăn răng 2.6.
+- **3 gờ dẫn hướng dọc váy piston** (rộng 2.4): 1 gờ trên lưng (khe 0.25) + 2 gờ dưới ở ±135° (khe 0.15). Piston nâng tối đa 0.25, hạ tối đa ~0.2.
+- Kiểm: quét 21 vị trí hành trình — piston nâng 0.25: giao 0; hạ 0.2: giao ≈ 0 (0.008 mm³, chạm mép). Chỉ in lại **piston**.
+
 ## v1.1.3 — 2026-12-16 — súng: trục A êcu chìm + ống lót kẹp (in lại thân, bánh răng khuyết; in thêm ống lót)
 - Người dùng: trục bánh răng khuyết (trục A) lỏng — vít M3 × 40 chỉ xỏ qua lỗ Ø3.4 trên thân, không bám vào đâu.
 - Người dùng chỉ có vít đầu trụ (lục giác chìm), muốn êcu chìm một bên, bên kia siết được, trục không bị đẩy ra.
