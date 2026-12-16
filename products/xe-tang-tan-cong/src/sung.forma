@@ -39,6 +39,7 @@
 #     Vd n = 10 -> k ~ 3.3 N/mm -> luc keo ~ 66 N -> momen banh rang ~ 6 kgf.cm.
 #     => TAY QUAY dai 24 (chot cam o r 24): luc ngon tay ~ 25 N (~2.5 kg) — xoay de. Dia O28 r 14 qua ngan (~42 N).
 # BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang; + banh coc 18 rang (Ro 13 / Ri 10.6) + dia O28 day 3 + tay quay 8 x 26 + chot cam O7 dai 12 o r 24.
+# v1.1.4 nhap: banh_rang_kep - banh 12 rang m1.5 phong 1.035 (dinh r 10.5->10.87), an sau them 0.37 voi banh coc 18 rang cua br; khoang tam giu 23.
 #     Quay tren vit M3 x 35 (truc A, x -28 z -23.9) — sua nhap sau v1.1.2 (nguoi dung: truc long leo, vit khong bam vao dau):
 #     VIT M3 x 35 DAU TRU (luc giac chim, loai nguoi dung co) xo tu PHIA HOP SO: dau vit nam trong HOC O6.2 sau 3.3 o mat G4 cua banh rang
 #     (y 19.4..22.4), than vit xuyen ONG LOT + lo O3.4 than, van vao ECU M3 CHIM trong hoc luc giac mat -y than (giua mat 5.8, sau 2.6).
@@ -131,7 +132,7 @@ de_dan = box(13.2, 7.5, 3) | move(20.5, 0, 38.5) | bevel(vertical, 0.5)
 # Truc A (-28, z -23.9): banh rang khuyet + may o + G4 18 rang m1.5 (y 16..22) mot khoi, quay tren vit M3 x 35 + ong lot, ecu chim mat -y than.
 # Truc B (-28, z -0.9): banh rang kep = P3 12 rang m1.5 (y 16..22, an G4) + G2 36 rang m1.25 (y 22.5..27.5), quay tren vit M3.
 # Tay quay (truc x 2.3, z -0.9): P1 12 rang m1.25 (y 22.5..27.5) an G2. Khoang tam A-B 22.8, B-servo 30.3 (+0.3 khe rang).
-banh_rang_kep = gear(12, m=1.5, h=6) | align_z0(0) | add(cyl(7.5, 0.52, segs=48) | align_z0(5.99)) | add(gear(36, m=1.25, h=5) | align_z0(6.49))
+banh_rang_kep = gear(12, m=1.5, h=6) | scale(1.035, 1.035, 1) | align_z0(0) | add(cyl(7.5, 0.52, segs=48) | align_z0(5.99)) | add(gear(36, m=1.25, h=5) | align_z0(6.49))
   | cut(cyl(1.65, 20, segs=32) | align_z0(-1))
   | rot(-90, 0, 0) | move(-28, 16.4, -0.9) | move(28, 0, 0.9) | rot(0, 5, 0) | move(-28, 0, -0.9)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
