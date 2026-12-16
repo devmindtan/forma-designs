@@ -133,3 +133,33 @@ Nguồn: `src/gen_khung.py` → `src/khung_xe.forma`; cảnh lắp `work/xe_khun
 | Vừa bàn 220 | thân 219 × 160, nắp 207 × 219 | Đạt (sát) |
 | Kích thước linh kiện | chưa có hàng | GIẢ ĐỊNH |
 | Giảm xóc | chưa làm (bánh cứng) | Chưa |
+
+## Hộp vi sai kép — bản thử quay tay (nháp 1, 2026-12-16)
+Người dùng chọn 1 motor chạy + 1 motor lái qua vi sai kép (như xe tăng thật). In thử bộ này trước, chạy ổn mới làm thân.
+Nguồn: `src/gen_vi_sai.py` → `src/vi_sai_kep.forma`.
+
+![](vi_sai_kep_nhap1_mo.png)
+![](vi_sai_kep_nhap1_tach_roi.png)
+
+- Mỗi bên 1 bộ bánh răng hành tinh (mặt trời 12 / hành tinh 12 × 3 / vành 36 răng trong + 44 răng ngoài), module 1.25.
+- Mặt trời 2 bên chung trục lục giác ← núm ĐỎ (motor chạy). Vành 2 bên ← núm XANH LÁ (motor lái) qua S1/S2 đảo chiều.
+- Cần (carrier) ra bánh sao, có kim chỉ để nhìn chiều quay.
+- Thử: quay đỏ → 2 kim cùng chiều cùng tốc; giữ đỏ, quay xanh → 2 kim ngược nhau.
+- Tỉ số: núm đỏ → kim = 0.159; núm xanh → kim = ±0.205.
+- Vật tư: thép Ø3 (4 trục dài 60 + 6 chốt hành tinh dài 13.5), 2 vít M3 × 12, mỡ.
+
+| # | Chi tiết | # | Chi tiết |
+|---|---|---|---|
+| 1 | banh_vao 44T | 12 | num_day (đỏ) |
+| 2–3 | can (cần + kim) | 13 | num_lai (xanh) |
+| 4–5 | can_trong | 14–15 | s1, s2 |
+| 6–11 | hanh tinh × 6 | 16–17 | troi (mặt trời) |
+| 18 | truc_luc_giac | 20–21 | vanh |
+| 19 | vach_trai | 22 | vo_phai |
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Bánh răng không kẹt | 22 chi tiết, 231 cặp giao (khe ăn khớp +0.2, vành trong nới 0.8%) | 0 — Đạt |
+| Ăn khớp đúng | khoảng cách tâm tính theo module, pha răng đặt theo đường tâm | Đạt (giao = 0 với khe 0.2) |
+| In được | 22 chi tiết kín, 1 khối; bánh răng in nằm phẳng | Đạt |
+| Chạy thật (ma sát, rơ) | cần in thử | Chưa |
