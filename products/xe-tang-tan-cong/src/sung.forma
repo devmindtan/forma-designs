@@ -39,7 +39,10 @@
 #     Vd n = 10 -> k ~ 3.3 N/mm -> luc keo ~ 66 N -> momen banh rang ~ 6 kgf.cm.
 #     => TAY QUAY dai 24 (chot cam o r 24): luc ngon tay ~ 25 N (~2.5 kg) — xoay de. Dia O28 r 14 qua ngan (~42 N).
 # BANH RANG (banh_rang): gear(12, m=1.5) giu 4 rang; + banh coc 18 rang (Ro 13 / Ri 10.6) + dia O28 day 3 + tay quay 8 x 26 + chot cam O7 dai 12 o r 24.
-#     Quay tren vit M3 x 40 (truc A, x -28 z -23.9) vit tu ben +y xuyen tay quay vao lo O2.7 thanh -y.
+#     Quay tren vit M3 x 35 (truc A, x -28 z -23.9) — sua nhap sau v1.1.2 (nguoi dung: truc long leo, vit khong bam vao dau):
+#     VIT M3 x 35 DAU LUC GIAC (DIN 933, dau 5.5 x 2): dau chim trong HOC LUC GIAC o mat -y than (giua mat 5.8, sau 2.6 -> dau khong
+#     xoay, khong loi; dinh luc giac huong len -> in khong overhang); lo trong than O2.7 dai 7.4 -> vit tu tao ren, van chat = truc co dinh.
+#     Khong xuyen toi hop so duoc: banh G2 36 rang (truc B) quet qua dau truc A o y 22.9 -> dau vit dung o y 22.5 (khe 0.4).
 # THAN (than_sung) in day xuong ban; NAP (nap_sung) up, 4 vit M3 x 8 (lo O2.7).
 # BANG DAN (bang_dan) 5 vien: long 13.6 x 7.9, moi giu khe 6.4 (vien nam tam nong), cua truoc/sau cao toi z 3.85.
 
@@ -123,7 +126,7 @@ de_dan = box(13.2, 7.5, 3) | move(20.5, 0, 38.5) | bevel(vertical, 0.5)
 
 # ---------- HOP SO 2 CAP (ti so 36/12 x 18/12 = 4.5) — ben +y ngoai than ----------
 # Vo hop so (hop_so) ho mat sau + TAM LUNG rieng (tam_lung) day 0.95: lap tam lung, banh rang, roi up vo; 4 vit M3 xuyen vo + tam vao than.
-# Truc A (-28, z -23.9): banh rang khuyet + may o + G4 18 rang m1.5 (y 16..22) mot khoi, quay tren vit M3 x 40 xuyen than.
+# Truc A (-28, z -23.9): banh rang khuyet + may o + G4 18 rang m1.5 (y 16..22) mot khoi, quay tren vit M3 x 35 dau luc giac (dau chim hoc mat -y than, van ren vao than).
 # Truc B (-28, z -0.9): banh rang kep = P3 12 rang m1.5 (y 16..22, an G4) + G2 36 rang m1.25 (y 22.5..27.5), quay tren vit M3.
 # Tay quay (truc x 2.3, z -0.9): P1 12 rang m1.25 (y 22.5..27.5) an G2. Khoang tam A-B 22.8, B-servo 30.3 (+0.3 khe rang).
 banh_rang_kep = gear(12, m=1.5, h=6) | align_z0(0) | add(cyl(7.5, 0.52, segs=48) | align_z0(5.99)) | add(gear(36, m=1.25, h=5) | align_z0(6.49))
@@ -215,7 +218,8 @@ than_sung = extrude2d([(-62,14),(51,14),(57,8),(57,-8),(32,-8),(29,-19),(9,-19),
   | cut(box(53, 6.8, 9) | move(-30.5, 0, -12.5))
   | cut(box(24, 8.5, 22) | move(-28, -0.75, -24))
   | cut(cyl(11, 12, segs=64) | rot(90, 0, 0) | move(-28, 9.5, -23.9))
-  | cut(cyl(1.7, 14, segs=24) | rot(90, 0, 0) | move(-28, -10, -23.9))
+  | cut(cyl(1.35, 14, segs=24) | rot(90, 0, 0) | move(-28, -10, -23.9))
+  | cut(cyl(3.35, 2.61, segs=6) | align_z0(12.4) | rot(0, 0, 30) | rot(90, 0, 0) | move(-28, 0, -23.9))
   | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(-28, 11, -0.9))
   | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(-56, 11, -15)) | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(-4, 11, -15))
   | cut(cyl(1.35, 8, segs=24) | rot(90, 0, 0) | move(26, 11, 8))
@@ -253,7 +257,7 @@ v1 = _m3 | move(-58, 13.1, 17)
 v2 = _m3 | move(-58, -13.1, 17)
 v3 = _m3 | move(-2, 13.1, 17)
 v4 = _m3 | move(-2, -13.1, 17)
-vA = cyl(1.5, 36, segs=16) | align_z0(0) | add(cyl(2.75, 3, segs=24) | align_z0(-3)) | rot(-90, 0, 0) | move(-28, -15, -23.9) | mat("thep", color=(0.6, 0.6, 0.65))
+vA = cyl(1.5, 35, segs=16) | align_z0(0) | add(cyl(3.1, 2, segs=6) | align_z0(-2) | rot(0, 0, 30)) | rot(-90, 0, 0) | move(-28, -12.5, -23.9) | mat("thep", color=(0.6, 0.6, 0.65))
 vT = cyl(1.5, 30, segs=16) | align_z0(-30) | add(cyl(2.75, 3, segs=24) | align_z0(0)) | rot(-90, 0, 0) | move(2.3, 46.6, -0.9) | mat("thep", color=(0.6, 0.6, 0.65))
 vN = cyl(1.5, 16, segs=16) | align_z0(-16) | add(cyl(2.75, 3, segs=24) | align_z0(0)) | move(0, -18, 34.2) | rot(-90, 0, 0) | move(2.3, 22.9, -0.9) | mat("thep", color=(0.6, 0.6, 0.65))
 vB = cyl(1.5, 20, segs=16) | align_z0(0) | add(cyl(2.75, 3, segs=24) | align_z0(-3)) | rot(90, 0, 0) | move(-28, 31, -0.9) | mat("thep", color=(0.6, 0.6, 0.65))
