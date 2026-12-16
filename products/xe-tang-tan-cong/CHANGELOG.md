@@ -2,6 +2,14 @@
 
 Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.Z`; không ghi = súng.
 
+## v1.1.3 — 2026-12-16 — súng: trục A êcu chìm + ống lót kẹp (in lại thân, bánh răng khuyết; in thêm ống lót)
+- Người dùng: trục bánh răng khuyết (trục A) lỏng — vít M3 × 40 chỉ xỏ qua lỗ Ø3.4 trên thân, không bám vào đâu.
+- Người dùng chỉ có vít đầu trụ (lục giác chìm), muốn êcu chìm một bên, bên kia siết được, trục không bị đẩy ra.
+- **Êcu M3 chìm** trong hốc lục giác (giữa mặt 5.8, sâu 2.6) ở mặt -y thân; lỗ thân giữ Ø3.4.
+- **Ống lót mới (`ong_lot`)** Ø5 / lỗ 3.4, dài 24.4: vít **M3 × 35 đầu trụ** xỏ từ phía hộp số, kẹp ống lót vào thân → trục cứng, không tuột. Bánh răng khuyết quay trên ống (lỗ Ø5.4); đầu vít nằm trong hốc Ø6.2 sâu 3.3 ở mặt bánh G4.
+- Chỉ đỡ 1 bên được: bánh G2 36 răng (trục B) quét qua đầu trục A từ y 22.9.
+- In lại: **than_sung**, **banh_rang** (khuyết), in thêm **ong_lot**. Kiểm: 903 cặp giao = 0 trừ ren vít vào nhựa (có chủ đích).
+
 ## vi-sai-kep v1.0.0 — 2026-12-16 — hộp vi sai kép quay tay (bản đầu)
 - 2 bộ hành tinh (12/12×3/36 trong + 44 ngoài, m1.25), tay quay đỏ chạy thẳng, tay quay xanh lái. Vòng bi phổ thông 2×608ZZ, 7×623ZZ, 1×695ZZ; trục thép Ø3.
 - So với nháp: đế tách khỏi vách phải (bắt 4 vít M3×12); tay quay lái dời lên, cách bàn 5.5; tay quay đỏ in rời, lắp vào đầu lục giác trục đẩy; S1/S2 bỏ gờ treo (vát 45°) để in không support.
