@@ -125,3 +125,4 @@ Export/render nặng tuân thủ quy tắc 10% tài nguyên trong CLAUDE.md toà
 
 ## Kho chi tiết thừa (người dùng 2026-12-16)
 Chi tiết đã in nhưng bị thay bởi bản mới (trước hết là bánh răng) ghi vào `kho/linh-kien-thua.json` kèm thông số (số răng, module, dày, lỗ, khoảng tâm đã chạy, file STL). Xem/sửa số lượng ở trang **📦 Kho thừa** của viewer (`viewer/kho.html`). Khi thiết kế mới, xem kho trước để dùng lại.
+**Người dùng gửi ảnh chi tiết thừa** → nhận ra chi tiết (so với STL các bản phát hành), lưu ảnh vào `kho/anh/<id>.<đuôi>`, thêm/cập nhật mục trong JSON (thông số, nguồn, `anh`, số lượng); không chắc là chi tiết nào thì hỏi.

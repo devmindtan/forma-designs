@@ -5,50 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kho chi tiết thừa — Forma</title>
   <style>
-    body { margin: 0; background: #14171b; color: #dde3ea; font: 14px system-ui, sans-serif; }
-    header { padding: 14px 20px; border-bottom: 1px solid #2c333d; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-    h1 { font-size: 18px; margin: 0; color: #4da3ff; }
-    input, select, textarea { background: #1d232a; color: #dde3ea; border: 1px solid #3a4552; border-radius: 6px; padding: 5px 8px; font: inherit; }
-    button { background: #26303b; color: #dde3ea; border: 1px solid #3a4552; border-radius: 6px; padding: 4px 9px; cursor: pointer; }
-    button:hover { background: #31404f; }
-    main { padding: 16px 20px; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #2c333d; vertical-align: top; }
-    th { color: #9aa6b2; font-weight: 600; font-size: 12px; position: sticky; top: 0; background: #14171b; }
-    .muted { color: #9aa6b2; font-size: 12px; }
-    .tag { display: inline-block; background: #22303d; border-radius: 4px; padding: 1px 6px; margin: 1px 2px 1px 0; font-size: 12px; }
-    .qty { display: flex; gap: 4px; align-items: center; } .qty b { min-width: 22px; text-align: center; }
-    .zero { opacity: 0.45; }
-    #status { color: #7fd17f; font-size: 12px; }
-    details { margin-top: 18px; } summary { cursor: pointer; color: #4da3ff; }
-    .form { display: grid; grid-template-columns: 140px 1fr; gap: 6px 10px; max-width: 720px; margin-top: 10px; }
+    :root { --bg:#14171b; --panel:#1b2027; --line:#2c333d; --mute:#9aa6b2; --acc:#4da3ff; --txt:#dde3ea; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: 14px system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 20px; border-bottom: 1px solid var(--line);
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    h1 { font-size: 18px; margin: 0 12px 0 0; color: var(--acc); }
+    input, select, textarea { background: #11151a; color: var(--txt); border: 1px solid #3a4552; border-radius: 8px; padding: 7px 10px; font: inherit; }
+    textarea { resize: vertical; min-height: 60px; }
+    button { background: #26303b; color: var(--txt); border: 1px solid #3a4552; border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; }
+    button:hover { background: #31404f; } button.pri { background: #1f5fa8; border-color: #2b74c7; } button.pri:hover { background: #2670c4; }
+    button.del { color: #ff8a80; }
+    .sum { color: var(--mute); font-size: 13px; margin-left: auto; }
+    main { padding: 18px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card.zero { opacity: .5; }
+    .ph { height: 170px; background: #0f1216; display: flex; align-items: center; justify-content: center; color: #55606c; font-size: 13px; position: relative; }
+    .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .ph label { position: absolute; right: 8px; bottom: 8px; background: #000a; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 12px; color: var(--txt); }
+    .ph input { display: none; }
+    .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .t { font-weight: 600; font-size: 15px; } .src { color: var(--mute); font-size: 12px; }
+    .tags span { display: inline-block; background: #22303d; border-radius: 6px; padding: 2px 8px; margin: 0 4px 4px 0; font-size: 12px; }
+    .kv { font-size: 13px; color: #c3ccd6; } .kv b { color: var(--mute); font-weight: 500; }
+    .note { font-size: 12px; color: var(--mute); }
+    .foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .qty { display: flex; align-items: center; border: 1px solid #3a4552; border-radius: 8px; overflow: hidden; }
+    .qty button { border: 0; border-radius: 0; width: 38px; height: 36px; font-size: 18px; padding: 0; }
+    .qty input { width: 56px; height: 36px; border: 0; border-radius: 0; text-align: center; font-size: 16px; font-weight: 600; -moz-appearance: textfield; }
+    .qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .foot .sp { flex: 1; } .foot a { color: var(--acc); font-size: 13px; text-decoration: none; }
+    #status { position: fixed; bottom: 16px; right: 16px; background: #1f3b26; color: #9be3a5; padding: 8px 14px; border-radius: 8px; display: none; }
+    dialog { background: var(--panel); color: var(--txt); border: 1px solid var(--line); border-radius: 12px; width: min(620px, 94vw); padding: 18px 20px; }
+    dialog::backdrop { background: #000a; }
+    .form { display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; align-items: center; }
+    .form .full { grid-column: 1 / -1; } .hint { color: var(--mute); font-size: 12px; }
+    .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .empty { color: var(--mute); padding: 40px; grid-column: 1 / -1; text-align: center; }
   </style>
 </head>
 <body>
   <header>
     <h1>📦 Kho chi tiết thừa</h1>
-    <input id="q" placeholder="Tìm: m1.5, 12 răng, súng…" size="28" />
+    <input id="q" placeholder="Tìm: m1.5, 12 răng, súng…" size="26" />
     <select id="loai"><option value="">Mọi loại</option></select>
-    <label class="muted"><input id="con" type="checkbox" checked /> chỉ cái còn hàng</label>
-    <span id="status"></span>
+    <label class="src"><input id="con" type="checkbox" checked /> chỉ cái còn</label>
+    <button class="pri" id="btn-add">➕ Thêm chi tiết</button>
+    <span class="sum" id="sum"></span>
   </header>
-  <main>
-    <table><thead><tr><th>Chi tiết</th><th>Bánh răng (số răng · module · dày)</th><th>Lỗ / kích thước</th><th>Ăn khớp đã chạy</th><th>Nguồn</th><th>Số lượng</th></tr></thead><tbody id="rows"></tbody></table>
-    <details><summary>➕ Thêm chi tiết thừa</summary>
-      <div class="form">
-        <label>Tên</label><input id="f-ten" />
-        <label>Loại</label><input id="f-loai" placeholder="banh-rang, banh-coc, truc, vo…" value="banh-rang" />
-        <label>Bánh răng</label><input id="f-banh" placeholder="12 m1.5 d6; 36 m1.25 d5" />
-        <label>Lỗ</label><input id="f-lo" placeholder="Ø3.3 xuyên" />
-        <label>Ăn khớp</label><input id="f-ak" />
-        <label>Nguồn</label><input id="f-nguon" placeholder="sản phẩm + phiên bản" />
-        <label>File STL</label><input id="f-stl" placeholder="products/…/print/stl/….stl" />
-        <label>Số lượng</label><input id="f-sl" type="number" value="1" min="0" />
-        <label>Ghi chú</label><input id="f-ghi" />
-        <span></span><button id="f-add">Thêm</button>
-      </div>
-    </details>
-  </main>
+  <main id="grid"></main>
+  <div id="status"></div>
+  <dialog id="dlg">
+    <h3 id="dlg-t" style="margin:0 0 12px">Thêm chi tiết</h3>
+    <div class="form">
+      <label>Tên *</label><input id="f-ten" />
+      <label>Loại</label><input id="f-loai" list="loais" placeholder="banh-rang, banh-coc, truc, vo…" />
+      <datalist id="loais"></datalist>
+      <label>Số lượng</label><input id="f-sl" type="number" min="0" value="1" />
+      <label>Bánh răng</label><input id="f-banh" placeholder="12 m1.5 d6; 36 m1.25 d5" />
+      <span></span><span class="hint">Mỗi bánh: số răng, m = module, d = dày; cách nhau bằng dấu ;</span>
+      <label>Lỗ / trục</label><input id="f-lo" placeholder="Ø3.3 xuyên" />
+      <label>Ăn khớp đã chạy</label><input id="f-ak" placeholder="với bánh …, khoảng tâm …" />
+      <label>Nguồn</label><input id="f-nguon" placeholder="sản phẩm + phiên bản" />
+      <label>File STL</label><input id="f-stl" placeholder="products/…/print/stl/….stl" />
+      <label>Ảnh</label><input id="f-anh" type="file" accept="image/*" />
+      <label class="full">Ghi chú</label><textarea id="f-ghi" class="full"></textarea>
+    </div>
+    <div class="acts"><button class="del" id="f-del" style="margin-right:auto">Xoá</button><button id="f-huy">Huỷ</button><button class="pri" id="f-luu">Lưu</button></div>
+  </dialog>
   <script type="module" src="/src/kho.ts"></script>
 </body>
 </html>

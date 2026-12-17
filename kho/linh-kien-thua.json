@@ -59,7 +59,7 @@
       "loai": "banh-rang",
       "ten": "Bánh kép 12/36 (súng, bánh 12 răng phóng 1.035)",
       "nguon": "xe-tang-tan-cong súng v1.1.4",
-      "so_luong": 1,
+      "so_luong": 0,
       "banh": [
         {
           "z": 12,
@@ -78,14 +78,14 @@
       "dai": 11.5,
       "an_khop": "như bản v1.1.3; bánh 12 răng cần khoảng tâm 23 với bánh 18 răng m1.5",
       "stl": "products/xe-tang-tan-cong/releases/v1.1.4/print/stl/xe_tang_sung_banh_rang_kep.stl",
-      "ghi": ""
+      "ghi": "Đang dùng cho súng v2.0.0."
     },
     {
       "id": "sung-tay-v113",
       "loai": "banh-rang",
       "ten": "Bánh răng tay quay 12 răng + đầu lục giác (súng)",
       "nguon": "xe-tang-tan-cong súng v1.1.3",
-      "so_luong": 1,
+      "so_luong": 0,
       "banh": [
         {
           "z": 12,
@@ -98,14 +98,14 @@
       "dai": 23.6,
       "an_khop": "ăn với bánh 36 răng m1.25 của bánh kép",
       "stl": "products/xe-tang-tan-cong/releases/v1.1.3/print/stl/xe_tang_sung_banh_rang_tay.stl",
-      "ghi": "Trục Ø7 dài 4.6 + vai Ø10 dày 1.8 + đầu lục giác (Ø ngoài 8) dài 12.3 để gắn tay quay."
+      "ghi": "Trục Ø7 dài 4.6 + vai Ø10 dày 1.8 + đầu lục giác (Ø ngoài 8) dài 12.3 để gắn tay quay. Đang dùng cho súng v2.0.0."
     },
     {
       "id": "sung-tayquay-v113",
       "loai": "banh-coc",
       "ten": "Tay quay + bánh cóc 18 răng (súng)",
       "nguon": "xe-tang-tan-cong súng v1.1.3",
-      "so_luong": 1,
+      "so_luong": 0,
       "banh": [
         {
           "z": 18,
@@ -116,7 +116,7 @@
       "dai": null,
       "an_khop": "lắp lên đầu lục giác của bánh răng tay quay",
       "stl": "products/xe-tang-tan-cong/releases/v1.1.3/print/stl/xe_tang_sung_tay_quay.stl",
-      "ghi": "Tay dài ~18 tới núm cầm."
+      "ghi": "Tay dài ~18 tới núm cầm. Đang dùng cho súng v2.0.0."
     }
   ]
 }
