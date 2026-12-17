@@ -181,7 +181,7 @@ khung = box(60.5, 33.1, 4) | move(-95.75, 6.25, -57)
 #   Vach sau x -65.5..-62.3: chan vanh nap xi lanh, lo O9 + ranh ho tren cho thanh keo, chan xe truot khi ban;
 #   2 dai nho (y 13..22.8) tren/duoi de vit vao vach phai (tranh banh 36 rang). 4 vit M3 x 12 vao dau 2 vach khung.
 #   Mang nua duoi (y +-13, z -14..0), vach truoc x 6..11 (giu O-ring dau xi lanh, lo O6.4), gieng bang dan, de nong O12.2.
-than_truoc = box(3.2, 26, 73) | move(-63.9, 0, -22.5)
+than_truoc = box(3.2, 23.3, 73) | move(-63.9, 1.35, -22.5)
   | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-13.2,13)], -13, -11.15) | rot(90, 0, 0)) | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-13.2,13)], 11.15, 13) | rot(90, 0, 0))
   | add(box(3.2, 9.9, 8) | move(-63.9, 17.85, -55)) | add(box(3.2, 9.9, 14) | move(-63.9, 17.85, 7))
   | add(box(68.3, 26, 14) | move(-28.15, 0, -7))
