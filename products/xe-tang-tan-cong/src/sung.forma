@@ -23,7 +23,7 @@
 # THONG SO GIA DINH (chua do): lo xo piston O13 day 1.5, dai 48 khi toi / 22.5 khi lui (v1: 48/28) -> neu bi dap het vong
 #   thi bao lai; lo xo but bi O ngoai <= 5.5 cho lay ham.
 #
-# IN: than de xuong ban; dau sung dung tren mat sau (x 6); xi lanh dau xuong ban; piston thanh keo xuong ban (con 45 do duoi dau);
+# IN: khung de xuong ban; than truoc dung tren mat vach sau (x -65.5); xi lanh dau xuong ban; piston thanh keo xuong ban (con 45 do duoi dau);
 #   xe truot up (rang huong len); nap up (thap len tren -> mat duoi xuong ban); banh keo dung (doan 6 rang xuong ban).
 
 # Sinh tu gen_sung.py (K=0). Truc O (-95.5, -17.0), K (-69.5, -26.0), T (-93.5, -44.5).
@@ -155,24 +155,11 @@ num_ban = cyl(5, 4, segs=40) | align_z0(30) | bevel(top_rim, 0.8)
   | move(-88.8, 0, 5.5)
   | mat("pla", color=(0.85, 0.1, 0.1), roughness=0.4)
 
-# ---------- THAN (in DE XUONG BAN z -59; moi mat duoi deu tua ban hoac vat 45 do) ----------
-#   Khung hop so: de z -59..-55, vach trai y -10.3..-6.3, vach phai y 18.8..22.8, cao toi z 10.3.
-#   Vach sau x -65.5..-62.3 (chan vanh nap xi lanh, lo O9 cho thanh keo, chan xe truot khi ban).
-#   Mang xi lanh (nua duoi, y +-13, z -14..0) dung tren CHAN do (y +-5 loe 45 do len +-13) tu ban len; 2 tai dai vat 45 do;
-#   2 vau vit o dau mang (y +-15, z -8) bat DAU SUNG (in rieng).
-than = box(60.5, 33.1, 4) | move(-95.75, 6.25, -57)
+# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -10.3..-6.3, vach phai y 18.8..22.8, cao toi z 10.3 ----------
+#   Lo truc: vach trai lo kin sau 3 (truc khong tuot), vach phai lo O3 ep (truc dut tu phai). 4 lo moi M3 o dau 2 vach (x -65.5) bat THAN TRUOC.
+khung = box(60.5, 33.1, 4) | move(-95.75, 6.25, -57)
   | add(box(60.5, 4, 65.8) | move(-95.75, -8.3, -22.6))
   | add(box(60.5, 4, 65.8) | move(-95.75, 20.8, -22.6))
-  | add(box(3.2, 23.3, 73) | move(-63.9, 1.35, -22.5))
-  | add(box(68.3, 26, 14) | move(-28.15, 0, -7))
-  | add(extrude2d([(-5, -59), (5, -59), (5, -25), (13, -17), (13, -13.9), (-13, -13.9), (-13, -17), (-5, -25)], -57, 6) | rot(90, 0, 0) | rot(0, 0, 90))
-  | add(extrude2d([(12.5, -12.5), (19, -6), (19, 0), (12.5, 0)], -35, -25) | rot(90, 0, 0) | rot(0, 0, 90)) | add(extrude2d([(-12.5, -12.5), (-12.5, 0), (-19, 0), (-19, -6)], -35, -25) | rot(90, 0, 0) | rot(0, 0, 90))
-  | add(extrude2d([(12.9, -18), (17, -13.9), (17, -2), (12.9, -2)], -4, 6) | rot(90, 0, 0) | rot(0, 0, 90)) | add(extrude2d([(-12.9, -18), (-12.9, -2), (-17, -2), (-17, -13.9)], -4, 6) | rot(90, 0, 0) | rot(0, 0, 90))
-  | cut(cyl(1.25, 9.5, segs=16) | align_z0(0) | rot(0, -90, 0) | move(6.01, 15, -8)) | cut(cyl(1.25, 9.5, segs=16) | align_z0(0) | rot(0, -90, 0) | move(6.01, -15, -8))
-  | cut(cyl(11.15, 68.4, segs=72) | align_z0(0) | rot(0, 90, 0) | move(-62.31, 0, 0))
-  | cut(cyl(4.5, 10, segs=40) | rot(0, 90, 0) | move(-64, 0, 0)) | cut(box(5, 9, 15) | move(-63.9, 0, 7.5))
-  | cut(box(4.4, 7.2, 24.5) | move(-63.8, 10, -26.25))
-  | cut(cyl(1.25, 7, segs=16) | align_z0(-6.5) | move(-30, 16, 0)) | cut(cyl(1.25, 7, segs=16) | align_z0(-6.5) | move(-30, -16, 0))
   | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-95.5, -6.29, -17))
   | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-69.5, -6.29, -26))
   | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-93.5, -6.29, -44.5))
@@ -183,19 +170,37 @@ than = box(60.5, 33.1, 4) | move(-95.75, 6.25, -57)
   | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-120, 20.8, 0))
   | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-88.8, -8.3, 0))
   | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-88.8, 20.8, 0))
-  | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-72, -8.3, 0))
-  | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-72, 20.8, 0))
+  | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-78, -8.3, 0))
+  | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-78, 20.8, 0))
+  | cut(cyl(1.25, 10, segs=16) | align_z0(0) | rot(0, 90, 0) | move(-75.5, -8.3, -25))
+  | cut(cyl(1.25, 10, segs=16) | align_z0(0) | rot(0, 90, 0) | move(-75.5, -8.3, -45))
+  | cut(cyl(1.25, 10, segs=16) | align_z0(0) | rot(0, 90, 0) | move(-75.5, 20.8, -53))
+  | cut(cyl(1.25, 10, segs=16) | align_z0(0) | rot(0, 90, 0) | move(-75.5, 20.8, 5))
   | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
-# DAU SUNG (in rieng, DUNG tren mat sau x 6): vach truoc x 6..11 (giu O-ring dau xi lanh, lo O6.4 ong day) + gieng bang dan
-#   + de nong (hoc O12.2 sau 8.8) + ranh dan O7.8. 2 vit M3 x 16 (x 11 -> vau than).
-dau_sung = box(5, 34, 27) | move(8.5, 0, -0.5)
+# ---------- THAN TRUOC (1 khoi, in DUNG tren mat sau x -65.5): vach sau + mang xi lanh + vach truoc + gieng bang dan + de nong ----------
+#   Vach sau x -65.5..-62.3: chan vanh nap xi lanh, lo O9 + ranh ho tren cho thanh keo, chan xe truot khi ban;
+#   2 dai nho (y 13..22.8) tren/duoi de vit vao vach phai (tranh banh 36 rang). 4 vit M3 x 12 vao dau 2 vach khung.
+#   Mang nua duoi (y +-13, z -14..0), vach truoc x 6..11 (giu O-ring dau xi lanh, lo O6.4), gieng bang dan, de nong O12.2.
+than_truoc = box(3.2, 26, 73) | move(-63.9, 0, -22.5)
+  | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-13.2,13)], -13, -11.15) | rot(90, 0, 0)) | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-13.2,13)], 11.15, 13) | rot(90, 0, 0))
+  | add(box(3.2, 9.9, 8) | move(-63.9, 17.85, -55)) | add(box(3.2, 9.9, 14) | move(-63.9, 17.85, 7))
+  | add(box(68.3, 26, 14) | move(-28.15, 0, -7))
+  | add(extrude2d([(-35,12.5),(-25,12.5),(-25,19),(-28.5,19)], -6, 0)) | add(extrude2d([(-35,-12.5),(-28.5,-19),(-25,-19),(-25,-12.5)], -6, 0))
+  | add(box(5, 26, 27) | move(8.5, 0, -0.5))
   | add(box(16, 17, 22) | move(19, 0, -3))
   | add(box(9, 16, 22) | move(31.5, 0, -3))
+  | cut(cyl(11.15, 68.4, segs=72) | align_z0(0) | rot(0, 90, 0) | move(-62.31, 0, 0))
+  | cut(cyl(4.5, 10, segs=40) | rot(0, 90, 0) | move(-64, 0, 0)) | cut(box(5, 9, 15) | move(-63.9, 0, 7.5))
+  | cut(box(4.4, 7.2, 24.5) | move(-63.8, 10, -26.25))
+  | cut(cyl(1.25, 7, segs=16) | align_z0(-6.5) | move(-30, 16, 0)) | cut(cyl(1.25, 7, segs=16) | align_z0(-6.5) | move(-30, -16, 0))
   | cut(cyl(3.2, 10, segs=40) | rot(0, 90, 0) | move(8.5, 0, 0))
   | cut(box(16.4, 10.7, 20) | move(19, 0, 6.5))
   | cut(cyl(6.1, 9.1, segs=48) | align_z0(0) | rot(0, 90, 0) | move(27.2, 0, 0))
   | cut(cyl(3.9, 17.6, segs=40) | align_z0(0) | rot(0, 90, 0) | move(10.5, 0, 0))
-  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(8.5, 15, -8)) | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(8.5, -15, -8))
+  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(-63.9, -8.3, -25))
+  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(-63.9, -8.3, -45))
+  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(-63.9, 20.8, -53))
+  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(-63.9, 20.8, 5))
   | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
 # NAP HOP SO: tam z 10.3..13.3 + go dan huong phai (y 6..6.8) + lo 5.4 x 8.4 cho lay ham; 4 vit M3 x 12. In UP (mat tren xuong ban).
 nap = box(60.5, 33.1, 3) | move(-95.75, 6.25, 11.8)
@@ -205,8 +210,8 @@ nap = box(60.5, 33.1, 3) | move(-95.75, 6.25, 11.8)
   | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-120, 20.8, 0))
   | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-88.8, -8.3, 0))
   | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-88.8, 20.8, 0))
-  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-72, -8.3, 0))
-  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-72, 20.8, 0))
+  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-78, -8.3, 0))
+  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move(-78, 20.8, 0))
   | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
 # THAP LAY HAM (in rieng, de xuong ban): de 8.6 x 33.1 day 3 + thap 8.6 x 11.6 toi z 30, khoang 5.4 x 8.4, mai z 28..30 lo O4.6.
 #   2 vit M3 x 16 xuyen de + nap vao dinh 2 vach -> luc giu piston (~66 N) truyen thang vao vach than.
