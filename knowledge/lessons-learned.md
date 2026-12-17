@@ -6,6 +6,13 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## xe-tang-tan-cong súng v2.0.0 (2026-12-17)
+- Cơ cấu nạp lò xo: **không giữ tải qua chuỗi bánh răng**. Dùng lẫy hãm chặn thẳng chi tiết mang tải; bánh răng chỉ kéo rồi nhả.
+- Trục bánh răng chịu tải phải **đỡ hai đầu**; xếp các bánh khác trục lệch theo y để không bánh nào quét qua đầu trục bánh kia.
+- Tìm pha răng bằng quét góc (giao = 0), rồi kiểm "lệch thêm vài độ thì chạm" để chắc răng đang ăn chứ không bị cắt mất.
+- Khoảng tâm +0.4–0.5 cho ra cửa sổ chỉ ±1°; người dùng thấy chặt → +0.2 nữa, và mặt bánh khác trục cách ≥ 0.8.
+- In được: kiểm bằng quét mặt hướng xuống > 45° trên STL đã xoay; chi tiết dài nối với khối khác thì tách, đừng thêm chân đỡ tốn nhựa.
+
 ## xe-tang-tan-cong súng v1.1.3 (2026-12-16)
 - Xuất bản phát hành bằng cách chép bản cũ rồi xuất đè chi tiết đổi: lệnh xuất lỗi (tên đã `del` trong nguồn) bị lọc mất → file cũ nằm lại. **Sau khi xuất, so md5 với bản trước — chi tiết đổi phải khác**; không lọc bỏ dòng ERR.
 
