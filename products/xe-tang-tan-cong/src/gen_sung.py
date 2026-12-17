@@ -250,9 +250,9 @@ than_truoc = box(3.2, 26, 73) | move(-63.9, 0, -22.5)
   | cut(cyl(3.9, 17.6, segs=40) | align_z0(0) | rot(0, 90, 0) | move(10.5, 0, 0))
 """ + "".join(f"  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(-63.9, {y}, {z}))\n" for y, z in JOINT) +
 """  | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
-# NAP HOP SO: tam z 10.3..13.3 + go dan huong phai (y 6..6.8) + lo 5.4 x 8.4 cho lay ham; 4 vit M3 x 12. In UP (mat tren xuong ban).
+# NAP HOP SO: tam z 10.3..13.3 + go dan huong phai day 3 (y 6..9, z 3..10.3, tren dinh banh 24 rang) + lo 5.4 x 8.4 cho lay ham; 4 vit M3 x 12. In UP (mat tren xuong ban).
 nap = box(60.5, 35.8, 3) | move(-95.75, 4.9, 11.8)
-  | add(box(59.5, 0.8, 10.1) | move(-96, 6.4, 5.25))
+  | add(box(59.5, 3, 7.4) | move(-96, 7.5, 6.65))
   | cut(box(6.4, 8.4, 5) | move(-88.8, 0, 11.8))
 """ + "".join(f"  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move({x}, {y}, 0))\n" for x in (-120, -88.8, -78) for y in (-11, 20.8)) +
 """  | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
