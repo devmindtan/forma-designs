@@ -2,6 +2,12 @@
 
 Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.Z`; không ghi = súng.
 
+## v2.0.0 — 2026-12-17 — súng thiết kế lại (không lắp lẫn v1.x)
+- Người dùng: v1.1.x chịu lực thì bánh răng khuyết nghiêng, nhảy răng, piston bị nhả trước khi qua băng đạn → "thiết kế lại toàn bộ, chỉ giữ chức năng".
+- Piston kéo bằng **xe trượt** trong rãnh kín, giữ bằng **lẫy hãm** (bánh răng không giữ). Trục thép Ø3 đỡ **hai đầu**. Hành trình 25.5, ống đẩy dư 5.2 sau băng đạn.
+- Dùng lại bánh kép v1.1.4, bánh răng tay quay, tay quay, núm cầm, băng đạn, đạn, nòng.
+- Khung hộp số + thân trước in rời, bắt 4 vít; in không cần support. Chi tiết: [releases/v2.0.0](releases/v2.0.0/).
+
 ## v1.1.4 — 2026-12-16 — súng: bánh kép ăn sâu hơn với br (chỉ in lại banh_rang_kep)
 - Người dùng: khi chịu lực, br bị đẩy xuống vì trục chỉ đỡ một bên, 2 răng lỏng rồi trượt.
 - Bánh 12 răng của banh_rang_kep phóng 1.035 (đỉnh R10.87), ăn sâu thêm 0.37; giao nhau = 0. Đây là cách tạm; gối chặn hoặc đỡ trục br hai bên để sau.
