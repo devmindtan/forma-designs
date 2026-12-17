@@ -26,7 +26,7 @@
 # IN: khung de xuong ban; than truoc dung tren mat vach sau (x -65.5); xi lanh dau xuong ban; piston thanh keo xuong ban (con 45 do duoi dau);
 #   xe truot up (rang huong len); nap up (thap len tren -> mat duoi xuong ban); banh keo dung (doan 6 rang xuong ban).
 
-# Sinh tu gen_sung.py (K=0). Truc O (-95.5, -17.0), K (-69.5, -26.0), T (-93.5, -44.5).
+# Sinh tu gen_sung.py (K=0). Truc O (-95.5, -17.2), K (-69.32, -26.26), T (-93.48, -44.88).
 
 # ---------- VIEN DAN, NONG, BANG DAN (giu kich thuoc v1 da chay) ----------
 dan = cyl(3.75, 3, segs=48) | align_z0(0) | bevel(bottom_rim, 0.3)
@@ -97,19 +97,19 @@ xe_truot = box(32, 11.4, 16) | move(-82.5, 0, 2) | add(_rang | move(-96.5, 0, 0)
 banh_keo = gear(12, m=1.5, h=13) | align_z0(-8.7)
   | cut(extrude2d([(0.0, 0.0), (7.456, 10.649), (5.893, 11.587), (4.215, 12.298), (2.453, 12.767), (0.643, 12.984), (-1.18, 12.946), (-2.98, 12.654), (-4.721, 12.113), (-6.369, 11.333), (-7.891, 10.331), (-9.259, 9.125), (-10.445, 7.74), (-11.425, 6.203), (-12.18, 4.544), (-12.696, 2.795), (-12.962, 0.992), (-12.973, -0.831), (-12.73, -2.638), (-12.235, -4.393), (-11.5, -6.061), (-10.539, -7.611), (-9.371, -9.01), (-8.018, -10.232), (-6.508, -11.254), (-4.87, -12.053)], -9.2, 4.5) | cut(cyl(7.0, 18, segs=48)))
   | add(cyl(9.5, 2.72, segs=64) | align_z0(4.29))
-  | add(gear(24, m=1.5, h=6) | align_z0(7))
+  | add(gear(24, m=1.5, h=5.5) | align_z0(7))
   | cut(cyl(1.65, 40, segs=32))
-  | rot(-90, 0, 0) | rot(0, 9, 0) | move(-95.5, 0, -17)
+  | rot(-90, 0, 0) | rot(0, 9, 0) | move(-95.5, 0, -17.2)
   | mat("pla", color=(0.3, 0.6, 0.9), roughness=0.5)
 
 # ---------- BANH KEP (DUNG LAI, in tu v1.1.4): 12 rang m1.5 phong 1.035 (y 7..13) + 36 rang m1.25 (y 13.5..18.5) ----------
 banh_rang_kep = gear(12, m=1.5, h=6) | scale(1.035, 1.035, 1) | align_z0(0) | add(cyl(7.5, 0.52, segs=48) | align_z0(5.99)) | add(gear(36, m=1.25, h=5) | align_z0(6.49))
   | cut(cyl(1.65, 20, segs=32) | align_z0(-1))
-  | rot(-90, 0, 0) | rot(0, 24, 0) | move(-69.5, 7, -26)
+  | rot(-90, 0, 0) | rot(0, 24, 0) | move(-69.32, 7, -26.26)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-ong_o = pipe(2.5, 1.65, 5.5) | align_z0(0) | rot(-90, 0, 0) | move(-95.5, 13, -17) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-ong_k = pipe(2.5, 1.65, 15.4) | align_z0(0) | rot(-90, 0, 0) | move(-69.5, -8.7, -26) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-ong_t = pipe(2.5, 1.65, 21.9) | align_z0(0) | rot(-90, 0, 0) | move(-93.5, -8.7, -44.5) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+ong_o = pipe(2.5, 1.65, 6.5) | align_z0(0) | rot(-90, 0, 0) | move(-95.5, 12.5, -17.2) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+ong_k = pipe(2.5, 1.65, 15.4) | align_z0(0) | rot(-90, 0, 0) | move(-69.32, -8.7, -26.26) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+ong_t = pipe(2.5, 1.65, 21.9) | align_z0(0) | rot(-90, 0, 0) | move(-93.48, -8.7, -44.88) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 
 # ---------- BANH RANG TAY + TAY QUAY + NUM CAM (DUNG LAI tu v1.1.3) ----------
 banh_rang_tay = gear(12, m=1.25, h=5) | align_z0(0)
@@ -117,7 +117,7 @@ banh_rang_tay = gear(12, m=1.25, h=5) | align_z0(0)
   | add(cyl(5, 1.8, segs=40) | align_z0(9.5))
   | add(cyl(4, 12.31, segs=6) | align_z0(11.29))
   | cut(cyl(1.65, 30, segs=32) | align_z0(-1))
-  | rot(-90, 0, 0) | rot(0, 3, 0) | move(-93.5, 13.5, -44.5)
+  | rot(-90, 0, 0) | rot(0, 2.7, 0) | move(-93.48, 13.5, -44.88)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 # TAY QUAY ROI (tay_quay): banh coc 18 rang + tay quay thon (dau O14 -> O10, bo vat 0.8) + tru O8 cao 2.3 co lo ren O2.7 cho NUM CAM rieng; lo luc giac (O ngoai 8.4, khe 0.2)
 #   lap vao dau luc giac cua banh_rang_tay tu ben ngoai, ep xuong vai O10; vit M3 x 30 giu ca hai.
@@ -128,20 +128,20 @@ tay_quay = extrude2d([(8.73,6.82),(8.59,7.74),(8.36,8.66),(8.05,9.59),(7.64,10.5
   | cut(cyl(1.35, 7, segs=24) | align_z0(20) | move(0, -18, 0))
   | cut(cyl(4.2, 13, segs=6) | align_z0(11.2))
   | cut(cyl(1.7, 30, segs=32) | align_z0(-1))
-  | rot(-90, 0, 0) | rot(0, 3, 0) | move(-93.5, 13.5, -44.5)
+  | rot(-90, 0, 0) | rot(0, 2.7, 0) | move(-93.48, 13.5, -44.88)
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 # NUM CAM (num_cam): in rieng, quay TU DO quanh vit M3 x 16 vit vao tru ren tren canh tay quay (khe 0.2 duoi num).
 #   Hinh trong O8.8 cao 12, lo O3.4 (vit M3 tron qua), hoc dau vit O6.2 sau 4 o dinh.
 num_cam = revolve([(0,26.2),(3.4,26.2),(4.0,27.6),(4.4,30.0),(4.4,32.5),(4.1,35.5),(3.5,37.6),(2.6,38.2),(0,38.2)], segs=48)
   | cut(cyl(1.7, 14, segs=24) | align_z0(25))
   | cut(cyl(3.1, 5, segs=32) | align_z0(34.2))
-  | move(0, -18, 0) | rot(-90, 0, 0) | rot(0, 3, 0) | move(-93.5, 13.5, -44.5)
+  | move(0, -18, 0) | rot(-90, 0, 0) | rot(0, 2.7, 0) | move(-93.48, 13.5, -44.88)
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 
 # ---------- TRUC THEP O3 (mua) ----------
-truc_o = cyl(1.5, 34.8, segs=24) | align_z0(0) | rot(-90, 0, 0) | move(-95.5, -12, -17) | mat("thep", color=(0.6, 0.6, 0.65))
-truc_k = cyl(1.5, 34.8, segs=24) | align_z0(0) | rot(-90, 0, 0) | move(-69.5, -12, -26) | mat("thep", color=(0.6, 0.6, 0.65))
-truc_t = cyl(1.5, 42, segs=24) | align_z0(0) | rot(-90, 0, 0) | move(-93.5, -12, -44.5) | mat("thep", color=(0.6, 0.6, 0.65))
+truc_o = cyl(1.5, 34.8, segs=24) | align_z0(0) | rot(-90, 0, 0) | move(-95.5, -12, -17.2) | mat("thep", color=(0.6, 0.6, 0.65))
+truc_k = cyl(1.5, 34.8, segs=24) | align_z0(0) | rot(-90, 0, 0) | move(-69.32, -12, -26.26) | mat("thep", color=(0.6, 0.6, 0.65))
+truc_t = cyl(1.5, 42, segs=24) | align_z0(0) | rot(-90, 0, 0) | move(-93.48, -12, -44.88) | mat("thep", color=(0.6, 0.6, 0.65))
 chot_keo = cyl(1.5, 11.4, segs=24) | rot(90, 0, 0) | move(-70.5, 0, 0) | mat("thep", color=(0.6, 0.6, 0.65))
 
 # ---------- LAY HAM: khoi 5 x 8 truot dung trong thap cua nap; lo xo but bi (quanh can O4) day xuong; num do vit M3x8 tren dinh ----------
@@ -155,18 +155,18 @@ num_ban = cyl(5, 4, segs=40) | align_z0(30) | bevel(top_rim, 0.8)
   | move(-88.8, 0, 5.5)
   | mat("pla", color=(0.85, 0.1, 0.1), roughness=0.4)
 
-# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -13..-9 (+ go dan huong xe truot toi y -6.3, z -6..10.3), vach phai y 18.8..22.8, cao toi z 10.3 ----------
+# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -13..-9 (+ go dan huong xe truot toi y -6.3, z -6..10.3), vach phai y 19.3..22.8, cao toi z 10.3 ----------
 #   Lo truc: vach trai lo kin sau 3 (truc khong tuot), vach phai lo O3 ep (truc dut tu phai). 4 lo moi M3 o dau 2 vach (x -65.5) bat THAN TRUOC.
 khung = box(60.5, 35.8, 4) | move(-95.75, 4.9, -57)
   | add(box(60.5, 4, 65.8) | move(-95.75, -11, -22.6))
   | add(box(60.5, 2.75, 16.3) | move(-95.75, -7.675, 2.15))
-  | add(box(60.5, 4, 65.8) | move(-95.75, 20.8, -22.6))
-  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-95.5, -8.99, -17))
-  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-69.5, -8.99, -26))
-  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-93.5, -8.99, -44.5))
-  | cut(cyl(1.5, 4.2, segs=24) | rot(90, 0, 0) | move(-95.5, 20.8, -17))
-  | cut(cyl(1.5, 4.2, segs=24) | rot(90, 0, 0) | move(-69.5, 20.8, -26))
-  | cut(cyl(3.75, 4.2, segs=40) | rot(90, 0, 0) | move(-93.5, 20.8, -44.5))
+  | add(box(60.5, 3.5, 65.8) | move(-95.75, 21.05, -22.6))
+  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-95.5, -8.99, -17.2))
+  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-69.32, -8.99, -26.26))
+  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move(-93.48, -8.99, -44.88))
+  | cut(cyl(1.5, 4.2, segs=24) | rot(90, 0, 0) | move(-95.5, 20.8, -17.2))
+  | cut(cyl(1.5, 4.2, segs=24) | rot(90, 0, 0) | move(-69.32, 20.8, -26.26))
+  | cut(cyl(3.75, 4.2, segs=40) | rot(90, 0, 0) | move(-93.48, 20.8, -44.88))
   | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-120, -11, 0))
   | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-120, 20.8, 0))
   | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move(-88.8, -11, 0))

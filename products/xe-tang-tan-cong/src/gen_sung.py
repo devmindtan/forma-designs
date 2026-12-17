@@ -94,11 +94,12 @@ num_cam = revolve([(0,26.2),(3.4,26.2),(4.0,27.6),(4.4,30.0),(4.4,32.5),(4.1,35.
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 """
 # ---- thong so ----
-O = (-95.5, -17.0)     # truc banh keo (doan 6 rang + 24 rang m1.5)
-KK = (-69.5, -26.0)    # truc banh kep (DUNG LAI v1.1.4): 12 rang m1.5 (phong 1.035) + 36 rang m1.25
-T = (-93.5, -44.5)     # truc banh rang tay (DUNG LAI): 12 rang m1.25 + dau luc giac
+# KHE: khoang tam moi cap +0.2 so voi ban dau (rang bot chat); mat banh khac truc cach nhau >= 0.8 (nguoi dung 2026-12-17).
+O = (-95.5, -17.2)     # truc banh keo (doan 6 rang + 24 rang m1.5)
+KK = (-69.32, -26.26)   # truc banh kep (DUNG LAI v1.1.4): 12 rang m1.5 (phong 1.035) + 36 rang m1.25
+T = (-93.48, -44.88)    # truc banh rang tay (DUNG LAI): 12 rang m1.25 + dau luc giac
 R_SEG = 9.0            # ban kinh chia doan rang keo (12 rang m1.5)
-PH_OUT = float(args.get("po", 9)); PH_KEP = float(args.get("pk", 24)); PH_TAY = float(args.get("pt", 3))
+PH_OUT = float(args.get("po", 9)); PH_KEP = float(args.get("pk", 24)); PH_TAY = float(args.get("pt", 2.7))
 EX = float(args.get("ex", 0))   # quay them banh keo (do) khi xe truot dung yen (sau khi nha)
 KR = float(args.get("KR", K))   # vi tri xe truot thuc (mac dinh = K)
 a_out = PH_OUT - math.degrees(K / R_SEG) - EX          # dinh banh di ve -x khi K tang
@@ -170,7 +171,7 @@ if SEG_KEEP:
 L.append(f"""# ---------- BANH KEO (moi): doan 6 rang (12 rang m1.5, rong 10.3, y -6..4.3) + 24 rang m1.5 (y 7..13) + cac moay-o; lo O3.3 quay tren truc thep O3 ----------
 banh_keo = gear(12, m=1.5, h=13) | align_z0(-8.7){seg_cut}
   | add(cyl(9.5, 2.72, segs=64) | align_z0(4.29))
-  | add(gear(24, m=1.5, h=6) | align_z0(7))
+  | add(gear(24, m=1.5, h=5.5) | align_z0(7))
   | cut(cyl(1.65, 40, segs=32))
   | rot(-90, 0, 0) | rot(0, {f(a_out)}, 0) | move({f(O[0])}, 0, {f(O[1])})
   | mat("pla", color=(0.3, 0.6, 0.9), roughness=0.5)
@@ -181,12 +182,12 @@ banh_rang_kep = gear(12, m=1.5, h=6) | scale(1.035, 1.035, 1) | align_z0(0) | ad
   | cut(cyl(1.65, 20, segs=32) | align_z0(-1))
   | rot(-90, 0, 0) | rot(0, {f(a_kep)}, 0) | move({f(KK[0])}, 7, {f(KK[1])})
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
-ong_o = pipe(2.5, 1.65, 5.5) | align_z0(0) | rot(-90, 0, 0) | move({f(O[0])}, 13, {f(O[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+ong_o = pipe(2.5, 1.65, 6.5) | align_z0(0) | rot(-90, 0, 0) | move({f(O[0])}, 12.5, {f(O[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 ong_k = pipe(2.5, 1.65, 15.4) | align_z0(0) | rot(-90, 0, 0) | move({f(KK[0])}, -8.7, {f(KK[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 ong_t = pipe(2.5, 1.65, 21.9) | align_z0(0) | rot(-90, 0, 0) | move({f(T[0])}, -8.7, {f(T[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 """)
 crank = CRANK
-crank = crank.replace(f"rot(-90, 0, 0) | move(-93.5, 13.5, -44.5)", f"rot(-90, 0, 0) | rot(0, {f(a_tay)}, 0) | move(-93.5, 13.5, -44.5)")
+crank = crank.replace(f"rot(-90, 0, 0) | move(-93.5, 13.5, -44.5)", f"rot(-90, 0, 0) | rot(0, {f(a_tay)}, 0) | move({f(T[0])}, 13.5, {f(T[1])})")
 L.append("# ---------- BANH RANG TAY + TAY QUAY + NUM CAM (DUNG LAI tu v1.1.3) ----------")
 L.append(crank)
 # truc thep
@@ -215,12 +216,12 @@ def YZ(pts, x0, x1):
     return f"extrude2d({pts}, {x0}, {x1}) | rot(90, 0, 0) | rot(0, 0, 90)"
 
 JOINT = [(-11, -25), (-11, -45), (20.8, -53), (20.8, 5)]   # vit M3 bat than truoc vao dau vach khung (y, z)
-L.append("""# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -13..-9 (+ go dan huong xe truot toi y -6.3, z -6..10.3), vach phai y 18.8..22.8, cao toi z 10.3 ----------
+L.append("""# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -13..-9 (+ go dan huong xe truot toi y -6.3, z -6..10.3), vach phai y 19.3..22.8, cao toi z 10.3 ----------
 #   Lo truc: vach trai lo kin sau 3 (truc khong tuot), vach phai lo O3 ep (truc dut tu phai). 4 lo moi M3 o dau 2 vach (x -65.5) bat THAN TRUOC.
 khung = box(60.5, 35.8, 4) | move(-95.75, 4.9, -57)
   | add(box(60.5, 4, 65.8) | move(-95.75, -11, -22.6))
   | add(box(60.5, 2.75, 16.3) | move(-95.75, -7.675, 2.15))
-  | add(box(60.5, 4, 65.8) | move(-95.75, 20.8, -22.6))
+  | add(box(60.5, 3.5, 65.8) | move(-95.75, 21.05, -22.6))
 """ + "".join(
     f"  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move({f(c[0])}, -8.99, {f(c[1])}))\n" for c in (O, KK, T)) +
     "".join(f"  | cut(cyl(1.5, 4.2, segs=24) | rot(90, 0, 0) | move({f(c[0])}, 20.8, {f(c[1])}))\n" for c in (O, KK)) +
