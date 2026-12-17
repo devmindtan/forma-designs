@@ -166,9 +166,9 @@ if SEG_KEEP:
     for i in range(n + 1):
         a = math.radians(a1 + span * i / n)
         pts.append((round(13 * math.cos(a), 3), round(13 * math.sin(a), 3)))
-    seg_cut = (f"\n  | cut(extrude2d({pts}, -6.5, 4.5) | cut(cyl(7.0, 14, segs=48)))")
+    seg_cut = (f"\n  | cut(extrude2d({pts}, -9.2, 4.5) | cut(cyl(7.0, 18, segs=48)))")
 L.append(f"""# ---------- BANH KEO (moi): doan 6 rang (12 rang m1.5, rong 10.3, y -6..4.3) + 24 rang m1.5 (y 7..13) + cac moay-o; lo O3.3 quay tren truc thep O3 ----------
-banh_keo = gear(12, m=1.5, h=10.3) | align_z0(-6){seg_cut}
+banh_keo = gear(12, m=1.5, h=13) | align_z0(-8.7){seg_cut}
   | add(cyl(9.5, 2.72, segs=64) | align_z0(4.29))
   | add(gear(24, m=1.5, h=6) | align_z0(7))
   | cut(cyl(1.65, 40, segs=32))
@@ -182,8 +182,8 @@ banh_rang_kep = gear(12, m=1.5, h=6) | scale(1.035, 1.035, 1) | align_z0(0) | ad
   | rot(-90, 0, 0) | rot(0, {f(a_kep)}, 0) | move({f(KK[0])}, 7, {f(KK[1])})
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
 ong_o = pipe(2.5, 1.65, 5.5) | align_z0(0) | rot(-90, 0, 0) | move({f(O[0])}, 13, {f(O[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-ong_k = pipe(2.5, 1.65, 12.7) | align_z0(0) | rot(-90, 0, 0) | move({f(KK[0])}, -6, {f(KK[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
-ong_t = pipe(2.5, 1.65, 19.2) | align_z0(0) | rot(-90, 0, 0) | move({f(T[0])}, -6, {f(T[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+ong_k = pipe(2.5, 1.65, 15.4) | align_z0(0) | rot(-90, 0, 0) | move({f(KK[0])}, -8.7, {f(KK[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
+ong_t = pipe(2.5, 1.65, 21.9) | align_z0(0) | rot(-90, 0, 0) | move({f(T[0])}, -8.7, {f(T[1])}) | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 """)
 crank = CRANK
 crank = crank.replace(f"rot(-90, 0, 0) | move(-93.5, 13.5, -44.5)", f"rot(-90, 0, 0) | rot(0, {f(a_tay)}, 0) | move(-93.5, 13.5, -44.5)")
@@ -191,9 +191,9 @@ L.append("# ---------- BANH RANG TAY + TAY QUAY + NUM CAM (DUNG LAI tu v1.1.3) -
 L.append(crank)
 # truc thep
 L.append(f"""# ---------- TRUC THEP O3 (mua) ----------
-truc_o = cyl(1.5, 32.1, segs=24) | align_z0(0) | rot(-90, 0, 0) | move({f(O[0])}, -9.3, {f(O[1])}) | mat("thep", color=(0.6, 0.6, 0.65))
-truc_k = cyl(1.5, 32.1, segs=24) | align_z0(0) | rot(-90, 0, 0) | move({f(KK[0])}, -9.3, {f(KK[1])}) | mat("thep", color=(0.6, 0.6, 0.65))
-truc_t = cyl(1.5, 39.3, segs=24) | align_z0(0) | rot(-90, 0, 0) | move({f(T[0])}, -9.3, {f(T[1])}) | mat("thep", color=(0.6, 0.6, 0.65))
+truc_o = cyl(1.5, 34.8, segs=24) | align_z0(0) | rot(-90, 0, 0) | move({f(O[0])}, -12, {f(O[1])}) | mat("thep", color=(0.6, 0.6, 0.65))
+truc_k = cyl(1.5, 34.8, segs=24) | align_z0(0) | rot(-90, 0, 0) | move({f(KK[0])}, -12, {f(KK[1])}) | mat("thep", color=(0.6, 0.6, 0.65))
+truc_t = cyl(1.5, 42, segs=24) | align_z0(0) | rot(-90, 0, 0) | move({f(T[0])}, -12, {f(T[1])}) | mat("thep", color=(0.6, 0.6, 0.65))
 chot_keo = cyl(1.5, 11.4, segs=24) | rot(90, 0, 0) | move({f(-70.5 - KR)}, 0, 0) | mat("thep", color=(0.6, 0.6, 0.65))
 """)
 # lay ham
@@ -214,25 +214,26 @@ def YZ(pts, x0, x1):
     """bien dang trong mat (y,z), dun doc truc x tu x0 toi x1."""
     return f"extrude2d({pts}, {x0}, {x1}) | rot(90, 0, 0) | rot(0, 0, 90)"
 
-JOINT = [(-8.3, -25), (-8.3, -45), (20.8, -53), (20.8, 5)]   # vit M3 bat than truoc vao dau vach khung (y, z)
-L.append("""# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -10.3..-6.3, vach phai y 18.8..22.8, cao toi z 10.3 ----------
+JOINT = [(-11, -25), (-11, -45), (20.8, -53), (20.8, 5)]   # vit M3 bat than truoc vao dau vach khung (y, z)
+L.append("""# ---------- KHUNG HOP SO (in de xuong ban): de z -59..-55, vach trai y -13..-9 (+ go dan huong xe truot toi y -6.3, z -6..10.3), vach phai y 18.8..22.8, cao toi z 10.3 ----------
 #   Lo truc: vach trai lo kin sau 3 (truc khong tuot), vach phai lo O3 ep (truc dut tu phai). 4 lo moi M3 o dau 2 vach (x -65.5) bat THAN TRUOC.
-khung = box(60.5, 33.1, 4) | move(-95.75, 6.25, -57)
-  | add(box(60.5, 4, 65.8) | move(-95.75, -8.3, -22.6))
+khung = box(60.5, 35.8, 4) | move(-95.75, 4.9, -57)
+  | add(box(60.5, 4, 65.8) | move(-95.75, -11, -22.6))
+  | add(box(60.5, 2.75, 16.3) | move(-95.75, -7.675, 2.15))
   | add(box(60.5, 4, 65.8) | move(-95.75, 20.8, -22.6))
 """ + "".join(
-    f"  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move({f(c[0])}, -6.29, {f(c[1])}))\n" for c in (O, KK, T)) +
+    f"  | cut(cyl(1.5, 3.01, segs=24) | align_z0(0) | rot(90, 0, 0) | move({f(c[0])}, -8.99, {f(c[1])}))\n" for c in (O, KK, T)) +
     "".join(f"  | cut(cyl(1.5, 4.2, segs=24) | rot(90, 0, 0) | move({f(c[0])}, 20.8, {f(c[1])}))\n" for c in (O, KK)) +
     f"  | cut(cyl(3.75, 4.2, segs=40) | rot(90, 0, 0) | move({f(T[0])}, 20.8, {f(T[1])}))\n" +
-    "".join(f"  | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move({x}, {y}, 0))\n" for x in (-120, -88.8, -78) for y in (-8.3, 20.8)) +
+    "".join(f"  | cut(cyl(1.25, 9, segs=16) | align_z0(1.5) | move({x}, {y}, 0))\n" for x in (-120, -88.8, -78) for y in (-11, 20.8)) +
     "".join(f"  | cut(cyl(1.25, 10, segs=16) | align_z0(0) | rot(0, 90, 0) | move(-75.5, {y}, {z}))\n" for y, z in JOINT) +
 """  | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
 # ---------- THAN TRUOC (1 khoi, in DUNG tren mat sau x -65.5): vach sau + mang xi lanh + vach truoc + gieng bang dan + de nong ----------
 #   Vach sau x -65.5..-62.3: chan vanh nap xi lanh, lo O9 + ranh ho tren cho thanh keo, chan xe truot khi ban;
 #   2 dai nho (y 13..22.8) tren/duoi de vit vao vach phai (tranh banh 36 rang). 4 vit M3 x 12 vao dau 2 vach khung.
 #   Mang nua duoi (y +-13, z -14..0), vach truoc x 6..11 (giu O-ring dau xi lanh, lo O6.4), gieng bang dan, de nong O12.2.
-than_truoc = box(3.2, 23.3, 73) | move(-63.9, 1.35, -22.5)
-  | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-13.2,13)], -13, -11.15) | rot(90, 0, 0)) | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-13.2,13)], 11.15, 13) | rot(90, 0, 0))
+than_truoc = box(3.2, 26, 73) | move(-63.9, 0, -22.5)
+  | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-6,13),(-6,5.9)], -13, -11.15) | rot(90, 0, 0)) | add(extrude2d([(-0.1,-0.1),(6.01,-0.1),(6.01,13),(-6,13),(-6,5.9)], 11.15, 13) | rot(90, 0, 0))
   | add(box(3.2, 9.9, 8) | move(-63.9, 17.85, -55)) | add(box(3.2, 9.9, 14) | move(-63.9, 17.85, 7))
   | add(box(68.3, 26, 14) | move(-28.15, 0, -7))
   | add(extrude2d([(-38,12.5),(-22,12.5),(-22,20),(-30.5,20)], -6, 0)) | add(extrude2d([(-38,-12.5),(-30.5,-20),(-22,-20),(-22,-12.5)], -6, 0))
@@ -250,22 +251,22 @@ than_truoc = box(3.2, 23.3, 73) | move(-63.9, 1.35, -22.5)
 """ + "".join(f"  | cut(cyl(1.7, 8, segs=16) | rot(0, 90, 0) | move(-63.9, {y}, {z}))\n" for y, z in JOINT) +
 """  | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
 # NAP HOP SO: tam z 10.3..13.3 + go dan huong phai (y 6..6.8) + lo 5.4 x 8.4 cho lay ham; 4 vit M3 x 12. In UP (mat tren xuong ban).
-nap = box(60.5, 33.1, 3) | move(-95.75, 6.25, 11.8)
+nap = box(60.5, 35.8, 3) | move(-95.75, 4.9, 11.8)
   | add(box(59.5, 0.8, 10.1) | move(-96, 6.4, 5.25))
   | cut(box(6.4, 8.4, 5) | move(-88.8, 0, 11.8))
-""" + "".join(f"  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move({x}, {y}, 0))\n" for x in (-120, -88.8, -78) for y in (-8.3, 20.8)) +
+""" + "".join(f"  | cut(cyl(1.7, 5, segs=16) | align_z0(10) | move({x}, {y}, 0))\n" for x in (-120, -88.8, -78) for y in (-11, 20.8)) +
 """  | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
 # THAP LAY HAM (in rieng, de xuong ban): de 8.6 x 33.1 day 3 + thap 8.6 x 11.6 toi z 30, khoang 5.4 x 8.4, mai z 28..30 lo O4.6.
 #   2 vit M3 x 16 xuyen de + nap vao dinh 2 vach -> luc giu piston (~66 N) truyen thang vao vach than.
-thap_ham = box(9.6, 33.1, 3) | move(-88.8, 6.25, 14.8)
+thap_ham = box(9.6, 35.8, 3) | move(-88.8, 4.9, 14.8)
   | add(box(9.6, 11.6, 13.51) | move(-88.8, 0, 23.05))
   | cut(box(6.4, 8.4, 15) | move(-88.8, 0, 20.3))
   | cut(cyl(2.3, 5, segs=32) | align_z0(27) | move(-88.8, 0, 0))
-  | cut(cyl(1.7, 8, segs=16) | move(-88.8, -8.3, 14)) | cut(cyl(1.7, 8, segs=16) | move(-88.8, 20.8, 14))
+  | cut(cyl(1.7, 8, segs=16) | move(-88.8, -11, 14)) | cut(cyl(1.7, 8, segs=16) | move(-88.8, 20.8, 14))
   | mat("pla", color=(0.42, 0.45, 0.4), roughness=0.6)
 # DAI XI LANH: vong nua tren O22.4/O29 dai 16 + 2 chan day 4, vit M3 x 10 vao 2 tai than (x -30, y +-16).
 dai_xi_lanh = pipe(14.5, 11.2, 16) | align_z0(0) | rot(0, 90, 0) | move(-38, 0, 0) | cut(box(18, 34, 16) | move(-30, 0, -8))
-  | add(box(16, 8, 4) | move(-30, 16, 2)) | add(box(16, 8, 4) | move(-30, -16, 2))
+  | add(extrude2d([(-38,12.5),(-22,12.5),(-22,20),(-30.5,20)], 0, 4)) | add(extrude2d([(-38,-12.5),(-30.5,-20),(-22,-20),(-22,-12.5)], 0, 4))
   | cut(cyl(1.7, 8, segs=16) | move(-30, 16, 0)) | cut(cyl(1.7, 8, segs=16) | move(-30, -16, 0))
   | mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)
 """)
