@@ -9,6 +9,7 @@ import os as _os
 MOTOR = _os.environ.get("MOTOR", "0") == "1"   # 0 = ban QUAY TAY (nguoi dung 2026-12-16: quay thu bang tay truoc), 1 = gan motor
 M = 1.25
 BL = float(_os.environ.get("BL", 0.4))   # khe an khop cong vao khoang cach tam (FDM: backlash ~0.3; dung sai in +-0.15)
+TS = float(_os.environ.get("TS", 0.96))  # banh troi: thu nho 4% (~0.3 tai vong chia) vi quy dao hanh tinh co dinh R15 -> tao khe troi-hanh (nguoi dung 2026-12-18: in ra rat chat)
 RS = float(_os.environ.get("RS", 1.022)) # vanh rang trong: phong gear(36) 2.2% (~0.5 tai vong chia)
 # DUNG SAI FDM (nguoi dung 2026-12-16: nhua in co sai so, tranh lam sat): lo in ra nho ~0.1-0.2, mat ngoai to ~0.1.
 #   Hoc vong bi: duong kinh +0.15 (ep tay, long -> 1 giot 502). Truc trong vong bi 6701: O11.9.
@@ -63,7 +64,7 @@ def side(sg):  # sg=+1 ben trai (a>0), -1 ben phai
     L.append(f"""vanh_{n} = gear({ZE}, m={M}, h=8) | align_z0({lo(6,8)}) | rot(0,0,{phE:.3f})
   | cut(gear({ZR}, m={M}, h=12) | align_z0({lo(4,12)}) | rot(0,0,5) | scale({RS}, {RS}, 1))
   | mat("vanh", color=(0.85, 0.55, 0.2), roughness=0.5)""")
-    L.append(f"""troi_{n} = gear({ZS}, m={M}, h=7) | align_z0({lo(6.5,7)})
+    L.append(f"""troi_{n} = gear({ZS}, m={M}, h=7) | scale({TS}, {TS}, 1) | align_z0({lo(6.5,7)})
   | cut(cyl(4.85, 20, segs=6) | rot(0,0,30) | align_z0({lo(5,10)}))
   | mat("troi", color=(0.8, 0.2, 0.2), roughness=0.5)""")
     for i in range(3):
@@ -89,7 +90,7 @@ S = [f"""# HOP VI SAI KEP — ban THU quay tay (nhap 1, 2026-12-16; nguoi dung: 
 # BANH RANG: module {M}, rang thang, day 7-8. Hanh tinh: troi {ZS} / hanh {ZP} x 3 / vanh trong {ZR} (quy dao R {RO}); vanh ngoai {ZE}.
 #   Ty so: troi -> can 1/4 (vanh dung). Vanh -> can 3/4. Banh day {ZPD}T -> banh vao {ZIN}T: x{ZPD/ZIN:.2f}. Tong motor chay -> banh sao = {ZPD/ZIN/4:.3f}.
 #   A/B {ZA}T an vanh ngoai: lai = vanh {ZA/ZE:.3f} x 3/4 = {ZA/ZE*0.75:.3f} vong can / vong S1.
-# KHE: tam cach +{BL} moi cap an khop ngoai; vanh trong cat bang gear({ZR}) phong 0.8% (~0.18 ban kinh).
+# KHE: banh troi thu nho {TS} (khe troi-hanh ~0.3); tam cach +{BL} moi cap an khop ngoai; vanh trong cat bang gear({ZR}) phong 0.8% (~0.18 ban kinh).
 # TRUC: thep O3 (S1, S2, banh day, banh lai) xuyen 2 vach: lo 2.9 (ep) vach trai / 3.2 vach phai; banh lo 3.3 (quay).
 #   Chot hanh tinh: thep O3 dai 13.5 ep vao 2 dia can (lo 2.9); hanh tinh lo 3.3. Truc luc giac in 8 (troi/banh vao lo luc giac 8.3 — hex bore).
 # LAP: vo_phai (de + vach phai) -> can phai, vanh phai... -> dong vach trai, 2 vit M3 x 12 vao dau de.
