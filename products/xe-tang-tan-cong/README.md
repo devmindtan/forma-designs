@@ -7,7 +7,7 @@ Phát triển từ [`xe-tang-trinh-sat`](../xe-tang-trinh-sat/) v1.2.0: dùng l�
 - **Phiên bản theo bộ phận** (người dùng 2026-12-16): súng giữ dãy `releases/vX.Y.Z` (hiện v2.0.0); mỗi bộ phận khác có dãy số riêng `releases/<bo-phan>/vX.Y.Z`, tag `xe-tang-tan-cong/<bo-phan>/vX.Y.Z`.
 - **Bộ phận đang nghiên cứu** (mỗi bộ phận một thư mục `src/<bo-phan>/`, viewer hiện riêng từng cái):
   - `src/sung.forma` + `gen_sung.py` — súng (đã phát hành v2.0.0)
-  - `src/vi-sai-kep/` — hộp vi sai kép quay tay: **[vi-sai-kep v1.0.0](releases/vi-sai-kep/v1.0.0/)** (chờ in thử)
+  - `src/vi-sai-kep/` — hộp vi sai kép quay tay: **[vi-sai-kep v1.0.1](releases/vi-sai-kep/v1.0.1/)** (bánh trời nới khe)
   - `src/khung-xe/` — thân dưới (nháp, chờ hộp vi sai chạy ổn)
 - **Kế hoạch khung xe:** [docs/ke-hoach-khung-xe.md](docs/ke-hoach-khung-xe.md)
 - **Firmware:** [devmindtan/xe-tang-robot-firmware](https://github.com/devmindtan/xe-tang-robot-firmware) — máy này: `~/Documents/code/xe-tang-robot-firmware` (dùng chung với xe trinh sát; bản bắn bằng tay, không cần firmware)

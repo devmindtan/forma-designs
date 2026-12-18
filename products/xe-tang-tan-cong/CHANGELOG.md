@@ -2,7 +2,7 @@
 
 Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.Z`; không ghi = súng.
 
-## Nháp sau vi-sai-kep v1.0.0 — 2026-12-18 (nhánh xe-tang-tan-cong/vi-sai-troi-khe)
+## vi-sai-kep v1.0.1 — 2026-12-18
 - Phản hồi in thử: bánh trời ăn bánh hành tinh rất chật. Nguyên nhân: quỹ đạo hành tinh R15 đúng bằng khoảng tâm lý thuyết, cặp trời–hành chưa có khe.
 - Bánh trời thu nhỏ 4% (`TS=0.96`, ~0.3 mm ở vòng chia): lắc tự do ±1.4° (trước: chạm ngay từ 1.5°). Chỉ in lại 2 bánh trời.
 
