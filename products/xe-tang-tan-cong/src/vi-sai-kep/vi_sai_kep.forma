@@ -4,7 +4,7 @@
 # BANH RANG: module 1.25, rang thang, day 7-8. Hanh tinh: troi 12 / hanh 12 x 3 / vanh trong 36 (quy dao R 15.0); vanh ngoai 44.
 #   Ty so: troi -> can 1/4 (vanh dung). Vanh -> can 3/4. Banh day 28T -> banh vao 44T: x0.64. Tong motor chay -> banh sao = 0.159.
 #   A/B 12T an vanh ngoai: lai = vanh 0.273 x 3/4 = 0.205 vong can / vong S1.
-# KHE: tam cach +0.4 moi cap an khop ngoai; vanh trong cat bang gear(36) phong 0.8% (~0.18 ban kinh).
+# KHE: banh troi thu nho 0.96 (khe troi-hanh ~0.3); tam cach +0.4 moi cap an khop ngoai; vanh trong cat bang gear(36) phong 0.8% (~0.18 ban kinh).
 # TRUC: thep O3 (S1, S2, banh day, banh lai) xuyen 2 vach: lo 2.9 (ep) vach trai / 3.2 vach phai; banh lo 3.3 (quay).
 #   Chot hanh tinh: thep O3 dai 13.5 ep vao 2 dia can (lo 2.9); hanh tinh lo 3.3. Truc luc giac in 8 (troi/banh vao lo luc giac 8.3 — hex bore).
 # LAP: vo_phai (de + vach phai) -> can phai, vanh phai... -> dong vach trai, 2 vit M3 x 12 vao dau de.
@@ -14,7 +14,7 @@
 vanh_t = gear(44, m=1.25, h=8) | align_z0(6) | rot(0,0,0.000)
   | cut(gear(36, m=1.25, h=12) | align_z0(4) | rot(0,0,5) | scale(1.022, 1.022, 1))
   | mat("vanh", color=(0.85, 0.55, 0.2), roughness=0.5)
-troi_t = gear(12, m=1.25, h=7) | align_z0(6.5)
+troi_t = gear(12, m=1.25, h=7) | scale(0.96, 0.96, 1) | align_z0(6.5)
   | cut(cyl(4.85, 20, segs=6) | rot(0,0,30) | align_z0(5))
   | mat("troi", color=(0.8, 0.2, 0.2), roughness=0.5)
 hanh_t1 = gear(12, m=1.25, h=7) | align_z0(6.5) | rot(0,0,15) | move(15.000,0.000,0)
@@ -44,7 +44,7 @@ can_trong_t = cyl(19, 2, segs=96) | align_z0(4)
 vanh_p = gear(44, m=1.25, h=8) | align_z0(-14) | rot(0,0,0.765)
   | cut(gear(36, m=1.25, h=12) | align_z0(-16) | rot(0,0,5) | scale(1.022, 1.022, 1))
   | mat("vanh", color=(0.85, 0.55, 0.2), roughness=0.5)
-troi_p = gear(12, m=1.25, h=7) | align_z0(-13.5)
+troi_p = gear(12, m=1.25, h=7) | scale(0.96, 0.96, 1) | align_z0(-13.5)
   | cut(cyl(4.85, 20, segs=6) | rot(0,0,30) | align_z0(-15))
   | mat("troi", color=(0.8, 0.2, 0.2), roughness=0.5)
 hanh_p1 = gear(12, m=1.25, h=7) | align_z0(-13.5) | rot(0,0,15) | move(15.000,0.000,0)

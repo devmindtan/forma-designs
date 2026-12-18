@@ -6,6 +6,9 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## xe-tang-tan-cong vi-sai-kep v1.0.1 (2026-12-18)
+- Bộ hành tinh: quỹ đạo bị vành trong cố định nên khe trời–hành KHÔNG tự có khi chỉ cộng khe cho các cặp ăn ngoài. Phải thu nhỏ bánh trời (~4%) hoặc bánh hành tinh; kiểm bằng xoay riêng bánh trời tìm góc lắc.
+
 ## xe-tang-tan-cong súng v2.0.0 (2026-12-17)
 - Cơ cấu nạp lò xo: **không giữ tải qua chuỗi bánh răng**. Dùng lẫy hãm chặn thẳng chi tiết mang tải; bánh răng chỉ kéo rồi nhả.
 - Trục bánh răng chịu tải phải **đỡ hai đầu**; xếp các bánh khác trục lệch theo y để không bánh nào quét qua đầu trục bánh kia.
