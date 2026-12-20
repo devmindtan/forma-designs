@@ -9,8 +9,9 @@ import os as _os
 MOTOR = _os.environ.get("MOTOR", "0") == "1"   # 0 = ban QUAY TAY (nguoi dung 2026-12-16: quay thu bang tay truoc), 1 = gan motor
 M = 1.25
 BL = float(_os.environ.get("BL", 0.4))   # khe an khop cong vao khoang cach tam (FDM: backlash ~0.3; dung sai in +-0.15)
+TP = float(_os.environ.get("TP", 0.97))  # banh hanh tinh thu nho 3% (~0.23 vong chia): tron hon (nguoi dung 2026-12-20)
 TS = float(_os.environ.get("TS", 0.96))  # banh troi: thu nho 4% (~0.3 tai vong chia) vi quy dao hanh tinh co dinh R15 -> tao khe troi-hanh (nguoi dung 2026-12-18: in ra rat chat)
-RS = float(_os.environ.get("RS", 1.022)) # vanh rang trong: phong gear(36) 2.2% (~0.5 tai vong chia)
+RS = float(_os.environ.get("RS", 1.032)) # vanh rang trong: phong gear(36) 2.2% (~0.5 tai vong chia)
 # DUNG SAI FDM (nguoi dung 2026-12-16: nhua in co sai so, tranh lam sat): lo in ra nho ~0.1-0.2, mat ngoai to ~0.1.
 #   Hoc vong bi: duong kinh +0.15 (ep tay, long -> 1 giot 502). Truc trong vong bi 6701: O11.9.
 #   Lo chot thep O3 ep: O3.0 (in ra ~2.85). Lo truc quay: O3.5. Truc luc giac 7.9 / lo 8.4. Khe doc truc >= 0.4.
@@ -69,10 +70,10 @@ def side(sg):  # sg=+1 ben trai (a>0), -1 ben phai
   | mat("troi", color=(0.8, 0.2, 0.2), roughness=0.5)""")
     for i in range(3):
         t = 120*i; u, v = RO*math.cos(math.radians(t)), RO*math.sin(math.radians(t))
-        L.append(f"""hanh_{n}{i+1} = gear({ZP}, m={M}, h=7) | align_z0({lo(6.5,7)}) | rot(0,0,15) | move({u:.3f},{v:.3f},0)
-  | cut(cyl(1.7, 20, segs=32) | align_z0({lo(5,10)}) | move({u:.3f},{v:.3f},0))
+        L.append(f"""hanh_{n}{i+1} = gear({ZP}, m={M}, h=7) | scale({TP}, {TP}, 1) | align_z0({lo(6.5,7)}) | rot(0,0,15) | move({u:.3f},{v:.3f},0)
+  | cut(cyl(1.75, 20, segs=32) | align_z0({lo(5,10)}) | move({u:.3f},{v:.3f},0))
   | mat("hanh", color=(0.95, 0.85, 0.3), roughness=0.5)""")
-    pins = "".join(f"\n  | cut(cyl(1.5, 30, segs=24) | align_z0({lo(3,16)}) | move({RO*math.cos(math.radians(120*i)):.3f},{RO*math.sin(math.radians(120*i)):.3f},0))" for i in range(3))
+    pins = "".join(f"\n  | cut(cyl(1.65, 30, segs=24) | align_z0({lo(3,16)}) | move({RO*math.cos(math.radians(120*i)):.3f},{RO*math.sin(math.radians(120*i)):.3f},0))" for i in range(3))
     L.append(f"""can_{n} = cyl(19, 3, segs=96) | align_z0({lo(14.5,3)})
   | add(cyl(5.5, 4.15, segs=64) | align_z0({lo(17.45,4.15)}))
   | add(cyl(3.975, 9.05, segs=64) | align_z0({lo(21.5,9.05)}))
@@ -90,7 +91,7 @@ S = [f"""# HOP VI SAI KEP — ban THU quay tay (nhap 1, 2026-12-16; nguoi dung: 
 # BANH RANG: module {M}, rang thang, day 7-8. Hanh tinh: troi {ZS} / hanh {ZP} x 3 / vanh trong {ZR} (quy dao R {RO}); vanh ngoai {ZE}.
 #   Ty so: troi -> can 1/4 (vanh dung). Vanh -> can 3/4. Banh day {ZPD}T -> banh vao {ZIN}T: x{ZPD/ZIN:.2f}. Tong motor chay -> banh sao = {ZPD/ZIN/4:.3f}.
 #   A/B {ZA}T an vanh ngoai: lai = vanh {ZA/ZE:.3f} x 3/4 = {ZA/ZE*0.75:.3f} vong can / vong S1.
-# KHE: banh troi thu nho {TS} (khe troi-hanh ~0.3); tam cach +{BL} moi cap an khop ngoai; vanh trong cat bang gear({ZR}) phong 0.8% (~0.18 ban kinh).
+# LO THEP O3 (2026-12-20): lo giu O3.3, lo quay O3.5. KHE: banh hanh tinh thu nho {TP}, banh troi thu nho {TS} (khe troi-hanh ~0.3); tam cach +{BL} moi cap an khop ngoai; vanh trong cat bang gear({ZR}) phong 0.8% (~0.18 ban kinh).
 # TRUC: thep O3 (S1, S2, banh day, banh lai) xuyen 2 vach: lo 2.9 (ep) vach trai / 3.2 vach phai; banh lo 3.3 (quay).
 #   Chot hanh tinh: thep O3 dai 13.5 ep vao 2 dia can (lo 2.9); hanh tinh lo 3.3. Truc luc giac in 8 (troi/banh vao lo luc giac 8.3 — hex bore).
 # LAP: vo_phai (de + vach phai) -> can phai, vanh phai... -> dong vach trai, 2 vit M3 x 12 vao dau de.
@@ -108,7 +109,7 @@ S.append(f"""s1 = gear({ZA}, m={M}, h=8.8) | align_z0(5.6) | rot(0,0,{phA:.3f}) 
   | add(cyl(10, 1, segs=64) | align_z0(4.6) | move({S1[0]:.3f},{S1[1]:.3f},0))
   | add(cyl(9, 3.55, segs=64) | align_z0(14.4) | move({S1[0]:.3f},{S1[1]:.3f},0))
   | add(gear({Z2}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phA2:.3f}) | move({S1[0]:.3f},{S1[1]:.3f},0))
-  | cut(cyl(1.5, 40, segs=32) | align_z0(0) | move({S1[0]:.3f},{S1[1]:.3f},0))
+  | cut(cyl(1.65, 40, segs=32) | align_z0(0) | move({S1[0]:.3f},{S1[1]:.3f},0))
   | mat("s", color=(0.55, 0.57, 0.6), roughness=0.5)
 s2 = gear({ZA}, m={M}, h=8.8) | align_z0(-14.4) | rot(0,0,{phB:.3f}) | move({S2[0]:.3f},{S2[1]:.3f},0)
   | add(cyl(10, 1, segs=64) | align_z0(-15.4) | move({S2[0]:.3f},{S2[1]:.3f},0))
@@ -116,13 +117,13 @@ s2 = gear({ZA}, m={M}, h=8.8) | align_z0(-14.4) | rot(0,0,{phB:.3f}) | move({S2[
   | add(cyl(4, 16.5, segs=48) | align_z0(-4.4) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | add(cone(4, 9, 5.95, segs=64) | align_z0(12) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | add(gear({Z2}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phB2:.3f}) | move({S2[0]:.3f},{S2[1]:.3f},0))
-  | cut(cyl(1.5, 60, segs=32) | align_z0(-20) | move({S2[0]:.3f},{S2[1]:.3f},0))
+  | cut(cyl(1.65, 60, segs=32) | align_z0(-20) | move({S2[0]:.3f},{S2[1]:.3f},0))
   | mat("s", color=(0.55, 0.57, 0.6), roughness=0.5)
 truc_day = gear({ZPD}, m={M}, h=7) | align_z0(-3.5) | rot(0,0,{phPD:.3f}) | move({PD[0]:.3f},{PD[1]:.3f},0)
   | add(cyl(4, 21.15, segs=48) | align_z0(3.45) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | add(cyl(2.45, 5.96, segs=48) | align_z0(24.55) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | add({(f"gear({ZPO}, m={M}, h=7) | align_z0(31) | rot(0,0,{phPO:.3f})" if MOTOR else "cyl(2.54, 6.5, segs=6) | align_z0(30.5) | bevel(top_rim, 0.3)")} | move({PD[0]:.3f},{PD[1]:.3f},0))
-  | cut(cyl(1.5, 60, segs=32) | align_z0(-10) | move({PD[0]:.3f},{PD[1]:.3f},0))
+  | cut(cyl(1.65, 60, segs=32) | align_z0(-10) | move({PD[0]:.3f},{PD[1]:.3f},0))
   | mat("truc_day", color=(0.85, 0.15, 0.15), roughness=0.5)
 {"" if MOTOR else f'''tay_quay_day = cyl(7, 6, segs=48) | align_z0(31) | add(box(10, {LQ}, 6) | move(0, {LQ/2}, 34) | bevel(vertical, 2, segs=2)) | add(cyl(5, 6, segs=48) | align_z0(31) | move(0, {LQ}, 0))
   | cut(cyl(1.25, 7, segs=24) | align_z0(31.5) | move(0, {LQ}, 0)) | cut(cyl(2.7, 10, segs=6) | align_z0(30)) | move({PD[0]:.3f},{PD[1]:.3f},0)
@@ -131,11 +132,11 @@ banh_lai = gear({ZPL}, m={M}, h=6.5) | align_z0(17.9) | rot(0,0,{phPL:.3f}) | mo
   | cut({"cyl(1.6, 20, segs=32) | intersect(box(2.8, 10, 40))" if MOTOR else "cyl(1.5, 20, segs=32)"} | align_z0(15) | move({PL[0]:.3f},{PL[1]:.3f},0))
   | mat("banh_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
 {"" if MOTOR else f'''tay_quay_lai = cyl(6, 6, segs=48) | align_z0(31) | add(box({LQ}, 10, 6) | move({LQ/2}, 0, 34) | bevel(vertical, 2, segs=2)) | add(cyl(5, 6, segs=48) | align_z0(31) | move({LQ}, 0, 0)) | cut(cyl(1.25, 7, segs=24) | align_z0(31.5) | move({LQ}, 0, 0)) | move({PL[0]:.3f},{PL[1]:.3f},0)
-  | cut(cyl(1.5, 20, segs=32) | align_z0(30) | move({PL[0]:.3f},{PL[1]:.3f},0))
+  | cut(cyl(1.65, 20, segs=32) | align_z0(30) | move({PL[0]:.3f},{PL[1]:.3f},0))
   | mat("num_lai", color=(0.2, 0.7, 0.3), roughness=0.5)
-cam_lai = cyl(5, 18, segs=32) | align_z0(37.3) | bevel(top_rim, 1.5, segs=2) | cut(cyl(1.7, 30, segs=24) | align_z0(30)) | cut(cyl(3.1, 3.5, segs=32) | align_z0(51.85)) | move({PL[0]+LQ:.3f},{PL[1]:.3f},0)
+cam_lai = cyl(5, 18, segs=32) | align_z0(37.3) | bevel(top_rim, 1.5, segs=2) | cut(cyl(1.75, 30, segs=24) | align_z0(30)) | cut(cyl(3.1, 3.5, segs=32) | align_z0(51.85)) | move({PL[0]+LQ:.3f},{PL[1]:.3f},0)
   | mat("cam", color=(0.15, 0.15, 0.15), roughness=0.6)
-cam_day = cyl(5, 18, segs=32) | align_z0(37.3) | bevel(top_rim, 1.5, segs=2) | cut(cyl(1.7, 30, segs=24) | align_z0(30)) | cut(cyl(3.1, 3.5, segs=32) | align_z0(51.85)) | move({PD[0]:.3f},{PD[1]+LQ:.3f},0)
+cam_day = cyl(5, 18, segs=32) | align_z0(37.3) | bevel(top_rim, 1.5, segs=2) | cut(cyl(1.75, 30, segs=24) | align_z0(30)) | cut(cyl(3.1, 3.5, segs=32) | align_z0(51.85)) | move({PD[0]:.3f},{PD[1]+LQ:.3f},0)
   | mat("cam", color=(0.15, 0.15, 0.15), roughness=0.6)
 thep_lai = cyl(1.5, 66, segs=24) | align_z0(-29) | move({PL[0]:.3f},{PL[1]:.3f},0)
   | mat("thep", color=(0.6, 0.6, 0.65), roughness=0.3)
@@ -201,7 +202,7 @@ rods = [S1, S2, PD]
 def wall(a0, rod_r, name, with_base):
     s = f"{name} = box({U1-U0}, {V1-V0}, 3) | move({(U0+U1)/2}, {(V0+V1)/2}, {a0+1.5}) | bevel(vertical, 4, segs=3)"
     # 2 vach bat vao DE (de_hop, in rieng) bang 2 vit M3 x 12 moi vach (nguoi dung 2026-12-16: tach de cho de in)
-    s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(-30, {V0+3}, 0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move(50, {V0+3}, 0))"
+    s += f"\n  | cut(cyl(1.75, 10, segs=24) | align_z0({a0-1}) | move(-30, {V0+3}, 0)) | cut(cyl(1.75, 10, segs=24) | align_z0({a0-1}) | move(50, {V0+3}, 0))"
     ai = a0+3 if a0 < 0 else a0          # mat trong vach
     sgn = 1 if a0 < 0 else -1               # huong vao trong hop
     bz = lambda h: ai if sgn > 0 else ai - h      # khoi day h tinh tu mat trong vao hop
@@ -217,7 +218,7 @@ def wall(a0, rod_r, name, with_base):
         s += f"\n  | cut(cyl({ri_lip}, 12, segs=32) | align_z0({a0-3}) | move({u:.3f},{v:.3f},0))"
     if not with_base and MOTOR:
         s += f"\n  | cut(cyl(4.2, 10, segs=48) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
-        s += f"\n  | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move({MC[0]-8.5:.3f},{MC[1]:.3f},0)) | cut(cyl(1.7, 10, segs=24) | align_z0({a0-1}) | move({MC[0]+8.5:.3f},{MC[1]:.3f},0))"
+        s += f"\n  | cut(cyl(1.75, 10, segs=24) | align_z0({a0-1}) | move({MC[0]-8.5:.3f},{MC[1]:.3f},0)) | cut(cyl(1.75, 10, segs=24) | align_z0({a0-1}) | move({MC[0]+8.5:.3f},{MC[1]:.3f},0))"
     if with_base and MOTOR:
         s += f"\n  | cut(cyl(12.7, 10, segs=64) | align_z0({a0-1}) | move({MC[0]:.3f},{MC[1]:.3f},0))"
     s += '\n  | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'

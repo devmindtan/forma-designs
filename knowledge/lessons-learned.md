@@ -6,6 +6,10 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## xe-tang-tan-cong vi-sai-kep v1.0.2 (2026-12-20)
+- Lỗ cho thép Ø3 vẽ Ø3.0 in ra quá chật (FDM lỗ nhỏ ~0.2–0.3): dùng **Ø3.3 lỗ giữ** (đẩy tay + keo), **Ø3.5 lỗ quay**.
+- Bộ hành tinh in FDM: thu nhỏ bánh trời 4% + hành tinh 3%, răng trong vành phóng ~3% mới quay trơn.
+
 ## xe-tang-tan-cong vi-sai-kep v1.0.1 (2026-12-18)
 - Bộ hành tinh: quỹ đạo bị vành trong cố định nên khe trời–hành KHÔNG tự có khi chỉ cộng khe cho các cặp ăn ngoài. Phải thu nhỏ bánh trời (~4%) hoặc bánh hành tinh; kiểm bằng xoay riêng bánh trời tìm góc lắc.
 
