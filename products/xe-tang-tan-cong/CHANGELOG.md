@@ -5,6 +5,7 @@ Mới nhất ở trên. Bộ phận có phiên bản riêng ghi `<bo-phan> vX.Y.
 ## Nháp sau vi-sai-kep v1.0.1 — 2026-12-20 (nhánh xe-tang-tan-cong/lo-truc-thep)
 - Phản hồi in thử: mọi lỗ cho thép Ø3 quá chật, phải dùng lực mạnh. Lỗ vẽ Ø3.0 (ép) / Ø3.4, in FDM nhỏ đi ~0.2–0.3.
 - Lỗ giữ thép → Ø3.3 (đẩy tay được, lỏng thì nhỏ keo), lỗ quay trên thép → Ø3.5. In lại 9 chi tiết: hành tinh, cần, cần trong, s1, s2, tay quay lái, tay cầm, 2 vách.
+- Người dùng: bánh vàng (hành tinh) còn cứng → hành tinh thu nhỏ 3% (`TP=0.97`), răng trong vành phóng 3.2% (`RS` 1.022→1.032). Lắc trời–hành ±1.4°→~±2.7°; hành–vành chạm ở 2° giảm 1.27→0.25 mm³. In thêm 2 vành.
 
 ## vi-sai-kep v1.0.1 — 2026-12-18
 - Phản hồi in thử: bánh trời ăn bánh hành tinh rất chật. Nguyên nhân: quỹ đạo hành tinh R15 đúng bằng khoảng tâm lý thuyết, cặp trời–hành chưa có khe.

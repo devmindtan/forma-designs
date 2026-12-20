@@ -9,8 +9,9 @@ import os as _os
 MOTOR = _os.environ.get("MOTOR", "0") == "1"   # 0 = ban QUAY TAY (nguoi dung 2026-12-16: quay thu bang tay truoc), 1 = gan motor
 M = 1.25
 BL = float(_os.environ.get("BL", 0.4))   # khe an khop cong vao khoang cach tam (FDM: backlash ~0.3; dung sai in +-0.15)
+TP = float(_os.environ.get("TP", 0.97))  # banh hanh tinh thu nho 3% (~0.23 vong chia): tron hon (nguoi dung 2026-12-20)
 TS = float(_os.environ.get("TS", 0.96))  # banh troi: thu nho 4% (~0.3 tai vong chia) vi quy dao hanh tinh co dinh R15 -> tao khe troi-hanh (nguoi dung 2026-12-18: in ra rat chat)
-RS = float(_os.environ.get("RS", 1.022)) # vanh rang trong: phong gear(36) 2.2% (~0.5 tai vong chia)
+RS = float(_os.environ.get("RS", 1.032)) # vanh rang trong: phong gear(36) 2.2% (~0.5 tai vong chia)
 # DUNG SAI FDM (nguoi dung 2026-12-16: nhua in co sai so, tranh lam sat): lo in ra nho ~0.1-0.2, mat ngoai to ~0.1.
 #   Hoc vong bi: duong kinh +0.15 (ep tay, long -> 1 giot 502). Truc trong vong bi 6701: O11.9.
 #   Lo chot thep O3 ep: O3.0 (in ra ~2.85). Lo truc quay: O3.5. Truc luc giac 7.9 / lo 8.4. Khe doc truc >= 0.4.
@@ -69,7 +70,7 @@ def side(sg):  # sg=+1 ben trai (a>0), -1 ben phai
   | mat("troi", color=(0.8, 0.2, 0.2), roughness=0.5)""")
     for i in range(3):
         t = 120*i; u, v = RO*math.cos(math.radians(t)), RO*math.sin(math.radians(t))
-        L.append(f"""hanh_{n}{i+1} = gear({ZP}, m={M}, h=7) | align_z0({lo(6.5,7)}) | rot(0,0,15) | move({u:.3f},{v:.3f},0)
+        L.append(f"""hanh_{n}{i+1} = gear({ZP}, m={M}, h=7) | scale({TP}, {TP}, 1) | align_z0({lo(6.5,7)}) | rot(0,0,15) | move({u:.3f},{v:.3f},0)
   | cut(cyl(1.75, 20, segs=32) | align_z0({lo(5,10)}) | move({u:.3f},{v:.3f},0))
   | mat("hanh", color=(0.95, 0.85, 0.3), roughness=0.5)""")
     pins = "".join(f"\n  | cut(cyl(1.65, 30, segs=24) | align_z0({lo(3,16)}) | move({RO*math.cos(math.radians(120*i)):.3f},{RO*math.sin(math.radians(120*i)):.3f},0))" for i in range(3))
@@ -90,7 +91,7 @@ S = [f"""# HOP VI SAI KEP — ban THU quay tay (nhap 1, 2026-12-16; nguoi dung: 
 # BANH RANG: module {M}, rang thang, day 7-8. Hanh tinh: troi {ZS} / hanh {ZP} x 3 / vanh trong {ZR} (quy dao R {RO}); vanh ngoai {ZE}.
 #   Ty so: troi -> can 1/4 (vanh dung). Vanh -> can 3/4. Banh day {ZPD}T -> banh vao {ZIN}T: x{ZPD/ZIN:.2f}. Tong motor chay -> banh sao = {ZPD/ZIN/4:.3f}.
 #   A/B {ZA}T an vanh ngoai: lai = vanh {ZA/ZE:.3f} x 3/4 = {ZA/ZE*0.75:.3f} vong can / vong S1.
-# LO THEP O3 (2026-12-20): lo giu O3.3, lo quay O3.5. KHE: banh troi thu nho {TS} (khe troi-hanh ~0.3); tam cach +{BL} moi cap an khop ngoai; vanh trong cat bang gear({ZR}) phong 0.8% (~0.18 ban kinh).
+# LO THEP O3 (2026-12-20): lo giu O3.3, lo quay O3.5. KHE: banh hanh tinh thu nho {TP}, banh troi thu nho {TS} (khe troi-hanh ~0.3); tam cach +{BL} moi cap an khop ngoai; vanh trong cat bang gear({ZR}) phong 0.8% (~0.18 ban kinh).
 # TRUC: thep O3 (S1, S2, banh day, banh lai) xuyen 2 vach: lo 2.9 (ep) vach trai / 3.2 vach phai; banh lo 3.3 (quay).
 #   Chot hanh tinh: thep O3 dai 13.5 ep vao 2 dia can (lo 2.9); hanh tinh lo 3.3. Truc luc giac in 8 (troi/banh vao lo luc giac 8.3 — hex bore).
 # LAP: vo_phai (de + vach phai) -> can phai, vanh phai... -> dong vach trai, 2 vit M3 x 12 vao dau de.
