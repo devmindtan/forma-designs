@@ -3,7 +3,7 @@
 import sys, math
 T = 1.6            # thanh than (nguoi dung 2026-12-21: day hon cho chac)
 MEP = 0.5          # mep luoi tren cung (>= 0.4 dau phun: in duoc 1 duong, nguoi dung: "dung nho hon dau phun")
-H_THAN, LUOI, N = 11.0, 5.0, 10
+H_THAN, LUOI, N = 11.0, 5.0, 25   # 25 bac x 0.2 = 1 lop in -> mat vat tron, khong thay bac
 def B(d, h, z0):
     e = lambda sx, a: f"cyl({6+d:.3f}, {h:.3f}, segs=64) | scale(1, {(11+d)/(6+d):.4f}, 1) | rot(0, 0, {a}) | move({sx}, 17, 0)"
     return f"(cyl({17+d:.3f}, {h:.3f}, segs=96) | add({e(-6.6,10)}) | add({e(6.6,-10)}) | align_z0({z0:.3f}))"
@@ -23,7 +23,7 @@ for _ in range(4): R = -xr(Y0 + R)
 YC = Y0 + R
 L = [f"""# KHUON CAT BANH HINH DAU THO — SINH TU gen_khuon.py (nguoi dung 2026-12-21: dai 45, ngang 34).
 # Hinh: dau tron + 2 tai dai nghieng 10 do (tho chung). Than cat NGOAI 45 x 34, cao 16.
-# THANH: than {T} (z 0..{H_THAN:g}); luoi z {H_THAN:g}..16 vat mat ngoai tu {T} -> {MEP} (mep tren {MEP} >= dau phun 0.4), mat trong thang.
+# THANH: than {T} (z 0..{H_THAN:g}); luoi z {H_THAN:g}..16 vat mat ngoai tu {T} -> {MEP} ({N} bac x {LUOI/N:g} = lop in) (mep tren {MEP} >= dau phun 0.4), mat trong thang.
 # DAU THANH GIUA 2 TAI: bo tron ban nguyet R{R:.2f} (= nua be rong thanh, tam y {YC:.2f}), khong loi vao long dau.
 # Vanh cam z 0..1.6, loi 3 mm. IN: vanh xuong ban, luoi len, khong support.
 # CHI TIEU: than ngoai 45 x 34 +-0.3; thanh {T}; mep >= 0.4; 1 khoi kin; dau thanh giua 2 tai tron, khong goc canh.
