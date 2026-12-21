@@ -1,6 +1,6 @@
 # khuon-banh-tho — khuôn cắt bánh hình đầu thỏ
 
-**Trạng thái:** nháp (chưa phát hành). Nguồn: `src/khuon_banh_tho.forma`.
+**Trạng thái:** đã phát hành **[v1.0.0](releases/v1.0.0/)**. Nguồn: `src/khuon_banh_tho.forma`.
 
 - Thân cắt **45 × 34 mm** (dài × ngang, mặt ngoài), cao 16 mm; thành 1.6 mm, lưỡi vát ngoài xuống mép 0.5 mm.
 - Vành cầm 3 mm quanh đáy cho ngón tay ấn.
