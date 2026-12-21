@@ -1,5 +1,9 @@
 # CHANGELOG — khuon-banh-tho
 
+## v1.0.1 — 2026-12-21
+- Người dùng: tai chưa đủ dài so với thân → đầu bầu 34 × 28 (trước tròn 34), tai elip cao 26 (trước 22); tai lộ trên đầu ~17 (trước ~11). Ngoài vẫn 45 × 34; thành 1.6, mép 0.5 giữ nguyên.
+- Người dùng: thân ngang 30 (trước 34); khách thấy đỉnh tai hơi nhọn → tai rộng 14 (trước 12), tâm tai ±7.6 (trước ±6.6). Ngoài 45 × 30.
+
 ## v1.0.0 — 2026-12-21
 - Bản đầu: đầu tròn + 2 tai nghiêng 10°, thân cắt 45 × 34, cao 16, thành 1.0 / mép cắt 0.6, vành cầm 3 mm.
 - Người dùng: rãnh giữa 2 tai muốn tròn → đầu thành giữa 2 tai bo tròn R1.42. Mép cắt muốn bén → lưỡi z 11–16 vát ngoài từ 1.0 xuống 0.35 mm (mặt trong thẳng). Sinh từ `src/gen_khuon.py`.

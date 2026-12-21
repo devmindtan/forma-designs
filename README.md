@@ -19,7 +19,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [gia-remote](products/gia-remote/) | Giá dán tường giữ remote máy lạnh 58 × 19, trang trí bông tuyết | [v1.0.0](products/gia-remote/releases/v1.0.0/) | Chờ in thử |
 | [moc-treo-gio-meo](products/moc-treo-gio-meo/) | Móc treo giỏ bắt vít hình đầu mèo, móc J dẹt bo lõm gốc, 5 kg | [v1.0.0](products/moc-treo-gio-meo/releases/v1.0.0/) | Chờ in thử |
 | [ke-ban-nghieng](products/ke-ban-nghieng/) | Kê bàn viết nghiêng A4, 3 nấc 10/15/20°, mặt phẳng, 3 ray đế ngang mép, đối xứng | [v1.0.0](products/ke-ban-nghieng/releases/v1.0.0/) | Chờ in thử |
-| [khuon-banh-tho](products/khuon-banh-tho/) | Khuôn cắt bánh hình đầu thỏ 45 × 34, thành 1.6, lưỡi vát mép 0.5, vành cầm | [v1.0.0](products/khuon-banh-tho/releases/v1.0.0/) | Chờ in thử |
+| [khuon-banh-tho](products/khuon-banh-tho/) | Khuôn cắt bánh hình đầu thỏ 45 × 30, tai dài, thành 1.6, lưỡi vát mép 0.5, vành cầm | [v1.0.1](products/khuon-banh-tho/releases/v1.0.1/) | Chờ in thử |
 
 Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)
 
