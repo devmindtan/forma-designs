@@ -5,8 +5,10 @@ T = 1.6            # thanh than (nguoi dung 2026-12-21: day hon cho chac)
 MEP = 0.5          # mep luoi tren cung (>= 0.4 dau phun: in duoc 1 duong, nguoi dung: "dung nho hon dau phun")
 H_THAN, LUOI, N = 11.0, 5.0, 25   # 25 bac x 0.2 = 1 lop in -> mat vat tron, khong thay bac
 def B(d, h, z0):
+    # lap khe ngoai giua 2 tai: day khe = ban nguyet R-(T+d) dong tam dau thanh -> thanh deu T+d, khe tron, khong ho (nguoi dung 2026-12-21)
+    f = (f" | add(box({2*R:.3f}, {YC-13:.3f}, {h:.3f}) | move(0, {(YC+13)/2:.3f}, 0) | cut(cyl({R-(T+d):.3f}, {h+2:.3f}, segs=64) | move(0, {YC:.3f}, 0)))" if "R" in globals() and d > -T else "")
     e = lambda sx, a: f"cyl({6+d:.3f}, {h:.3f}, segs=64) | scale(1, {(11+d)/(6+d):.4f}, 1) | rot(0, 0, {a}) | move({sx}, 17, 0)"
-    return f"(cyl({17+d:.3f}, {h:.3f}, segs=96) | add({e(-6.6,10)}) | add({e(6.6,-10)}) | align_z0({z0:.3f}))"
+    return f"(cyl({17+d:.3f}, {h:.3f}, segs=96) | add({e(-6.6,10)}) | add({e(6.6,-10)}){f} | align_z0({z0:.3f}))"
 # do rong thanh giua 2 tai (mat trong) tai do cao y: tim mep trong elip trai gan x=0
 def xr(y, a=6-T, b=11-T, cx=-6.6, ang=10):
     best = -99
