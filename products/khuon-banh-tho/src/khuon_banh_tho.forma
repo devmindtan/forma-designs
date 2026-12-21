@@ -1,25 +1,23 @@
 # KHUON CAT BANH HINH DAU THO — SINH TU gen_khuon.py (nguoi dung 2026-12-21: dai 45, ngang 34).
-# Hinh: dau tron + 2 tai dai nghieng 10 do (tho chung). Than cat ngoai 45 x 34 (y x x), cao 16.
-# THANH: than 1.0 (z 0..11); LUOI z 11..16 vat ngoai tu 1.0 -> 0.35 (goc vat ~7.5 do, 10 bac 0.5) -> mep ben, mat trong thang.
-# KHE GIUA 2 TAI: dau doan thanh giua 2 tai bo tron R1.42 (tiep tuyen 2 tai) — nguoi dung: "ranh ngay lo tai muon hinh tron".
-# Vanh cam z 0..1.6, loi 3 mm. IN: vanh xuong ban, luoi len tren, khong support. Mep 0.35 < 1 duong in: slicer can bat
-#   "detect thin walls"/Arachne (mac dinh PrusaSlicer/Orca/Cura moi) de in duoc mep ben.
-# CHI TIEU: than 45 x 34 +-0.3; 1 khoi kin; mep tren <= 0.4; dau thanh giua 2 tai tron.
+# Hinh: dau tron + 2 tai dai nghieng 10 do (tho chung). Than cat NGOAI 45 x 34, cao 16.
+# THANH: than 1.6 (z 0..11); luoi z 11..16 vat mat ngoai tu 1.6 -> 0.5 (mep tren 0.5 >= dau phun 0.4), mat trong thang.
+# DAU THANH GIUA 2 TAI: bo tron ban nguyet R2.24 (= nua be rong thanh, tam y 17.64), khong loi vao long dau.
+# Vanh cam z 0..1.6, loi 3 mm. IN: vanh xuong ban, luoi len, khong support.
+# CHI TIEU: than ngoai 45 x 34 +-0.3; thanh 1.6; mep >= 0.4; 1 khoi kin; dau thanh giua 2 tai tron, khong goc canh.
 
-_trong = (cyl(16.000, 40.000, segs=96) | add(cyl(5.000, 40.000, segs=64) | scale(1, 2.0000, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.000, 40.000, segs=64) | scale(1, 2.0000, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(-5.000))
-_tai_trong = (cyl(5, 40, segs=64) | scale(1, 2, 1) | rot(0, 0, 10) | move(-6.6, 17, 0) | add(cyl(5, 40, segs=64) | scale(1, 2, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(-5))
+_trong = (cyl(15.400, 40.000, segs=96) | add(cyl(4.400, 40.000, segs=64) | scale(1, 2.1364, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(4.400, 40.000, segs=64) | scale(1, 2.1364, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(-5.000))
+  | add(box(5.081, 3.740, 40) | move(0, 15.770, 15) | cut(cyl(2.240, 50, segs=64) | move(0, 17.640, 15)))
 khuon = (cyl(17.000, 11.000, segs=96) | add(cyl(6.000, 11.000, segs=64) | scale(1, 1.8333, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(6.000, 11.000, segs=64) | scale(1, 1.8333, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(0.000))
-  | add((cyl(16.935, 0.510, segs=96) | add(cyl(5.935, 0.510, segs=64) | scale(1, 1.8425, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.935, 0.510, segs=64) | scale(1, 1.8425, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(10.995)))
-  | add((cyl(16.870, 0.510, segs=96) | add(cyl(5.870, 0.510, segs=64) | scale(1, 1.8518, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.870, 0.510, segs=64) | scale(1, 1.8518, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(11.495)))
-  | add((cyl(16.805, 0.510, segs=96) | add(cyl(5.805, 0.510, segs=64) | scale(1, 1.8613, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.805, 0.510, segs=64) | scale(1, 1.8613, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(11.995)))
-  | add((cyl(16.740, 0.510, segs=96) | add(cyl(5.740, 0.510, segs=64) | scale(1, 1.8711, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.740, 0.510, segs=64) | scale(1, 1.8711, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(12.495)))
-  | add((cyl(16.675, 0.510, segs=96) | add(cyl(5.675, 0.510, segs=64) | scale(1, 1.8811, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.675, 0.510, segs=64) | scale(1, 1.8811, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(12.995)))
-  | add((cyl(16.610, 0.510, segs=96) | add(cyl(5.610, 0.510, segs=64) | scale(1, 1.8913, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.610, 0.510, segs=64) | scale(1, 1.8913, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(13.495)))
-  | add((cyl(16.545, 0.510, segs=96) | add(cyl(5.545, 0.510, segs=64) | scale(1, 1.9017, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.545, 0.510, segs=64) | scale(1, 1.9017, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(13.995)))
-  | add((cyl(16.480, 0.510, segs=96) | add(cyl(5.480, 0.510, segs=64) | scale(1, 1.9124, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.480, 0.510, segs=64) | scale(1, 1.9124, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(14.495)))
-  | add((cyl(16.415, 0.510, segs=96) | add(cyl(5.415, 0.510, segs=64) | scale(1, 1.9234, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.415, 0.510, segs=64) | scale(1, 1.9234, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(14.995)))
-  | add((cyl(16.350, 0.510, segs=96) | add(cyl(5.350, 0.510, segs=64) | scale(1, 1.9346, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.350, 0.510, segs=64) | scale(1, 1.9346, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(15.495)))
+  | add((cyl(16.890, 0.510, segs=96) | add(cyl(5.890, 0.510, segs=64) | scale(1, 1.8489, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.890, 0.510, segs=64) | scale(1, 1.8489, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(10.995)))
+  | add((cyl(16.780, 0.510, segs=96) | add(cyl(5.780, 0.510, segs=64) | scale(1, 1.8651, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.780, 0.510, segs=64) | scale(1, 1.8651, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(11.495)))
+  | add((cyl(16.670, 0.510, segs=96) | add(cyl(5.670, 0.510, segs=64) | scale(1, 1.8818, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.670, 0.510, segs=64) | scale(1, 1.8818, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(11.995)))
+  | add((cyl(16.560, 0.510, segs=96) | add(cyl(5.560, 0.510, segs=64) | scale(1, 1.8993, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.560, 0.510, segs=64) | scale(1, 1.8993, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(12.495)))
+  | add((cyl(16.450, 0.510, segs=96) | add(cyl(5.450, 0.510, segs=64) | scale(1, 1.9174, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.450, 0.510, segs=64) | scale(1, 1.9174, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(12.995)))
+  | add((cyl(16.340, 0.510, segs=96) | add(cyl(5.340, 0.510, segs=64) | scale(1, 1.9363, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.340, 0.510, segs=64) | scale(1, 1.9363, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(13.495)))
+  | add((cyl(16.230, 0.510, segs=96) | add(cyl(5.230, 0.510, segs=64) | scale(1, 1.9560, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.230, 0.510, segs=64) | scale(1, 1.9560, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(13.995)))
+  | add((cyl(16.120, 0.510, segs=96) | add(cyl(5.120, 0.510, segs=64) | scale(1, 1.9766, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.120, 0.510, segs=64) | scale(1, 1.9766, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(14.495)))
+  | add((cyl(16.010, 0.510, segs=96) | add(cyl(5.010, 0.510, segs=64) | scale(1, 1.9980, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(5.010, 0.510, segs=64) | scale(1, 1.9980, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(14.995)))
+  | add((cyl(15.900, 0.510, segs=96) | add(cyl(4.900, 0.510, segs=64) | scale(1, 2.0204, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(4.900, 0.510, segs=64) | scale(1, 2.0204, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(15.495)))
   | add((cyl(20, 1.6, segs=96) | add(cyl(9, 1.6, segs=64) | scale(1, 1.4, 1) | rot(0, 0, 10) | move(-6.6, 17, 0)) | add(cyl(9, 1.6, segs=64) | scale(1, 1.4, 1) | rot(0, 0, -10) | move(6.6, 17, 0)) | align_z0(0) | bevel(top_rim, 0.6)))
   | cut(_trong)
-  | add(cyl(1.42, 15.9, segs=48) | align_z0(0) | move(0, 16, 0) | cut(_tai_trong))
   | mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)
