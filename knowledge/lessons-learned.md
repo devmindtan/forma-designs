@@ -6,6 +6,10 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## khuon-banh-tho v1.0.0 (2026-12-21)
+- Offset hình ghép (tròn + elip) bằng phóng bán kính từng hình: chỗ lõm giữa 2 hình (khe giữa tai) bị hở/đáy phẳng → phải lấp khe riêng bằng bán nguyệt đồng tâm với đầu thanh trong.
+- Lưỡi vát dựng bằng bậc: bậc = chiều cao lớp in (0.2) để không thấy nấc; mép mỏng nhất ≥ đầu phun (0.4–0.5).
+
 ## xe-tang-tan-cong vi-sai-kep v1.0.2 (2026-12-20)
 - Lỗ cho thép Ø3 vẽ Ø3.0 in ra quá chật (FDM lỗ nhỏ ~0.2–0.3): dùng **Ø3.3 lỗ giữ** (đẩy tay + keo), **Ø3.5 lỗ quay**.
 - Bộ hành tinh in FDM: thu nhỏ bánh trời 4% + hành tinh 3%, răng trong vành phóng ~3% mới quay trơn.
