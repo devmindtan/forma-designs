@@ -6,6 +6,12 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-22 · robot-nhen v1.1.0
+- **Càng chữ U ôm trục servo phải có một má rời.** Hai má liền khối thì lỗ then hoa không thể ấn vào trục theo phương trục (má kia chặn). Tách má mang moay-ơ, bắt bằng vít vào cầu nối; lợi thêm: mỗi miếng in nằm phẳng.
+- **Chi tiết đối xứng gương: lật gương SAU khi xoay hướng in**, nếu không bản phải bị úp ngược mặt phẳng lớn (treo gấp đôi). Kiểm bằng so diện tích treo trái/phải phải bằng nhau.
+- **`cyl` căn giữa theo z**: trụ dùng làm vùng cắt/giao phải `align_z0(0)` trước khi xoay; thay thế hàng loạt bằng regex dễ sót chỗ có ngoặc lồng → đếm số khối từng chi tiết sau khi tách.
+- Ưu tiên vít người dùng có sẵn (M2.5), giữ M3 ở trục chịu lực.
+
 ## robot-nhen v1.0.1 (2026-12-22)
 - Xuất GLB/STEP **lắp ráp** phải có `--scene`; không có thì chỉ ra chi tiết cuối. Kiểm số node GLB trước khi phát hành.
 - Script tách dòng `ten = ...` phải gom cả dòng nối tiếp `  | ...`; kiểm file in bằng render, không chỉ đếm khối.

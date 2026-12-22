@@ -1,6 +1,6 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Phiên bản hiện hành:** v1.0.2 (2026-12-22) — `releases/v1.0.2/`, chưa in thử
+- **Phiên bản hiện hành:** v1.1.0 (2026-12-22) — `releases/v1.1.0/`, chưa in thử
 - **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng; mạch: docs/mach.md)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
@@ -23,7 +23,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 9b | ma_cang_trai / ma_cang_phai (má trước cẳng, có lỗ then hoa) | 2 + 2 | PLA | mặt ngoài xuống, moay-ơ dựng đứng |
 | 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | **TPU** | miệng ống xuống |
 
-PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.0.2/images/04_tach_roi.png`.
+PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.1.0/images/03_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6, trục then hoa 21 răng Ø4.9 — GIẢ ĐỊNH). **Không dùng còi**: trục custom in liền chi tiết, vít M2 tâm
@@ -75,7 +75,7 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 - Khớp nâng đùi/gối chỉ đỡ một phía (trục servo).
 
 ## Khớp càng chữ U
-- **Má trước tách rời** (nháp sau v1.0.2): càng U liền khối không ấn được lỗ then hoa vào trục servo. Lắp: (1) đặt servo vào hộp; (2) lồng thân đùi/cẳng vào, má sau quanh vít M3 ở lưng servo; (3) ấn má trước thẳng vào trục servo theo trục; (4) vặn 2 vít M2.5 × 12 qua má trước vào đầu cầu nối (lỗ mồi Ø2.1, lỗ má Ø2.9, hốc đầu vít Ø5.2).
+- **Má trước tách rời** (v1.1.0): càng U liền khối không ấn được lỗ then hoa vào trục servo. Lắp: (1) đặt servo vào hộp; (2) lồng thân đùi/cẳng vào, má sau quanh vít M3 ở lưng servo; (3) ấn má trước thẳng vào trục servo theo trục; (4) vặn 2 vít M2.5 × 12 qua má trước vào đầu cầu nối (lỗ mồi Ø2.1, lỗ má Ø2.9, hốc đầu vít Ø5.2).
 - Khớp nâng đùi và khớp gối kẹp servo **hai bên**: má trước ăn then hoa trục servo, má sau xoay quanh **vít M3 × 10** đồng trục ở lưng servo (lỗ má Ø3.4, lỗ mồi Ø2.6 trên vai chốt Ø10). Cần 8 vít M3 × 10 (GIẢ ĐỊNH).
 - Lắp: đặt servo vào hộp → luồn má trước vào trục, vặn vít M2 tâm trục → vặn vít M3 qua má sau vào vai chốt (không siết chết).
 - In đùi/cẳng chân nằm trên má trước, **cần support dưới má sau và cầu nối**.
