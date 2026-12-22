@@ -20,3 +20,4 @@
 - Mô phỏng: lệnh lọc tăng/giảm tốc 0.35 s, quỹ đạo vung chân êm (cosin, nhấc sin²), bước 50 mm, chu kỳ 0.55 s → đi thẳng 17 cm/s (trước 10), nghiêng ≤ 5°, qua bậc 16 mm không lệch hướng.
 - Gọn theo mẫu: đùi = thanh thẳng dạng viên thuốc + hộp servo gối bo tròn; cẳng chân = thanh THẲNG thon dần, lùi ra 3 mm để gập gối không chạm gá hông. Đứng −40°/+40°, nghỉ −11°/−70°. Lab: A/D đi ngang, Q/E quay.
 - Khớp đùi và gối thành **càng chữ U** theo mẫu (kẹp servo hai bên, má sau xoay trên vít M3 đồng trục lưng servo; cầu nối ngoài tầm quét hộp servo). Đứng −30°/+30°; quét va chạm: hông −56…+20°, gối −90…+61°, xoay ±45° — giao = 0. Mô phỏng: đi thẳng 17 cm/s, ngang 16 cm/s.
+- Càng U đối xứng: cẳng chân mọc từ GIỮA cầu nối chữ U (dưới gối), đùi mọc từ giữa cầu nối khớp hông và ôm hộp servo gối ở giữa — không còn lệch một bên.
