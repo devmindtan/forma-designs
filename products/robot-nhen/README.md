@@ -28,7 +28,12 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6, trục then hoa 21 răng Ø4.9 — GIẢ ĐỊNH). **Không dùng còi**: trục custom in liền chi tiết, vít M2 tâm
 - **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
-- **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (GIẢ ĐỊNH 77 × 41 × 21 — gửi số đo thật), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin; mạch sạc/bảo vệ 2S, công tắc
+- **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (GIẢ ĐỊNH 77 × 41 × 21 — gửi số đo thật), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin
+- **Nguồn** (theo `robot-nhen-firmware/docs/mach.md`; kích thước GIẢ ĐỊNH cỡ phổ biến, đo thật rồi báo):
+  - Mạch sạc 2S Type-C 37 × 18 ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c), 5 V vào → 8.4 V 1.1 A, **không có bảo vệ**): trong thân phía sau, nằm trên 2 ray + 1 cột (z 10), cổng USB-C ló qua lỗ 12.5 × 7 ở thành sau. Dán keo 2 mặt.
+  - BMS 2S ≥ 8 A (45 × 20 × 4) và hạ áp B MP1584 (22 × 17 × 4): dán keo 2 mặt lên nắp hộp pin.
+  - Hạ áp A XL4015 5 A (54 × 23 × 14): trên san_pin phía y−, kê 2 thanh cao 3 mm.
+  - Công tắc bập bênh 6 A (KCD11, lỗ 13 × 8.7): thành thân, lệch 23° cạnh cổng sạc. Đi trên dây dương sau BMS.
 - Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4); **vít M2.5 × 12 × 16** (má trước vào cầu nối, 2 / má × 8 má); **M2.5 × 6 × 4** (sàn pin vào cột) — người dùng có sẵn; M3 giữ cho 8 trục xoay càng U (chịu lực nhất)
 
 ## Lắp ráp

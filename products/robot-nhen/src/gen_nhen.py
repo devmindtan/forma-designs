@@ -212,13 +212,18 @@ th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, s
 # KHOA XOAY NAP VOM (nguoi dung 2026-12-22 chon "xoay khoa"): nap co vay R50.4..52.2 (khe 0.3 voi thanh trong R52.5) thong
 # xuong than z 19.5..23.5, 3 vau 6 x 1.6 x 1.6 lo ra R53.6. Than: 3 ranh L khoet vao thanh toi R53.9 (con vo 1.1 >= 0.8):
 # dung (vao tu mieng, goc LUG-15) + ngang 15 do (z 19.3..21.4, tran treo 1.6 in duoc). Up nap lech -15 do, xoay +15 do la khoa.
-LUG, SWING = (60.0, 180.0, 300.0), 15.0
+LUG, SWING = (0.0, 120.0, 240.0), 15.0   # 0/120/240: chua phia sau (180) cho cong sac + cong tac
 def _vau(ang, r0, r1, z0, z1, w):
     return f"box({f(r1-r0)}, {f(w)}, {f(z1-z0)}) | move({f((r0+r1)/2)}, 0, {f((z0+z1)/2)}) | rot(0, 0, {f(ang)})"
 for _a in LUG:
     th += f"\n  | cut({_vau(_a-SWING, 52.2, 53.9, 19.3, 24.0, 6.8)})"
     for _k in range(7):
         th += f" | cut({_vau(_a-SWING+_k*SWING/6, 52.2, 53.9, 19.3, 21.4, 6.8)})"
+th += f"\n  | cut({box2((-56, -6.25, 9.7), (-50, 6.25, 16.7))} | bevel(vertical, 1.5))"          # lo phich USB-C (vo phich 12 x 6.5)
+th += f" | cut({_vau(157, 50, 57, 7.65, 16.35, 13.0)})"                                                # lo cong tac 13 x 8.7
+for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.25), sat thanh, x <= -44 (tranh lo day)
+    th += f" | add({box2((-52.6, _sy*8.5 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -8.5, 10))}) | add({box2((-52.6, 9.25 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -9.25, 12))})"
+th += f" | add(cyl(2.5, 10, segs=24) | align_z0(0) | move(-17, 0, 0))"                                  # cot do dau trong mach sac
 for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap
     th += f"\n  | add({_vau(_a+60, 49.4, 52.6, 19.5, 23.5, 8)} | add({_vau(_a+60, 51.5, 52.6, 17.4, 19.6, 8)}))"
 L.append(f"than = {th} {CP2}")
@@ -240,12 +245,24 @@ L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} |
 _lo = " | ".join(f"cut(cyl(1.45, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
 # HOP PIN CO SAN 2 x 18650 nam canh nhau: GIA DINH 77 x 41 x 21 (nguoi dung dung hop co san 2026-12-22, chua do). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
 HPX, HPY, HPZ = 77.0, 41.0, 21.0
+HY = 2.5   # hop pin dich +y 2.5 de chua cho XL4015 phia y-
+def _hp(m, z0, z1): return box2((-HPX/2-m, HY-HPY/2-m, z0), (HPX/2+m, HY+HPY/2+m, z1))
+# NGUON (repo firmware docs/mach.md; kich thuoc GIA DINH co pho bien, nguoi dung 2026-12-22 chon):
+#   XL4015 5A (ha ap A, servo) 54 x 23 x 14 : tren san_pin phia y-, ke 2 thanh cao 3 o 2 dau (tranh dau vit cot (0,-40)).
+#   BMS 2S >= 8A 45 x 20 x 4 + MP1584 (ha ap B) 22 x 17 x 4 : dan bang keo 2 mat len NAP hop pin.
+#   Mach sac 2S Type-C 37 x 18 (icdayroi, cao GIA DINH 1.6 + cong 3.2): trong THAN phia sau, cong USB-C qua lo thanh o 180 do.
+#   Cong tac bap benh 6A (KCD11) 15 x 10, lo 13 x 8.7, sau 11: thanh than o 157 do.
+_ke = " | ".join(f"add({box2((x0, -44.6, 43.89), (x0+4, -20.4, 46.9))})" for x0 in (-27, 23))
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | cut(box(30, 12, 10) | move(-30, 0, 42) | bevel(vertical, 3)) | {_lo}"
-         f" | add({box2((-HPX/2-2.5, -HPY/2-2.5, 43.89), (HPX/2+2.5, HPY/2+2.5, 48))} | cut({box2((-HPX/2-0.5, -HPY/2-0.5, 43), (HPX/2+0.5, HPY/2+0.5, 49))}))"
-         f" | cut({box2((-20, -HPY/2-4, 40), (-17, HPY/2+4, 50))}) | cut({box2((17, -HPY/2-4, 40), (20, HPY/2+4, 50))}) {CP}")
-L.append(f"hop_pin = {box2((-HPX/2, -HPY/2, 43.9), (HPX/2, HPY/2, 43.9+HPZ))} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
-L.append(f"mpu6050 = {box2((-10.5, 24, 43.9), (10.5, 40, 47))} {CB}")
-L.append(f"buck_5v = {box2((-11, -40, 43.9), (11, -23, 49))} {CB}")
+         f" | add({_hp(2.5, 43.89, 48)} | cut({_hp(0.5, 43, 49)}))"
+         f" | cut({box2((-20, HY-HPY/2-4, 40), (-17, HY+HPY/2+4, 50))}) | cut({box2((17, HY-HPY/2-4, 40), (20, HY+HPY/2+4, 50))}) | {_ke} {CP}")
+L.append(f"hop_pin = {_hp(0, 43.9, 43.9+HPZ)} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
+L.append(f"mpu6050 = {box2((-10.5, 26.5, 43.9), (10.5, 42.5, 47))} {CB}")
+L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
+L.append(f"bms_2s = {box2((-37, HY-10, 43.9+HPZ), (8, HY+10, 47.9+HPZ))} {CB}")
+L.append(f"mp1584 = {box2((12, HY-8.5, 43.9+HPZ), (34, HY+8.5, 47.9+HPZ))} {CB}")
+L.append(f"mach_sac = {box2((-51.5, -9, 10), (-14.5, 9, 11.6))} | add({box2((-52.6, -4.5, 11.6), (-45.2, 4.5, 14.8))}) {CB}")
+L.append(f"cong_tac = ({_vau(157, 41.5, 55, 7.65, 16.35, 12.6)}) | add({_vau(157, 55, 57, 6.85, 17.15, 15)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
@@ -254,7 +271,7 @@ _NI = f"cyl({RB-T}, 35.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88
 _vay = " | ".join(f"add((cyl(52.2, 4.2, segs=96) | align_z0(19.5) | add(cyl(52.7, 1.5, segs=96) | align_z0(23.5)) | cut(cyl(50.4, 9, segs=96) | align_z0(19))"
                  f" | intersect({_vau(_a, 50, 53, 19, 25.1, 21)})) | add({_vau(_a, 52.0, 53.6, 19.5, 21.1, 6)}))" for _a in LUG)   # 3 doan vay +/-12 do, moi doan 1 vau
 L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} | {_vay} {CP}")
-head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32 D1 mini + PCA9685 + MPU6050, 2 x 18650.
+head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32 D1 mini + PCA9685 + MPU6050, 2 x 18650, BMS 2S, XL4015 + MP1584, mach sac Type-C, cong tac.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
 """
 open(([a for a in sys.argv[1:] if "=" not in a] or ["robot_nhen.forma"])[0], "w").write(head + "\n".join(L) + "\n")
