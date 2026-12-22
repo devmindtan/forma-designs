@@ -68,7 +68,8 @@ def leg_parts():
     cx0, cx1 = XF - SO - C - 2.2, XF + SL - SO + C + 2.2
     cy0 = YF - SH - C - 2.2
     ga = (f"extrude2d([({f(RC-9)},-9),({f(cx1)},-9),({f(cx1)},9),({f(RC-9)},9)], {f(ZB-3)}, {f(ZB)}) | bevel(vertical, 4)"
-          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 4.0))")
+          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 4.0))"
+          f" | add(cyl(8.2, {f(YF-6.8-cy0)}, segs=64) | rot(90, 0, 0) | {mv((XF, (YF-6.8+cy0)/2, ZF))} | bevel(all, 1.5))")
     ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
@@ -79,7 +80,8 @@ def leg_parts():
     cl = [(XF - 9 + (LF+12)*i/N_, ZF - 7*math.sin(math.pi*min(max((i/N_*(LF+12)-9)/LF, 0), 1))) for i in range(N_+1)]
     wd = [17 - 4*math.sin(math.pi*i/N_) for i in range(N_+1)]
     du = plate_xz(cong(cl, wd), YP, YP+4)
-    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 4.0))"
+    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 5.5))"
+    du += f" | add(cyl(11, {f(YP+3.5-(YT+6.8))}, segs=64) | rot(90, 0, 0) | {mv((XF+LF, (YP+3.5+YT+6.8)/2, ZF))} | bevel(all, 1.5))"
     du = f"({du}) | cut({place(hoc_local(), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
     ng = f"{box2((XF+LF-16.9-C-2.2, YP+4, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+6, ZF+6.1+C+2.2))} | bevel(all, 0.8) | cut({place(vit_tai_local(30), '-y', K, 180)})"
@@ -115,8 +117,8 @@ for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) {CP}")
 L.append(f"pin_18650 = {box2((-38.5,-20.5,26),(38.5,20.5,46))} | mat(\"pin\", color=(0.2,0.6,0.3), roughness=0.6)")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
-_NO = f"cyl({RB}, 12.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 36)) | add(sphere(40, segs=61) | rot(7, 3, 0) | scale(1.2, 0.95, 0.78) | move(-32, 0, 44))"
-_NI = f"cyl({RB-T}, 13.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 36)) | add(sphere(37.5, segs=48) | rot(11, 7, 3.7) | scale(1.2, 0.93, 0.76) | move(-32, 0, 44))"
+_NO = f"cyl({RB}, 12.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 36))"
+_NI = f"cyl({RB-T}, 13.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 36))"
 L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} {CP}")
 head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32-S3 + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
