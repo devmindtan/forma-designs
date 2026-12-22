@@ -29,7 +29,7 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.0.2/images/04_tac
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6, trục then hoa 21 răng Ø4.9 — GIẢ ĐỊNH). **Không dùng còi**: trục custom in liền chi tiết, vít M2 tâm
 - **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
 - **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (GIẢ ĐỊNH 77 × 41 × 21 — gửi số đo thật), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin; mạch sạc/bảo vệ 2S, công tắc
-- Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4); **vít M2 × 10 × 16** (bắt má trước vào cầu nối: 2 / má × 8 má)
+- Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4); **vít M2.5 × 12 × 16** (má trước vào cầu nối, 2 / má × 8 má); **M2.5 × 6 × 4** (sàn pin vào cột) — người dùng có sẵn; M3 giữ cho 8 trục xoay càng U (chịu lực nhất)
 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
@@ -75,7 +75,7 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 - Khớp nâng đùi/gối chỉ đỡ một phía (trục servo).
 
 ## Khớp càng chữ U
-- **Má trước tách rời** (nháp sau v1.0.2): càng U liền khối không ấn được lỗ then hoa vào trục servo. Lắp: (1) đặt servo vào hộp; (2) lồng thân đùi/cẳng vào, má sau quanh vít M3 ở lưng servo; (3) ấn má trước thẳng vào trục servo theo trục; (4) vặn 2 vít M2 × 10 qua má trước vào đầu cầu nối (lỗ mồi Ø1.7, lỗ má Ø2.4 có hốc đầu vít Ø4.4).
+- **Má trước tách rời** (nháp sau v1.0.2): càng U liền khối không ấn được lỗ then hoa vào trục servo. Lắp: (1) đặt servo vào hộp; (2) lồng thân đùi/cẳng vào, má sau quanh vít M3 ở lưng servo; (3) ấn má trước thẳng vào trục servo theo trục; (4) vặn 2 vít M2.5 × 12 qua má trước vào đầu cầu nối (lỗ mồi Ø2.1, lỗ má Ø2.9, hốc đầu vít Ø5.2).
 - Khớp nâng đùi và khớp gối kẹp servo **hai bên**: má trước ăn then hoa trục servo, má sau xoay quanh **vít M3 × 10** đồng trục ở lưng servo (lỗ má Ø3.4, lỗ mồi Ø2.6 trên vai chốt Ø10). Cần 8 vít M3 × 10 (GIẢ ĐỊNH).
 - Lắp: đặt servo vào hộp → luồn má trước vào trục, vặn vít M2 tâm trục → vặn vít M3 qua má sau vào vai chốt (không siết chết).
 - In đùi/cẳng chân nằm trên má trước, **cần support dưới má sau và cầu nối**.

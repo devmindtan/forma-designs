@@ -3,7 +3,7 @@
 ## Nháp sau v1.0.2 — 2026-12-22 (nhánh robot-nhen/tach-ma)
 
 - Mạch chính đổi sang **ESP32 WROOM D1 mini** 39 × 30 (số người dùng đo): khung giữ in liền trên san_mach, khe 0.5/phía, hở đầu USB-C.
-- Tách **má trước** khỏi đùi (`ma_dui`) và cẳng chân (`ma_cang`): ấn thẳng vào trục servo rồi bắt 2 vít M2 × 10 vào cầu nối. Thân đùi/cẳng in nằm trên má sau; phần treo đùi 1460 → 790 mm². Chân phải lật gương sau khi xoay hướng in (trước bị lật mặt, treo 1430 mm²). 18 file in.
+- Tách **má trước** khỏi đùi (`ma_dui`) và cẳng chân (`ma_cang`): ấn thẳng vào trục servo rồi bắt 2 vít M2.5 × 12 vào cầu nối (đổi sang vít người dùng có sẵn; sàn pin M2.5 × 6). Thân đùi/cẳng in nằm trên má sau; phần treo đùi 1460 → 790 mm². Chân phải lật gương sau khi xoay hướng in (trước bị lật mặt, treo 1430 mm²). 18 file in.
 
 | Chỉ tiêu | Cách kiểm | Kết quả |
 |---|---|---|
