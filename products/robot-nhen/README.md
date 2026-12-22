@@ -40,8 +40,8 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `work/tach_roi.png`.
 ## Tư thế (cho firmware)
 | Tư thế | Đùi | Gối (so với đùi) |
 |---|---|---|
-| Đứng | −50° | +50° |
-| Nghỉ (thân chạm đất) | −6° | −70° |
+| Đứng | −40° | +40° |
+| Nghỉ (thân chạm đất) | −11° | −70° |
 Khởi động: ra lệnh góc nghỉ trước rồi đứng dậy từ từ 1–2 s; tắt: hạ về nghỉ rồi mới ngắt PWM.
 
 ## Mạch

@@ -18,3 +18,4 @@
 - Chân phải = gương chân trái (hết kiểu chong chóng); file in tách _trai/_phai.
 - Trục nâng đùi dời ra ngoài mép thân (cách trục xoay 28 mm, trước 10): biên độ hông −85…+30° (trước −70…+10), xoay hông ±50° (trước ±25…35°), gối −100…+100° (trước ≤ 80°). Gá hông dài thêm 18 mm.
 - Mô phỏng: lệnh lọc tăng/giảm tốc 0.35 s, quỹ đạo vung chân êm (cosin, nhấc sin²), bước 50 mm, chu kỳ 0.55 s → đi thẳng 17 cm/s (trước 10), nghiêng ≤ 5°, qua bậc 16 mm không lệch hướng.
+- Gọn theo mẫu: đùi = thanh thẳng dạng viên thuốc + hộp servo gối bo tròn; cẳng chân = thanh THẲNG thon dần, lùi ra 3 mm để gập gối không chạm gá hông. Đứng −40°/+40°, nghỉ −11°/−70°. Lab: A/D đi ngang, Q/E quay.

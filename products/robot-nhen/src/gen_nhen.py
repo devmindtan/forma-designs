@@ -71,7 +71,7 @@ LF, LT = 60.0, 80.0          # dui (truc-truc), cang chan (truc goi -> dau ban c
 YP = YF + HORN               # mat trong ban dui
 YT = YP - 23.2               # mat servo goi (truc huong -y, than y YT..YT+22.7)
 YC = YT - HORN               # mat ngoai ban cang chan (phia trong)
-A_F, A_T = [float(a.split('=')[1]) for a in sys.argv if a.startswith('af=')] or [-50.0], [float(a.split('=')[1]) for a in sys.argv if a.startswith('at=')] or [50.0]
+A_F, A_T = [float(a.split('=')[1]) for a in sys.argv if a.startswith('af=')] or [-40.0], [float(a.split('=')[1]) for a in sys.argv if a.startswith('at=')] or [40.0]
 A_F, A_T = A_F[0], A_T[0]   # tu the dung: dui nang 50 do, cang 50 (gap them de NGHI), cang chan thang dung
 CP = '| mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
 CP2 = '| mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)'
@@ -103,12 +103,9 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
     # DUI (tu the thang: nam ngang theo +x): ban cong vut len, bat coi dui o goc, om servo goi o dau
     K = (XF + LF, YT, ZF)
-    N_ = 24
-    cl = [(XF - 9 + (LF+12)*i/N_, ZF - 7*math.sin(math.pi*min(max((i/N_*(LF+12)-9)/LF, 0), 1))) for i in range(N_+1)]
-    wd = [17 - 4*math.sin(math.pi*i/N_) for i in range(N_+1)]
-    du = plate_xz(cong(cl, wd), YP, YP+4)
-    du += f" | add({box2((XF+LF-21.6-C-2.0, YT+0.3, ZF-6.1-C-2.2), (XF+LF+10.6+C+2.0, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 5.5))"
-    du += f" | add(cyl(11, {f(YP+3.5-(YT+6.8))}, segs=64) | rot(90, 0, 0) | {mv((XF+LF, (YP+3.5+YT+6.8)/2, ZF))} | bevel(all, 1.5))"
+    # DUI (gon, theo mau): thanh thang dang vien thuoc F -> K + hop servo goi bo tron o dau, khong chi tiet thua
+    du = plate_xz(hull2((XF, ZF), 10, (XF+LF, ZF), 11), YP, YP+4)
+    du += f" | add({plate_xz(hull2((XF+LF-15, ZF), 9.0, (XF+LF+4, ZF), 9.0), YT+0.3, YP+3.5)})"
     du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({box2((XF+LF-21.6-C-3, YT+SH-3, ZF-1.6), (XF+LF-21.6+2.6, YT+SH+1, ZF+1.6))}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({place(hub_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13
@@ -118,18 +115,18 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     ng = f"{box2((XF+LF-16.9-C-2.2, YP+4, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+6, ZF+6.1+C+2.2))} | bevel(all, 0.8) | cut({place(vit_tai_local(30), '-y', K, 180)})"
     P['servo_goi'] = (quay_y(place(servo_local(), '-y', K, 180), F, A_F), CS)
     # CANG CHAN (tu the thang: thang xuong tu goi): thon dan, dau cong ra ngoai nhu chan nhen, bi cao su o dau
-    N_ = 30
-    cl = [(XF+LF + 11*math.sin(math.pi/2*min(i/N_/0.62, 1)), ZF + 2 - (LT+2)*i/N_) for i in range(N_+1)]   # cong o tren, 38% cuoi THANG (dung: thang dung)
-    wd = [18 - 12*(i/N_)**0.8 for i in range(N_+1)]
-    cg = plate_xz(cong(cl, wd), YC-6, YC)
+    # CANG CHAN (gon, theo mau): thanh THANG thon dan tu goi xuong mui, dung thi thang dung
+    N_ = 10
+    cl = [(XF+LF, ZF + 2 - (LT+2)*i/N_) for i in range(N_+1)]
+    cg = plate_xz(hull2((XF+LF, ZF), 9.5, (XF+LF, ZF-LT+4), 4.0), YC-9, YC-3)       # lui ra 3 mm: gap goi sau khong cham ga hong
     _cg0 = cg
-    cg += f" | add(cyl(9.5, 6, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-3, ZF))})"
+    cg += f" | add(cyl(9.5, 9, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-4.5, ZF))})"
     cg = f"({cg}) | add({place(hub_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
     # DEM CHAN (TPU): ong bao mui cang chan + dau bi, cung truc voi doan cuoi cang chan
     (xa, za), (xb, zb_) = cl[-4], cl[-1]
     dx, dz = xb - xa, zb_ - za; n_ = math.hypot(dx, dz); dx, dz = dx/n_, dz/n_
-    tip = (xb + dx*1.0, YC-3, zb_ + dz*1.0)
+    tip = (xb + dx*1.0, YC-6, zb_ + dz*1.0)
     foot = (f"cyl(6.2, 10, segs=48) | rot(0, {math.degrees(math.atan2(dx, dz)):.3f}, 0) | {mv((tip[0]-dx*5, tip[1], tip[2]-dz*5))}"
             f" | add(sphere(6.2, segs=48) | rot(11, 7, 3.7) | {mv(tip)}) | cut({_cg0})")
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
