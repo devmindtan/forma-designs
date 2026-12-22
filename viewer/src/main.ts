@@ -413,6 +413,7 @@ function selectProduct(p: Product, scenePath?: string) {
   currentProduct = p;
   // nut lab chi co o san pham co mo phong (hien chi xe trinh sat)
   document.getElementById("btn-lab")!.style.display = p.id === "xe-tang-trinh-sat" ? "" : "none";
+  document.getElementById("btn-nhen")!.style.display = p.id === "robot-nhen" ? "" : "none";
   renderProducts();
   const sel = $<HTMLSelectElement>("#scene");
   const scenes = [...p.scenes].sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
