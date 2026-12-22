@@ -1,5 +1,18 @@
 # CHANGELOG — robot-nhen
 
+## Nháp sau v1.1.0 — 2026-12-22 (nhánh robot-nhen/sua-goi)
+
+- Má trước cẳng: bỏ gờ lưỡi liềm (vòng R11 lòi 3.15 mm vào trong má), nối moay-ơ bằng trụ Ø11.
+- **Nắp vòm khóa xoay** (trước chỉ đặt chồng, không giữ): 3 đoạn váy + vấu trên nắp, 3 rãnh chữ L trong thành thân, xoay 15°. Thêm 3 gờ đỡ san_mach (trước không có gì đỡ).
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm chân | quét 7 tư thế | Đạt |
+| Nắp lắp/khóa được | giao nắp–thân–sàn ở 0°, −7.5°, −15°, nhấc 3 mm | Đạt (0) |
+| 1 khối | thân, nắp, sàn mạch, má cẳng | Đạt |
+| Vỏ còn lại sau rãnh | 55 − 53.9 = 1.1 mm ≥ 0.8 | Đạt |
+| In thử | — | Chưa |
+
 ## v1.1.0 — 2026-12-22
 
 Không lắp lẫn với v1.0.x (chân thêm má trước rời). `releases/v1.1.0/`.

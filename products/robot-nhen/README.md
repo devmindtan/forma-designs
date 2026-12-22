@@ -36,8 +36,8 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.1.0/images/03_tac
 2. Mỗi chân: thả servo nâng đùi vào hộp ga_hong, servo gối vào hộp dui từ phía trục (tai nằm trong rãnh), luồn dây qua khe ở đầu hộp, vít M2 qua tai.
 3. Đặt servo về góc lắp, ấn lỗ then hoa của ga_hong / dui / cang_chan thẳng vào trục servo, vặn vít M2 tâm qua lỗ đầu vít.
 4. Bắt dem_chan (TPU) chụp mũi chân, nhỏ keo.
-5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên miệng thân; hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
-6. Úp nap_vom, ép 4 mắt vào lỗ (nhỏ keo).
+5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên 3 gờ đỡ trong miệng thân (3 khía mép sàn trùng 3 rãnh khóa); hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
+6. Ép 4 mắt vào lỗ nap_vom (nhỏ keo). Úp nắp **lệch 15° ngược chiều kim đồng hồ** cho 3 vấu lọt 3 rãnh dọc trên miệng thân, ấn xuống rồi **xoay 15° thuận chiều** là khóa. Mở: xoay ngược rồi nhấc.
 
 ## Tư thế (cho firmware)
 | Tư thế | Đùi | Gối (so với đùi) |

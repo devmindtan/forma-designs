@@ -209,6 +209,18 @@ for phi in (45, 135, 225, 315):   # LO DAY moi chan: 2 day (servo dui + goi) kem
         th += f"\n  | cut(box(6, 7, 10) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(3, 0, 0)) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(-3, 0, 0)) | rot(0, 0, {phi + sg*35 + 90:.1f}) | move({f(40*math.cos(_a))}, {f(40*math.sin(_a))}, 0))"
 th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"
 th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, segs=96) | align_z0(7.8)))"     # lo luon day
+# KHOA XOAY NAP VOM (nguoi dung 2026-12-22 chon "xoay khoa"): nap co vay R50.4..52.2 (khe 0.3 voi thanh trong R52.5) thong
+# xuong than z 19.5..23.5, 3 vau 6 x 1.6 x 1.6 lo ra R53.6. Than: 3 ranh L khoet vao thanh toi R53.9 (con vo 1.1 >= 0.8):
+# dung (vao tu mieng, goc LUG-15) + ngang 15 do (z 19.3..21.4, tran treo 1.6 in duoc). Up nap lech -15 do, xoay +15 do la khoa.
+LUG, SWING = (60.0, 180.0, 300.0), 15.0
+def _vau(ang, r0, r1, z0, z1, w):
+    return f"box({f(r1-r0)}, {f(w)}, {f(z1-z0)}) | move({f((r0+r1)/2)}, 0, {f((z0+z1)/2)}) | rot(0, 0, {f(ang)})"
+for _a in LUG:
+    th += f"\n  | cut({_vau(_a-SWING, 52.2, 53.9, 19.3, 24.0, 6.8)})"
+    for _k in range(7):
+        th += f" | cut({_vau(_a-SWING+_k*SWING/6, 52.2, 53.9, 19.3, 21.4, 6.8)})"
+for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap
+    th += f"\n  | add({_vau(_a+60, 49.4, 52.6, 19.5, 23.5, 8)} | add({_vau(_a+60, 51.5, 52.6, 17.4, 19.6, 8)}))"
 L.append(f"than = {th} {CP2}")
 for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8))):
     xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
@@ -223,7 +235,8 @@ _D1 = (-19.5, 3.0, 19.5, 33.0)   # x0, y0, x1, y1 cua board D1 mini (USB-C o dau
 _khung = (f"add({box2((_D1[0]-2.5, _D1[1]-2.5, 25.89), (_D1[2]+2.5, _D1[3]+2.5, 29.0))} | bevel(vertical, 1.5)"
           f" | cut({box2((_D1[0]-0.5, _D1[1]-0.5, 25), (_D1[2]+0.5, _D1[3]+0.5, 30))})"
           f" | cut({box2((_D1[2]-2, _D1[1]+7, 25), (_D1[2]+4, _D1[3]-7, 30))}))")   # mo dau USB-C + nut RST
-L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) | {_cot} | {_khung} {CP}")
+_khia = " | ".join(f"cut({_vau(_a - 27 + _k*6.5, 50.0, 53, 23, 26.5, 6)})" for _a in LUG for _k in range(7))   # khia cho chan vay nap xoay qua
+L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) | {_cot} | {_khung} {CP}")
 _lo = " | ".join(f"cut(cyl(1.45, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
 # HOP PIN CO SAN 2 x 18650 nam canh nhau: GIA DINH 77 x 41 x 21 (nguoi dung dung hop co san 2026-12-22, chua do). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
 HPX, HPY, HPZ = 77.0, 41.0, 21.0
@@ -238,7 +251,9 @@ L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
 _NO = f"cyl({RB}, 34.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 58))"
 _NI = f"cyl({RB-T}, 35.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 58))"
-L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} {CP}")
+_vay = " | ".join(f"add((cyl(52.2, 4.2, segs=96) | align_z0(19.5) | add(cyl(52.7, 1.5, segs=96) | align_z0(23.5)) | cut(cyl(50.4, 9, segs=96) | align_z0(19))"
+                 f" | intersect({_vau(_a, 50, 53, 19, 25.1, 21)})) | add({_vau(_a, 52.0, 53.6, 19.5, 21.1, 6)}))" for _a in LUG)   # 3 doan vay +/-12 do, moi doan 1 vau
+L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} | {_vay} {CP}")
 head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32 D1 mini + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
 """
