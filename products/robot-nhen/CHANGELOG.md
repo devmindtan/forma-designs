@@ -1,0 +1,34 @@
+# CHANGELOG — robot-nhen
+
+## v1.0.0 — 2026-12-22
+
+Bản phát hành đầu tiên (gộp toàn bộ nháp dưới đây). Chưa in thử.
+
+- Khuyên giữ dây in liền: 1 trên vòm đùi, 1 dưới gá hông (lỗ 9.5 × 4.5, đầu cắm luồn qua, dây không tuột). Quét va chạm 7 tư thế = 0; 14 STL 1 khối.
+- Đường dây: khe thoát dây 6.5 × 6.5 ở hộp servo đùi (ra mặt dưới gá hông) và servo gối (ra mặt trên đùi); 8 lỗ ô-van 13 × 7 ở đáy thân (2 dây + đầu cắm lọt). Nới khe hở cho máy in sai số lớn: hốc servo 0.3 → 0.4/phía, lỗ quay M3 Ø3.4 → 3.6, lỗ M2 Ø2.3 → 2.6, then hoa lỗ còi +0.15 bán kính. Quét va chạm 6 tư thế = 0; 14 STL đều 1 khối.
+- Thân tròn + vòm, 4 chân nhện cong, 12 SG90. Khớp xoay hông có vành ôm cổ đáy thân (khe ngang 0.4, mặt tì 0.3).
+- Mạch + pin 2 tầng trong vòm (san_mach có 4 cột, san_pin). Tư thế nghỉ hạ thân sát đất.
+- File in 10 loại chi tiết (`work/in/stl|3mf`), ảnh tách rời lưới có số.
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm (đứng + nghỉ) | pairs2: 126 / 104 cặp | Đạt (0) |
+| Mỗi file in 1 khối kín | tách thành phần STL | Đạt (10/10) |
+| In được | oh.py diện tích treo | Đạt có support: vòm, ga_hong, dui |
+| Kích thước linh kiện mua | bản vẽ / đo | Chưa — GIẢ ĐỊNH |
+| In thử | — | Chưa |
+- Hộp servo bọc kín cả thân servo + tai (trước lòi cạnh và tai ra ngoài), servo lắp từ phía trục, khe luồn dây ở đầu hộp. Kiểm va chạm 5 tư thế chân: 0.
+- Dùng hộp pin 2×18650 có sẵn (GIẢ ĐỊNH 77×41×21): san_pin có khung giữ + 2 khe quai; vòm cao thêm 8 mm.
+- Bỏ còi servo: trục custom (moay ơ Ø11 in liền, lỗ then hoa 21 răng GIẢ ĐỊNH Ø4.9, vít M2 tâm). Cẳng chân: đoạn cuối 38% thẳng, đứng thì thẳng đứng. Nghỉ: đùi −6°, gối −70°.
+- Chân phải = gương chân trái (hết kiểu chong chóng); file in tách _trai/_phai.
+- Trục nâng đùi dời ra ngoài mép thân (cách trục xoay 28 mm, trước 10): biên độ hông −85…+30° (trước −70…+10), xoay hông ±50° (trước ±25…35°), gối −100…+100° (trước ≤ 80°). Gá hông dài thêm 18 mm.
+- Mô phỏng: lệnh lọc tăng/giảm tốc 0.35 s, quỹ đạo vung chân êm (cosin, nhấc sin²), bước 50 mm, chu kỳ 0.55 s → đi thẳng 17 cm/s (trước 10), nghiêng ≤ 5°, qua bậc 16 mm không lệch hướng.
+- Gọn theo mẫu: đùi = thanh thẳng dạng viên thuốc + hộp servo gối bo tròn; cẳng chân = thanh THẲNG thon dần, lùi ra 3 mm để gập gối không chạm gá hông. Đứng −40°/+40°, nghỉ −11°/−70°. Lab: A/D đi ngang, Q/E quay.
+- Khớp đùi và gối thành **càng chữ U** theo mẫu (kẹp servo hai bên, má sau xoay trên vít M3 đồng trục lưng servo; cầu nối ngoài tầm quét hộp servo). Đứng −30°/+30°; quét va chạm: hông −56…+20°, gối −90…+61°, xoay ±45° — giao = 0. Mô phỏng: đi thẳng 17 cm/s, ngang 16 cm/s.
+- Càng U đối xứng: cẳng chân mọc từ GIỮA cầu nối chữ U (dưới gối), đùi mọc từ giữa cầu nối khớp hông và ôm hộp servo gối ở giữa — không còn lệch một bên.
+- Hộp servo gối dời vào GIỮA càng U hông (YT −3.85 → −12.03): đùi đối xứng ở cả hai khớp. Cẳng chân = cột vuông thon 11→7 mm, đầu bi cao su Ø14 (theo mẫu).
+- Cân bằng (lab): PI (tích phân 8/s + tỉ lệ 0.6, lọc 30 ms), bù tới ±35° (trước ±20°). Bàn lắc ±12°: thân nghiêng ≤ 3.8° (trước 6.3°); dốc 20°: ≤ 10.8° (trước 18.8°).
+- Gá hông bọc KÍN thân servo đùi tới mặt trục; hộp servo gối dài thêm che hốc tai, bỏ khe dây lộ ra mặt ngoài (dây ra theo mặt mở phía trục). Đùi vòm cong lên 7 mm, cẳng chân cong ra 9 mm rồi thẳng đoạn chạm đất; cầu nối U bo tròn dày 9 mm.
+- Lab: cân bằng PI có vùng chết 0.8° + giới hạn tốc độ bù 45°/s (hết giật); giữ hướng theo con quay; bám địa hình (chân duỗi tìm đất quanh lúc đặt chân); độ cao đặt chân theo mặt dốc ước tính. Khu dốc thành dốc liền 10°→20°→mặt bằng→xuống 14°, rộng 1.2 m. Kết quả: đi thẳng 18 cm/s nghiêng ≤ 3.9°; bàn lắc ≤ 4.4°; dốc: lên–xuống hết, nghiêng ≤ 6.2°, lệch hướng 0°; bậc 8/16 mm lên–xuống, lệch 3°.
+- Lab: CHẾ ĐỘ LEO (phím V) cho cầu thang — thân nâng (đùi −8°/gối +8°, cao ~93 mm), đi sóng từng chân (3 chân trụ, chu kỳ 1.4 s), dời thân 22 mm ra xa chân sắp nhấc, nhấc 50 mm, phản xạ vấp (+40 mm). Khu 5: cầu thang 4 bậc × 30 mm, sâu 150 mm. Chế độ leo lên hết 4 bậc (nghiêng ≤ 8°); đi thường chỉ lên 2–3 bậc. Giới hạn hiện tại ~30–35 mm/bậc.
+- Lab: chế độ leo làm lại theo yêu cầu — VẪN đi chéo như thường, chỉ gầm cao hơn (đùi −28°/gối +28°), nhấc chân +15 mm, bước chậm hơn (chu kỳ 0.6 s). Bỏ đi sóng/dời thân/phản xạ vấp (không ổn định). Cầu thang có thêm chiếu nghỉ 0.5 m + 4 bậc đi xuống (trước có mép hụt 12 cm). Chế độ leo lên–xuống hết (nghiêng ≤ 15°), đi thường kẹt ở bậc trên.
