@@ -9,6 +9,7 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 ## robot-nhen v1.0.1 (2026-12-22)
 - Xuất GLB/STEP **lắp ráp** phải có `--scene`; không có thì chỉ ra chi tiết cuối. Kiểm số node GLB trước khi phát hành.
 - Script tách dòng `ten = ...` phải gom cả dòng nối tiếp `  | ...`; kiểm file in bằng render, không chỉ đếm khối.
+- Khớp xoay: mọi mặt tròn quanh một trục (hộp servo, má càng, vòng đỡ) phải **đồng tâm trục và cùng bán kính**; đầu tròn lệch tâm nhìn thành bậc khuyết (v1.0.2).
 - Thanh/vòm nối vào cầu nối tròn: đầu thanh đặt TẠI tâm tròn và rộng < đường kính (≈ 0.93·D), nếu không 2 góc vuông lòi ra.
 
 ## robot-nhen v1.0.0 (2026-12-22)

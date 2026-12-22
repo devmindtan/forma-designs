@@ -1,6 +1,6 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Phiên bản hiện hành:** v1.0.1 (2026-12-22) — `releases/v1.0.1/`, chưa in thử
+- **Phiên bản hiện hành:** v1.0.2 (2026-12-22) — `releases/v1.0.2/`, chưa in thử
 - **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng, chưa tạo)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
@@ -21,7 +21,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 9 | cang_chan_trai / cang_chan_phai | 2 + 2 | PLA | nằm phẳng |
 | 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | **TPU** | miệng ống xuống |
 
-PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.0.1/images/04_tach_roi.png`.
+PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.0.2/images/04_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6, trục then hoa 21 răng Ø4.9 — GIẢ ĐỊNH). **Không dùng còi**: trục custom in liền chi tiết, vít M2 tâm
