@@ -223,8 +223,10 @@ def _bd(rr, w, x0, x1, z):   # thanh bau duc (stadium) theo truc x: be rong w (y
     c = lambda y: f"cyl({rr}, {f(x1-x0)}, segs=32) | align_z0(0) | rot(0, 90, 0) | move({f(x0)}, {f(y)}, {f(z)})"
     return f"{c(w/2-rr)} | add({c(rr-w/2)}) | add({box2((x0, rr-w/2, z-rr), (x1, w/2-rr, z+rr))})"
 ZU = 13.2   # tam cong USB-C (ban mach z 10..11.6, cong 3.26 cao)
-th += f"\n  | cut({_bd(3.4, 12.6, -57, -50, ZU)})"                                     # lo phich USB-C bau duc 12.6 x 6.8 (vo phich ~12.2 x 6.5)
-th += f" | cut(cyl(9.4, 3, segs=48) | align_z0(0) | rot(0, 90, 0) | scale(1, 1, 0.62) | move(-57.3, 0, {ZU}) | intersect({_bd(4.9, 15.6, -57.3, -54.3, ZU)}))"
+# CONG SAC BANG MAT NGOAI (nguoi dung 2026-12-23): hoc trong thanh toi r 54.2 (con vo 0.8) quanh mach, mach sat vo,
+# dau cong USB-C (8.94 x 3.26) cham mat ngoai r 55; lo vo = cong + 0.3 moi phia (9.54 x 3.86), vat 0.4.
+th += f"\n  | cut(cyl(54.2, 5.6, segs=96) | align_z0(9.7) | intersect({box2((-56, -9.6, 9), (-49, 9.6, 16))}))"
+th += f" | cut({_bd(1.93, 9.54, -57, -53, ZU)}) | cut({_bd(2.33, 10.34, -57, -54.6, ZU)})"
 def _rc(r, h, r0, ang=155, z=12.3, segs=32): return f"cyl({r}, {h}, segs={segs}) | align_z0(0) | rot(0, 90, 0) | move({r0}, 0, {z}) | rot(0, 0, {ang})"
 th += f" | add({_vau(155, 41.0, 52.6, 4.8, 19.3, 16.4)})"                       # u lung om cong tac
 th += f" | cut({_vau(155, 40.0, 49.0, 6.1, 18.5, 12.4)}) | cut({_vau(155, 40.0, 46.0, 3.0, 6.2, 8)})"   # hoc 12.4 + ranh chan
@@ -272,7 +274,7 @@ L.append(f"mpu6050 = {box2((-10.5, 26.5, 43.9), (10.5, 42.5, 47))} {CB}")
 L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
 L.append(f"bms_2s = {box2((-37, HY-10, 43.9+HPZ), (8, HY+10, 47.9+HPZ))} {CB}")
 L.append(f"mp1584 = {box2((12, HY-8.5, 43.9+HPZ), (34, HY+8.5, 47.9+HPZ))} {CB}")
-L.append(f"mach_sac = {box2((-51.5, -9, 10), (-14.5, 9, 11.6))} | add({_bd(1.63, 8.94, -52.3, -45.0, ZU)}) {CB}")
+L.append(f"mach_sac = {box2((-53.2, -9, 10), (-16.2, 9, 11.6))} | add({_bd(1.63, 8.94, -55.0, -47.7, ZU)}) {CB}")
 L.append(f"cong_tac = ({_vau(155, 42.5, 49.0, 6.3, 18.3, 12)}) | add({_rc(2.75, 4, 49.0)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
 L.append(f"num_cong_tac = {_rc(5.5, 1, 50.9, segs=48)} | add({_rc(4.0, 9.1, 51.8, segs=48)} | bevel(all, 0.6)) | cut({_rc(2.9, 2.25, 50.8)}) | mat(\"num\", color=(0.75, 0.1, 0.1), roughness=0.4)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
