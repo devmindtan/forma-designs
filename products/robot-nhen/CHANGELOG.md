@@ -1,6 +1,8 @@
 # CHANGELOG — robot-nhen
 
-## Nháp sau v1.1.0 — 2026-12-22 (nhánh robot-nhen/sua-goi)
+## v1.2.0 — 2026-12-23
+
+Không lắp lẫn thân/nắp/sàn với v1.1.0 (khóa nắp, gờ đỡ, cổng sạc). Chân lắp lẫn được trừ má trước cẳng. In toàn bộ PETG. `releases/v1.2.0/`.
 
 - Má trước cẳng: bỏ gờ lưỡi liềm (vòng R11 lòi 3.15 mm vào trong má), nối moay-ơ bằng trụ Ø11.
 - **Nắp vòm khóa xoay** (trước chỉ đặt chồng, không giữ): 3 đoạn váy + vấu trên nắp, 3 rãnh chữ L trong thành thân, xoay 15°. Thêm 3 gờ đỡ san_mach (trước không có gì đỡ).
@@ -15,7 +17,7 @@
 | Vỏ còn lại sau rãnh | 55 − 53.9 = 1.1 mm ≥ 0.8 | Đạt |
 | In thử | — | Chưa |
 
-## Nháp — 2026-12-22
+## (gộp vào v1.2.0) — 2026-12-22
 
 - Vật liệu: toàn bộ in **PETG** (thay PLA; đệm chân thay TPU — thêm cao su/ống co nhiệt ở mũi để bám). Chưa đổi hình học.
 

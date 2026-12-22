@@ -6,6 +6,13 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-23 · robot-nhen v1.2.0
+- **Mọi chi tiết đặt trong vỏ phải có chỗ tựa thật**: sàn mạch v1.0–v1.1 nằm lơ lửng (R nhỏ hơn thành trong, không gờ đỡ), nắp vòm chỉ đặt chồng. Kiểm "cái gì giữ chi tiết này theo 6 hướng" cho từng chi tiết, không chỉ kiểm va chạm.
+- **Cổng sạc/cổng cắm**: đầu cổng phải bằng mặt ngoài vỏ, lỗ = cổng + 0.3/phía; khoét mỏng thành trong (còn vỏ ≥ 0.8) thay vì khoét lỗ to. Phía sau mạch phải có gờ chặn lực cắm. Gộp đỡ + chặn thành 1 khối thay vì nhiều trụ lẻ.
+- **Chi tiết lồi ngoài vỏ (công tắc, núm)**: kiểm khoảng cách tới rãnh/gờ trang trí trên vỏ, không chỉ va chạm khối.
+- **Tách khớp thành 2 miếng**: kiểm lại từng miếng còn 1 khối — vòng R11 "thừa" lại là cầu nối moay-ơ với má; bỏ nó thì má rời làm 2.
+- Ảnh bản chốt: dùng script ảnh chuẩn (`src/anh_phat_hanh.py`) để đủ ảnh lắp ráp, tách rời, bên trong, cận cơ cấu, hướng in.
+
 ## 2026-12-22 · robot-nhen v1.1.0
 - **Càng chữ U ôm trục servo phải có một má rời.** Hai má liền khối thì lỗ then hoa không thể ấn vào trục theo phương trục (má kia chặn). Tách má mang moay-ơ, bắt bằng vít vào cầu nối; lợi thêm: mỗi miếng in nằm phẳng.
 - **Chi tiết đối xứng gương: lật gương SAU khi xoay hướng in**, nếu không bản phải bị úp ngược mặt phẳng lớn (treo gấp đôi). Kiểm bằng so diện tích treo trái/phải phải bằng nhau.
