@@ -10,20 +10,20 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 
 | # | Chi tiết | SL | Vật liệu | Hướng in / support |
 |---|---|---|---|---|
-| 1 | than | 1 | PLA | đáy xuống; support dưới đáy quanh 4 cổ ôm |
-| 2 | nap_vom | 1 | PLA | miệng xuống; support cây bên trong vòm |
-| 3 | san_mach (4 cột) | 1 | PLA | phẳng, không support |
-| 4 | san_pin (khung giữ hộp pin) | 1 | PLA | phẳng |
-| 5 | mat_to | 2 | PLA đỏ | không support |
-| 6 | mat_nho | 2 | PLA đỏ | không support |
-| 7 | ga_hong_trai / ga_hong_phai | 2 + 2 | PLA | vành lên; support trong hốc servo |
-| 8 | dui_trai / dui_phai | 2 + 2 | PLA | má sau nằm trên bàn; support trong hộp servo gối |
-| 8b | ma_dui_trai / ma_dui_phai (má trước đùi, có lỗ then hoa) | 2 + 2 | PLA | mặt ngoài xuống, moay-ơ dựng đứng, không support |
-| 9 | cang_chan_trai / cang_chan_phai | 2 + 2 | PLA | má sau nằm trên bàn; support nhỏ dưới cẳng |
-| 9b | ma_cang_trai / ma_cang_phai (má trước cẳng, có lỗ then hoa) | 2 + 2 | PLA | mặt ngoài xuống, moay-ơ dựng đứng |
-| 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | **TPU** | miệng ống xuống |
+| 1 | than | 1 | PETG | đáy xuống; support dưới đáy quanh 4 cổ ôm |
+| 2 | nap_vom | 1 | PETG | miệng xuống; support cây bên trong vòm |
+| 3 | san_mach (4 cột) | 1 | PETG | phẳng, không support |
+| 4 | san_pin (khung giữ hộp pin) | 1 | PETG | phẳng |
+| 5 | mat_to | 2 | PETG đỏ | không support |
+| 6 | mat_nho | 2 | PETG đỏ | không support |
+| 7 | ga_hong_trai / ga_hong_phai | 2 + 2 | PETG | vành lên; support trong hốc servo |
+| 8 | dui_trai / dui_phai | 2 + 2 | PETG | má sau nằm trên bàn; support trong hộp servo gối |
+| 8b | ma_dui_trai / ma_dui_phai (má trước đùi, có lỗ then hoa) | 2 + 2 | PETG | mặt ngoài xuống, moay-ơ dựng đứng, không support |
+| 9 | cang_chan_trai / cang_chan_phai | 2 + 2 | PETG | má sau nằm trên bàn; support nhỏ dưới cẳng |
+| 9b | ma_cang_trai / ma_cang_phai (má trước cẳng, có lỗ then hoa) | 2 + 2 | PETG | mặt ngoài xuống, moay-ơ dựng đứng |
+| 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | PETG | miệng ống xuống |
 
-PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.1.0/images/03_tach_roi.png`.
+**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.1.0/images/03_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6, trục then hoa 21 răng Ø4.9 — GIẢ ĐỊNH). **Không dùng còi**: trục custom in liền chi tiết, vít M2 tâm
@@ -35,7 +35,7 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.1.0/images/03_tac
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
 2. Mỗi chân: thả servo nâng đùi vào hộp ga_hong, servo gối vào hộp dui từ phía trục (tai nằm trong rãnh), luồn dây qua khe ở đầu hộp, vít M2 qua tai.
 3. Đặt servo về góc lắp, ấn lỗ then hoa của ga_hong / dui / cang_chan thẳng vào trục servo, vặn vít M2 tâm qua lỗ đầu vít.
-4. Bắt dem_chan (TPU) chụp mũi chân, nhỏ keo.
+4. Bắt dem_chan (PETG) chụp mũi chân, nhỏ keo. PETG cứng và trơn hơn TPU: dán thêm miếng cao su mỏng hoặc bọc ống co nhiệt ở mũi để chân bám sàn.
 5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên 3 gờ đỡ trong miệng thân (3 khía mép sàn trùng 3 rãnh khóa); hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
 6. Ép 4 mắt vào lỗ nap_vom (nhỏ keo). Úp nắp **lệch 15° ngược chiều kim đồng hồ** cho 3 vấu lọt 3 rãnh dọc trên miệng thân, ấn xuống rồi **xoay 15° thuận chiều** là khóa. Mở: xoay ngược rồi nhấc.
 
