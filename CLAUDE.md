@@ -87,7 +87,7 @@ chạy kiểm từng chỉ tiêu, báo bảng **Chỉ tiêu | Cách kiểm | K�
    chi tiết lắp ghép + `inspect(lint=true)`.
 3. **Phát hành** (chỉ khi người dùng chốt):
    - Tạo `releases/vX.Y.Z/` với `print/stl/` và `print/3mf/` (tách theo loại file, đã xoay hướng in; người dùng 2026-12-09), `cad/` (STEP từng chi tiết + lắp ráp
-     STEP/GLB/OBJ — GLB lắp ráp tên `*_lap_rap.glb`, web dùng file này để hiện phiên bản ở trạng thái lắp ráp), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in, **ảnh tách rời** nếu nhiều chi tiết), `source/` (bản sao `.forma` + cảnh lắp ráp `lap_rap.forma` nếu có), `README.md`
+     STEP/GLB/OBJ — GLB lắp ráp tên `*_lap_rap.glb`, web dùng file này để hiện phiên bản ở trạng thái lắp ráp), `images/` (đóng 4 góc, iso, mở, mặt cắt, hướng in, **ảnh tách rời** nếu nhiều chi tiết). **Ảnh bản chốt phải đầy đủ** (người dùng 2026-12-23): ngoài các ảnh trên, thêm ảnh cận mọi chỗ lắp ghép/cơ cấu (khớp, khóa nắp, cổng, công tắc), ảnh bên trong khi bỏ nắp, ảnh hướng in tất cả chi tiết; sản phẩm có script ảnh riêng (vd `src/anh_phat_hanh.py`) thì chạy script đó khi chốt, `source/` (bản sao `.forma` + cảnh lắp ráp `lap_rap.forma` nếu có), `README.md`
      (BOM, thông số in, lắp ráp, sử dụng, thông số kỹ thuật, bảng tinh chỉnh, giới hạn đã biết).
    - Ngoại lệ bất biến: **render lại ảnh** (màu, góc nhìn) không đổi hình học → được ghi đè ảnh trong `images/`, không tính phiên bản (người dùng 2026-12-05).
    - Thêm mục vào `CHANGELOG.md`, cập nhật phiên bản hiện hành ở README sản phẩm và README gốc.
