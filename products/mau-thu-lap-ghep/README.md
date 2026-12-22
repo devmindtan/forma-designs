@@ -1,7 +1,7 @@
 # mau-thu-lap-ghep — mẫu in thử độ vừa
 
 - **Trạng thái:** mẫu thử rời, **không có phiên bản**, không thuộc sản phẩm nào. In trước để chọn khe hở rồi mới in sản phẩm thật, đỡ tốn nhựa.
-- **Nguồn:** `python3 src/mau_thu.py work` → `work/*.forma`, xuất STL/3MF từ đó. Ảnh: `work/mau_thu.png`.
+- **Nguồn:** `python3 src/mau_thu.py` → `src/mau_thu.forma` (cảnh tổng, xem trên web) + `work/in/forma/` từng mẫu; file in `work/in/stl`, `work/in/3mf`. Ảnh: `work/mau_thu.png`.
 
 ## Mẫu chung
 | Mẫu | Thử gì |

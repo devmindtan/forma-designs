@@ -13,7 +13,7 @@
 import os, sys, runpy
 here = os.path.dirname(os.path.abspath(__file__))
 nhen = os.path.join(here, '..', '..', 'robot-nhen', 'src')
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', 'work', 'mau_thu')
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', 'work', 'in', 'forma')
 os.makedirs(out, exist_ok=True)
 sys.argv = ['gen_nhen.py', os.path.join(out, '_tam.forma')]
 G = runpy.run_path(os.path.join(nhen, 'gen_nhen.py'))
@@ -61,4 +61,23 @@ M['ma_cang'] = f"({P['ma_cang'][0]}) | rot(90, 0, 0)"
 
 for k, e in M.items():
     open(os.path.join(out, f"{k}.forma"), 'w').write(f"# mau thu robot-nhen — {k} (sinh tu mau_thu.py)\n{k} = ({e}) | align_z0(0) | {MAT}\n")
+# Canh tong (viewer hien): src/mau_thu.forma — cac mau xep luoi 4 cot, khong xoay lai
+L = ["# MAU THU LAP GHEP — canh tong sinh tu mau_thu.py (moi mau o huong in)."]
+import struct
+def bbox(k):   # hop bao tu STL da xuat (work/in/stl/<k>.stl); chua co -> 0..60
+    st = os.path.join(here, '..', 'work', 'in', 'stl', k + '.stl')
+    if not os.path.exists(st): return (0, 0), (60, 60)
+    d = open(st, 'rb').read(); n = struct.unpack('<I', d[80:84])[0]
+    xs, ys = [], []
+    for i in range(n):
+        v = struct.unpack('<12f', d[84+50*i:84+50*i+48])
+        xs += v[3::3]; ys += v[4::3]
+    return (min(xs), min(ys)), (max(xs), max(ys))
+cx = cy = rh = 0
+for k, e in M.items():
+    (x0, y0), (x1, y1) = bbox(k)
+    if cx + (x1 - x0) > 230: cx, cy, rh = 0, cy - rh - 15, 0
+    L.append(f"{k} = ({e}) | align_z0(0) | move({f(cx - x0)}, {f(cy - y1)}, 0) | {MAT}")
+    cx += x1 - x0 + 15; rh = max(rh, y1 - y0)
+open(os.path.join(here, 'mau_thu.forma'), 'w').write("\n".join(L) + "\n")
 print(" ".join(M))
