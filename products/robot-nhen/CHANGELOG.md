@@ -21,3 +21,5 @@
 - Gọn theo mẫu: đùi = thanh thẳng dạng viên thuốc + hộp servo gối bo tròn; cẳng chân = thanh THẲNG thon dần, lùi ra 3 mm để gập gối không chạm gá hông. Đứng −40°/+40°, nghỉ −11°/−70°. Lab: A/D đi ngang, Q/E quay.
 - Khớp đùi và gối thành **càng chữ U** theo mẫu (kẹp servo hai bên, má sau xoay trên vít M3 đồng trục lưng servo; cầu nối ngoài tầm quét hộp servo). Đứng −30°/+30°; quét va chạm: hông −56…+20°, gối −90…+61°, xoay ±45° — giao = 0. Mô phỏng: đi thẳng 17 cm/s, ngang 16 cm/s.
 - Càng U đối xứng: cẳng chân mọc từ GIỮA cầu nối chữ U (dưới gối), đùi mọc từ giữa cầu nối khớp hông và ôm hộp servo gối ở giữa — không còn lệch một bên.
+- Hộp servo gối dời vào GIỮA càng U hông (YT −3.85 → −12.03): đùi đối xứng ở cả hai khớp. Cẳng chân = cột vuông thon 11→7 mm, đầu bi cao su Ø14 (theo mẫu).
+- Cân bằng (lab): PI (tích phân 8/s + tỉ lệ 0.6, lọc 30 ms), bù tới ±35° (trước ±20°). Bàn lắc ±12°: thân nghiêng ≤ 3.8° (trước 6.3°); dốc 20°: ≤ 10.8° (trước 18.8°).

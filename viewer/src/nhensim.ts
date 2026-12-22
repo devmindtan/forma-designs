@@ -10,7 +10,7 @@ const D2R = Math.PI / 180;
 
 // ---------- hinh hoc (mm, khung chan: x huong ra ngoai, z len, goc than z = 0 = mat san than) ----------
 export const G = {
-  RB: 55, RC: 40, ZB: -8.2, XF: 68, ZF: -16.6, L1: 60, SX: 0, SZ: -80, RFOOT: 6.2,
+  RB: 55, RC: 40, ZB: -8.2, XF: 68, ZF: -16.6, L1: 60, SX: 0, SZ: -80, RFOOT: 7,
   PHI: [45, 135, 225, 315],                       // chan 1 truoc-trai, 2 sau-trai, 3 sau-phai, 4 truoc-phai (+x = truoc)
 };
 const L2 = Math.hypot(G.SX, G.SZ), SIG = Math.atan2(G.SZ, G.SX);
@@ -50,7 +50,7 @@ export class Sim {
   world: RAPIER.World; body!: RAPIER.RigidBody; legs: Leg[] = []; table?: RAPIER.RigidBody; t = 0;
   // dieu khien
   mode: "nghi" | "dung" = "dung"; h = 0;           // h: 0 = nghi, 1 = dung (chuyen tu tu)
-  cmd = { vx: 0, vy: 0, w: 0 }; cf = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; stepping = false; tilt = { p: 0, r: 0 };
+  cmd = { vx: 0, vy: 0, w: 0 }; cf = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; stepping = false; tilt = { p: 0, r: 0 }; ip = 0; ir = 0; fp = 0; fr = 0;
   static async init() { await RAPIER.init(); }
   constructor(public lane = 0, public hooks: Hooks = {}, startMode: "nghi" | "dung" = "nghi") {
     this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
@@ -181,9 +181,14 @@ export class Sim {
     const ease = 0.5 - 0.5 * Math.cos(Math.PI * this.h);
     // can bang: tich phan goc nghieng than -> nang/ha ban chan (chi khi dung)
     if (this.balance && this.h > 0.99) {
-      this.tilt.p = Math.max(-20, Math.min(20, this.tilt.p + st.pitch * 3 * dt));
-      this.tilt.r = Math.max(-20, Math.min(20, this.tilt.r + st.roll * 3 * dt));
-    } else { this.tilt.p *= 1 - 2 * dt; this.tilt.r *= 1 - 2 * dt; }
+      // PI: tich phan nhanh (8/s) + ti le (0.6) tren goc than da loc; gioi han +-35 deg = gan het bien do khop (hong -56..+20, goi -90..+61)
+      const a = 1 - Math.exp(-dt / 0.03);
+      this.fp += (st.pitch - this.fp) * a; this.fr += (st.roll - this.fr) * a;
+      this.ip = Math.max(-35, Math.min(35, this.ip + this.fp * 8 * dt));
+      this.ir = Math.max(-35, Math.min(35, this.ir + this.fr * 8 * dt));
+      this.tilt.p = Math.max(-35, Math.min(35, this.ip + 0.6 * this.fp));
+      this.tilt.r = Math.max(-35, Math.min(35, this.ir + 0.6 * this.fr));
+    } else { this.tilt.p *= 1 - 2 * dt; this.tilt.r *= 1 - 2 * dt; this.ip = this.tilt.p; this.ir = this.tilt.r; }
     // loc lenh: tang/giam toc trong ~0.35 s -> buoc dai dan, khong giat
     const kf = 1 - Math.exp(-dt / 0.35);
     for (const k of ["vx", "vy", "w"] as const) this.cf[k] += (this.cmd[k] - this.cf[k]) * kf;
