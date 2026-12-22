@@ -4,7 +4,7 @@
 
 - `print/stl`, `print/3mf`: 18 file, đã xoay hướng in, mỗi file 1 khối (trái/phải riêng, in mỗi loại × 2).
 - `cad/`: STEP từng chi tiết + `robot_nhen_lap_rap.step` / `robot_nhen_lap_rap.glb` (tư thế đứng, 49 node).
-- `images/`: 01 lắp ráp iso · 02 bốn góc · 03 tách rời (số = danh sách dưới) · 04 hướng in các miếng chân · 05 sàn mạch D1 mini.
+- `images/`: 01 lắp ráp iso · 02 bốn góc · 03 tách rời (số = danh sách dưới) · 04 tư thế nghỉ · 05 phía sau · 06 bên trong (bỏ nắp: mạch, pin) · 07 thân + nắp vòm lật · 09 một chân, má trước dịch ra theo trục · 10 hướng in tất cả chi tiết. (Render lại 2026-12-23 bằng `src/anh_phat_hanh.py`, hình học không đổi.)
 - `source/`: `gen_nhen.py` (sinh `robot_nhen.forma`), `xuat_in.py` (file in), `tach_roi.py`.
 
 ## Mới so với v1.0.2
