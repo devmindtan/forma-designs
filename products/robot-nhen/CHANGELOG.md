@@ -1,5 +1,9 @@
 # CHANGELOG — robot-nhen
 
+## Nháp — 2026-12-22
+
+- Vật liệu: toàn bộ in **PETG** (thay PLA; đệm chân thay TPU — thêm cao su/ống co nhiệt ở mũi để bám). Chưa đổi hình học.
+
 ## v1.1.0 — 2026-12-22
 
 Không lắp lẫn với v1.0.x (chân thêm má trước rời). `releases/v1.1.0/`.
