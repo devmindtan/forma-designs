@@ -73,8 +73,8 @@ const vis: VisPart[] = [];
 function keyOf(name: string): BodyKey {
   const m = name.match(/_(\d)$/); const i = m ? +m[1] - 1 : -1;
   if (/^(ga_hong|servo_dui)_\d$/.test(name)) return `coxa${i}`;
-  if (/^(dui|servo_goi)_\d$/.test(name)) return `thigh${i}`;
-  if (/^(cang_chan|dem_chan)_\d$/.test(name)) return `shin${i}`;
+  if (/^(dui|ma_dui|servo_goi)_\d$/.test(name)) return `thigh${i}`;
+  if (/^(cang_chan|ma_cang|dem_chan)_\d$/.test(name)) return `shin${i}`;
   return "body";                                     // than, vom, mat, servo_xoay, mach, pin...
 }
 const D2R = Math.PI / 180;

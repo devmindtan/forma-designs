@@ -145,7 +145,13 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     du += f" | add(cyl(5, 2.0, segs=48) | rot(90, 0, 0) | {mv((XF+LF, YK+4.0, ZF))})"                # vai chot goi (mat YP+5)
     du = f"({du}) | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK, ZF))})"
     du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({place(khe_day_local(-1), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({place(hub_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
-    P['dui'] = (quay_y(du, F, A_F), CP)
+    # TACH MA TRUOC (nguoi dung 2026-12-22: cang U lien khoi khong lap duoc vao truc servo + kho in):
+    # ma_dui = ma truoc + moay o then hoa (an vao truc servo dui theo truc y), bat vao dau cau noi bang 2 vit M2 x 10.
+    _sm = f"{box2((XF-20, YP, ZF-20), (XF+45, YP+10, ZF+20))} | add(cyl(7, {f(YP-YF-3.5)}, segs=48) | align_z0(0) | rot(-90, 0, 0) | {mv((XF, YF+3.5, ZF))})"
+    _vt = " | ".join(f"add(cyl(1.2, 8, segs=20) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+30.5, YP-2, ZF+dz))}) | add(cyl(2.2, 3, segs=24) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+30.5, YP+2.5, ZF+dz))})" for dz in (2.5, -2.5))
+    _vm = " | ".join(f"add(cyl(0.85, 9.1, segs=16) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+30.5, YP-9, ZF+dz))})" for dz in (2.5, -2.5))
+    P['dui'] = (quay_y(f"({du}) | cut({_sm}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_vm})", F, A_F), CP)
+    P['ma_dui'] = (quay_y(f"({du}) | intersect({_sm}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_vt})", F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13
     ng = (f"{box2((XF+LF-16.9-C-2.2, YT+0.2, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YT+4.3, ZF+6.1+C+2.2))} | bevel(all, 1.5)"
           f" | add(cyl(11, 4.1, segs=64) | rot(90, 0, 0) | {mv((XF+LF, YT+2.25, ZF))} | bevel(all, 1.0))"
@@ -166,7 +172,12 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     cg += f" | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK+11, ZF))})"
     cg += f" | add(cyl({RK}, 9.3, segs=64) | rot(90,0,0) | {mv((XF+LF, YC-4.5, ZF))})"
     cg = f"({cg}) | add({place(hub_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '-y', K, 180)})"
-    P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
+    # ma_cang = ma truoc + moay o then hoa (an truc servo goi), bat vao cau noi duoi goi bang 2 vit M2 x 10
+    _sc = f"{box2((XF+LF-20, YC-12, ZF-45), (XF+LF+20, YC-3, ZF+20))} | add(cyl(12, {f(YT-4-(YC-12))}, segs=64) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+LF, YC-12, ZF))})"
+    _ct = " | ".join(f"add(cyl(1.2, 9, segs=20) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+LF+dx, YC-10, ZF-36))}) | add(cyl(2.2, 3, segs=24) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+LF+dx, YC-10, ZF-36))})" for dx in (2.5, -2.5))
+    _cm = " | ".join(f"add(cyl(0.85, 9.1, segs=16) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+LF+dx, YC-3.1, ZF-36))})" for dx in (2.5, -2.5))
+    P['cang_chan'] = (quay_y(quay_y(f"({cg}) | cut({_sc}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_cm})", K, A_T), F, A_F), CP)
+    P['ma_cang'] = (quay_y(quay_y(f"({cg}) | intersect({_sc}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_ct})", K, A_T), F, A_F), CP)
     # DEM CHAN (TPU): ong bao mui cang chan + dau bi, cung truc voi doan cuoi cang chan
     (xa, za), (xb, zb_) = cl[-4], cl[-1]
     dx, dz = xb - xa, zb_ - za; n_ = math.hypot(dx, dz); dx, dz = dx/n_, dz/n_

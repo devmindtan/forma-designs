@@ -1,5 +1,17 @@
 # CHANGELOG — robot-nhen
 
+## Nháp sau v1.0.2 — 2026-12-22 (nhánh robot-nhen/tach-ma)
+
+- Tách **má trước** khỏi đùi (`ma_dui`) và cẳng chân (`ma_cang`): ấn thẳng vào trục servo rồi bắt 2 vít M2 × 10 vào cầu nối. Thân đùi/cẳng in nằm trên má sau; phần treo đùi 1460 → 790 mm². Chân phải lật gương sau khi xoay hướng in (trước bị lật mặt, treo 1430 mm²). 18 file in.
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Lắp được vào trục servo | má trước ấn theo trục, không bị má sau chặn | Đạt (đã tách) |
+| Không va chạm | quét 7 tư thế, gồm 2 má mới | Đạt (0) |
+| 18 file in 1 khối | tách thành phần STL | Đạt |
+| In nằm phẳng | diện tích treo: đùi 790, má 37–53 mm² | Đạt |
+| Linh kiện / in thử | — | Chưa |
+
 ## v1.0.2 — 2026-12-22
 
 - Khớp gối: mọi mặt tròn (hộp servo gối, má càng trước/sau, vòng đỡ) đồng tâm trục gối, cùng R11 — hết bậc khuyết do hộp servo R9 lệch tâm 6.5. Khớp hông: 2 má đùi cùng R10.
