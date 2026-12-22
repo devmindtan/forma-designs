@@ -89,14 +89,15 @@ def leg_parts():
     H = hull2((RC, 0), 17.5, (cx1 - ry, cyc), ry)
     zb0 = ZF - 6.1 - C - 2.2
     ga = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, -60, zb0-1), (120, YF-6.8, ZB+1))})"
-          f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))")
+          f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
+          f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
+          f" | cut({place('cyl(3.9, 4.6, segs=32) | align_z0(3.7) | add(box(16.8, 6.1, 1.9) | move(6, 0, 7.25))', '-z', pc, 180)})")
     ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     # NAP KHOP HONG: kep tai servo dui, bo kin phan than servo tren tai, chi chua boss truc (lo O13)
     nh = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, YF-4.3, zb0-1), (120, YF-0.2, ZF+6.1+C-0.1))})"
           f" | cut(cyl(6.5, 10, segs=48) | rot(90, 0, 0) | {mv((XF, YF, ZF))}) | cut({place(vit_tai_local(30), '+y', (XF, YF+20, ZF), 0)}) | cut({place(hoc_local(0), '+y', F, 0)})"
           f" | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-3.5)}) | move({RC}, 0, 0))")
-    P['nap_khop_hong'] = (nh, CP)
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
     P['coi_dui'] = (place(coi_local(), '+y', F, 0), CH)
     # DUI (tu the thang: nam ngang theo +x): ban cong vut len, bat coi dui o goc, om servo goi o dau
@@ -113,7 +114,6 @@ def leg_parts():
     ng = (f"{box2((XF+LF-16.9-C-2.2, YT+0.2, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YT+4.3, ZF+6.1+C+2.2))} | bevel(all, 1.5)"
           f" | add(cyl(11, 4.1, segs=64) | rot(90, 0, 0) | {mv((XF+LF, YT+2.25, ZF))} | bevel(all, 1.0))"
           f" | cut(cyl(6.5, 10, segs=48) | rot(90, 0, 0) | {mv((XF+LF, YT, ZF))}) | cut({place(vit_tai_local(30), '-y', (XF+LF, YT-20, ZF), 180)}) | cut({place(hoc_local(0), '-y', K, 180)})")
-    P['nap_khop_goi'] = (quay_y(ng, F, A_F), CP)
     ng = f"{box2((XF+LF-16.9-C-2.2, YP+4, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+6, ZF+6.1+C+2.2))} | bevel(all, 0.8) | cut({place(vit_tai_local(30), '-y', K, 180)})"
     P['servo_goi'] = (quay_y(place(servo_local(), '-y', K, 180), F, A_F), CS)
     # CANG CHAN (tu the thang: thang xuong tu goi): thon dan, dau cong ra ngoai nhu chan nhen, bi cao su o dau
