@@ -4,7 +4,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type RAPIER from "@dimforge/rapier3d-compat";
-import { Sim, G, DUNG, F, LANE_NAME, OPT, DEF0, fk, ik } from "./nhensim";
+import { Sim, G, DUNG, F, LANE_NAME, OPT, DEF0, fk, ik, effLift, effS, hmax } from "./nhensim";
 
 const QS = new URLSearchParams(location.search);
 const MODEL = QS.get("path") ?? "products/robot-nhen/src/robot_nhen.forma";
@@ -142,11 +142,11 @@ $("cb").addEventListener("click", (e) => { sim.balance = !sim.balance; $("bal").
 // thanh chinh thong so dang di: doi truc tiep OPT, sim tu chuyen muot (~0.5 s)
 const KEYS = ["H", "R", "lift", "S", "T"] as const;
 const SHOW: Record<(typeof KEYS)[number], (v: number) => string> = {
-  H: (v) => `${(70 + v).toFixed(0)} mm (${v >= 0 ? "+" : ""}${v})`, R: (v) => `${v} mm`, lift: (v) => `${v} mm`, S: (v) => `${v} mm`, T: (v) => `${v.toFixed(2)} s`,
+  H: (v) => `${(70 + v).toFixed(0)} mm` + (v > hmax(OPT.R) - 14 ? " (tự hạ khi dốc)" : ""), R: (v) => `${v} mm`, lift: (v) => `${v} mm` + (effLift() < v ? ` → ${effLift().toFixed(0)} (chu kỳ ngắn)` : ""), S: (v) => `${v} mm` + (effS() < v ? ` → ${effS().toFixed(0)} (chu kỳ ngắn)` : ""), T: (v) => `${v.toFixed(2)} s`,
 };
 function optUI() {
   for (const k of KEYS) { ($("r-" + k) as HTMLInputElement).value = String(OPT[k]); $("v-" + k).textContent = SHOW[k](OPT[k]); }
-  const p = ik(OPT.R, 0, fk(DUNG).z - OPT.H), ok = p.a >= -57 && p.a <= 20 && p.b >= -7 && p.b <= 61 && Math.abs(fk(p).z - (fk(DUNG).z - OPT.H)) < 0.5;
+  const ok = OPT.H <= hmax(OPT.R);
   $("warn").textContent = ok ? "" : "⚠ ngoài tầm khớp";
 }
 for (const k of KEYS) $("r-" + k).addEventListener("input", (e) => { OPT[k] = +(e.target as HTMLInputElement).value; optUI(); });

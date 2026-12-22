@@ -29,7 +29,7 @@ run("di cheo 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 
 run("cau thang - di thuong", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 45);
 import { OPT, DEF0 } from "../src/nhensim";
 function voi(o: object, f: () => void) { Object.assign(OPT, o); f(); Object.assign(OPT, DEF0()); }
-voi({ H: 15, R: 120, lift: 35, S: 30, T: 0.6 }, () => run("cau thang - goi y", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 45));
+voi({ H: 20, R: 115, lift: 30, S: 35, T: 0.55 }, () => run("cau thang - goi y", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 45));
 voi({ H: 20 }, () => run("phang - gam cao 90mm", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 9));
 voi({ H: 20 }, () => run("doc - gam cao 90mm", 1, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 20));
 voi({ R: 150 }, () => run("phang - chan mo 150", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 9));

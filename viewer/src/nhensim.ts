@@ -24,6 +24,14 @@ export const OPT = { ...DEF0() };   // thong so dang dung (lab chinh truc tiep);
 /** thong so dang di mac dinh. H: gam them (mm, so voi dung -30/30 = 70 mm); R: do mo chan = khoang tam than -> ban chan (mm);
  *  lift: nhac chan (mm); S: buoc toi da (mm); T: chu ky (s) — 0.45 s / 55 mm la nhanh nhat ma van len doc 20° (da do: test/nhen_test.ts) */
 export function DEF0() { return { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, H: 0, R: 129, S: 55, T: 0.45 }; }
+/** gam cao nhat (mm, so voi dung mac dinh) ma khop con trong tam (hong -57..+20, goi -7..+61) o do mo R */
+export function hmax(R: number) {
+  const z0 = fk(DUNG).z, ok = (H: number) => { const p = ik(R, 0, z0 - H); return p.a >= -57 && p.a <= 20 && p.b >= -7 && p.b <= 61 && Math.abs(fk(p).z - (z0 - H)) < 0.5; };
+  let lo = -20, hi = 60; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; } return lo;
+}
+/** gioi han theo chu ky (do tu quet test/_q.ts): nhac cao / buoc dai trong chu ky ngan -> chan vung qua nhanh, servo bao hoa -> rung, nga.
+ *  nhac <= 60*T mm, buoc <= 120*T mm (T = 0.45 s: 27 / 54 mm) */
+export const effLift = () => Math.min(OPT.lift, 60 * OPT.T), effS = () => Math.min(OPT.S, 120 * OPT.T);
 export const NGHI: Pose = { yaw: 0, a: -11, b: -70 }, DUNG: Pose = { yaw: 0, a: -30, b: 30 };
 
 /** FK: goc (do) -> vi tri ban chan trong khung chan (mm) */
@@ -43,7 +51,7 @@ export function ik(x: number, y: number, z: number): Pose {
   return { yaw: yaw / D2R, a: a / D2R, b: (c - a) / D2R };
 }
 
-export const LANE_NAME = ["Sàn phẳng", "Dốc 10° / 20°", "Bàn lắc ±12° (thử cân bằng)", "Bậc 8 / 16 mm", "Cầu thang lên 4 bậc + xuống 4 bậc × 30 mm (gợi ý: gầm +15, mở chân 120, nhấc 35, bước 30, chu kỳ 0.6)"];
+export const LANE_NAME = ["Sàn phẳng", "Dốc 10° / 20°", "Bàn lắc ±12° (thử cân bằng)", "Bậc 8 / 16 mm", "Cầu thang lên 4 bậc + xuống 4 bậc × 30 mm (gợi ý: gầm 90, mở chân 115, nhấc 30, bước 35, chu kỳ 0.55)"];
 const G_ROBOT = (0x0001 << 16) | 0x0002, G_TERRAIN = (0x0002 << 16) | 0x0001;
 
 export interface Hooks { box?(c: THREE.Vector3, h: THREE.Vector3, q: THREE.Quaternion, kind: string): THREE.Object3D | void; label?(t: string, x: number, y: number, z: number): void }
@@ -219,7 +227,10 @@ export class Sim {
       else if (amp > 0.02) this.stepping = true;
     }
     // tu the dung tinh tu VI TRI ban chan (khong phai goc): nang gam thi chan van mo rong nhu cu (IK tu gap/duoi goi)
-    const kh = Math.min(1, dt / 0.5); this.Hf += (OPT.H - this.Hf) * kh; this.Rf += (OPT.R - this.Rf) * kh;   // doi muot trong ~0.5 s
+    // giu du tru: tren doc chan sau phai duoi them tan(nghieng)*tam -> tu ha gam neu can (chi khi gam qua cao so voi tam khop)
+    const rsv = (Math.abs(Math.tan(this.tilt.p * D2R)) + Math.abs(Math.tan(this.tilt.r * D2R))) * this.Rf * 0.71 + effLift() * 0.3 + 6;
+    const Ht = Math.min(OPT.H, hmax(this.Rf) - rsv);
+    const kh = Math.min(1, dt / 0.5); this.Hf += (Ht - this.Hf) * kh; this.Rf += (OPT.R - this.Rf) * kh;   // doi muot trong ~0.5 s
     const base = { x: this.Rf, z: fk(DUNG).z - this.Hf };
     const STAND: Pose = ik(base.x, 0, base.z);
     // cham dat tung chan (cam bien: dong servo/cong tac dau chan tren robot that)
@@ -242,7 +253,7 @@ export class Sim {
         let u = 0, lift = 0, swing = false, q = 0;
         if (moving) {
           if (ph < 1 - SW) u = 0.5 - ph / (1 - SW);
-          else { swing = true; q = (ph - (1 - SW)) / SW; u = -0.5 * Math.cos(Math.PI * q); lift = (OPT.lift + leg.up) * Math.sin(Math.PI * q) ** OPT.lp * Math.min(1, amp * 2 + 0.3); }
+          else { swing = true; q = (ph - (1 - SW)) / SW; u = -0.5 * Math.cos(Math.PI * q); lift = (effLift() + leg.up) * Math.sin(Math.PI * q) ** OPT.lp * Math.min(1, amp * 2 + 0.3); }
         }
         // thich nghi dia hinh: cuoi pha vung / pha tru ma chua cham dat -> duoi chan xuong tim mat dat (toi -40 mm);
         // cham dat som (bac cao) -> giu do cao do. Tru trung binh 4 chan de than khong tut.
@@ -256,7 +267,7 @@ export class Sim {
           else if (swing && q < 0.5) leg.dz += (this.legs.reduce((a, l) => a + l.dz, 0) / 4 - leg.dz) * Math.min(1, 3 * dt);
         } else leg.dz *= 1 - 0.5 * dt;
         leg.dz *= 1 - 0.3 * dt;                                            // quen dan khi da tren mat phang
-        const S = OPT.S;   // buoc toi da (mm)
+        const S = effS();   // buoc toi da (mm)
         const fx = bx + shx + u * S * (this.cf.vx - this.cf.w * by / 100), fy = by + shy + u * S * (this.cf.vy + this.cf.w * bx / 100);
         const tz = Math.tan(this.tilt.p * D2R) * fx + Math.tan(this.tilt.r * D2R) * fy;   // mat phang dia hinh uoc tinh tai diem dat chan (ca khi vung)
         const fz = base.z + lift + tz + leg.dz;
