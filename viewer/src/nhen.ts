@@ -149,8 +149,8 @@ function frame(now: number) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; acc += dt;
   const slow = keys.has("shift") ? 0.4 : 1;
   sim.cmd.vx = ((keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0)) * slow;
-  sim.cmd.vy = ((keys.has("q") ? 1 : 0) - (keys.has("e") ? 1 : 0)) * slow;
-  sim.cmd.w = ((keys.has("a") || keys.has("arrowleft") ? 1 : 0) - (keys.has("d") || keys.has("arrowright") ? 1 : 0)) * slow;
+  sim.cmd.vy = ((keys.has("a") || keys.has("arrowleft") ? 1 : 0) - (keys.has("d") || keys.has("arrowright") ? 1 : 0)) * slow;   // di ngang
+  sim.cmd.w = ((keys.has("q") ? 1 : 0) - (keys.has("e") ? 1 : 0)) * slow;                                                         // quay
   const h = sim.world.timestep;
   while (acc >= h) { sim.control(h); sim.step(); acc -= h; }
   syncVis();

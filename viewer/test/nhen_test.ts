@@ -24,3 +24,5 @@ run("ban lac co can bang", 2, (s, t) => { if (t > 0.3) s.mode = "dung"; }, 12, t
 run("ban lac KHONG can bang", 2, (s, t) => { if (t > 0.3) s.mode = "dung"; }, 12, false);
 run("doc 10/20", 1, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 20);
 run("bac 8/16", 3, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 16);
+run("di ngang trai 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vy = t > 3 ? 1 : 0; }, 7);
+run("di cheo 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 0.7 : 0; s.cmd.vy = t > 3 ? 0.7 : 0; }, 7);
