@@ -227,7 +227,7 @@ ZU = 13.2   # tam cong USB-C (ban mach z 10..11.6, cong 3.26 cao)
 # dau cong USB-C (8.94 x 3.26) cham mat ngoai r 55; lo vo = cong + 0.3 moi phia (9.54 x 3.86), vat 0.4.
 th += f"\n  | cut(cyl(54.2, 5.6, segs=96) | align_z0(9.7) | intersect({box2((-56, -9.6, 9), (-49, 9.6, 16))}))"
 th += f" | cut({_bd(1.93, 9.54, -57, -53, ZU)}) | cut({_bd(2.33, 10.34, -57, -54.6, ZU)})"
-th += f" | cut({_vau(157, 50, 57, 7.65, 16.35, 13.0)})"                                                # lo cong tac bap benh 13 x 8.7
+th += f" | cut({_vau(157, 50, 57, 12.45, 21.15, 13.0)})"                                                # lo cong tac bap benh 13 x 8.7
 for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.25), sat thanh, x <= -44 (tranh lo day)
     th += f" | add({box2((-52.6, _sy*8.5 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -8.5, 10))}) | add({box2((-52.6, 9.25 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -9.25, 12))})"
 # KHOI DO + CHAN mach sac (nguoi dung 2026-12-23: gop 1 khoi, gon): de x -21..-15.2 do mep trong mach (z 10), go sau cao toi z 13.6
@@ -262,7 +262,7 @@ def _hp(m, z0, z1): return box2((-HPX/2-m, HY-HPY/2-m, z0), (HPX/2+m, HY+HPY/2+m
 #   XL4015 5A (ha ap A, servo) 54 x 23 x 14 : tren san_pin phia y-, ke 2 thanh cao 3 o 2 dau (tranh dau vit cot (0,-40)).
 #   BMS 2S >= 8A 45 x 20 x 4 + MP1584 (ha ap B) 22 x 17 x 4 : dan bang keo 2 mat len NAP hop pin.
 #   Mach sac 2S Type-C 37 x 18 (icdayroi, cao GIA DINH 1.6 + cong 3.2): trong THAN phia sau, cong USB-C qua lo thanh o 180 do.
-#   CONG TAC bap benh 6A (KCD11) mat 15 x 10, lo 13 x 8.7, than sau 11 (GIA DINH): thanh than o 157 do canh cong sac (nguoi dung 2026-12-23 quay lai bap benh).
+#   CONG TAC bap benh 6A (KCD11) mat 15 x 10, lo 13 x 8.7, than sau 11 (GIA DINH): thanh than o 157 do canh cong sac, tam z 16.8 (mat 11.65..21.95 cach ranh luon day z 9.2 la 2.45 — nguoi dung 2026-12-23) (nguoi dung 2026-12-23 quay lai bap benh).
 _ke = " | ".join(f"add({box2((x0, -44.6, 43.89), (x0+4, -20.4, 46.9))})" for x0 in (-27, 23))
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | cut(box(30, 12, 10) | move(-30, 0, 42) | bevel(vertical, 3)) | {_lo}"
          f" | add({_hp(2.5, 43.89, 48)} | cut({_hp(0.5, 43, 49)}))"
@@ -273,7 +273,7 @@ L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
 L.append(f"bms_2s = {box2((-37, HY-10, 43.9+HPZ), (8, HY+10, 47.9+HPZ))} {CB}")
 L.append(f"mp1584 = {box2((12, HY-8.5, 43.9+HPZ), (34, HY+8.5, 47.9+HPZ))} {CB}")
 L.append(f"mach_sac = {box2((-53.2, -9, 10), (-16.2, 9, 11.6))} | add({_bd(1.63, 8.94, -55.0, -47.7, ZU)}) {CB}")
-L.append(f"cong_tac = ({_vau(157, 41.5, 55, 7.65, 16.35, 12.6)}) | add({_vau(157, 55, 57, 6.85, 17.15, 15)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
+L.append(f"cong_tac = ({_vau(157, 41.5, 55, 12.45, 21.15, 12.6)}) | add({_vau(157, 55, 57, 11.65, 21.95, 15)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
