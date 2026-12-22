@@ -23,3 +23,5 @@
 - Càng U đối xứng: cẳng chân mọc từ GIỮA cầu nối chữ U (dưới gối), đùi mọc từ giữa cầu nối khớp hông và ôm hộp servo gối ở giữa — không còn lệch một bên.
 - Hộp servo gối dời vào GIỮA càng U hông (YT −3.85 → −12.03): đùi đối xứng ở cả hai khớp. Cẳng chân = cột vuông thon 11→7 mm, đầu bi cao su Ø14 (theo mẫu).
 - Cân bằng (lab): PI (tích phân 8/s + tỉ lệ 0.6, lọc 30 ms), bù tới ±35° (trước ±20°). Bàn lắc ±12°: thân nghiêng ≤ 3.8° (trước 6.3°); dốc 20°: ≤ 10.8° (trước 18.8°).
+- Gá hông bọc KÍN thân servo đùi tới mặt trục; hộp servo gối dài thêm che hốc tai, bỏ khe dây lộ ra mặt ngoài (dây ra theo mặt mở phía trục). Đùi vòm cong lên 7 mm, cẳng chân cong ra 9 mm rồi thẳng đoạn chạm đất; cầu nối U bo tròn dày 9 mm.
+- Lab: cân bằng PI có vùng chết 0.8° + giới hạn tốc độ bù 45°/s (hết giật); giữ hướng theo con quay; bám địa hình (chân duỗi tìm đất quanh lúc đặt chân); độ cao đặt chân theo mặt dốc ước tính. Khu dốc thành dốc liền 10°→20°→mặt bằng→xuống 14°, rộng 1.2 m. Kết quả: đi thẳng 18 cm/s nghiêng ≤ 3.9°; bàn lắc ≤ 4.4°; dốc: lên–xuống hết, nghiêng ≤ 6.2°, lệch hướng 0°; bậc 8/16 mm lên–xuống, lệch 3°.
