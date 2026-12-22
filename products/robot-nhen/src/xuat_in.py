@@ -15,13 +15,15 @@ D = {  # ten: (bieu thuc, xoay huong in)
     "san_pin": (dong("san_pin"), "rot(0, 0, 0)"),                  # khung giu hop pin co san
     "mat_to": (dong("mat_1"), "rot(0, 0, 0)"), "mat_nho": (dong("mat_3"), "rot(0, 0, 0)"),
     "ga_hong": (P["ga_hong"][0], "rot(0, 0, 0)"),                 # vanh len
-    "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # nam nghieng, ban dui xuong
-    "cang_chan": (P["cang_chan"][0], "rot(90, 0, 0)"),            # nam phang
+    "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # ma SAU nam tren ban (ma truoc da tach)
+    "ma_dui": (P["ma_dui"][0], "rot(-90, 0, 0)"),                 # mat ngoai ma xuong, moay o then hoa dung len
+    "cang_chan": (P["cang_chan"][0], "rot(-90, 0, 0)"),           # ma SAU nam tren ban
+    "ma_cang": (P["ma_cang"][0], "rot(90, 0, 0)"),                # mat ngoai ma xuong, moay o dung len
     "dem_chan": (P["dem_chan_in"][0], "rot(0, 0, 0)"),           # mieng ong xuong, dau bi len (in TPU)
 }
-for k in ("ga_hong", "dui", "cang_chan", "dem_chan"):     # chan phai = guong chan trai -> 2 ban, moi ban x2
+for k in ("ga_hong", "dui", "ma_dui", "cang_chan", "ma_cang", "dem_chan"):     # chan phai = guong chan trai -> 2 ban, moi ban x2
     e, r = D.pop(k)
-    D[k + "_trai"] = (e, r); D[k + "_phai"] = (f"({e}) | scale(1, -1, 1)", r)
+    D[k + "_trai"] = (e, r); D[k + "_phai"] = (e, f"{r} | scale(1, -1, 1)")   # guong SAU khi xoay huong in -> cung mat nam tren ban
 for k, (e, r) in D.items():
     open(os.path.join(out, f"robot_nhen_{k}.forma"), "w").write(f"p__{k} = ({e}) | {r} | align_z0(0)\n")
 print(" ".join(D))
