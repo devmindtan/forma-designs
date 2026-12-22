@@ -4,7 +4,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type RAPIER from "@dimforge/rapier3d-compat";
-import { Sim, G, DUNG, F, LANE_NAME, OPT, fk } from "./nhensim";
+import { Sim, G, DUNG, F, LANE_NAME, OPT, DEF0, fk, ik } from "./nhensim";
 
 const QS = new URLSearchParams(location.search);
 const MODEL = QS.get("path") ?? "products/robot-nhen/src/robot_nhen.forma";
@@ -61,7 +61,7 @@ function rebuild() {
   for (const o of terrainObjs) o.removeFromParent(); terrainObjs = [];
   const bal = sim ? sim.balance : true;
   sim = new Sim(lane, hooks, "nghi"); sim.balance = bal;
-  $("lane").textContent = LANE_NAME[lane]; $("bal").textContent = sim.balance ? "BẬT" : "TẮT"; $("climb").textContent = sim.climb ? "BẬT" : "TẮT";
+  $("lane").textContent = LANE_NAME[lane]; $("bal").textContent = sim.balance ? "BẬT" : "TẮT";
 }
 rebuild();
 
@@ -127,7 +127,6 @@ addEventListener("keydown", (e) => {
   if (k === "r") rebuild();
   if (k === "c") toggleCam();
   if (/^[1-5]$/.test(k)) { lane = +k - 1; rebuild(); }
-  if (k === "v") { sim.climb = !sim.climb; $("climb").textContent = sim.climb ? "BẬT" : "TẮT"; }
 });
 addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 addEventListener("blur", () => keys.clear());
@@ -140,21 +139,19 @@ $("reset").addEventListener("click", () => rebuild());
 $("cam").addEventListener("click", () => toggleCam());
 $("dung").addEventListener("click", (e) => { sim.mode = sim.mode === "dung" ? "nghi" : "dung"; (e.target as HTMLElement).blur(); });
 $("cb").addEventListener("click", (e) => { sim.balance = !sim.balance; $("bal").textContent = sim.balance ? "BẬT" : "TẮT"; (e.target as HTMLElement).blur(); });
-$("cl").addEventListener("click", (e) => { sim.climb = !sim.climb; $("climb").textContent = sim.climb ? "BẬT" : "TẮT"; (e.target as HTMLElement).blur(); });
-// thanh chinh che do leo: doi truc tiep OPT, co hieu luc ngay (chuyen muot qua bo loc cb/hf)
-// mau da thu trong test: cau thang = gam cao, nhac cao; doc = gam thuong (chan con du tru bu nghieng), buoc ngan
-const PRESET = { thang: { ca: -15, cl: 10, cS: 30, cT: 0.6, auto: false }, doc: { ca: -30, cl: 0, cS: 30, cT: 0.55, auto: false } };
-const SHOW: Record<string, (v: number) => string> = {
-  ca: (v) => `+${(fk(DUNG).z - fk({ yaw: 0, a: v, b: OPT.ck }).z).toFixed(0)} mm so với đi thường`, cl: (v) => `+${v} mm`, cS: (v) => `${v} mm`, cT: (v) => `${v.toFixed(2)} s`,
+// thanh chinh thong so dang di: doi truc tiep OPT, sim tu chuyen muot (~0.5 s)
+const KEYS = ["H", "R", "lift", "S", "T"] as const;
+const SHOW: Record<(typeof KEYS)[number], (v: number) => string> = {
+  H: (v) => `${(70 + v).toFixed(0)} mm (${v >= 0 ? "+" : ""}${v})`, R: (v) => `${v} mm`, lift: (v) => `${v} mm`, S: (v) => `${v} mm`, T: (v) => `${v.toFixed(2)} s`,
 };
-function leoUI() {
-  for (const k of ["ca", "cl", "cS", "cT"] as const) { ($("r-" + k) as HTMLInputElement).value = String(OPT[k]); $("v-" + k).textContent = SHOW[k](OPT[k]); }
-  ($("r-auto") as HTMLInputElement).checked = OPT.auto;
+function optUI() {
+  for (const k of KEYS) { ($("r-" + k) as HTMLInputElement).value = String(OPT[k]); $("v-" + k).textContent = SHOW[k](OPT[k]); }
+  const p = ik(OPT.R, 0, fk(DUNG).z - OPT.H), ok = p.a >= -57 && p.a <= 20 && p.b >= -7 && p.b <= 61 && Math.abs(fk(p).z - (fk(DUNG).z - OPT.H)) < 0.5;
+  $("warn").textContent = ok ? "" : "⚠ ngoài tầm khớp";
 }
-for (const k of ["ca", "cl", "cS", "cT"] as const) $("r-" + k).addEventListener("input", (e) => { OPT[k] = +(e.target as HTMLInputElement).value; leoUI(); });
-$("r-auto").addEventListener("change", (e) => { OPT.auto = (e.target as HTMLInputElement).checked; (e.target as HTMLElement).blur(); });
-for (const k of ["thang", "doc"] as const) $("p-" + k).addEventListener("click", (e) => { Object.assign(OPT, PRESET[k]); leoUI(); (e.target as HTMLElement).blur(); });
-leoUI();
+for (const k of KEYS) $("r-" + k).addEventListener("input", (e) => { OPT[k] = +(e.target as HTMLInputElement).value; optUI(); });
+$("opt-reset").addEventListener("click", (e) => { Object.assign(OPT, DEF0()); optUI(); (e.target as HTMLElement).blur(); });
+optUI();
 function toggleCam() { chase = !chase; orbit.enabled = !chase; if (!chase) orbit.target.copy(sim.state().pos); }
 
 // ---------- vong lap ----------

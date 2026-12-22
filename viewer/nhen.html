@@ -32,14 +32,14 @@
     <h1>🕷 Phòng lab — robot nhện</h1>
     <div class="row"><button id="dung">⏻ Nghỉ / Đứng (Space)</button></div>
     <div class="row"><button id="cb">⚖ Cân bằng IMU (B): <b id="bal">BẬT</b></button></div>
-    <div class="row"><button id="cl">🧗 Chế độ leo (V): <b id="climb">TẮT</b></button></div>
-    <div id="leo" style="font-size:12px">
-      <label>Gầm cao: <b id="v-ca"></b> <input type="range" id="r-ca" min="-30" max="-10" step="1"></label>
-      <label>Nhấc chân thêm: <b id="v-cl"></b> <input type="range" id="r-cl" min="0" max="25" step="1"></label>
-      <label>Độ dài bước: <b id="v-cS"></b> <input type="range" id="r-cS" min="15" max="60" step="1"></label>
-      <label>Chu kỳ bước: <b id="v-cT"></b> <input type="range" id="r-cT" min="0.4" max="0.8" step="0.05"></label>
-      <label><input type="checkbox" id="r-auto"> Tự hạ gầm khi nghiêng (giữ cân bằng)</label>
-      <div class="row"><button id="p-thang">Mẫu: cầu thang</button><button id="p-doc">Mẫu: dốc</button></div>
+    <div id="opt" style="font-size:12px">
+      <b>Thông số dáng đi</b> <span id="warn" style="color:#f66"></span>
+      <label>Gầm (độ cao thân): <b id="v-H"></b> <input type="range" id="r-H" min="-15" max="30" step="1"></label>
+      <label>Độ mở chân: <b id="v-R"></b> <input type="range" id="r-R" min="100" max="160" step="1"></label>
+      <label>Nhấc chân: <b id="v-lift"></b> <input type="range" id="r-lift" min="5" max="40" step="1"></label>
+      <label>Độ dài bước: <b id="v-S"></b> <input type="range" id="r-S" min="15" max="80" step="1"></label>
+      <label>Chu kỳ bước: <b id="v-T"></b> <input type="range" id="r-T" min="0.3" max="0.8" step="0.05"></label>
+      <div class="row"><button id="opt-reset">↺ Trả về mặc định</button></div>
     </div>
     <label>Khu thử (phím 1–4): <span id="lane"></span></label>
     <div class="row">
@@ -60,7 +60,7 @@
     <div>Tải servo lớn nhất (SG90 1.8 kg·cm) <span class="v" id="load">0</span><div class="bar"><i id="bload"></i></div></div>
   </div>
   <div id="warn">⚠ NGÃ</div>
-  <div id="help" class="panel">Space: nghỉ/đứng · W/S: tiến/lùi · A/D: đi ngang trái/phải · Q/E: quay · Shift: chậm · B: cân bằng · R: đặt lại · C: camera · V: chế độ leo · 1–5: khu thử</div>
+  <div id="help" class="panel">Space: nghỉ/đứng · W/S: tiến/lùi · A/D: đi ngang trái/phải · Q/E: quay · Shift: chậm · B: cân bằng · R: đặt lại · C: camera · 1–5: khu thử</div>
   <div id="touch">
     <button data-k="q" title="Quay trái (Q)">↺</button><button data-k="w" title="Tiến (W)">▲</button><button data-k="e" title="Quay phải (E)">↻</button>
     <button data-k="a" title="Đi ngang trái (A)">◀</button><button data-k="s" title="Lùi (S)">▼</button><button data-k="d" title="Đi ngang phải (D)">▶</button>
