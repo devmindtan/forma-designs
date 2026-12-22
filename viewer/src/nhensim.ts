@@ -20,7 +20,7 @@ export const SERVO = { TMAX: 0.176, WMAX: (60 * D2R) / 0.1, K: 3.0, D: 0.004 };
 export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.012 };
 
 export interface Pose { yaw: number; a: number; b: number }        // do: xoay hong, nang dui, goi
-export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -30, cl: 15, cT: 0.6, cS: 35, rf: false };   // che do leo: nhac cao +15 mm, cham hon, BUOC NGAN 35 mm (buoc dai + nhac cao = giat: rung goc 90 -> 56 deg/s, xem test/_j.ts)  // da do: xem test/nhen_test.ts
+export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -15, ck: 30, cl: 10, cT: 0.6, cS: 30, rf: false };   // che do leo: HA DUI -30 -> -15 (goi giu 30) = gam cao +16 mm (70 -> 86), nhac them 10 mm, buoc ngan 30 mm  // da do: xem test/nhen_test.ts
 export const NGHI: Pose = { yaw: 0, a: -11, b: -70 }, DUNG: Pose = { yaw: 0, a: -30, b: 30 };
 
 /** FK: goc (do) -> vi tri ban chan trong khung chan (mm) */
@@ -217,7 +217,7 @@ export class Sim {
       if (amp <= 0.02 && prev > this.phase) this.stepping = false;          // dung lai khi het mot chu ky
       else if (amp > 0.02) this.stepping = true;
     }
-    const STAND: Pose = { yaw: 0, a: DUNG.a + (OPT.ca - DUNG.a) * this.cb, b: DUNG.b + (-OPT.ca - DUNG.b) * this.cb };
+    const STAND: Pose = { yaw: 0, a: DUNG.a + (OPT.ca - DUNG.a) * this.cb, b: DUNG.b + (OPT.ck - DUNG.b) * this.cb };
     const base = fk(STAND);
     // cham dat tung chan (cam bien: dong servo/cong tac dau chan tren robot that)
     for (const leg of this.legs) { leg.touch = false; this.world.contactPairsWith(leg.foot, (o) => { this.world.contactPair(leg.foot, o, (m) => { if (m.numContacts() > 0) leg.touch = true; }); }); }
