@@ -10,7 +10,7 @@ const D2R = Math.PI / 180;
 
 // ---------- hinh hoc (mm, khung chan: x huong ra ngoai, z len, goc than z = 0 = mat san than) ----------
 export const G = {
-  RB: 55, RC: 40, ZB: -8.2, XF: 50, ZF: -16.6, L1: 60, SX: 11, SZ: -80, RFOOT: 6.2,
+  RB: 55, RC: 40, ZB: -8.2, XF: 68, ZF: -16.6, L1: 60, SX: 11, SZ: -80, RFOOT: 6.2,
   PHI: [45, 135, 225, 315],                       // chan 1 truoc-trai, 2 sau-trai, 3 sau-phai, 4 truoc-phai (+x = truoc)
 };
 const L2 = Math.hypot(G.SX, G.SZ), SIG = Math.atan2(G.SZ, G.SX);
@@ -50,7 +50,7 @@ export class Sim {
   world: RAPIER.World; body!: RAPIER.RigidBody; legs: Leg[] = []; table?: RAPIER.RigidBody; t = 0;
   // dieu khien
   mode: "nghi" | "dung" = "dung"; h = 0;           // h: 0 = nghi, 1 = dung (chuyen tu tu)
-  cmd = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; tilt = { p: 0, r: 0 };
+  cmd = { vx: 0, vy: 0, w: 0 }; cf = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; stepping = false; tilt = { p: 0, r: 0 };
   static async init() { await RAPIER.init(); }
   constructor(public lane = 0, public hooks: Hooks = {}, startMode: "nghi" | "dung" = "nghi") {
     this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
@@ -102,7 +102,7 @@ export class Sim {
       const col = (b: RAPIER.RigidBody, d: RAPIER.ColliderDesc, m: number, mu = 0.6) => W.createCollider(d.setMass(m).setFriction(mu).setCollisionGroups(G_ROBOT), b);
       const rel = (v: THREE.Vector3, o: THREE.Vector3) => v.clone().sub(o);
       // ga hong: khoi 47 x 19 x 17 (dang vien thuoc), day cham dat khi nghi
-      col(coxa, RAPIER.ColliderDesc.cuboid(23.5 * MM, 8.5 * MM, 9.5 * MM).setTranslation(...rel(L(G.RC + 5.5, -16.7), pc).toArray() as [number, number, number]).setRotation(q), MASS.coxa);
+      col(coxa, RAPIER.ColliderDesc.cuboid(34.5 * MM, 8.5 * MM, 9.5 * MM).setTranslation(...rel(L(G.RC + 17, -16.7), pc).toArray() as [number, number, number]).setRotation(q), MASS.coxa);
       // dui: capsule F -> K; cang chan: capsule K -> mui + bi dem chan
       const cap = (a: THREE.Vector3, b: THREE.Vector3, r: number, o: THREE.Vector3) => {
         const d = b.clone().sub(a), m = a.clone().add(b).multiplyScalar(0.5).sub(o);
@@ -184,9 +184,17 @@ export class Sim {
       this.tilt.p = Math.max(-20, Math.min(20, this.tilt.p + st.pitch * 3 * dt));
       this.tilt.r = Math.max(-20, Math.min(20, this.tilt.r + st.roll * 3 * dt));
     } else { this.tilt.p *= 1 - 2 * dt; this.tilt.r *= 1 - 2 * dt; }
-    const moving = this.h > 0.99 && (Math.abs(this.cmd.vx) + Math.abs(this.cmd.vy) + Math.abs(this.cmd.w) > 0.01);
-    const T = 0.7;   // chu ky buoc (s)
-    if (moving) this.phase = (this.phase + dt / T) % 1;
+    // loc lenh: tang/giam toc trong ~0.35 s -> buoc dai dan, khong giat
+    const kf = 1 - Math.exp(-dt / 0.35);
+    for (const k of ["vx", "vy", "w"] as const) this.cf[k] += (this.cmd[k] - this.cf[k]) * kf;
+    const amp = Math.abs(this.cf.vx) + Math.abs(this.cf.vy) + Math.abs(this.cf.w);
+    const moving = this.h > 0.99 && (amp > 0.02 || this.stepping);
+    const T = 0.55;   // chu ky buoc (s)
+    if (moving) {
+      const prev = this.phase; this.phase = (this.phase + dt / T) % 1;
+      if (amp <= 0.02 && prev > this.phase) this.stepping = false;          // dung lai khi het mot chu ky
+      else if (amp > 0.02) this.stepping = true;
+    }
     const base = fk(DUNG);
     this.legs.forEach((leg, i) => {
       let pose: Pose;
@@ -197,10 +205,14 @@ export class Sim {
         const c = Math.cos(leg.phi * D2R), s = Math.sin(leg.phi * D2R);
         const bx = base.x * c, by = base.x * s;                         // chan dung trong khung than (mm)
         const ph = (this.phase + (i === 0 || i === 2 ? 0 : 0.5)) % 1;
+        // tru: ban chan lui deu (u 0.5 -> -0.5); vung: ve truoc theo duong cong em (cosin), nhac len hinh sin^2
         let u = 0, lift = 0;
-        if (moving) { if (ph < 0.5) u = 0.5 - ph * 2; else { const q = (ph - 0.5) * 2; u = -0.5 + q; lift = 16 * Math.sin(Math.PI * q); } }
-        const S = 30;                                                    // buoc toi da (mm)
-        let fx = bx + u * S * (this.cmd.vx - this.cmd.w * by / 100), fy = by + u * S * (this.cmd.vy + this.cmd.w * bx / 100);
+        if (moving) {
+          if (ph < 0.5) u = 0.5 - ph * 2;
+          else { const q = (ph - 0.5) * 2; u = -0.5 * Math.cos(Math.PI * q); lift = 20 * Math.sin(Math.PI * q) ** 2 * Math.min(1, amp * 2 + 0.3); }
+        }
+        const S = 50;                                                    // buoc toi da (mm)
+        const fx = bx + u * S * (this.cf.vx - this.cf.w * by / 100), fy = by + u * S * (this.cf.vy + this.cf.w * bx / 100);
         const tz = Math.tan(this.tilt.p * D2R) * bx + Math.tan(this.tilt.r * D2R) * by;
         const fz = base.z + lift + tz;
         const lx = fx * c + fy * s, ly = -fx * s + fy * c;               // khung than -> khung chan

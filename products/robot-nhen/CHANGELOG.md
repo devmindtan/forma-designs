@@ -16,3 +16,5 @@
 - Dùng hộp pin 2×18650 có sẵn (GIẢ ĐỊNH 77×41×21): san_pin có khung giữ + 2 khe quai; vòm cao thêm 8 mm.
 - Bỏ còi servo: trục custom (moay ơ Ø11 in liền, lỗ then hoa 21 răng GIẢ ĐỊNH Ø4.9, vít M2 tâm). Cẳng chân: đoạn cuối 38% thẳng, đứng thì thẳng đứng. Nghỉ: đùi −6°, gối −70°.
 - Chân phải = gương chân trái (hết kiểu chong chóng); file in tách _trai/_phai.
+- Trục nâng đùi dời ra ngoài mép thân (cách trục xoay 28 mm, trước 10): biên độ hông −85…+30° (trước −70…+10), xoay hông ±50° (trước ±25…35°), gối −100…+100° (trước ≤ 80°). Gá hông dài thêm 18 mm.
+- Mô phỏng: lệnh lọc tăng/giảm tốc 0.35 s, quỹ đạo vung chân êm (cosin, nhấc sin²), bước 50 mm, chu kỳ 0.55 s → đi thẳng 17 cm/s (trước 10), nghiêng ≤ 5°, qua bậc 16 mm không lệch hướng.

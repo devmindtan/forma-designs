@@ -65,7 +65,7 @@ def ex2(pts, z0, z1): return f"extrude2d([{', '.join(f'({f(x)},{f(y)})' for x, y
 RB, T = 55.0, 2.5            # than tron R55, thanh 2.5
 RC = 40.0                    # truc servo xoay hong (coxa, truc z) cach tam 40
 ZB = -HORN - 0.2             # mat tren ga hong (duoi day than)
-XF, ZF = RC + 10.0, ZB - 8.4 # truc servo dui (truc +y)
+XF, ZF = RC + 28.0, ZB - 8.4 # truc servo dui (truc +y) — dua ra ngoai mep than (R55) de dui nang/xoay khong vuong than (nguoi dung 2026-12-22)
 YF = 11.35                   # mat servo dui (than servo y = YF-22.7..YF, giua ~0)
 LF, LT = 60.0, 80.0          # dui (truc-truc), cang chan (truc goi -> dau ban chan)
 YP = YF + HORN               # mat trong ban dui
