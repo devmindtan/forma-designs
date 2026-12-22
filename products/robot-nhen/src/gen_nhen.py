@@ -50,7 +50,8 @@ LF, LT = 60.0, 80.0          # dui (truc-truc), cang chan (truc goi -> dau ban c
 YP = YF + HORN               # mat trong ban dui
 YT = YP - 23.2               # mat servo goi (truc huong -y, than y YT..YT+22.7)
 YC = YT - HORN               # mat ngoai ban cang chan (phia trong)
-A_F, A_T = -50.0, 50.0       # tu the dung: dui nang 50 do, cang chan thang dung
+A_F, A_T = [float(a.split('=')[1]) for a in sys.argv if a.startswith('af=')] or [-50.0], [float(a.split('=')[1]) for a in sys.argv if a.startswith('at=')] or [50.0]
+A_F, A_T = A_F[0], A_T[0]   # tu the dung: dui nang 50 do, cang 50 (gap them de NGHI), cang chan thang dung
 CP = '| mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
 CP2 = '| mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)'
 CS = '| mat("servo", color=(0.2, 0.35, 0.75), roughness=0.6)'
@@ -67,9 +68,10 @@ def leg_parts():
     cx0, cx1 = XF - SO - C - 2.2, XF + SL - SO + C + 2.2
     cy0 = YF - SH - C - 2.2
     ga = (f"extrude2d([({f(RC-9)},-9),({f(cx1)},-9),({f(cx1)},9),({f(RC-9)},9)], {f(ZB-3)}, {f(ZB)}) | bevel(vertical, 4)"
-          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 3.0))")
+          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 4.0))")
     ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
+    P['nap_hong'] = (f"{box2((cx0, cy0-2, ZF-6.1-C-2.2), (cx1, cy0, ZB-3))} | bevel(all, 0.8)", CP)
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
     P['coi_dui'] = (place(coi_local(), '+y', F, 0), CH)
     # DUI (tu the thang: nam ngang theo +x): ban cong vut len, bat coi dui o goc, om servo goi o dau
@@ -78,9 +80,11 @@ def leg_parts():
     cl = [(XF - 9 + (LF+12)*i/N_, ZF - 7*math.sin(math.pi*min(max((i/N_*(LF+12)-9)/LF, 0), 1))) for i in range(N_+1)]
     wd = [17 - 4*math.sin(math.pi*i/N_) for i in range(N_+1)]
     du = plate_xz(cong(cl, wd), YP, YP+4)
-    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 3.0))"
+    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 4.0))"
     du = f"({du}) | cut({place(hoc_local(), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
+    ng = f"{box2((XF+LF-16.9-C-2.2, YP+4, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+6, ZF+6.1+C+2.2))} | bevel(all, 0.8) | cut({place(vit_tai_local(30), '-y', K, 180)})"
+    P['nap_goi'] = (quay_y(ng, F, A_F), CP2)
     P['servo_goi'] = (quay_y(place(servo_local(), '-y', K, 180), F, A_F), CS)
     # CANG CHAN (tu the thang: thang xuong tu goi): thon dan, dau cong ra ngoai nhu chan nhen, bi cao su o dau
     N_ = 30
@@ -111,6 +115,11 @@ for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (
     xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
     L.append(f"mat_{k_+1} = sphere({rr}, segs=32) | move({f(xx-rr*0.4)}, {yy}, {zz}) | mat(\"mat\", color=(0.75, 0.1, 0.1), roughness=0.2)")
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) {CP}")
+_E = "sphere(40, segs=72) | scale(1.15, 0.8, 0.62) | move(-80, 0, 70)"
+L.append(f"bung = {_E}"
+         f" | cut(sphere(37.6, segs=60) | rot(11, 7, 3.7) | scale(1.15, 0.77, 0.58) | move(-80, 0, 70)) | cut(cyl(3.2, 40, segs=24) | align_z0(40) | move(-44, 0, 0)) | cut(cyl(10, 20, segs=40) | align_z0(38) | move(-80, 0, 0)) {CP2}")
+_NV = f"cyl({RB}, 12.5, segs=96) | align_z0(23.5) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 36))"
+L.append(f"cuong_bung = cyl(7, 20, segs=40) | align_z0(46) | move(-44, 0, 0) | cut(cyl(3.2, 40, segs=24) | align_z0(40) | move(-44, 0, 0)) | cut({_NV}) | cut({_E}) {CP}")
 L.append(f"pin_18650 = {box2((-38.5,-20.5,26),(38.5,20.5,46))} | mat(\"pin\", color=(0.2,0.6,0.3), roughness=0.6)")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
 L.append(f"nap_vom = cyl({RB}, 12.5, segs=96) | align_z0(23.5) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 36) | intersect(box(200,200,40) | move(0, 0, 56)))"
@@ -118,4 +127,4 @@ L.append(f"nap_vom = cyl({RB}, 12.5, segs=96) | align_z0(23.5) | add(sphere({RB}
 head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32-S3 + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
 """
-open(sys.argv[1] if len(sys.argv) > 1 else "robot_nhen.forma", "w").write(head + "\n".join(L) + "\n")
+open(([a for a in sys.argv[1:] if "=" not in a] or ["robot_nhen.forma"])[0], "w").write(head + "\n".join(L) + "\n")
