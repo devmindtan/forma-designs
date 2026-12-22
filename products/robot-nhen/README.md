@@ -27,7 +27,7 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `releases/v1.0.2/images/04_tac
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6, trục then hoa 21 răng Ø4.9 — GIẢ ĐỊNH). **Không dùng còi**: trục custom in liền chi tiết, vít M2 tâm
-- ESP32-S3 DevKit 69 × 26; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
+- **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
 - **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (GIẢ ĐỊNH 77 × 41 × 21 — gửi số đo thật), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin; mạch sạc/bảo vệ 2S, công tắc
 - Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4); **vít M2 × 10 × 16** (bắt má trước vào cầu nối: 2 / má × 8 má)
 

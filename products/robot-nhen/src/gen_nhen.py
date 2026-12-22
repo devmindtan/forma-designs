@@ -214,12 +214,16 @@ for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (
     xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
     L.append(f"mat_{k_+1} = sphere({rr}, segs=32) | move({f(xx-rr*0.4)}, {yy}, {zz}) | mat(\"mat\", color=(0.75, 0.1, 0.1), roughness=0.2)")
 # ---- MACH + PIN (kich thuoc GIA DINH, chua do) ----  Day than da kin 4 servo xoay -> mach + pin len vom, 2 tang:
-# Tang 1 (san_mach z 25.9): ESP32-S3 DevKit 69x26 (y+), PCA9685 62x25 (y-), cao ke chan cam 13.
+# Tang 1 (san_mach z 25.9): ESP32 WROOM D1 mini 39 x 30 (USB-C nho ra -> ~41; nguoi dung do 2026-12-22), khong lo vit -> KHUNG GIU khe 0.5 cao 3, ho dau USB-C (y+), PCA9685 62x25 (y-), cao ke chan cam 13.
 # Tang 2 (san_pin z 41.5, dung tren 4 cot): hop pin co san 2 x 18650 (giua); MPU6050 (y+), buck 5V 5A mini (y-).
 CB = '| mat("mach", color=(0.1, 0.4, 0.2), roughness=0.6)'
 COT = [(44, 0), (-44, 0), (0, 40), (0, -40)]
 _cot = " | ".join(f"add(cyl(3, 15.6, segs=32) | align_z0(25.89) | move({x}, {y}, 0) | cut(cyl(0.8, 20, segs=16) | align_z0(30) | move({x}, {y}, 0)))" for x, y in COT)
-L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) | {_cot} {CP}")
+_D1 = (-19.5, 3.0, 19.5, 33.0)   # x0, y0, x1, y1 cua board D1 mini (USB-C o dau x+)
+_khung = (f"add({box2((_D1[0]-2.5, _D1[1]-2.5, 25.89), (_D1[2]+2.5, _D1[3]+2.5, 29.0))} | bevel(vertical, 1.5)"
+          f" | cut({box2((_D1[0]-0.5, _D1[1]-0.5, 25), (_D1[2]+0.5, _D1[3]+0.5, 30))})"
+          f" | cut({box2((_D1[2]-2, _D1[1]+7, 25), (_D1[2]+4, _D1[3]-7, 30))}))")   # mo dau USB-C + nut RST
+L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) | {_cot} | {_khung} {CP}")
 _lo = " | ".join(f"cut(cyl(1.1, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
 # HOP PIN CO SAN 2 x 18650 nam canh nhau: GIA DINH 77 x 41 x 21 (nguoi dung dung hop co san 2026-12-22, chua do). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
 HPX, HPY, HPZ = 77.0, 41.0, 21.0
@@ -229,13 +233,13 @@ L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | cut(box(30
 L.append(f"hop_pin = {box2((-HPX/2, -HPY/2, 43.9), (HPX/2, HPY/2, 43.9+HPZ))} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
 L.append(f"mpu6050 = {box2((-10.5, 24, 43.9), (10.5, 40, 47))} {CB}")
 L.append(f"buck_5v = {box2((-11, -40, 43.9), (11, -23, 49))} {CB}")
-L.append(f"esp32_s3 = {box2((-34.5, 2, 25.9), (34.5, 28, 38.9))} | mat(\"mach2\", color=(0.15, 0.15, 0.2), roughness=0.6)")
+L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
 _NO = f"cyl({RB}, 34.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 58))"
 _NI = f"cyl({RB-T}, 35.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 58))"
 L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} {CP}")
-head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32-S3 + PCA9685 + MPU6050, 2 x 18650.
+head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32 D1 mini + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
 """
 open(([a for a in sys.argv[1:] if "=" not in a] or ["robot_nhen.forma"])[0], "w").write(head + "\n".join(L) + "\n")
