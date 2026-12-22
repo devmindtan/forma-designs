@@ -26,3 +26,5 @@ run("doc 10/20", 1, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ?
 run("bac 8/16", 3, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 16);
 run("di ngang trai 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vy = t > 3 ? 1 : 0; }, 7);
 run("di cheo 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 0.7 : 0; s.cmd.vy = t > 3 ? 0.7 : 0; }, 7);
+run("cau thang - che do leo", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.climb = t > 1; s.cmd.vx = t > 3 ? 1 : 0; }, 30);
+run("cau thang - di thuong", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 30);

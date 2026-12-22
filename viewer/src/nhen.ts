@@ -61,7 +61,7 @@ function rebuild() {
   for (const o of terrainObjs) o.removeFromParent(); terrainObjs = [];
   const bal = sim ? sim.balance : true;
   sim = new Sim(lane, hooks, "nghi"); sim.balance = bal;
-  $("lane").textContent = LANE_NAME[lane]; $("bal").textContent = sim.balance ? "BẬT" : "TẮT";
+  $("lane").textContent = LANE_NAME[lane]; $("bal").textContent = sim.balance ? "BẬT" : "TẮT"; $("climb").textContent = sim.climb ? "BẬT" : "TẮT";
 }
 rebuild();
 
@@ -126,7 +126,8 @@ addEventListener("keydown", (e) => {
   if (k === "b") { sim.balance = !sim.balance; $("bal").textContent = sim.balance ? "BẬT" : "TẮT"; }
   if (k === "r") rebuild();
   if (k === "c") toggleCam();
-  if (/^[1-4]$/.test(k)) { lane = +k - 1; rebuild(); }
+  if (/^[1-5]$/.test(k)) { lane = +k - 1; rebuild(); }
+  if (k === "v") { sim.climb = !sim.climb; $("climb").textContent = sim.climb ? "BẬT" : "TẮT"; }
 });
 addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 addEventListener("blur", () => keys.clear());
@@ -139,6 +140,7 @@ $("reset").addEventListener("click", () => rebuild());
 $("cam").addEventListener("click", () => toggleCam());
 $("dung").addEventListener("click", (e) => { sim.mode = sim.mode === "dung" ? "nghi" : "dung"; (e.target as HTMLElement).blur(); });
 $("cb").addEventListener("click", (e) => { sim.balance = !sim.balance; $("bal").textContent = sim.balance ? "BẬT" : "TẮT"; (e.target as HTMLElement).blur(); });
+$("cl").addEventListener("click", (e) => { sim.climb = !sim.climb; $("climb").textContent = sim.climb ? "BẬT" : "TẮT"; (e.target as HTMLElement).blur(); });
 function toggleCam() { chase = !chase; orbit.enabled = !chase; if (!chase) orbit.target.copy(sim.state().pos); }
 
 // ---------- vong lap ----------

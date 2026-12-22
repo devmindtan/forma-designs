@@ -32,12 +32,14 @@
     <h1>🕷 Phòng lab — robot nhện</h1>
     <div class="row"><button id="dung">⏻ Nghỉ / Đứng (Space)</button></div>
     <div class="row"><button id="cb">⚖ Cân bằng IMU (B): <b id="bal">BẬT</b></button></div>
+    <div class="row"><button id="cl">🧗 Chế độ leo (V): <b id="climb">TẮT</b></button></div>
     <label>Khu thử (phím 1–4): <span id="lane"></span></label>
     <div class="row">
       <button data-lane="0">Phẳng</button>
       <button data-lane="1">Dốc</button>
       <button data-lane="2">Bàn lắc</button>
       <button data-lane="3">Bậc</button>
+      <button data-lane="4">Cầu thang</button>
     </div>
     <div class="row"><button id="reset">↺ Đặt lại (R)</button><button id="cam">🎥 Camera (C)</button></div>
   </div>
@@ -50,7 +52,7 @@
     <div>Tải servo lớn nhất (SG90 1.8 kg·cm) <span class="v" id="load">0</span><div class="bar"><i id="bload"></i></div></div>
   </div>
   <div id="warn">⚠ NGÃ</div>
-  <div id="help" class="panel">Space: nghỉ/đứng · W/S: tiến/lùi · A/D: đi ngang trái/phải · Q/E: quay · Shift: chậm · B: cân bằng · R: đặt lại · C: camera · 1–4: khu thử</div>
+  <div id="help" class="panel">Space: nghỉ/đứng · W/S: tiến/lùi · A/D: đi ngang trái/phải · Q/E: quay · Shift: chậm · B: cân bằng · R: đặt lại · C: camera · V: chế độ leo · 1–5: khu thử</div>
   <div id="touch">
     <button data-k="q" title="Quay trái (Q)">↺</button><button data-k="w" title="Tiến (W)">▲</button><button data-k="e" title="Quay phải (E)">↻</button>
     <button data-k="a" title="Đi ngang trái (A)">◀</button><button data-k="s" title="Lùi (S)">▼</button><button data-k="d" title="Đi ngang phải (D)">▶</button>
