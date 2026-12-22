@@ -20,7 +20,7 @@ export const SERVO = { TMAX: 0.176, WMAX: (60 * D2R) / 0.1, K: 3.0, D: 0.004 };
 export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.012 };
 
 export interface Pose { yaw: number; a: number; b: number }        // do: xoay hong, nang dui, goi
-export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -28, cl: 15, cT: 0.6, cS: 50, rf: false };   // che do leo: cung dang di cheo, gam cao hon, nhac cao hon, cham hon   // da do: xem test/nhen_test.ts
+export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -30, cl: 15, cT: 0.6, cS: 35, rf: false };   // che do leo: nhac cao +15 mm, cham hon, BUOC NGAN 35 mm (buoc dai + nhac cao = giat: rung goc 90 -> 56 deg/s, xem test/_j.ts)  // da do: xem test/nhen_test.ts
 export const NGHI: Pose = { yaw: 0, a: -11, b: -70 }, DUNG: Pose = { yaw: 0, a: -30, b: 30 };
 
 /** FK: goc (do) -> vi tri ban chan trong khung chan (mm) */
