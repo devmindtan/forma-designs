@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phòng lab mô phỏng — robot nhện</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #14171b; color: #dde3ea; font: 14px system-ui, sans-serif; overflow: hidden; }
+    #c { width: 100vw; height: 100vh; display: block; }
+    .panel { position: fixed; background: rgba(20, 24, 30, 0.88); border: 1px solid #2c333d; border-radius: 8px; padding: 10px 12px; }
+    #setup { top: 12px; left: 12px; width: 250px; }
+    #setup h1 { font-size: 15px; margin: 0 0 8px; }
+    #setup label { display: block; margin: 8px 0 2px; color: #9aa6b2; font-size: 12px; }
+    #setup .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    button { background: #26303b; color: #dde3ea; border: 1px solid #3a4552; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+    button:hover { background: #31404f; }
+    #hud { top: 12px; right: 12px; width: 230px; font-variant-numeric: tabular-nums; }
+    #hud .v { float: right; font-weight: 600; }
+    #hud div { margin: 3px 0; }
+    #warn { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 34px; font-weight: 700; color: #ff5a4f; text-shadow: 0 2px 8px #000; display: none; }
+    #help { bottom: 12px; left: 12px; color: #9aa6b2; font-size: 12px; }
+    #touch { position: fixed; bottom: 16px; right: 16px; display: grid; grid-template-columns: 56px 56px 56px; gap: 6px; }
+    #touch button { height: 52px; font-size: 18px; }
+    #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #14171bcc; }
+    .bar { height: 6px; background: #2c333d; border-radius: 3px; overflow: hidden; margin-top: 2px; }
+    .bar i { display: block; height: 100%; background: #4da3ff; width: 0; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="setup" class="panel">
+    <h1>🕷 Phòng lab — robot nhện</h1>
+    <div class="row"><button id="dung">⏻ Nghỉ / Đứng (Space)</button></div>
+    <div class="row"><button id="cb">⚖ Cân bằng IMU (B): <b id="bal">BẬT</b></button></div>
+    <label>Khu thử (phím 1–4): <span id="lane"></span></label>
+    <div class="row">
+      <button data-lane="0">Phẳng</button>
+      <button data-lane="1">Dốc</button>
+      <button data-lane="2">Bàn lắc</button>
+      <button data-lane="3">Bậc</button>
+    </div>
+    <div class="row"><button id="reset">↺ Đặt lại (R)</button><button id="cam">🎥 Camera (C)</button></div>
+  </div>
+  <div id="hud" class="panel">
+    <div>Trạng thái <span class="v" id="mode">–</span></div>
+    <div>Tốc độ <span class="v" id="spd">0</span></div>
+    <div>Nghiêng dọc (pitch) <span class="v" id="pitch">0</span></div>
+    <div>Nghiêng ngang (roll) <span class="v" id="roll">0</span></div>
+    <div>Cao thân <span class="v" id="h">–</span></div>
+    <div>Tải servo lớn nhất (SG90 1.8 kg·cm) <span class="v" id="load">0</span><div class="bar"><i id="bload"></i></div></div>
+  </div>
+  <div id="warn">⚠ NGÃ</div>
+  <div id="help" class="panel">Space: nghỉ/đứng · W/S: tiến/lùi · A/D: quay · Q/E: đi ngang · Shift: chậm · B: cân bằng · R: đặt lại · C: camera · 1–4: khu thử</div>
+  <div id="touch">
+    <button data-k="a">↺</button><button data-k="w">▲</button><button data-k="d">↻</button>
+    <button data-k="q">◀</button><button data-k="s">▼</button><button data-k="e">▶</button>
+  </div>
+  <div id="loading">Đang nạp…</div>
+  <script type="module" src="/src/nhen.ts"></script>
+</body>
+</html>

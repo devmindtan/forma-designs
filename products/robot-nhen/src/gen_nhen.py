@@ -78,7 +78,7 @@ CP2 = '| mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)'
 CS = '| mat("servo", color=(0.2, 0.35, 0.75), roughness=0.6)'
 CH = '| mat("coi", color=(0.95, 0.95, 0.95), roughness=0.6)'
 CF = '| mat("cao_su", color=(0.15, 0.15, 0.17), roughness=0.9)'
-def leg_parts():
+def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     """Tra ve dict ten -> bieu thuc (khung chan cuc bo, tu the dung)."""
     P = {}
     pc = (RC, 0, 0)
@@ -134,10 +134,15 @@ def leg_parts():
             f" | add(sphere(6.2, segs=48) | rot(11, 7, 3.7) | {mv(tip)}) | cut({_cg0})")
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
     P['dem_chan_in'] = (f"({foot}) | move({f(-tip[0])}, {f(-tip[1])}, {f(-tip[2])}) | rot(0, {-math.degrees(math.atan2(dx, dz)):.3f}, 0)", CF)   # huong in: mieng ong xuong
+    if yaw:   # xoay hong quanh truc servo xoay (servo_xoay dung yen trong than)
+        P = {k: ((f"({e}) | move({-RC}, 0, 0) | rot(0, 0, {yaw:.3f}) | move({RC}, 0, 0)" if k != 'servo_xoay' else e), c) for k, (e, c) in P.items()}
     return P
 L = []
+import json as _js
+POSE = [_js.loads(a.split('=', 1)[1]) for a in sys.argv if a.startswith('pose=')]   # pose=[[yaw,af,at] x4] (mo phong)
 for i, phi in enumerate((45, 135, 225, 315)):
-    for k, (e, col) in [kv for kv in leg_parts().items() if not kv[0].endswith("_in")]:
+    _lp = leg_parts(POSE[0][i][1], POSE[0][i][2], POSE[0][i][0]) if POSE else leg_parts()
+    for k, (e, col) in [kv for kv in _lp.items() if not kv[0].endswith("_in")]:
         mi = " | scale(1, -1, 1)" if phi > 180 else ""      # chan ben phai = doi xung guong chan ben trai (khong xoay chong chong)
         L.append(f"{k}_{i+1} = ({e}){mi} | rot(0, 0, {phi}) {col}")
 # THAN: tru tron R55 (day + thanh, cao 26), 4 hoc servo xoay + gia do tai; SAN PIN (z 26); NAP VOM

@@ -1,0 +1,214 @@
+// VAT LY phong lab robot nhen (khong phu thuoc DOM — chay trong Node: npx tsx test/nhen_test.ts).
+// Toa do: met, truc three (Y len). Forma (mm, Z len): F(x, y, z) -> (x, z, -y) / 1000.
+// Hinh hoc lay theo products/robot-nhen/src/gen_nhen.py (bo qua lech truc y giua cac khop -> 4 chan giong nhau, IK theo mat phang chan).
+import * as THREE from "three";
+import RAPIER from "@dimforge/rapier3d-compat";
+
+export const MM = 0.001;
+export const F = (x: number, y: number, z: number) => new THREE.Vector3(x * MM, z * MM, -y * MM);
+const D2R = Math.PI / 180;
+
+// ---------- hinh hoc (mm, khung chan: x huong ra ngoai, z len, goc than z = 0 = mat san than) ----------
+export const G = {
+  RB: 55, RC: 40, ZB: -8.2, XF: 50, ZF: -16.6, L1: 60, SX: 11, SZ: -80, RFOOT: 6.2,
+  PHI: [45, 135, 225, 315],                       // chan 1 truoc-trai, 2 sau-trai, 3 sau-phai, 4 truoc-phai (+x = truoc)
+};
+const L2 = Math.hypot(G.SX, G.SZ), SIG = Math.atan2(G.SZ, G.SX);
+// ---------- servo SG90 (GIA DINH theo datasheet: 1.8 kg.cm @4.8 V, 0.1 s/60 do) ----------
+export const SERVO = { TMAX: 0.176, WMAX: (60 * D2R) / 0.1, K: 3.0, D: 0.004 };
+// khoi luong (kg, uoc tinh): than + vom + mach + hop pin 2x18650 + 4 servo xoay; ga + servo dui; dui + servo goi; cang chan + dem
+export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.012 };
+
+export interface Pose { yaw: number; a: number; b: number }        // do: xoay hong, nang dui, goi
+export const NGHI: Pose = { yaw: 0, a: -6, b: -70 }, DUNG: Pose = { yaw: 0, a: -50, b: 50 };
+
+/** FK: goc (do) -> vi tri ban chan trong khung chan (mm) */
+export function fk(p: Pose) {
+  const a = p.a * D2R, c = (p.a + p.b) * D2R, y = p.yaw * D2R;
+  const r = G.XF - G.RC + G.L1 * Math.cos(-a) + L2 * Math.cos(SIG - c);
+  const z = G.ZF + G.L1 * Math.sin(-a) + L2 * Math.sin(SIG - c);
+  return { x: G.RC + r * Math.cos(y), y: r * Math.sin(y), z };
+}
+/** IK: vi tri ban chan (khung chan, mm) -> goc (do); goi luon gap len tren */
+export function ik(x: number, y: number, z: number): Pose {
+  const yaw = Math.atan2(y, x - G.RC), rho = Math.hypot(x - G.RC, y) - (G.XF - G.RC), dz = z - G.ZF;
+  const d2 = rho * rho + dz * dz, ct = Math.max(-1, Math.min(1, (d2 - G.L1 ** 2 - L2 ** 2) / (2 * G.L1 * L2)));
+  const th = -Math.acos(ct);
+  const p1 = Math.atan2(dz, rho) - Math.atan2(L2 * Math.sin(th), G.L1 + L2 * Math.cos(th));
+  const a = -p1, c = SIG - (p1 + th);
+  return { yaw: yaw / D2R, a: a / D2R, b: (c - a) / D2R };
+}
+
+export const LANE_NAME = ["Sàn phẳng", "Dốc 10° / 20°", "Bàn lắc ±12° (thử cân bằng)", "Bậc 8 / 16 mm"];
+const G_ROBOT = (0x0001 << 16) | 0x0002, G_TERRAIN = (0x0002 << 16) | 0x0001;
+
+export interface Hooks { box?(c: THREE.Vector3, h: THREE.Vector3, q: THREE.Quaternion, kind: string): THREE.Object3D | void; label?(t: string, x: number, y: number, z: number): void }
+interface Joint { j: RAPIER.RevoluteImpulseJoint; p: RAPIER.RigidBody; c: RAPIER.RigidBody; axis: THREE.Vector3; tq: number }
+export interface Leg { coxa: RAPIER.RigidBody; thigh: RAPIER.RigidBody; shin: RAPIER.RigidBody; js: Joint[]; phi: number }
+
+export class Sim {
+  world: RAPIER.World; body!: RAPIER.RigidBody; legs: Leg[] = []; table?: RAPIER.RigidBody; t = 0;
+  // dieu khien
+  mode: "nghi" | "dung" = "dung"; h = 0;           // h: 0 = nghi, 1 = dung (chuyen tu tu)
+  cmd = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; tilt = { p: 0, r: 0 };
+  static async init() { await RAPIER.init(); }
+  constructor(public lane = 0, public hooks: Hooks = {}, startMode: "nghi" | "dung" = "nghi") {
+    this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+    this.world.timestep = 1 / 480;
+    this.world.integrationParameters.numSolverIterations = 16;
+    this.terrain();
+    this.build(startMode);
+  }
+  private fixed(kin = false) { return this.world.createRigidBody(kin ? RAPIER.RigidBodyDesc.kinematicPositionBased() : RAPIER.RigidBodyDesc.fixed()); }
+  private gbox(cx: number, cy: number, cz: number, hx: number, hy: number, hz: number, rot: THREE.Euler | null, kind: string, body?: RAPIER.RigidBody) {
+    const b = body ?? this.fixed(), q = new THREE.Quaternion().setFromEuler(rot ?? new THREE.Euler());
+    this.world.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(cx, cy, cz).setRotation(q).setFriction(1.0).setCollisionGroups(G_TERRAIN), b);
+    this.hooks.box?.(new THREE.Vector3(cx, cy, cz), new THREE.Vector3(hx, hy, hz), q, kind);
+    return b;
+  }
+  private terrain() {
+    this.gbox(1.5, -0.05, -1, 3, 0.05, 3, null, "ground");
+    if (this.lane === 1) {   // doc 10 do roi 20 do, huong +x
+      for (const [x0, deg] of [[0.25, 10], [0.75, 20]] as const) {
+        const L = 0.4, a = deg * D2R;
+        this.gbox(x0 + (L / 2) * Math.cos(a), (L / 2) * Math.sin(a) - 0.02 * Math.cos(a), 0, L / 2, 0.02, 0.25, new THREE.Euler(0, 0, a), "obs");
+      }
+      this.hooks.label?.("10°", 0.4, 0.06, -0.3); this.hooks.label?.("20°", 0.9, 0.1, -0.3);
+    } else if (this.lane === 3) {
+      this.gbox(0.4, 0.004, 0, 0.1, 0.004, 0.3, null, "obs"); this.gbox(0.6, 0.008, 0, 0.1, 0.008, 0.3, null, "obs");
+      this.hooks.label?.("8 mm", 0.4, 0.03, -0.35); this.hooks.label?.("16 mm", 0.6, 0.04, -0.35);
+    }
+    if (this.lane === 2) {   // ban lac: tam 400 x 400 dat tai goc, lac quanh 2 truc
+      this.table = this.fixed(true);
+      this.gbox(0, -0.01, 0, 0.25, 0.01, 0.25, null, "table", this.table);
+    }
+  }
+  private start() { return this.lane === 2 ? new THREE.Vector3(0, 0, 0) : new THREE.Vector3(-0.1, 0, 0); }
+  private build(startMode: "nghi" | "dung") {
+    const W = this.world, p0 = this.start();
+    const zero: Pose = { yaw: 0, a: 0, b: 0 };
+    const footZ = fk(zero).z - G.RFOOT;               // tu the 0: dui ngang, cang thang xuong
+    const lift = -footZ * MM + 0.002;
+    const at = (v: THREE.Vector3) => v.clone().add(p0).add(new THREE.Vector3(0, lift, 0));
+    const mk = (pos: THREE.Vector3) => W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(pos.x, pos.y, pos.z).setCanSleep(false));
+    this.body = mk(at(F(0, 0, 0)));
+    W.createCollider(RAPIER.ColliderDesc.cylinder(30.25 * MM, G.RB * MM).setTranslation(0, 27.75 * MM, 0).setMass(MASS.body).setFriction(0.6).setCollisionGroups(G_ROBOT), this.body);
+    for (const phi of G.PHI) {
+      const c = Math.cos(phi * D2R), s = Math.sin(phi * D2R);
+      const L = (x: number, z: number) => F(x * c, x * s, z);            // khung chan -> forma -> three
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), phi * D2R);  // xoay quanh truc len (forma z)
+      const pc = L(G.RC, G.ZB), pf = L(G.XF, G.ZF), pk = L(G.XF + G.L1, G.ZF), pt = L(G.XF + G.L1 + G.SX, G.ZF + G.SZ);
+      const coxa = mk(at(pc)), thigh = mk(at(pf)), shin = mk(at(pk));
+      const col = (b: RAPIER.RigidBody, d: RAPIER.ColliderDesc, m: number, mu = 0.6) => W.createCollider(d.setMass(m).setFriction(mu).setCollisionGroups(G_ROBOT), b);
+      const rel = (v: THREE.Vector3, o: THREE.Vector3) => v.clone().sub(o);
+      // ga hong: khoi 47 x 19 x 17 (dang vien thuoc), day cham dat khi nghi
+      col(coxa, RAPIER.ColliderDesc.cuboid(23.5 * MM, 8.5 * MM, 9.5 * MM).setTranslation(...rel(L(G.RC + 5.5, -16.7), pc).toArray() as [number, number, number]).setRotation(q), MASS.coxa);
+      // dui: capsule F -> K; cang chan: capsule K -> mui + bi dem chan
+      const cap = (a: THREE.Vector3, b: THREE.Vector3, r: number, o: THREE.Vector3) => {
+        const d = b.clone().sub(a), m = a.clone().add(b).multiplyScalar(0.5).sub(o);
+        const qq = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+        return RAPIER.ColliderDesc.capsule(d.length() / 2, r * MM).setTranslation(m.x, m.y, m.z).setRotation(qq);
+      };
+      col(thigh, cap(pf, pk, 8, pf), MASS.thigh);
+      col(shin, cap(pk, pt, 5, pk), MASS.shin * 0.5);
+      col(shin, RAPIER.ColliderDesc.ball(G.RFOOT * MM).setTranslation(...rel(pt, pk).toArray() as [number, number, number]), MASS.shin * 0.5, 1.0);
+      const yAxis = F(-s, c, 0).normalize();                              // truc khop nang dui / goi (forma y cua chan)
+      const up = new THREE.Vector3(0, 1, 0);
+      const js: Joint[] = [];
+      const joint = (p: RAPIER.RigidBody, ch: RAPIER.RigidBody, anchorW: THREE.Vector3, axis: THREE.Vector3) => {
+        const pp = p.translation(), cc = ch.translation(), aw = at(anchorW);
+        const j = W.createImpulseJoint(RAPIER.JointData.revolute(
+          { x: aw.x - pp.x, y: aw.y - pp.y, z: aw.z - pp.z }, { x: aw.x - cc.x, y: aw.y - cc.y, z: aw.z - cc.z }, { x: axis.x, y: axis.y, z: axis.z }), p, ch, true) as RAPIER.RevoluteImpulseJoint;
+        j.configureMotorModel(RAPIER.MotorModel.ForceBased);
+        js.push({ j, p, c: ch, axis: axis.clone(), tq: 0 });
+      };
+      joint(this.body, coxa, L(G.RC, 0), up);
+      joint(coxa, thigh, pf, yAxis);
+      joint(thigh, shin, pk, yAxis);
+      this.legs.push({ coxa, thigh, shin, js, phi });
+    }
+    this.mode = startMode; this.h = startMode === "dung" ? 1 : 0;
+    // tu the 0 -> dat ngay vao tu the bat dau (servo keo ve trong 0.4 s dau)
+  }
+  /** goc khop hien tai (do) */
+  angle(J: Joint) {
+    const a = J.p.rotation(), b = J.c.rotation();
+    const qr = new THREE.Quaternion(a.x, a.y, a.z, a.w).invert().multiply(new THREE.Quaternion(b.x, b.y, b.z, b.w));
+    return (2 * Math.atan2(qr.x * J.axis.x + qr.y * J.axis.y + qr.z * J.axis.z, qr.w)) / D2R;
+  }
+  private rate(J: Joint) {
+    const a = J.p.angvel(), b = J.c.angvel();
+    const ra = J.p.rotation(), axW = J.axis.clone().applyQuaternion(new THREE.Quaternion(ra.x, ra.y, ra.z, ra.w));
+    return (b.x - a.x) * axW.x + (b.y - a.y) * axW.y + (b.z - a.z) * axW.z;
+  }
+  /** servo SG90: bam goc dat, gioi han toc do quay va mo-men (dich diem dat cua motor vi tri an de mo-men khong vuot TMAX) */
+  private servo(J: Joint, targetDeg: number, dt: number) {
+    const th = this.angle(J) * D2R, w = this.rate(J);
+    let tgt = targetDeg * D2R;
+    const prev = (J as Joint & { cmd?: number }).cmd ?? th;
+    const step = SERVO.WMAX * dt; tgt = Math.max(prev - step, Math.min(prev + step, tgt));
+    (J as Joint & { cmd?: number }).cmd = tgt;
+    let tq = SERVO.K * (tgt - th) - SERVO.D * w;
+    if (Math.abs(tq) > SERVO.TMAX) { tq = Math.sign(tq) * SERVO.TMAX; tgt = th + (tq + SERVO.D * w) / SERVO.K; }
+    J.tq = tq;
+    J.j.configureMotorPosition(tgt, SERVO.K, SERVO.D);
+  }
+  state() {
+    const t = this.body.translation(), r = this.body.rotation();
+    const q = new THREE.Quaternion(r.x, r.y, r.z, r.w);
+    const fwd = new THREE.Vector3(1, 0, 0).applyQuaternion(q), left = new THREE.Vector3(0, 0, -1).applyQuaternion(q), upv = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+    const v = this.body.linvel();
+    return {
+      pos: new THREE.Vector3(t.x, t.y, t.z), q,
+      pitch: Math.asin(Math.max(-1, Math.min(1, fwd.y))) / D2R,     // + = mui ngoc len
+      roll: Math.asin(Math.max(-1, Math.min(1, left.y))) / D2R,     // + = ben trai cao
+      upY: upv.y, speed: v.x * fwd.x + v.z * fwd.z,
+      heading: Math.atan2(-fwd.z, fwd.x) / D2R,
+      load: Math.max(...this.legs.flatMap((l) => l.js.map((j) => Math.abs(j.tq) / SERVO.TMAX))),
+    };
+  }
+  /** bo dieu khien (chay o day = mau cho firmware): chuyen nghi/dung, di trot bang IK, can bang theo IMU */
+  control(dt: number) {
+    this.t += dt;
+    if (this.table) {   // ban lac sau 2 s
+      const tt = Math.max(0, this.t - 2), A = 12 * D2R * Math.min(1, tt / 3);
+      const qq = new THREE.Quaternion().setFromEuler(new THREE.Euler(A * Math.sin(tt * 1.1), 0, A * 0.8 * Math.sin(tt * 0.7 + 1)));
+      this.table.setNextKinematicRotation({ x: qq.x, y: qq.y, z: qq.z, w: qq.w });
+    }
+    const st = this.state();
+    const startup = Math.min(1, this.t / 0.4);
+    this.h += (this.mode === "dung" ? 1 : -1) * dt / 1.5; this.h = Math.max(0, Math.min(1, this.h));
+    const ease = 0.5 - 0.5 * Math.cos(Math.PI * this.h);
+    // can bang: tich phan goc nghieng than -> nang/ha ban chan (chi khi dung)
+    if (this.balance && this.h > 0.99) {
+      this.tilt.p = Math.max(-20, Math.min(20, this.tilt.p + st.pitch * 3 * dt));
+      this.tilt.r = Math.max(-20, Math.min(20, this.tilt.r + st.roll * 3 * dt));
+    } else { this.tilt.p *= 1 - 2 * dt; this.tilt.r *= 1 - 2 * dt; }
+    const moving = this.h > 0.99 && (Math.abs(this.cmd.vx) + Math.abs(this.cmd.vy) + Math.abs(this.cmd.w) > 0.01);
+    const T = 0.7;   // chu ky buoc (s)
+    if (moving) this.phase = (this.phase + dt / T) % 1;
+    const base = fk(DUNG);
+    this.legs.forEach((leg, i) => {
+      let pose: Pose;
+      if (this.h < 0.99) {
+        const p = (k: keyof Pose) => NGHI[k] + (DUNG[k] - NGHI[k]) * ease;
+        pose = { yaw: p("yaw"), a: p("a"), b: p("b") };
+      } else {
+        const c = Math.cos(leg.phi * D2R), s = Math.sin(leg.phi * D2R);
+        const bx = base.x * c, by = base.x * s;                         // chan dung trong khung than (mm)
+        const ph = (this.phase + (i === 0 || i === 2 ? 0 : 0.5)) % 1;
+        let u = 0, lift = 0;
+        if (moving) { if (ph < 0.5) u = 0.5 - ph * 2; else { const q = (ph - 0.5) * 2; u = -0.5 + q; lift = 16 * Math.sin(Math.PI * q); } }
+        const S = 30;                                                    // buoc toi da (mm)
+        let fx = bx + u * S * (this.cmd.vx - this.cmd.w * by / 100), fy = by + u * S * (this.cmd.vy + this.cmd.w * bx / 100);
+        const tz = Math.tan(this.tilt.p * D2R) * bx + Math.tan(this.tilt.r * D2R) * by;
+        const fz = base.z + lift + tz;
+        const lx = fx * c + fy * s, ly = -fx * s + fy * c;               // khung than -> khung chan
+        pose = ik(lx, ly, fz);
+      }
+      const k = (v: number) => v * startup;
+      this.servo(leg.js[0], k(pose.yaw), dt); this.servo(leg.js[1], k(pose.a), dt); this.servo(leg.js[2], k(pose.b), dt);
+    });
+  }
+  step() { this.world.step(); }
+}
