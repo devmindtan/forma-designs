@@ -66,18 +66,19 @@ def leg_parts():
     P['coi_dui'] = (place(coi_local(), '+y', F, 0), CH)
     # DUI (tu the thang: nam ngang theo +x): ban cong vut len, bat coi dui o goc, om servo goi o dau
     K = (XF + LF, YT, ZF)
-    du = plate_xz([(XF-8, ZF-7), (XF+LF-14, ZF-9), (XF+LF+8, ZF-6), (XF+LF+8, ZF+6), (XF+LF-14, ZF+9), (XF-8, ZF+7)], YP, YP+3)
+    du = plate_xz([(XF-8, ZF-7), (XF+LF-14, ZF-9), (XF+LF+8, ZF-6), (XF+LF+8, ZF+6), (XF+LF-14, ZF+9), (XF-8, ZF+7)], YP, YP+5)
     du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+0.5, ZF+6.1+C+2.2))} | bevel(all, 1.2))"
     du = f"({du}) | cut({place(hoc_local(), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
-    du += f" | cut(box(26, 4, 8) | {mv((XF+LF/2-6, YP+3, ZF))} | bevel(vertical, 3))"     # ranh trang tri / giam nhua
+    du += f" | cut(box(26, 4, 8) | {mv((XF+LF/2-6, YP+5, ZF))} | bevel(vertical, 3))"     # ranh trang tri / giam nhua
     P['dui'] = (quay_y(du, F, A_F), CP)
     P['servo_goi'] = (quay_y(place(servo_local(), '-y', K, 180), F, A_F), CS)
     # CANG CHAN (tu the thang: thang xuong tu goi): thon dan, dau cong ra ngoai nhu chan nhen, bi cao su o dau
-    cg = plate_xz([(XF+LF-8, ZF+8), (XF+LF+9, ZF+8), (XF+LF+9, ZF-12), (XF+LF+5, ZF-LT+4), (XF+LF+2, ZF-LT+1.55), (XF+LF-1, ZF-LT+4), (XF+LF-6, ZF-20)], YC-3, YC)
+    cg = plate_xz([(XF+LF-9, ZF+8), (XF+LF+10, ZF+8), (XF+LF+11, ZF-14), (XF+LF+7, ZF-LT+5), (XF+LF+2, ZF-LT+1.55), (XF+LF-3, ZF-LT+5), (XF+LF-9, ZF-22)], YC-7, YC)
+    cg = f"({cg}) | bevel(all, 1.2)"
     cg = f"({cg}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
     P['coi_goi'] = (quay_y(quay_y(place(coi_local(), '-y', K, 180), K, A_T), F, A_F), CH)
-    foot = f"sphere(4.5, segs=32) | {mv((XF+LF+2, YC-1.5, ZF-LT-1.5))} | cut(box(12, 12, 6) | {mv((XF+LF+2, YC-1.5, ZF-LT+4.5))})"
+    foot = f"sphere(5.5, segs=32) | {mv((XF+LF+2, YC-3.5, ZF-LT-1.5))} | cut(box(14, 14, 6) | {mv((XF+LF+2, YC-3.5, ZF-LT+4.5))})"
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
     return P
 L = []
