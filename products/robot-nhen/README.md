@@ -33,7 +33,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
   - Mạch sạc 2S Type-C 37 × 18 ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c), 5 V vào → 8.4 V 1.1 A, **không có bảo vệ**): trong thân phía sau, nằm trên 2 ray + 1 cột (z 10), cổng USB-C ló qua lỗ 12.5 × 7 ở thành sau. Dán keo 2 mặt.
   - BMS 2S ≥ 8 A (45 × 20 × 4) và hạ áp B MP1584 (22 × 17 × 4): dán keo 2 mặt lên nắp hộp pin.
   - Hạ áp A XL4015 5 A (54 × 23 × 14): trên san_pin phía y−, kê 2 thanh cao 3 mm.
-  - **Công tắc = nút nhấn tự khóa vuông 12 × 12 dày 6.5, nút tròn Ø5.5** (giống xe-tang-trinh-sat; nút ló GIẢ ĐỊNH 4 mm). Nằm trong hốc 12.4 sau thành thân ở 155°, cạnh cổng sạc, dán keo nóng. **Núm nối dài in rời `num_cong_tac`** (đỏ): vành Ø11 kẹt trong hốc nên không rơi, thân Ø8 ló ra ngoài 5 mm (khóa vẫn ló ~3.5), ổ Ø5.8 chụp đầu nút. Lắp núm vào lỗ từ trong trước, rồi đặt công tắc. ⚠ Nút loại này thường chịu ~1–2 A, firmware yêu cầu ≥ 5 A: kiểm số A in trên nút; nếu thấp thì cho nút đóng một MOSFET/relay thay vì đi thẳng dòng servo.
+  - Công tắc bập bênh 6 A (KCD11, lỗ 13 × 8.7, GIẢ ĐỊNH): thành thân 157°, cạnh cổng sạc. Đi trên dây dương sau BMS.
 - Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4); **vít M2.5 × 12 × 16** (má trước vào cầu nối, 2 / má × 8 má); **M2.5 × 6 × 4** (sàn pin vào cột) — người dùng có sẵn; M3 giữ cho 8 trục xoay càng U (chịu lực nhất)
 
 ## Lắp ráp
