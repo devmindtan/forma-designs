@@ -1,7 +1,7 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
 - **Phiên bản hiện hành:** v1.0.2 (2026-12-22) — `releases/v1.0.2/`, chưa in thử
-- **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng, chưa tạo)
+- **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng; mạch: docs/mach.md)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
 Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay hông, nâng đùi, gập gối). Chân bên phải là bản đối xứng gương của chân bên trái (nhìn trên cân đối, không xoay chong chóng). Cao ~100 mm (đứng), sải ~260 mm.
