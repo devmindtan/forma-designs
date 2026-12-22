@@ -40,6 +40,24 @@ def cong(cl, w):
         dx, dz = b[0]-a[0], b[1]-a[1]; n = math.hypot(dx, dz); nx, nz = -dz/n, dx/n
         L_.append((x+nx*w[i]/2, z+nz*w[i]/2)); R_.append((x-nx*w[i]/2, z-nz*w[i]/2))
     return L_ + R_[::-1]
+def hull2(c1, r1, c2, r2, n=48):
+    """bao loi 2 hinh tron trong mat xy -> polygon."""
+    pts = []
+    for (cx, cy, r) in ((c1[0], c1[1], r1), (c2[0], c2[1], r2)):
+        for k in range(n):
+            a = 2*math.pi*k/n; pts.append((cx + r*math.cos(a), cy + r*math.sin(a)))
+    # gift wrapping
+    pts = sorted(set((round(x, 4), round(y, 4)) for x, y in pts))
+    def cr(o, a, b): return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    lo, up = [], []
+    for q in pts:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], q) <= 0: lo.pop()
+        lo.append(q)
+    for q in reversed(pts):
+        while len(up) >= 2 and cr(up[-2], up[-1], q) <= 0: up.pop()
+        up.append(q)
+    return lo[:-1] + up[:-1]
+def ex2(pts, z0, z1): return f"extrude2d([{', '.join(f'({f(x)},{f(y)})' for x, y in pts)}], {f(z0)}, {f(z1)})"
 # ---------------- kich thuoc ----------------
 RB, T = 55.0, 2.5            # than tron R55, thanh 2.5
 RC = 40.0                    # truc servo xoay hong (coxa, truc z) cach tam 40
@@ -67,19 +85,17 @@ def leg_parts():
     F = (XF, YF, ZF)
     cx0, cx1 = XF - SO - C - 2.2, XF + SL - SO + C + 2.2
     cy0 = YF - SH - C - 2.2
-    vanh = (f"cyl(17.5, 3, segs=72) | align_z0({f(ZB-3)}) | move({RC}, 0, 0)"
-            f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)))"
-            f" | bevel(top_rim, 0.6)")
-    ga = (f"extrude2d([({f(RC-9)},-9),({f(cx1)},-9),({f(cx1)},9),({f(RC-9)},9)], {f(ZB-3)}, {f(ZB)}) | bevel(vertical, 4)"
-          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 4.0))"
-          f" | add(cyl(8.2, {f(YF-6.8-cy0)}, segs=64) | rot(90, 0, 0) | {mv((XF, (YF-6.8+cy0)/2, ZF))} | bevel(all, 1.5))")
-    ga = f"({ga}) | add({vanh})"
+    cyc = (cy0 + YF - 6.8)/2; ry = (YF - 6.8 - cy0)/2
+    H = hull2((RC, 0), 17.5, (cx1 - ry, cyc), ry)
+    zb0 = ZF - 6.1 - C - 2.2
+    ga = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, -60, zb0-1), (120, YF-6.8, ZB+1))})"
+          f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))")
     ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     # NAP KHOP HONG: kep tai servo dui, bo kin phan than servo tren tai, chi chua boss truc (lo O13)
-    nh = (f"{box2((cx0, YF-4.3, ZF-6.1-C-2.2), (cx1, YF-0.2, ZB-3.2))} | bevel(all, 1.5)"
-          f" | add(cyl(8.2, 4.1, segs=64) | rot(90, 0, 0) | {mv((XF, YF-2.25, ZF))} | bevel(all, 1.0))"
-          f" | cut(cyl(6.5, 10, segs=48) | rot(90, 0, 0) | {mv((XF, YF, ZF))}) | cut({place(vit_tai_local(30), '+y', (XF, YF+20, ZF), 0)}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((RC-9.5, -9.5, ZB-3.4), (cx1+1, YF+1, ZB+1))})")
+    nh = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, YF-4.3, zb0-1), (120, YF-0.2, ZF+6.1+C-0.1))})"
+          f" | cut(cyl(6.5, 10, segs=48) | rot(90, 0, 0) | {mv((XF, YF, ZF))}) | cut({place(vit_tai_local(30), '+y', (XF, YF+20, ZF), 0)}) | cut({place(hoc_local(0), '+y', F, 0)})"
+          f" | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-3.5)}) | move({RC}, 0, 0))")
     P['nap_khop_hong'] = (nh, CP)
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
     P['coi_dui'] = (place(coi_local(), '+y', F, 0), CH)
