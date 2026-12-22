@@ -226,7 +226,7 @@ th += f" | cut({_vau(155, 40.0, 49.0, 6.1, 18.5, 12.4)}) | cut({_vau(155, 40.0, 
 th += f" | cut({_rc(5.8, 3.2, 49.0)}) | cut({_rc(4.2, 8, 51.0)})"              # hoc vanh O11.6 + lo than O8.4
 for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.25), sat thanh, x <= -44 (tranh lo day)
     th += f" | add({box2((-52.6, _sy*8.5 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -8.5, 10))}) | add({box2((-52.6, 9.25 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -9.25, 12))})"
-th += f" | add(cyl(2.5, 10, segs=24) | align_z0(0) | move(-17, 0, 0))"                                  # cot do dau trong mach sac
+th += f" | add(cyl(2.5, 10, segs=24) | align_z0(0) | move(-18.2, 0, 0))"   # cach mep lo giua day (x -15) 0.7                                  # cot do dau trong mach sac
 for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap
     th += f"\n  | add({_vau(_a+60, 49.4, 52.6, 19.5, 23.5, 8)} | add({_vau(_a+60, 51.5, 52.6, 17.4, 19.6, 8)}))"
 L.append(f"than = {th} {CP2}")
