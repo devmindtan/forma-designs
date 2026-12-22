@@ -145,11 +145,26 @@ L.append(f"than = {th} {CP2}")
 for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8))):
     xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
     L.append(f"mat_{k_+1} = sphere({rr}, segs=32) | move({f(xx-rr*0.4)}, {yy}, {zz}) | mat(\"mat\", color=(0.75, 0.1, 0.1), roughness=0.2)")
-L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) {CP}")
-L.append(f"pin_18650 = {box2((-38.5,-20.5,26),(38.5,20.5,46))} | mat(\"pin\", color=(0.2,0.6,0.3), roughness=0.6)")
+# ---- MACH + PIN (kich thuoc GIA DINH, chua do) ----  Day than da kin 4 servo xoay -> mach + pin len vom, 2 tang:
+# Tang 1 (san_mach z 25.9): ESP32-S3 DevKit 69x26 (y+), PCA9685 62x25 (y-), cao ke chan cam 13.
+# Tang 2 (san_pin z 41.5, dung tren 4 cot): 2 x 18650 nam doc x giua; MPU6050 (y+), buck 5V 5A mini (y-).
+CB = '| mat("mach", color=(0.1, 0.4, 0.2), roughness=0.6)'
+COT = [(44, 0), (-44, 0), (0, 40), (0, -40)]
+_cot = " | ".join(f"add(cyl(3, 15.6, segs=32) | align_z0(25.89) | move({x}, {y}, 0) | cut(cyl(0.8, 20, segs=16) | align_z0(30) | move({x}, {y}, 0)))" for x, y in COT)
+L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) | {_cot} {CP}")
+_lo = " | ".join(f"cut(cyl(1.1, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
+L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | cut(box(30, 12, 10) | move(-30, 0, 42) | bevel(vertical, 3)) | {_lo}"
+         f" | add({box2((-30, -19.5, 43.89), (-27, 19.5, 47))}) | add({box2((27, -19.5, 43.89), (30, 19.5, 47))})"
+         f" | cut(cyl(9.5, 70, segs=48) | rot(0, 90, 0) | move(0, 9.5, 53.4)) | cut(cyl(9.5, 70, segs=48) | rot(0, 90, 0) | move(0, -9.5, 53.4)) {CP}")
+for k_, yy in enumerate((9.5, -9.5)):
+    L.append(f"pin_18650_{k_+1} = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(0, {yy}, 53.4) | mat(\"pin\", color=(0.2, 0.6, 0.3), roughness=0.6)")
+L.append(f"mpu6050 = {box2((-10.5, 23, 43.9), (10.5, 39, 47))} {CB}")
+L.append(f"buck_5v = {box2((-11, -39, 43.9), (11, -22, 49))} {CB}")
+L.append(f"esp32_s3 = {box2((-34.5, 2, 25.9), (34.5, 28, 38.9))} | mat(\"mach2\", color=(0.15, 0.15, 0.2), roughness=0.6)")
+L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
-_NO = f"cyl({RB}, 12.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 36))"
-_NI = f"cyl({RB-T}, 13.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 36))"
+_NO = f"cyl({RB}, 26.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 50))"
+_NI = f"cyl({RB-T}, 27.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 50))"
 L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} {CP}")
 head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32-S3 + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
