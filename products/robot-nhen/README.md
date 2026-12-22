@@ -13,7 +13,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 1 | than | 1 | PLA | đáy xuống; support dưới đáy quanh 4 cổ ôm |
 | 2 | nap_vom | 1 | PLA | miệng xuống; support cây bên trong vòm |
 | 3 | san_mach (4 cột) | 1 | PLA | phẳng, không support |
-| 4 | san_pin | 1 | PLA | phẳng |
+| 4 | san_pin (khung giữ hộp pin) | 1 | PLA | phẳng |
 | 5 | mat_to | 2 | PLA đỏ | không support |
 | 6 | mat_nho | 2 | PLA đỏ | không support |
 | 7 | ga_hong | 4 | PLA | vành lên; support trong hốc servo |
@@ -26,15 +26,15 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `work/tach_roi.png`.
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6) + còi 1 tay + vít
 - ESP32-S3 DevKit 69 × 26; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
-- 2 × pin 18650 + mạch sạc/bảo vệ 2S, công tắc
+- **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (GIẢ ĐỊNH 77 × 41 × 21 — gửi số đo thật), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin; mạch sạc/bảo vệ 2S, công tắc
 - Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4)
 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
-2. Mỗi chân: bắt servo nâng đùi vào ga_hong, servo gối vào dui (luồn từ lỗ bên, vít qua tai).
+2. Mỗi chân: thả servo nâng đùi vào hộp ga_hong, servo gối vào hộp dui từ phía trục (tai nằm trong rãnh), luồn dây qua khe ở đầu hộp, vít M2 qua tai.
 3. Đặt servo về 90°, bắt còi vào hốc còi trên ga_hong / dui / cang_chan (2 vít M2 + vít tâm), rồi cắm còi lên trục servo.
 4. Bắt dem_chan (TPU) chụp mũi chân, nhỏ keo.
-5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên miệng thân; pin + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
+5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên miệng thân; hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
 6. Úp nap_vom, ép 4 mắt vào lỗ (nhỏ keo).
 
 ## Tư thế (cho firmware)

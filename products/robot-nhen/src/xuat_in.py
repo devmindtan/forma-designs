@@ -9,7 +9,7 @@ D = {  # ten: (bieu thuc, xoay huong in)
     "than": (dong("than"), "rot(0, 0, 0)"),                       # day xuong, support duoi 4 co om
     "nap_vom": (dong("nap_vom"), "rot(0, 0, 0)"),                 # mieng xuong
     "san_mach": (dong("san_mach"), "rot(0, 0, 0)"),
-    "san_pin": (dong("san_pin"), "rot(0, 0, 0)"),
+    "san_pin": (dong("san_pin"), "rot(0, 0, 0)"),                  # khung giu hop pin co san
     "mat_to": (dong("mat_1"), "rot(0, 0, 0)"), "mat_nho": (dong("mat_3"), "rot(0, 0, 0)"),
     "ga_hong": (P["ga_hong"][0], "rot(0, 0, 0)"),                 # vanh len
     "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # nam nghieng, ban dui xuong

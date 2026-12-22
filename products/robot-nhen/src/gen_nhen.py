@@ -17,7 +17,7 @@ def coi_local():
 def hoc_local(extra=6):
     cx = SL/2 - SO
     return (f"box({SL+2*C}, {SW+2*C}, {SH+2*C+extra}) | move({f(cx)}, 0, {f(-(SH+extra)/2)}) | add(cyl(6.4, 12, segs=40) | align_z0(-0.5))"
-            f" | add(box({32.2+2*C}, {SW+2*C}, 3.1) | move({f(cx)}, 0, -5.55)) | add(box({32.2+2*C}, {SW+2*C}, 3.1) | move({f(cx)}, 0, -2.55))")
+            f" | add(box({32.2+2*C}, {SW+2*C}, 3.1) | move({f(cx)}, 0, -5.55)) | add(box({32.2+2*C}, {SW+2*C}, 8.1) | move({f(cx)}, 0, -3.05))")
 def vit_tai_local(L=8):
     cx = SL/2 - SO
     return f"cyl(0.8, {L}, segs=16) | align_z0({-6.8-L+0.01}) | move({f(cx+13.8)}, 0, 0) | add(cyl(0.8, {L}, segs=16) | align_z0({-6.8-L+0.01}) | move({f(cx-13.8)}, 0, 0))"
@@ -83,16 +83,16 @@ def leg_parts():
     P['coi_xoay'] = (place(coi_local(), '-z', pc, 180), CH)
     # GA HONG: tam ngang bat coi xoay (z ZB-3..ZB) + noi om servo dui (truc +y) treo duoi
     F = (XF, YF, ZF)
-    cx0, cx1 = XF - SO - C - 2.2, XF + SL - SO + C + 2.2
+    cx0, cx1 = XF - SO - C - 2.2, XF + SL/2 - SO + 16.1 + C + 2.0   # dau ngoai bao ca tai servo
     cy0 = YF - SH - C - 2.2
     cyc = (cy0 + YF - 6.8)/2; ry = (YF - 6.8 - cy0)/2
     H = hull2((RC, 0), 17.5, (cx1 - ry, cyc), ry)
     zb0 = ZF - 6.1 - C - 2.2
-    ga = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, -60, zb0-1), (120, YF-6.8, ZB+1))})"
+    ga = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, -60, zb0-1), (120, YF-0.3, ZB+1))})"
           f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           f" | cut({place('cyl(3.9, 4.6, segs=32) | align_z0(3.7) | add(box(16.8, 6.1, 1.9) | move(6, 0, 7.25))', '-z', pc, 180)})")
-    ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     # NAP KHOP HONG: kep tai servo dui, bo kin phan than servo tren tai, chi chua boss truc (lo O13)
     nh = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, YF-4.3, zb0-1), (120, YF-0.2, ZF+6.1+C-0.1))})"
@@ -106,9 +106,9 @@ def leg_parts():
     cl = [(XF - 9 + (LF+12)*i/N_, ZF - 7*math.sin(math.pi*min(max((i/N_*(LF+12)-9)/LF, 0), 1))) for i in range(N_+1)]
     wd = [17 - 4*math.sin(math.pi*i/N_) for i in range(N_+1)]
     du = plate_xz(cong(cl, wd), YP, YP+4)
-    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 5.5))"
+    du += f" | add({box2((XF+LF-21.6-C-2.0, YT+0.3, ZF-6.1-C-2.2), (XF+LF+10.6+C+2.0, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 5.5))"
     du += f" | add(cyl(11, {f(YP+3.5-(YT+6.8))}, segs=64) | rot(90, 0, 0) | {mv((XF+LF, (YP+3.5+YT+6.8)/2, ZF))} | bevel(all, 1.5))"
-    du = f"({du}) | cut({place(hoc_local(), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
+    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({box2((XF+LF-21.6-C-3, YT+SH-3, ZF-1.6), (XF+LF-21.6+2.6, YT+SH+1, ZF+1.6))}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13
     ng = (f"{box2((XF+LF-16.9-C-2.2, YT+0.2, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YT+4.3, ZF+6.1+C+2.2))} | bevel(all, 1.5)"
@@ -147,24 +147,25 @@ for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (
     L.append(f"mat_{k_+1} = sphere({rr}, segs=32) | move({f(xx-rr*0.4)}, {yy}, {zz}) | mat(\"mat\", color=(0.75, 0.1, 0.1), roughness=0.2)")
 # ---- MACH + PIN (kich thuoc GIA DINH, chua do) ----  Day than da kin 4 servo xoay -> mach + pin len vom, 2 tang:
 # Tang 1 (san_mach z 25.9): ESP32-S3 DevKit 69x26 (y+), PCA9685 62x25 (y-), cao ke chan cam 13.
-# Tang 2 (san_pin z 41.5, dung tren 4 cot): 2 x 18650 nam doc x giua; MPU6050 (y+), buck 5V 5A mini (y-).
+# Tang 2 (san_pin z 41.5, dung tren 4 cot): hop pin co san 2 x 18650 (giua); MPU6050 (y+), buck 5V 5A mini (y-).
 CB = '| mat("mach", color=(0.1, 0.4, 0.2), roughness=0.6)'
 COT = [(44, 0), (-44, 0), (0, 40), (0, -40)]
 _cot = " | ".join(f"add(cyl(3, 15.6, segs=32) | align_z0(25.89) | move({x}, {y}, 0) | cut(cyl(0.8, 20, segs=16) | align_z0(30) | move({x}, {y}, 0)))" for x, y in COT)
 L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) | {_cot} {CP}")
 _lo = " | ".join(f"cut(cyl(1.1, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
+# HOP PIN CO SAN 2 x 18650 nam canh nhau: GIA DINH 77 x 41 x 21 (nguoi dung dung hop co san 2026-12-22, chua do). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
+HPX, HPY, HPZ = 77.0, 41.0, 21.0
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | cut(box(30, 12, 10) | move(-30, 0, 42) | bevel(vertical, 3)) | {_lo}"
-         f" | add({box2((-30, -19.5, 43.89), (-27, 19.5, 47))}) | add({box2((27, -19.5, 43.89), (30, 19.5, 47))})"
-         f" | cut(cyl(9.5, 70, segs=48) | rot(0, 90, 0) | move(0, 9.5, 53.4)) | cut(cyl(9.5, 70, segs=48) | rot(0, 90, 0) | move(0, -9.5, 53.4)) {CP}")
-for k_, yy in enumerate((9.5, -9.5)):
-    L.append(f"pin_18650_{k_+1} = cyl(9.25, 65, segs=48) | rot(0, 90, 0) | move(0, {yy}, 53.4) | mat(\"pin\", color=(0.2, 0.6, 0.3), roughness=0.6)")
-L.append(f"mpu6050 = {box2((-10.5, 23, 43.9), (10.5, 39, 47))} {CB}")
-L.append(f"buck_5v = {box2((-11, -39, 43.9), (11, -22, 49))} {CB}")
+         f" | add({box2((-HPX/2-2.5, -HPY/2-2.5, 43.89), (HPX/2+2.5, HPY/2+2.5, 48))} | cut({box2((-HPX/2-0.5, -HPY/2-0.5, 43), (HPX/2+0.5, HPY/2+0.5, 49))}))"
+         f" | cut({box2((-20, -HPY/2-4, 40), (-17, HPY/2+4, 50))}) | cut({box2((17, -HPY/2-4, 40), (20, HPY/2+4, 50))}) {CP}")
+L.append(f"hop_pin = {box2((-HPX/2, -HPY/2, 43.9), (HPX/2, HPY/2, 43.9+HPZ))} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
+L.append(f"mpu6050 = {box2((-10.5, 24, 43.9), (10.5, 40, 47))} {CB}")
+L.append(f"buck_5v = {box2((-11, -40, 43.9), (11, -23, 49))} {CB}")
 L.append(f"esp32_s3 = {box2((-34.5, 2, 25.9), (34.5, 28, 38.9))} | mat(\"mach2\", color=(0.15, 0.15, 0.2), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
-_NO = f"cyl({RB}, 26.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 50))"
-_NI = f"cyl({RB-T}, 27.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 50))"
+_NO = f"cyl({RB}, 34.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 58))"
+_NI = f"cyl({RB-T}, 35.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 58))"
 L.append(f"nap_vom = {_NO} | intersect(box(300, 300, 100) | move(0, 0, 73.5)) | cut({_NI}) | {_mat} {CP}")
 head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32-S3 + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.

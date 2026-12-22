@@ -12,3 +12,5 @@
 | In được | oh.py diện tích treo | Đạt có support: vòm, ga_hong, dui |
 | Kích thước linh kiện mua | bản vẽ / đo | Chưa — GIẢ ĐỊNH |
 | In thử | — | Chưa |
+- Hộp servo bọc kín cả thân servo + tai (trước lòi cạnh và tai ra ngoài), servo lắp từ phía trục, khe luồn dây ở đầu hộp. Kiểm va chạm 5 tư thế chân: 0.
+- Dùng hộp pin 2×18650 có sẵn (GIẢ ĐỊNH 77×41×21): san_pin có khung giữ + 2 khe quai; vòm cao thêm 8 mm.
