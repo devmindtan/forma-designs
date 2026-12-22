@@ -20,7 +20,7 @@ export const SERVO = { TMAX: 0.176, WMAX: (60 * D2R) / 0.1, K: 3.0, D: 0.004 };
 export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.012 };
 
 export interface Pose { yaw: number; a: number; b: number }        // do: xoay hong, nang dui, goi
-export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03 };   // da do: xem test/nhen_test.ts
+export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -28, cl: 15, cT: 0.6, cS: 50, rf: false };   // che do leo: cung dang di cheo, gam cao hon, nhac cao hon, cham hon   // da do: xem test/nhen_test.ts
 export const NGHI: Pose = { yaw: 0, a: -11, b: -70 }, DUNG: Pose = { yaw: 0, a: -30, b: 30 };
 
 /** FK: goc (do) -> vi tri ban chan trong khung chan (mm) */
@@ -40,7 +40,7 @@ export function ik(x: number, y: number, z: number): Pose {
   return { yaw: yaw / D2R, a: a / D2R, b: (c - a) / D2R };
 }
 
-export const LANE_NAME = ["Sàn phẳng", "Dốc 10° / 20°", "Bàn lắc ±12° (thử cân bằng)", "Bậc 8 / 16 mm", "Cầu thang 30 mm × 4 (V: chế độ leo)"];
+export const LANE_NAME = ["Sàn phẳng", "Dốc 10° / 20°", "Bàn lắc ±12° (thử cân bằng)", "Bậc 8 / 16 mm", "Cầu thang lên 4 bậc + xuống 4 bậc × 30 mm (V: chế độ leo)"];
 const G_ROBOT = (0x0001 << 16) | 0x0002, G_TERRAIN = (0x0002 << 16) | 0x0001;
 
 export interface Hooks { box?(c: THREE.Vector3, h: THREE.Vector3, q: THREE.Quaternion, kind: string): THREE.Object3D | void; label?(t: string, x: number, y: number, z: number): void }
@@ -84,7 +84,10 @@ export class Sim {
       this.hooks.label?.("8 mm", 0.4, 0.03, -0.35); this.hooks.label?.("16 mm", 0.6, 0.04, -0.35);
     }
     if (this.lane === 4) {   // cau thang: 4 bac cao 30 mm, sau 150 mm, roi chieu nghi
-      for (let k = 1; k <= 4; k++) { const h = 0.03 * k, x0 = 0.25 + 0.15 * (k - 1), len = k === 4 ? 0.6 : 0.15; this.gbox(x0 + len / 2, h / 2, 0, len / 2, h / 2, 0.5, null, "obs"); }
+      // len 4 bac, chieu nghi 0.5 m, xuong 4 bac (khong con mep hut)
+      for (let k = 1; k <= 4; k++) { const h = 0.03 * k; this.gbox(0.25 + 0.15 * (k - 1) + 0.075, h / 2, 0, 0.075, h / 2, 0.5, null, "obs"); }
+      this.gbox(0.85 + 0.25, 0.06, 0, 0.25, 0.06, 0.5, null, "obs");
+      for (let k = 1; k <= 4; k++) { const h = 0.03 * (4 - k); if (h > 0) this.gbox(1.35 + 0.15 * (k - 1) + 0.075, h / 2, 0, 0.075, h / 2, 0.5, null, "obs"); }
       this.hooks.label?.("4 bậc × 30 mm", 0.5, 0.16, -0.55);
     }
     if (this.lane === 2) {   // ban lac: tam 400 x 400 dat tai goc, lac quanh 2 truc
@@ -206,15 +209,15 @@ export class Sim {
     for (const k of ["vx", "vy", "w"] as const) this.cf[k] += (this.cmd[k] - this.cf[k]) * kf;
     const amp = Math.abs(this.cf.vx) + Math.abs(this.cf.vy) + Math.abs(this.cf.w);
     const moving = this.h > 0.99 && (amp > 0.02 || this.stepping);
-    // CHE DO LEO (cau thang): than nang cao (-8/8), di song tung chan (3 chan tru), nhac 50 mm, chu ky 1.4 s
+    // CHE DO LEO: van di cheo nhu thuong, gam cao hon, nhac chan cao hon, cham hon (OPT.ca/cl/cT/cS)
     this.cb += ((this.climb ? 1 : 0) - this.cb) * Math.min(1, dt / 0.6);
-    const T = 0.55 + 0.85 * this.cb, SW = this.climb ? 0.25 : 0.5;   // chu ky (s), ti le thoi gian vung
+    const T = 0.55 + (OPT.cT - 0.55) * this.cb, SW = 0.5;   // leo: cung dang di cheo, cham hon (0.9 s)   // chu ky (s), ti le thoi gian vung
     if (moving) {
       const prev = this.phase; this.phase = (this.phase + dt / T) % 1;
       if (amp <= 0.02 && prev > this.phase) this.stepping = false;          // dung lai khi het mot chu ky
       else if (amp > 0.02) this.stepping = true;
     }
-    const STAND: Pose = { yaw: 0, a: DUNG.a + (-8 - DUNG.a) * this.cb, b: DUNG.b + (8 - DUNG.b) * this.cb };
+    const STAND: Pose = { yaw: 0, a: DUNG.a + (OPT.ca - DUNG.a) * this.cb, b: DUNG.b + (-OPT.ca - DUNG.b) * this.cb };
     const base = fk(STAND);
     // cham dat tung chan (cam bien: dong servo/cong tac dau chan tren robot that)
     for (const leg of this.legs) { leg.touch = false; this.world.contactPairsWith(leg.foot, (o) => { this.world.contactPair(leg.foot, o, (m) => { if (m.numContacts() > 0) leg.touch = true; }); }); }
@@ -222,13 +225,7 @@ export class Sim {
     // giu huong (con quay IMU): khi khong ra lenh quay, tu bu lech huong
     if (Math.abs(this.cmd.w) > 0.02 || !moving) this.hd0 = st.heading;
     else { let e = st.heading - this.hd0; e = ((e + 540) % 360) - 180; this.cf.w = Math.max(-0.4, Math.min(0.4, -e * 0.04)); }
-    // di song: doi than ra xa chan sap/dang vung (trong tam vao tam giac 3 chan tru) — 22 mm
-    let shx = 0, shy = 0;
-    if (this.climb && moving) this.legs.forEach((l, j) => {
-      const pj = (this.phase + [0, 0.5, 0.25, 0.75][j]) % 1, x0 = 1 - SW - 0.15, w = (pj - x0 + 1) % 1;
-      const k = w < SW + 0.3 ? Math.sin(Math.PI * w / (SW + 0.3)) : 0;
-      shx += 22 * k * Math.cos(l.phi * D2R); shy += 22 * k * Math.sin(l.phi * D2R);
-    });
+    const shx = 0, shy = 0;
     this.legs.forEach((leg, i) => {
       let pose: Pose;
       if (this.h < 0.99) {
@@ -237,18 +234,18 @@ export class Sim {
       } else {
         const c = Math.cos(leg.phi * D2R), s = Math.sin(leg.phi * D2R);
         const bx = base.x * c, by = base.x * s;                         // chan dung trong khung than (mm)
-        const ph = (this.phase + (this.climb ? [0, 0.5, 0.25, 0.75][i] : (i === 0 || i === 2 ? 0 : 0.5))) % 1;   // song: 0,2,1,3 lech 1/4
+        const ph = (this.phase + (i === 0 || i === 2 ? 0 : 0.5)) % 1;   // song: 0,2,1,3 lech 1/4
         // tru: ban chan lui deu (u 0.5 -> -0.5); vung: ve truoc theo duong cong em (cosin), nhac len hinh sin^2
         let u = 0, lift = 0, swing = false, q = 0;
         if (moving) {
           if (ph < 1 - SW) u = 0.5 - ph / (1 - SW);
-          else { swing = true; q = (ph - (1 - SW)) / SW; u = -0.5 * Math.cos(Math.PI * q); lift = (OPT.lift + 30 * this.cb + leg.up) * Math.sin(Math.PI * q) ** OPT.lp * Math.min(1, amp * 2 + 0.3); }
+          else { swing = true; q = (ph - (1 - SW)) / SW; u = -0.5 * Math.cos(Math.PI * q); lift = (OPT.lift + OPT.cl * this.cb + leg.up) * Math.sin(Math.PI * q) ** OPT.lp * Math.min(1, amp * 2 + 0.3); }
         }
         // thich nghi dia hinh: cuoi pha vung / pha tru ma chua cham dat -> duoi chan xuong tim mat dat (toi -40 mm);
         // cham dat som (bac cao) -> giu do cao do. Tru trung binh 4 chan de than khong tut.
         leg.air = leg.touch ? 0 : leg.air + dt;
         // phan xa vap: chan dang vung (truoc 75%) ma cham vat -> nhac cao them (toi +40 mm); het pha vung thi quen
-        leg.hit = this.climb && swing && q > 0.2 && q < 0.7 && leg.touch ? leg.hit + dt : 0;
+        leg.hit = OPT.rf && this.climb && swing && q > 0.2 && q < 0.7 && leg.touch ? leg.hit + dt : 0;
         if (leg.hit > 0.03) leg.up = Math.min(40, leg.up + 250 * dt); else if (!swing) leg.up = Math.max(0, leg.up - 60 * dt);
         if (this.h > 0.99 && moving) {
           const win = (swing && q > 0.8) || (!swing && ph < 0.12);           // quanh luc dat chan
@@ -256,7 +253,7 @@ export class Sim {
           else if (swing && q < 0.5) leg.dz += (this.legs.reduce((a, l) => a + l.dz, 0) / 4 - leg.dz) * Math.min(1, 3 * dt);
         } else leg.dz *= 1 - 0.5 * dt;
         leg.dz *= 1 - 0.3 * dt;                                            // quen dan khi da tren mat phang
-        const S = 50;                                                    // buoc toi da (mm)
+        const S = 50 + (OPT.cS - 50) * this.cb;   // leo: buoc dai hon                                                    // buoc toi da (mm)
         const fx = bx + shx + u * S * (this.cf.vx - this.cf.w * by / 100), fy = by + shy + u * S * (this.cf.vy + this.cf.w * bx / 100);
         const tz = Math.tan(this.tilt.p * D2R) * fx + Math.tan(this.tilt.r * D2R) * fy;   // mat phang dia hinh uoc tinh tai diem dat chan (ca khi vung)
         const fz = base.z + lift + tz + leg.dz;
