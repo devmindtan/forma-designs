@@ -28,4 +28,7 @@ run("di ngang trai 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vy = 
 run("di cheo 4s", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 0.7 : 0; s.cmd.vy = t > 3 ? 0.7 : 0; }, 7);
 run("cau thang len+xuong - che do leo", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.climb = t > 1; s.cmd.vx = t > 3 ? 1 : 0; }, 45);
 run("cau thang - di thuong", 4, (s, t) => { if (t > 0.5) s.mode = "dung"; s.cmd.vx = t > 3 ? 1 : 0; }, 45);
+import { OPT } from "../src/nhensim";
 run("phang - che do leo", 0, (s, t) => { if (t > 0.5) s.mode = "dung"; s.climb = t > 1; s.cmd.vx = t > 3 ? 1 : 0; }, 9);
+{ const o = { ...OPT }; Object.assign(OPT, { ca: -30, cl: 0, cS: 30, cT: 0.55 });   // mau "doc" trong lab
+  run("doc 10/20 - leo mau doc", 1, (s, t) => { if (t > 0.5) s.mode = "dung"; s.climb = t > 1; s.cmd.vx = t > 3 ? 1 : 0; }, 30); Object.assign(OPT, o); }

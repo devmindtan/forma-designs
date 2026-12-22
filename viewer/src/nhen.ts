@@ -4,7 +4,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type RAPIER from "@dimforge/rapier3d-compat";
-import { Sim, G, DUNG, F, LANE_NAME } from "./nhensim";
+import { Sim, G, DUNG, F, LANE_NAME, OPT, fk } from "./nhensim";
 
 const QS = new URLSearchParams(location.search);
 const MODEL = QS.get("path") ?? "products/robot-nhen/src/robot_nhen.forma";
@@ -141,6 +141,20 @@ $("cam").addEventListener("click", () => toggleCam());
 $("dung").addEventListener("click", (e) => { sim.mode = sim.mode === "dung" ? "nghi" : "dung"; (e.target as HTMLElement).blur(); });
 $("cb").addEventListener("click", (e) => { sim.balance = !sim.balance; $("bal").textContent = sim.balance ? "BẬT" : "TẮT"; (e.target as HTMLElement).blur(); });
 $("cl").addEventListener("click", (e) => { sim.climb = !sim.climb; $("climb").textContent = sim.climb ? "BẬT" : "TẮT"; (e.target as HTMLElement).blur(); });
+// thanh chinh che do leo: doi truc tiep OPT, co hieu luc ngay (chuyen muot qua bo loc cb/hf)
+// mau da thu trong test: cau thang = gam cao, nhac cao; doc = gam thuong (chan con du tru bu nghieng), buoc ngan
+const PRESET = { thang: { ca: -15, cl: 10, cS: 30, cT: 0.6, auto: false }, doc: { ca: -30, cl: 0, cS: 30, cT: 0.55, auto: false } };
+const SHOW: Record<string, (v: number) => string> = {
+  ca: (v) => `+${(fk(DUNG).z - fk({ yaw: 0, a: v, b: OPT.ck }).z).toFixed(0)} mm so với đi thường`, cl: (v) => `+${v} mm`, cS: (v) => `${v} mm`, cT: (v) => `${v.toFixed(2)} s`,
+};
+function leoUI() {
+  for (const k of ["ca", "cl", "cS", "cT"] as const) { ($("r-" + k) as HTMLInputElement).value = String(OPT[k]); $("v-" + k).textContent = SHOW[k](OPT[k]); }
+  ($("r-auto") as HTMLInputElement).checked = OPT.auto;
+}
+for (const k of ["ca", "cl", "cS", "cT"] as const) $("r-" + k).addEventListener("input", (e) => { OPT[k] = +(e.target as HTMLInputElement).value; leoUI(); });
+$("r-auto").addEventListener("change", (e) => { OPT.auto = (e.target as HTMLInputElement).checked; (e.target as HTMLElement).blur(); });
+for (const k of ["thang", "doc"] as const) $("p-" + k).addEventListener("click", (e) => { Object.assign(OPT, PRESET[k]); leoUI(); (e.target as HTMLElement).blur(); });
+leoUI();
 function toggleCam() { chase = !chase; orbit.enabled = !chase; if (!chase) orbit.target.copy(sim.state().pos); }
 
 // ---------- vong lap ----------

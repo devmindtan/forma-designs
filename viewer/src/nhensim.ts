@@ -20,7 +20,7 @@ export const SERVO = { TMAX: 0.176, WMAX: (60 * D2R) / 0.1, K: 3.0, D: 0.004 };
 export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.012 };
 
 export interface Pose { yaw: number; a: number; b: number }        // do: xoay hong, nang dui, goi
-export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -15, ck: 30, cl: 10, cT: 0.6, cS: 30, rf: false };   // che do leo: HA DUI -30 -> -15 (goi giu 30) = gam cao +16 mm (70 -> 86), nhac them 10 mm, buoc ngan 30 mm  // da do: xem test/nhen_test.ts
+export const OPT = { lift: 20, lp: 2, adapt: true, ki: 8, kp: 0.6, tau: 0.03, ca: -15, ck: 30, cl: 10, T: 0.45, S: 55, cT: 0.6, cS: 30, rf: false, auto: false, ht: 2 };   // T,S: di thuong (0.45 s, 55 mm: nhanh nhat ma van len doc 20°; 0.4/60 nhanh hon nhung ket doc). ca/cl/cS/cT: che do leo, chinh duoc trong lab. auto: tu ha gam khi than nghieng > ht
 export const NGHI: Pose = { yaw: 0, a: -11, b: -70 }, DUNG: Pose = { yaw: 0, a: -30, b: 30 };
 
 /** FK: goc (do) -> vi tri ban chan trong khung chan (mm) */
@@ -51,7 +51,7 @@ export class Sim {
   world: RAPIER.World; body!: RAPIER.RigidBody; legs: Leg[] = []; table?: RAPIER.RigidBody; t = 0;
   // dieu khien
   mode: "nghi" | "dung" = "dung"; h = 0;           // h: 0 = nghi, 1 = dung (chuyen tu tu)
-  cmd = { vx: 0, vy: 0, w: 0 }; cf = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; stepping = false; tilt = { p: 0, r: 0 }; ip = 0; ir = 0; hd0 = 0; climb = false; cb = 0; fp = 0; fr = 0;
+  cmd = { vx: 0, vy: 0, w: 0 }; cf = { vx: 0, vy: 0, w: 0 }; balance = true; phase = 0; stepping = false; tilt = { p: 0, r: 0 }; ip = 0; ir = 0; hd0 = 0; climb = false; cb = 0; hf = 1; fp = 0; fr = 0;
   static async init() { await RAPIER.init(); }
   constructor(public lane = 0, public hooks: Hooks = {}, startMode: "nghi" | "dung" = "nghi") {
     this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
@@ -211,13 +211,16 @@ export class Sim {
     const moving = this.h > 0.99 && (amp > 0.02 || this.stepping);
     // CHE DO LEO: van di cheo nhu thuong, gam cao hon, nhac chan cao hon, cham hon (OPT.ca/cl/cT/cS)
     this.cb += ((this.climb ? 1 : 0) - this.cb) * Math.min(1, dt / 0.6);
-    const T = 0.55 + (OPT.cT - 0.55) * this.cb, SW = 0.5;   // leo: cung dang di cheo, cham hon (0.9 s)   // chu ky (s), ti le thoi gian vung
+    const T = OPT.T + (OPT.cT - OPT.T) * this.cb, SW = 0.5;   // leo: cung dang di cheo, cham hon (0.9 s)   // chu ky (s), ti le thoi gian vung
     if (moving) {
       const prev = this.phase; this.phase = (this.phase + dt / T) % 1;
       if (amp <= 0.02 && prev > this.phase) this.stepping = false;          // dung lai khi het mot chu ky
       else if (amp > 0.02) this.stepping = true;
     }
-    const STAND: Pose = { yaw: 0, a: DUNG.a + (OPT.ca - DUNG.a) * this.cb, b: DUNG.b + (OPT.ck - DUNG.b) * this.cb };
+    // giu can bang khi gam cao: than nghieng nhieu (doc) -> tu ha gam ve dang thuong (chan con du tru de bu nghieng)
+    const tilt = Math.abs(this.tilt.p) + Math.abs(this.tilt.r);
+    this.hf += (Math.max(0, Math.min(1, 1 - (tilt - OPT.ht) / 6)) - this.hf) * Math.min(1, dt / 0.5);
+    const STAND: Pose = { yaw: 0, a: DUNG.a + (OPT.ca - DUNG.a) * this.cb * (OPT.auto ? this.hf : 1), b: DUNG.b + (OPT.ck - DUNG.b) * this.cb };
     const base = fk(STAND);
     // cham dat tung chan (cam bien: dong servo/cong tac dau chan tren robot that)
     for (const leg of this.legs) { leg.touch = false; this.world.contactPairsWith(leg.foot, (o) => { this.world.contactPair(leg.foot, o, (m) => { if (m.numContacts() > 0) leg.touch = true; }); }); }
@@ -253,7 +256,7 @@ export class Sim {
           else if (swing && q < 0.5) leg.dz += (this.legs.reduce((a, l) => a + l.dz, 0) / 4 - leg.dz) * Math.min(1, 3 * dt);
         } else leg.dz *= 1 - 0.5 * dt;
         leg.dz *= 1 - 0.3 * dt;                                            // quen dan khi da tren mat phang
-        const S = 50 + (OPT.cS - 50) * this.cb;   // leo: buoc dai hon                                                    // buoc toi da (mm)
+        const S = OPT.S + (OPT.cS - OPT.S) * this.cb;   // leo: buoc dai hon                                                    // buoc toi da (mm)
         const fx = bx + shx + u * S * (this.cf.vx - this.cf.w * by / 100), fy = by + shy + u * S * (this.cf.vy + this.cf.w * bx / 100);
         const tz = Math.tan(this.tilt.p * D2R) * fx + Math.tan(this.tilt.r * D2R) * fy;   // mat phang dia hinh uoc tinh tai diem dat chan (ca khi vung)
         const fz = base.z + lift + tz + leg.dz;

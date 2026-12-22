@@ -33,6 +33,14 @@
     <div class="row"><button id="dung">⏻ Nghỉ / Đứng (Space)</button></div>
     <div class="row"><button id="cb">⚖ Cân bằng IMU (B): <b id="bal">BẬT</b></button></div>
     <div class="row"><button id="cl">🧗 Chế độ leo (V): <b id="climb">TẮT</b></button></div>
+    <div id="leo" style="font-size:12px">
+      <label>Gầm cao: <b id="v-ca"></b> <input type="range" id="r-ca" min="-30" max="-10" step="1"></label>
+      <label>Nhấc chân thêm: <b id="v-cl"></b> <input type="range" id="r-cl" min="0" max="25" step="1"></label>
+      <label>Độ dài bước: <b id="v-cS"></b> <input type="range" id="r-cS" min="15" max="60" step="1"></label>
+      <label>Chu kỳ bước: <b id="v-cT"></b> <input type="range" id="r-cT" min="0.4" max="0.8" step="0.05"></label>
+      <label><input type="checkbox" id="r-auto"> Tự hạ gầm khi nghiêng (giữ cân bằng)</label>
+      <div class="row"><button id="p-thang">Mẫu: cầu thang</button><button id="p-doc">Mẫu: dốc</button></div>
+    </div>
     <label>Khu thử (phím 1–4): <span id="lane"></span></label>
     <div class="row">
       <button data-lane="0">Phẳng</button>
