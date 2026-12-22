@@ -5,7 +5,7 @@
 #   coi 1 tay: mat tren coi cao 8 so voi mat servo.
 import sys, math
 SL, SW, SH, SO = 22.8, 12.2, 22.7, 5.9
-HORN, C = 8.0, 0.3
+HORN, C = 8.0, 0.4   # C: khe hoc servo moi phia (0.3 -> 0.4: nguoi dung 2026-12-22, may in sai so lon)
 def f(v): return f"{v:.3f}"
 def mv(p): return f"move({f(p[0])}, {f(p[1])}, {f(p[2])})"
 def servo_local():
@@ -21,10 +21,16 @@ def hoc_local(extra=6):
 def vit_tai_local(L=8):
     cx = SL/2 - SO
     return f"cyl(0.8, {L}, segs=16) | align_z0({-6.8-L+0.01}) | move({f(cx+13.8)}, 0, 0) | add(cyl(0.8, {L}, segs=16) | align_z0({-6.8-L+0.01}) | move({f(cx-13.8)}, 0, 0))"
+def khe_day_local(sgn=1, L=22):
+    """KHE THOAT DAY servo (GIA DINH: day SG90 ra o dau xa truc, sat day than; day det 3 soi ~3.2 x 1.1).
+    Khe 6.5 x 6.5 quanh cho day ra (>= 1.5 mm moi phia cho sai so may in), keo dai L theo y cuc bo (sgn) de xuyen ra ngoai vo."""
+    x0 = SL - SO
+    y0, y1 = (-3.25, L) if sgn > 0 else (-L, 3.25)
+    return f"box(6.5, {f(y1-y0)}, 6.5) | move({f(x0)}, {f((y0+y1)/2)}, {f(-SH+2.25)}) | bevel(vertical, 1.5)"
 def lo_coi_local():
     """Lo cua truc custom: then hoa 21 rang (an vao truc SG90, GIA DINH Ø4.9) sau 3.8 + lo vit M2 O2.3 + lo dau vit O5 tu mat ngoai."""
-    return (f"gear(teeth=21, module=0.215, h=3.9) | move(0, 0, {4.2+1.95})"
-            f" | add(cyl(1.15, 6, segs=20) | align_z0(7.9)) | add(cyl(2.6, 30, segs=24) | align_z0(9.5))")
+    return (f"gear(teeth=21, module=0.229, h=3.9) | move(0, 0, {4.2+1.95})"
+            f" | add(cyl(1.3, 6, segs=20) | align_z0(7.9)) | add(cyl(2.6, 30, segs=24) | align_z0(9.5))")
 def hub_local():
     return f"cyl(5.5, {HORN+0.3-4.3:.2f}, segs=48) | align_z0(4.3)"
 R = {'+x': 'rot(0, 90, 0)', '-x': 'rot(0, -90, 0)', '+y': 'rot(-90, 0, 0)', '-y': 'rot(90, 0, 0)', '+z': 'rot(0, 0, 0)', '-z': 'rot(180, 0, 0)'}
@@ -99,7 +105,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
-    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(1), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
     _x2 = cx1 - ry; _t = (XF - RC)/(_x2 - RC)
     global YE
@@ -125,8 +131,8 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     du += f" | add({plate_xz(hull2((XF, ZF), 8, (XF+30.5, ZF), 6), YE-0.9-4, YE-0.9)})"
     du += f" | add({plate_xz(hull2((XF+30.5, ZF+2.5), 4.5, (XF+30.5, ZF-2.5), 4.5), YE-4.9, YP+4)})"
     du += f" | add(cyl(5, 2.0, segs=48) | rot(90, 0, 0) | {mv((XF+LF, YK+4.0, ZF))})"                # vai chot goi (mat YP+5)
-    du = f"({du}) | cut(cyl(1.7, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK, ZF))})"
-    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({place(hub_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
+    du = f"({du}) | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK, ZF))})"
+    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({place(khe_day_local(-1), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({place(hub_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13
     ng = (f"{box2((XF+LF-16.9-C-2.2, YT+0.2, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YT+4.3, ZF+6.1+C+2.2))} | bevel(all, 1.5)"
@@ -145,7 +151,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     # cang U goi: ma sau quanh vit M3 sau servo goi + cau noi duoi goi (ngoai tam hop servo)
     cg += f" | add({plate_xz(hull2((XF+LF, ZF), 8, (XF+LF, ZF-36), 5.5), YK+5.4, YK+9.4)})"
     cg += f" | add({plate_xz(hull2((XF+LF+2.5, ZF-36), 4.5, (XF+LF-2.5, ZF-36), 4.5), YC-8.8, YK+9.4)})"
-    cg += f" | cut(cyl(1.7, 8, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK+11, ZF))})"
+    cg += f" | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK+11, ZF))})"
     cg += f" | add(cyl(9.6, 9.3, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-4.5, ZF))})"
     cg = f"({cg}) | add({place(hub_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
@@ -174,6 +180,10 @@ for phi in (45, 135, 225, 315):
     th += f"\n  | add(({box2((RC-16.9-C-2, -9, -0.1), (RC+SO+C+2, 9, 4.3-C))}) | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)}) | cut({place(vit_tai_local(10), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
     th += f"\n  | add(cyl(14.4, 3.7, segs=72) | align_z0(-6.1) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
+for phi in (45, 135, 225, 315):   # LO DAY moi chan: 2 day (servo dui + goi) kem DAU CAM 7.6 x 2.5 lot qua; 13 x 7 bo tron (du sai so may in)
+    for sg in (1, -1):              # chan ben phai la guong -> lo ca 2 phia cho chung 1 thiet ke than
+        _a = math.radians(phi + sg*35)
+        th += f"\n  | cut(box(6, 7, 10) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(3, 0, 0)) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(-3, 0, 0)) | rot(0, 0, {phi + sg*35 + 90:.1f}) | move({f(40*math.cos(_a))}, {f(40*math.sin(_a))}, 0))"
 th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"
 th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, segs=96) | align_z0(7.8)))"     # lo luon day
 L.append(f"than = {th} {CP2}")

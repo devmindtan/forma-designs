@@ -47,6 +47,25 @@ Khởi động: ra lệnh góc nghỉ trước rồi đứng dậy từ từ 1�
 ## Mạch
 I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11 (xoay, đùi, gối). Servo cấp từ hạ áp 5–6 V 5 A, không cấp từ ESP32.
 
+## Đi dây (nháp 2026-12-22)
+
+- Dây servo đùi: ra khe dưới gá hông → luồn vào thân qua lỗ ô-van đáy thân cạnh chân đó.
+- Dây servo gối: ra khe trên đùi (gần hông) → dọc mặt trên đùi, bó bằng 1–2 dây rút nhỏ (2.5 mm) quanh đùi → cùng lỗ ô-van.
+- Dây servo xoay: nằm sẵn trong thân. Chừa dây chùng ~3 cm ở mỗi khớp cho biên độ xoay ±40° / gập gối.
+- Vị trí dây ra của SG90 (đầu xa trục, sát đáy) là GIẢ ĐỊNH — đo servo thật trước khi in.
+
+## Khe hở lắp ghép (cho máy in sai số lớn)
+
+| Chỗ | Khe |
+|---|---|
+| Hốc servo | 0.4 mm/phía |
+| Lỗ quay quanh vít M3 | Ø3.6 (0.3/phía) |
+| Lỗ mồi M3 (vặn ren vào nhựa) | Ø2.6 |
+| Lỗ vít M2 còi | Ø2.6 |
+| Then hoa lỗ còi (ăn trục SG90) | +0.15 bán kính — in thử 1 mẫu trước; lỏng thì nhỏ keo |
+| Vai chốt ↔ má càng U | 0.4 |
+| Khe dây / lỗ dây | 6.5 × 6.5 / 13 × 7 |
+
 ## Giới hạn đã biết
 - Kích thước servo/mạch là giả định → in thử 1 ga_hong + 1 servo trước.
 - SG90 bánh răng nhựa: dư mô-men ~2 lần khi đi; dễ mẻ răng khi rơi.
