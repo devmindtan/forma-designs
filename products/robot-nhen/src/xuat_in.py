@@ -14,7 +14,7 @@ D = {  # ten: (bieu thuc, xoay huong in)
     "ga_hong": (P["ga_hong"][0], "rot(0, 0, 0)"),                 # vanh len
     "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # nam nghieng, ban dui xuong
     "cang_chan": (P["cang_chan"][0], "rot(90, 0, 0)"),            # nam phang
-    "dem_chan": (P["dem_chan"][0], "rot(180, 0, 0)"),             # mat phang xuong (in TPU)
+    "dem_chan": (P["dem_chan_in"][0], "rot(0, 0, 0)"),           # mieng ong xuong, dau bi len (in TPU)
 }
 for k, (e, r) in D.items():
     open(os.path.join(out, f"robot_nhen_{k}.forma"), "w").write(f"p__{k} = ({e}) | {r} | align_z0(0)\n")

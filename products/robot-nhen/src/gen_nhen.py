@@ -126,8 +126,14 @@ def leg_parts():
     cg = f"({cg}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
     P['coi_goi'] = (quay_y(quay_y(place(coi_local(), '-y', K, 180), K, A_T), F, A_F), CH)
-    foot = f"sphere(5.5, segs=32) | {mv((XF+LF+0.3, YC-3, ZF-LT-2.5))} | cut(box(14, 14, 6) | {mv((XF+LF+0.3, YC-3, ZF-LT+3))}) | cut({_cg0})"
+    # DEM CHAN (TPU): ong bao mui cang chan + dau bi, cung truc voi doan cuoi cang chan
+    (xa, za), (xb, zb_) = cl[-4], cl[-1]
+    dx, dz = xb - xa, zb_ - za; n_ = math.hypot(dx, dz); dx, dz = dx/n_, dz/n_
+    tip = (xb + dx*1.0, YC-3, zb_ + dz*1.0)
+    foot = (f"cyl(6.2, 10, segs=48) | rot(0, {math.degrees(math.atan2(dx, dz)):.3f}, 0) | {mv((tip[0]-dx*5, tip[1], tip[2]-dz*5))}"
+            f" | add(sphere(6.2, segs=48) | rot(11, 7, 3.7) | {mv(tip)}) | cut({_cg0})")
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
+    P['dem_chan_in'] = (f"({foot}) | move({f(-tip[0])}, {f(-tip[1])}, {f(-tip[2])}) | rot(0, {-math.degrees(math.atan2(dx, dz)):.3f}, 0)", CF)   # huong in: mieng ong xuong
     return P
 L = []
 for i, phi in enumerate((45, 135, 225, 315)):
