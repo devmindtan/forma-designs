@@ -40,7 +40,7 @@ PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `work/tach_roi.png`.
 ## Tư thế (cho firmware)
 | Tư thế | Đùi | Gối (so với đùi) |
 |---|---|---|
-| Đứng | −40° | +40° |
+| Đứng | −30° | +30° |
 | Nghỉ (thân chạm đất) | −11° | −70° |
 Khởi động: ra lệnh góc nghỉ trước rồi đứng dậy từ từ 1–2 s; tắt: hạ về nghỉ rồi mới ngắt PWM.
 
@@ -51,3 +51,8 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 - Kích thước servo/mạch là giả định → in thử 1 ga_hong + 1 servo trước.
 - SG90 bánh răng nhựa: dư mô-men ~2 lần khi đi; dễ mẻ răng khi rơi.
 - Khớp nâng đùi/gối chỉ đỡ một phía (trục servo).
+
+## Khớp càng chữ U (nháp 2026-12-22)
+- Khớp nâng đùi và khớp gối kẹp servo **hai bên**: má trước ăn then hoa trục servo, má sau xoay quanh **vít M3 × 10** đồng trục ở lưng servo (lỗ má Ø3.4, lỗ mồi Ø2.6 trên vai chốt Ø10). Cần 8 vít M3 × 10 (GIẢ ĐỊNH).
+- Lắp: đặt servo vào hộp → luồn má trước vào trục, vặn vít M2 tâm trục → vặn vít M3 qua má sau vào vai chốt (không siết chết).
+- In đùi/cẳng chân nằm trên má trước, **cần support dưới má sau và cầu nối**.

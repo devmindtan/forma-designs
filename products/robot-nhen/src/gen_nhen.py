@@ -71,7 +71,7 @@ LF, LT = 60.0, 80.0          # dui (truc-truc), cang chan (truc goi -> dau ban c
 YP = YF + HORN               # mat trong ban dui
 YT = YP - 23.2               # mat servo goi (truc huong -y, than y YT..YT+22.7)
 YC = YT - HORN               # mat ngoai ban cang chan (phia trong)
-A_F, A_T = [float(a.split('=')[1]) for a in sys.argv if a.startswith('af=')] or [-40.0], [float(a.split('=')[1]) for a in sys.argv if a.startswith('at=')] or [40.0]
+A_F, A_T = [float(a.split('=')[1]) for a in sys.argv if a.startswith('af=')] or [-30.0], [float(a.split('=')[1]) for a in sys.argv if a.startswith('at=')] or [30.0]
 A_F, A_T = A_F[0], A_T[0]   # tu the dung: dui nang 50 do, cang 50 (gap them de NGHI), cang chan thang dung
 CP = '| mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
 CP2 = '| mat("pla2", color=(0.55, 0.57, 0.6), roughness=0.5)'
@@ -95,6 +95,12 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
     ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
+    # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
+    _x2 = cx1 - ry; _t = (XF - RC)/(_x2 - RC)
+    global YE
+    YE = (-17.5)*(1-_t) + (cyc - ry)*_t - 0.4
+    ga += f" | add(cyl(5, 3.0, segs=48) | rot(90, 0, 0) | {mv((XF, YE+1.0, ZF))})"                      # vai chot sau (mat ty YE-0.5)
+    ga += f" | cut(cyl(1.3, 9, segs=24) | rot(90, 0, 0) | {mv((XF, YE+4.0, ZF))})"                     # lo moi vit M3 (truc xoay)
     P['ga_hong'] = (ga, CP2)
     # NAP KHOP HONG: kep tai servo dui, bo kin phan than servo tren tai, chi chua boss truc (lo O13)
     nh = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, YF-4.3, zb0-1), (120, YF-0.2, ZF+6.1+C-0.1))})"
@@ -106,6 +112,11 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     # DUI (gon, theo mau): thanh thang dang vien thuoc F -> K + hop servo goi bo tron o dau, khong chi tiet thua
     du = plate_xz(hull2((XF, ZF), 10, (XF+LF, ZF), 11), YP, YP+4)
     du += f" | add({plate_xz(hull2((XF+LF-15, ZF), 9.0, (XF+LF+4, ZF), 9.0), YT+0.3, YP+3.5)})"
+    # cang U (theo mau): ma sau quay quanh vit M3 dong truc o lung servo dui + cau noi ngoai tam quet ga hong
+    du += f" | add({plate_xz(hull2((XF, ZF), 8, (XF+29, ZF), 6), YE-0.9-4, YE-0.9)})"
+    du += f" | add({plate_xz(hull2((XF+29, ZF+3.5), 3.5, (XF+29, ZF-3.5), 3.5), YE-4.9, YP+2)})"
+    du += f" | add(cyl(5, 2.0, segs=48) | rot(90, 0, 0) | {mv((XF+LF, YP+4.0, ZF))})"                # vai chot goi (mat YP+5)
+    du = f"({du}) | cut(cyl(1.7, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YP, ZF))})"
     du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({box2((XF+LF-21.6-C-3, YT+SH-3, ZF-1.6), (XF+LF-21.6+2.6, YT+SH+1, ZF+1.6))}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({place(hub_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13
@@ -120,6 +131,10 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     cl = [(XF+LF, ZF + 2 - (LT+2)*i/N_) for i in range(N_+1)]
     cg = plate_xz(hull2((XF+LF, ZF), 9.5, (XF+LF, ZF-LT+4), 4.0), YC-9, YC-3)       # lui ra 3 mm: gap goi sau khong cham ga hong
     _cg0 = cg
+    # cang U goi: ma sau quanh vit M3 sau servo goi + cau noi duoi goi (ngoai tam hop servo)
+    cg += f" | add({plate_xz(hull2((XF+LF, ZF), 8, (XF+LF, ZF-36), 5.5), YP+5.4, YP+9.4)})"
+    cg += f" | add({plate_xz(hull2((XF+LF+3, ZF-36), 3, (XF+LF-3, ZF-36), 3), YC-8, YP+9.4)})"
+    cg += f" | cut(cyl(1.7, 8, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YP+11, ZF))})"
     cg += f" | add(cyl(9.5, 9, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-4.5, ZF))})"
     cg = f"({cg}) | add({place(hub_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
