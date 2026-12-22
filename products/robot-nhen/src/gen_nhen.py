@@ -11,7 +11,7 @@ def mv(p): return f"move({f(p[0])}, {f(p[1])}, {f(p[2])})"
 def servo_local():
     cx = SL/2 - SO
     return (f"box({SL}, {SW}, {SH}) | move({f(cx)}, 0, {-SH/2}) | add(box(32.2, {SW}, 2.5) | move({f(cx)}, 0, -5.55))"
-            f" | add(cyl(5.9, 4, segs=40) | align_z0(-0.01)) | add(cyl(2.4, 4, segs=24) | align_z0(3.99))")
+            f" | add(cyl(5.9, 4, segs=40) | align_z0(-0.01)) | add(gear(teeth=21, module=0.215, h=4) | move(0, 0, 5.99))")
 def coi_local():
     return "cyl(3.6, 4, segs=32) | align_z0(4) | add(box(16, 5.5, 1.5) | move(6, 0, 7.25) | bevel(vertical, 2))"
 def hoc_local(extra=6):
@@ -22,8 +22,11 @@ def vit_tai_local(L=8):
     cx = SL/2 - SO
     return f"cyl(0.8, {L}, segs=16) | align_z0({-6.8-L+0.01}) | move({f(cx+13.8)}, 0, 0) | add(cyl(0.8, {L}, segs=16) | align_z0({-6.8-L+0.01}) | move({f(cx-13.8)}, 0, 0))"
 def lo_coi_local():
-    return (f"cyl(0.8, 10, segs=16) | align_z0({HORN-1}) | move(7, 0, 0) | add(cyl(0.8, 10, segs=16) | align_z0({HORN-1}) | move(11, 0, 0))"
-            f" | add(cyl(2.6, 30, segs=24) | align_z0({HORN-1}))")
+    """Lo cua truc custom: then hoa 21 rang (an vao truc SG90, GIA DINH Ø4.9) sau 3.8 + lo vit M2 O2.3 + lo dau vit O5 tu mat ngoai."""
+    return (f"gear(teeth=21, module=0.215, h=3.9) | move(0, 0, {4.2+1.95})"
+            f" | add(cyl(1.15, 6, segs=20) | align_z0(7.9)) | add(cyl(2.6, 30, segs=24) | align_z0(9.5))")
+def hub_local():
+    return f"cyl(5.5, {HORN+0.3-4.3:.2f}, segs=48) | align_z0(4.3)"
 R = {'+x': 'rot(0, 90, 0)', '-x': 'rot(0, -90, 0)', '+y': 'rot(-90, 0, 0)', '-y': 'rot(90, 0, 0)', '+z': 'rot(0, 0, 0)', '-z': 'rot(180, 0, 0)'}
 def place(expr, d, p, spin=0): return f"({expr}) | rot(0, 0, {spin}) | {R[d]} | {mv(p)}"
 def box2(lo, hi):
@@ -80,7 +83,6 @@ def leg_parts():
     P = {}
     pc = (RC, 0, 0)
     P['servo_xoay'] = (place(servo_local(), '-z', pc, 180), CS)
-    P['coi_xoay'] = (place(coi_local(), '-z', pc, 180), CH)
     # GA HONG: tam ngang bat coi xoay (z ZB-3..ZB) + noi om servo dui (truc +y) treo duoi
     F = (XF, YF, ZF)
     cx0, cx1 = XF - SO - C - 2.2, XF + SL/2 - SO + 16.1 + C + 2.0   # dau ngoai bao ca tai servo
@@ -91,15 +93,14 @@ def leg_parts():
     ga = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, -60, zb0-1), (120, YF-0.3, ZB+1))})"
           f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
-          f" | cut({place('cyl(3.9, 4.6, segs=32) | align_z0(3.7) | add(box(16.8, 6.1, 1.9) | move(6, 0, 7.25))', '-z', pc, 180)})")
-    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
+          )
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     # NAP KHOP HONG: kep tai servo dui, bo kin phan than servo tren tai, chi chua boss truc (lo O13)
     nh = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, YF-4.3, zb0-1), (120, YF-0.2, ZF+6.1+C-0.1))})"
           f" | cut(cyl(6.5, 10, segs=48) | rot(90, 0, 0) | {mv((XF, YF, ZF))}) | cut({place(vit_tai_local(30), '+y', (XF, YF+20, ZF), 0)}) | cut({place(hoc_local(0), '+y', F, 0)})"
           f" | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-3.5)}) | move({RC}, 0, 0))")
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
-    P['coi_dui'] = (place(coi_local(), '+y', F, 0), CH)
     # DUI (tu the thang: nam ngang theo +x): ban cong vut len, bat coi dui o goc, om servo goi o dau
     K = (XF + LF, YT, ZF)
     N_ = 24
@@ -108,7 +109,7 @@ def leg_parts():
     du = plate_xz(cong(cl, wd), YP, YP+4)
     du += f" | add({box2((XF+LF-21.6-C-2.0, YT+0.3, ZF-6.1-C-2.2), (XF+LF+10.6+C+2.0, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 5.5))"
     du += f" | add(cyl(11, {f(YP+3.5-(YT+6.8))}, segs=64) | rot(90, 0, 0) | {mv((XF+LF, (YP+3.5+YT+6.8)/2, ZF))} | bevel(all, 1.5))"
-    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({box2((XF+LF-21.6-C-3, YT+SH-3, ZF-1.6), (XF+LF-21.6+2.6, YT+SH+1, ZF+1.6))}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
+    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({box2((XF+LF-21.6-C-3, YT+SH-3, ZF-1.6), (XF+LF-21.6+2.6, YT+SH+1, ZF+1.6))}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({place(hub_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     P['dui'] = (quay_y(du, F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13
     ng = (f"{box2((XF+LF-16.9-C-2.2, YT+0.2, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YT+4.3, ZF+6.1+C+2.2))} | bevel(all, 1.5)"
@@ -118,14 +119,13 @@ def leg_parts():
     P['servo_goi'] = (quay_y(place(servo_local(), '-y', K, 180), F, A_F), CS)
     # CANG CHAN (tu the thang: thang xuong tu goi): thon dan, dau cong ra ngoai nhu chan nhen, bi cao su o dau
     N_ = 30
-    cl = [(XF+LF + 14*math.sin(math.pi*0.9*i/N_) - 4*i/N_, ZF + 2 - (LT+2)*i/N_) for i in range(N_+1)]
+    cl = [(XF+LF + 11*math.sin(math.pi/2*min(i/N_/0.62, 1)), ZF + 2 - (LT+2)*i/N_) for i in range(N_+1)]   # cong o tren, 38% cuoi THANG (dung: thang dung)
     wd = [18 - 12*(i/N_)**0.8 for i in range(N_+1)]
     cg = plate_xz(cong(cl, wd), YC-6, YC)
     _cg0 = cg
     cg += f" | add(cyl(9.5, 6, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-3, ZF))})"
-    cg = f"({cg}) | cut({place(lo_coi_local(), '-y', K, 180)})"
+    cg = f"({cg}) | add({place(hub_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
-    P['coi_goi'] = (quay_y(quay_y(place(coi_local(), '-y', K, 180), K, A_T), F, A_F), CH)
     # DEM CHAN (TPU): ong bao mui cang chan + dau bi, cung truc voi doan cuoi cang chan
     (xa, za), (xb, zb_) = cl[-4], cl[-1]
     dx, dz = xb - xa, zb_ - za; n_ = math.hypot(dx, dz); dx, dz = dx/n_, dz/n_
@@ -137,8 +137,9 @@ def leg_parts():
     return P
 L = []
 for i, phi in enumerate((45, 135, 225, 315)):
-    for k, (e, col) in leg_parts().items():
-        L.append(f"{k}_{i+1} = ({e}) | rot(0, 0, {phi}) {col}")
+    for k, (e, col) in [kv for kv in leg_parts().items() if not kv[0].endswith("_in")]:
+        mi = " | scale(1, -1, 1)" if phi > 180 else ""      # chan ben phai = doi xung guong chan ben trai (khong xoay chong chong)
+        L.append(f"{k}_{i+1} = ({e}){mi} | rot(0, 0, {phi}) {col}")
 # THAN: tru tron R55 (day + thanh, cao 26), 4 hoc servo xoay + gia do tai; SAN PIN (z 26); NAP VOM
 th = f"cyl({RB}, 26, segs=96) | align_z0({-T}) | cut(cyl({RB-T}, 30, segs=96) | align_z0(0))"
 for phi in (45, 135, 225, 315):

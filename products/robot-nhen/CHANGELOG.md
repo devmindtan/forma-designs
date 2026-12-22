@@ -14,3 +14,5 @@
 | In thử | — | Chưa |
 - Hộp servo bọc kín cả thân servo + tai (trước lòi cạnh và tai ra ngoài), servo lắp từ phía trục, khe luồn dây ở đầu hộp. Kiểm va chạm 5 tư thế chân: 0.
 - Dùng hộp pin 2×18650 có sẵn (GIẢ ĐỊNH 77×41×21): san_pin có khung giữ + 2 khe quai; vòm cao thêm 8 mm.
+- Bỏ còi servo: trục custom (moay ơ Ø11 in liền, lỗ then hoa 21 răng GIẢ ĐỊNH Ø4.9, vít M2 tâm). Cẳng chân: đoạn cuối 38% thẳng, đứng thì thẳng đứng. Nghỉ: đùi −6°, gối −70°.
+- Chân phải = gương chân trái (hết kiểu chong chóng); file in tách _trai/_phai.
