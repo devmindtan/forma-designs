@@ -67,9 +67,13 @@ def leg_parts():
     F = (XF, YF, ZF)
     cx0, cx1 = XF - SO - C - 2.2, XF + SL - SO + C + 2.2
     cy0 = YF - SH - C - 2.2
+    vanh = (f"cyl(17.5, 3, segs=72) | align_z0({f(ZB-3)}) | move({RC}, 0, 0)"
+            f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)))"
+            f" | bevel(top_rim, 0.6)")
     ga = (f"extrude2d([({f(RC-9)},-9),({f(cx1)},-9),({f(cx1)},9),({f(RC-9)},9)], {f(ZB-3)}, {f(ZB)}) | bevel(vertical, 4)"
           f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 4.0))"
           f" | add(cyl(8.2, {f(YF-6.8-cy0)}, segs=64) | rot(90, 0, 0) | {mv((XF, (YF-6.8+cy0)/2, ZF))} | bevel(all, 1.5))")
+    ga = f"({ga}) | add({vanh})"
     ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     # NAP KHOP HONG: kep tai servo dui, bo kin phan than servo tren tai, chi chua boss truc (lo O13)
@@ -117,6 +121,7 @@ for i, phi in enumerate((45, 135, 225, 315)):
 th = f"cyl({RB}, 26, segs=96) | align_z0({-T}) | cut(cyl({RB-T}, 30, segs=96) | align_z0(0))"
 for phi in (45, 135, 225, 315):
     th += f"\n  | add(({box2((RC-16.9-C-2, -9, -0.1), (RC+SO+C+2, 9, 4.3-C))}) | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)}) | cut({place(vit_tai_local(10), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
+    th += f"\n  | add(cyl(14.4, 3.7, segs=72) | align_z0(-6.1) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
 th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"
 th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, segs=96) | align_z0(7.8)))"     # lo luon day
