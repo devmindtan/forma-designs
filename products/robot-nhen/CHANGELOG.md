@@ -1,5 +1,18 @@
 # CHANGELOG — robot-nhen
 
+## v1.0.2 — 2026-12-22
+
+- Khớp gối: mọi mặt tròn (hộp servo gối, má càng trước/sau, vòng đỡ) đồng tâm trục gối, cùng R11 — hết bậc khuyết do hộp servo R9 lệch tâm 6.5. Khớp hông: 2 má đùi cùng R10.
+- Đùi + cẳng chân đổi hình: **không lắp lẫn với v1.0.1** (in lại cả bộ chân).
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm | quét 7 tư thế | Đạt (0) |
+| 14 file in 1 khối | tách thành phần STL | Đạt |
+| Mặt tròn ở khớp liền, đồng tâm | render 4 góc chân lắp | Đạt |
+| GLB lắp ráp đủ | đếm node | Đạt (41) |
+| Linh kiện mua / in thử | — | Chưa |
+
 ## v1.0.1 — 2026-12-22
 
 - Sửa file in thân (thiếu hốc servo, lỗ dây, gá do xuat_in chỉ lấy dòng đầu) — **không dùng file thân v1.0.0**.
