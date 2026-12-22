@@ -32,6 +32,14 @@ def box2(lo, hi):
 def quay_y(e, c, a): return f"({e}) | move({f(-c[0])}, {f(-c[1])}, {f(-c[2])}) | rot(0, {a}, 0) | {mv(c)}"
 def plate_xz(pts, y0, y1):   # ban mong trong mat (x,z), day theo y tu y0..y1
     return f"extrude2d([{', '.join(f'({f(x)},{f(z)})' for x, z in pts)}], {f(-y1)}, {f(-y0)}) | rot(90, 0, 0)"
+def cong(cl, w):
+    """cl: list (x,z) duong tam, w: list be rong -> polygon kin (x,z)."""
+    L_, R_ = [], []
+    for i, (x, z) in enumerate(cl):
+        a = cl[max(i-1, 0)]; b = cl[min(i+1, len(cl)-1)]
+        dx, dz = b[0]-a[0], b[1]-a[1]; n = math.hypot(dx, dz); nx, nz = -dz/n, dx/n
+        L_.append((x+nx*w[i]/2, z+nz*w[i]/2)); R_.append((x-nx*w[i]/2, z-nz*w[i]/2))
+    return L_ + R_[::-1]
 # ---------------- kich thuoc ----------------
 RB, T = 55.0, 2.5            # than tron R55, thanh 2.5
 RC = 40.0                    # truc servo xoay hong (coxa, truc z) cach tam 40
@@ -59,26 +67,32 @@ def leg_parts():
     cx0, cx1 = XF - SO - C - 2.2, XF + SL - SO + C + 2.2
     cy0 = YF - SH - C - 2.2
     ga = (f"extrude2d([({f(RC-9)},-9),({f(cx1)},-9),({f(cx1)},9),({f(RC-9)},9)], {f(ZB-3)}, {f(ZB)}) | bevel(vertical, 4)"
-          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 1.2))")
+          f" | add({box2((cx0, cy0, ZF-6.1-C-2.2), (cx1, YF-6.8, ZB-0.01))} | bevel(all, 3.0))")
     ga = f"({ga}) | cut({place(hoc_local(), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     P['ga_hong'] = (ga, CP2)
     P['servo_dui'] = (place(servo_local(), '+y', F, 0), CS)
     P['coi_dui'] = (place(coi_local(), '+y', F, 0), CH)
     # DUI (tu the thang: nam ngang theo +x): ban cong vut len, bat coi dui o goc, om servo goi o dau
     K = (XF + LF, YT, ZF)
-    du = plate_xz([(XF-8, ZF-7), (XF+LF-14, ZF-9), (XF+LF+8, ZF-6), (XF+LF+8, ZF+6), (XF+LF-14, ZF+9), (XF-8, ZF+7)], YP, YP+5)
-    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+0.5, ZF+6.1+C+2.2))} | bevel(all, 1.2))"
+    N_ = 24
+    cl = [(XF - 9 + (LF+12)*i/N_, ZF - 7*math.sin(math.pi*min(max((i/N_*(LF+12)-9)/LF, 0), 1))) for i in range(N_+1)]
+    wd = [17 - 4*math.sin(math.pi*i/N_) for i in range(N_+1)]
+    du = plate_xz(cong(cl, wd), YP, YP+4)
+    du += f" | add({box2((XF+LF-16.9-C-2.2, YT+6.8, ZF-6.1-C-2.2), (XF+LF+SO+C+2.2, YP+3.5, ZF+6.1+C+2.2))} | bevel(all, 3.0))"
     du = f"({du}) | cut({place(hoc_local(), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
-    du += f" | cut(box(26, 4, 8) | {mv((XF+LF/2-6, YP+5, ZF))} | bevel(vertical, 3))"     # ranh trang tri / giam nhua
     P['dui'] = (quay_y(du, F, A_F), CP)
     P['servo_goi'] = (quay_y(place(servo_local(), '-y', K, 180), F, A_F), CS)
     # CANG CHAN (tu the thang: thang xuong tu goi): thon dan, dau cong ra ngoai nhu chan nhen, bi cao su o dau
-    cg = plate_xz([(XF+LF-9, ZF+8), (XF+LF+10, ZF+8), (XF+LF+11, ZF-14), (XF+LF+7, ZF-LT+5), (XF+LF+2, ZF-LT+1.55), (XF+LF-3, ZF-LT+5), (XF+LF-9, ZF-22)], YC-7, YC)
-    cg = f"({cg}) | bevel(all, 1.2)"
+    N_ = 30
+    cl = [(XF+LF + 14*math.sin(math.pi*0.9*i/N_) - 4*i/N_, ZF + 2 - (LT+2)*i/N_) for i in range(N_+1)]
+    wd = [18 - 12*(i/N_)**0.8 for i in range(N_+1)]
+    cg = plate_xz(cong(cl, wd), YC-6, YC)
+    _cg0 = cg
+    cg += f" | add(cyl(9.5, 6, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-3, ZF))})"
     cg = f"({cg}) | cut({place(lo_coi_local(), '-y', K, 180)})"
     P['cang_chan'] = (quay_y(quay_y(cg, K, A_T), F, A_F), CP)
     P['coi_goi'] = (quay_y(quay_y(place(coi_local(), '-y', K, 180), K, A_T), F, A_F), CH)
-    foot = f"sphere(5.5, segs=32) | {mv((XF+LF+2, YC-3.5, ZF-LT-1.5))} | cut(box(14, 14, 6) | {mv((XF+LF+2, YC-3.5, ZF-LT+4.5))})"
+    foot = f"sphere(5.5, segs=32) | {mv((XF+LF+0.3, YC-3, ZF-LT-2.5))} | cut(box(14, 14, 6) | {mv((XF+LF+0.3, YC-3, ZF-LT+3))}) | cut({_cg0})"
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
     return P
 L = []
@@ -90,12 +104,17 @@ th = f"cyl({RB}, 26, segs=96) | align_z0({-T}) | cut(cyl({RB-T}, 30, segs=96) | 
 for phi in (45, 135, 225, 315):
     th += f"\n  | add(({box2((RC-16.9-C-2, -9, -0.1), (RC+SO+C+2, 9, 4.3-C))}) | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)}) | cut({place(vit_tai_local(10), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
-th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"     # lo luon day
+th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"
+th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, segs=96) | align_z0(7.8)))"     # lo luon day
 L.append(f"than = {th} {CP2}")
+for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8))):
+    xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
+    L.append(f"mat_{k_+1} = sphere({rr}, segs=32) | move({f(xx-rr*0.4)}, {yy}, {zz}) | mat(\"mat\", color=(0.75, 0.1, 0.1), roughness=0.2)")
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | cut(box(16, 30, 10) | move(-30, 0, 24) | bevel(vertical, 3)) {CP}")
 L.append(f"pin_18650 = {box2((-38.5,-20.5,26),(38.5,20.5,46))} | mat(\"pin\", color=(0.2,0.6,0.3), roughness=0.6)")
+_mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
 L.append(f"nap_vom = cyl({RB}, 12.5, segs=96) | align_z0(23.5) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 36) | intersect(box(200,200,40) | move(0, 0, 56)))"
-         f" | cut(cyl({RB-T}, 12.6, segs=96) | align_z0(23.4) | add(sphere({RB-T}, segs=96) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 36))) {CP}")
+         f" | cut(cyl({RB-T}, 12.6, segs=96) | align_z0(23.4) | add(sphere({RB-T}, segs=96) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 36))) | {_mat} {CP}")
 head = """# ROBOT NHEN 4 CHAN — SINH TU gen_nhen.py (nhap 1, 2026-12-22). 12 servo SG90 (GIA DINH), ESP32-S3 + PCA9685 + MPU6050, 2 x 18650.
 # Moi chan: servo XOAY (truc z, trong than) -> ga hong -> servo DUI (truc tiep tuyen) -> dui nang 45 do -> servo GOI -> cang chan thang xuong.
 """
