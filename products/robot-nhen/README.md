@@ -49,8 +49,9 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 
 ## Đi dây (nháp 2026-12-22)
 
-- Dây servo đùi: ra khe dưới gá hông → luồn vào thân qua lỗ ô-van đáy thân cạnh chân đó.
-- Dây servo gối: ra khe trên đùi (gần hông) → dọc mặt trên đùi, bó bằng 1–2 dây rút nhỏ (2.5 mm) quanh đùi → cùng lỗ ô-van.
+- Dây servo đùi: ra khe dưới gá hông → luồn qua khuyên dưới gá hông → vào thân qua lỗ ô-van đáy thân cạnh chân đó.
+- Dây servo gối: ra khe trên đùi (gần hông) → luồn qua **khuyên giữ dây** trên đùi → khuyên dưới gá hông → cùng lỗ ô-van.
+- Khuyên giữ dây in liền chi tiết: lỗ 9.5 × 4.5 (đầu cắm 7.6 × 2.5 luồn qua được), dây luồn xong không tuột. Luồn dây TRƯỚC khi cắm vào PCA9685.
 - Dây servo xoay: nằm sẵn trong thân. Chừa dây chùng ~3 cm ở mỗi khớp cho biên độ xoay ±40° / gập gối.
 - Vị trí dây ra của SG90 (đầu xa trục, sát đáy) là GIẢ ĐỊNH — đo servo thật trước khi in.
 

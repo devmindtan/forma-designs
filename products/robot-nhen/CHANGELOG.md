@@ -2,6 +2,7 @@
 
 ## Nháp — 2026-12-22 (nhánh robot-nhen/ban-dau)
 
+- Khuyên giữ dây in liền: 1 trên vòm đùi, 1 dưới gá hông (lỗ 9.5 × 4.5, đầu cắm luồn qua, dây không tuột). Quét va chạm 7 tư thế = 0; 14 STL 1 khối.
 - Đường dây: khe thoát dây 6.5 × 6.5 ở hộp servo đùi (ra mặt dưới gá hông) và servo gối (ra mặt trên đùi); 8 lỗ ô-van 13 × 7 ở đáy thân (2 dây + đầu cắm lọt). Nới khe hở cho máy in sai số lớn: hốc servo 0.3 → 0.4/phía, lỗ quay M3 Ø3.4 → 3.6, lỗ M2 Ø2.3 → 2.6, then hoa lỗ còi +0.15 bán kính. Quét va chạm 6 tư thế = 0; 14 STL đều 1 khối.
 - Thân tròn + vòm, 4 chân nhện cong, 12 SG90. Khớp xoay hông có vành ôm cổ đáy thân (khe ngang 0.4, mặt tì 0.3).
 - Mạch + pin 2 tầng trong vòm (san_mach có 4 cột, san_pin). Tư thế nghỉ hạ thân sát đất.

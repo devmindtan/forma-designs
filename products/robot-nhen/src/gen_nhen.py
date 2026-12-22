@@ -27,6 +27,11 @@ def khe_day_local(sgn=1, L=22):
     x0 = SL - SO
     y0, y1 = (-3.25, L) if sgn > 0 else (-L, 3.25)
     return f"box(6.5, {f(y1-y0)}, 6.5) | move({f(x0)}, {f((y0+y1)/2)}, {f(-SH+2.25)}) | bevel(vertical, 1.5)"
+def khuyen_day(px, pz, th, yc):
+    """KHUYEN GIU DAY: vom nho, lo 9.5 x 4.5 (dau cam 7.6 x 2.5 luon qua, du >= 0.9/phia cho sai so may in), thanh 1.6, dai 6.
+    Dat tren mat (px, pz) theo tiep tuyen goc th (do, trong mat xz), giua y = yc. Day luon xong khong tuot."""
+    loop = "box(6, 12.7, 7.1) | bevel(all, 1.2) | move(0, 0, 2.55) | cut(box(8, 9.5, 4.5) | move(0, 0, 2.25))"
+    return f"({loop}) | rot(0, {f(-th)}, 0) | move({f(px)}, {f(yc)}, {f(pz)})"
 def lo_coi_local():
     """Lo cua truc custom: then hoa 21 rang (an vao truc SG90, GIA DINH Ø4.9) sau 3.8 + lo vit M2 O2.3 + lo dau vit O5 tu mat ngoai."""
     return (f"gear(teeth=21, module=0.229, h=3.9) | move(0, 0, {4.2+1.95})"
@@ -106,6 +111,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
     ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(1), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
+    ga += f" | add({khuyen_day(XF - 8, zb0 + 0.5, 180, -9)})"   # khuyen duoi ga hong: day servo dui (+ goi) di vao lo day than
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
     _x2 = cx1 - ry; _t = (XF - RC)/(_x2 - RC)
     global YE
@@ -125,6 +131,11 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     du = plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YP, YP+4)
     _N = 16; _cl = [(XF+29 + (LF-43)*i/_N, ZF + 7*math.sin(math.pi*i/_N)) for i in range(_N+1)]      # vom cong len (dang chan nhen)
     du += f" | add({plate_xz(cong(_cl, [9 + 7*(i/_N)**1.5 for i in range(_N+1)]), YT+0.3, YK+3.5)})"
+    _yc = (YT + 0.3 + YK + 3.5)/2
+    for _i in (8,):   # 1 khuyen tren mat tren vom dui (day servo goi chay ve hong)
+        (_x0, _z0), (_x1, _z1) = _cl[_i-1], _cl[_i+1]; _th = math.degrees(math.atan2(_z1-_z0, _x1-_x0)); _w = 9 + 7*(_i/_N)**1.5
+        _nx, _nz = -math.sin(math.radians(_th)), math.cos(math.radians(_th))
+        du += f" | add({khuyen_day(_cl[_i][0] + _nx*(_w/2-0.5), _cl[_i][1] + _nz*(_w/2-0.5), _th, _yc)})"
     du += f" | add({plate_xz(hull2((XF+LF-15, ZF), 9.0, (XF+LF+6.5, ZF), 9.0), YT+0.3, YK+3.5)})"
     du += f" | add({plate_xz(hull2((XF+LF-8, ZF), 9.0, (XF+LF, ZF), 9.0), YK+2.9, YK+4.1)})"
     # cang U (theo mau): ma sau quay quanh vit M3 dong truc o lung servo dui + cau noi ngoai tam quet ga hong
