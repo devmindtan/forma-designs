@@ -110,7 +110,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(17.5, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
-    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({box2((cx1-2.5-C-2.0, YF-SH-1, -1.6+ZF), (cx1+1, YF-SH+3, 1.6+ZF))}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(1), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(1), '+y', F, 0)}) | add({place(hub_local(), '-z', pc, 180)}) | cut({place(lo_coi_local(), '-z', pc, 180)})"
     ga += f" | add({khuyen_day(XF - 8, zb0 + 0.5, 180, -9)})"   # khuyen duoi ga hong: day servo dui (+ goi) di vao lo day than
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
     _x2 = cx1 - ry; _t = (XF - RC)/(_x2 - RC)
@@ -129,11 +129,11 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     # DUI (gon, theo mau): thanh thang dang vien thuoc F -> K + hop servo goi bo tron o dau, khong chi tiet thua
     # dui doi xung (nguoi dung 2026-12-22): ma truoc ngan F -> cau noi, than dui moc tu GIUA cau noi, om hop servo goi
     du = plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YP, YP+4)
-    _N = 16; _cl = [(XF+29 + (LF-43)*i/_N, ZF + 7*math.sin(math.pi*i/_N)) for i in range(_N+1)]      # vom cong len (dang chan nhen)
-    du += f" | add({plate_xz(cong(_cl, [9 + 7*(i/_N)**1.5 for i in range(_N+1)]), YT+0.3, YK+3.5)})"
+    _N = 16; _cl = [(XF+30.5 + (LF-44.5)*i/_N, ZF + 7*math.sin(math.pi*i/_N)) for i in range(_N+1)]      # v1.0.1: dau vom nam GON trong cau noi tron r4.5 (truoc lech 1.5 mm -> 2 goc vuong loi ra)      # vom cong len (dang chan nhen)
+    du += f" | add({plate_xz(cong(_cl, [8.4 + 7.6*(i/_N)**1.5 for i in range(_N+1)]), YT+0.3, YK+3.5)})"
     _yc = (YT + 0.3 + YK + 3.5)/2
-    for _i in (8,):   # 1 khuyen tren mat tren vom dui (day servo goi chay ve hong)
-        (_x0, _z0), (_x1, _z1) = _cl[_i-1], _cl[_i+1]; _th = math.degrees(math.atan2(_z1-_z0, _x1-_x0)); _w = 9 + 7*(_i/_N)**1.5
+    for _i in (6,):   # 1 khuyen tren mat tren vom dui (day servo goi chay ve hong)
+        (_x0, _z0), (_x1, _z1) = _cl[_i-1], _cl[_i+1]; _th = math.degrees(math.atan2(_z1-_z0, _x1-_x0)); _w = 8.4 + 7.6*(_i/_N)**1.5
         _nx, _nz = -math.sin(math.radians(_th)), math.cos(math.radians(_th))
         du += f" | add({khuyen_day(_cl[_i][0] + _nx*(_w/2-0.5), _cl[_i][1] + _nz*(_w/2-0.5), _th, _yc)})"
     du += f" | add({plate_xz(hull2((XF+LF-15, ZF), 9.0, (XF+LF+6.5, ZF), 9.0), YT+0.3, YK+3.5)})"
@@ -156,8 +156,8 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     # cang chan U doi xung: 2 ma ngan om servo goi, cau noi o ZF-36, cang chan moc tu GIUA cau noi (nguoi dung 2026-12-22)
     YM = (YC - 9 + YK + 9.4)/2
     N_ = 20
-    cl = [(XF+LF + 9*math.sin(math.pi/2*min(i/N_/0.6, 1)), ZF - 33 - (LT-34)*i/N_) for i in range(N_+1)]   # cong ra ngoai roi THANG o doan cham dat
-    _cg0 = plate_xz(cong(cl, [11.5 - 4.5*(i/N_)**0.8 for i in range(N_+1)]), YM-4.5, YM+4.5)
+    cl = [(XF+LF + 9*math.sin(math.pi/2*min(i/N_/0.6, 1)), ZF - 36 - (LT-37)*i/N_) for i in range(N_+1)]   # cong ra ngoai roi THANG o doan cham dat
+    _cg0 = plate_xz(cong(cl, [min(11.5 - 4.5*(i/N_)**0.8, 8.4 + 25*(i/N_)) for i in range(N_+1)]), YM-4.5, YM+4.5)
     cg = plate_xz(hull2((XF+LF, ZF), 9.5, (XF+LF, ZF-36), 5.5), YC-9, YC-3) + f" | add({_cg0})"
     # cang U goi: ma sau quanh vit M3 sau servo goi + cau noi duoi goi (ngoai tam hop servo)
     cg += f" | add({plate_xz(hull2((XF+LF, ZF), 8, (XF+LF, ZF-36), 5.5), YK+5.4, YK+9.4)})"

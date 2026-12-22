@@ -6,6 +6,11 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## robot-nhen v1.0.1 (2026-12-22)
+- Xuất GLB/STEP **lắp ráp** phải có `--scene`; không có thì chỉ ra chi tiết cuối. Kiểm số node GLB trước khi phát hành.
+- Script tách dòng `ten = ...` phải gom cả dòng nối tiếp `  | ...`; kiểm file in bằng render, không chỉ đếm khối.
+- Thanh/vòm nối vào cầu nối tròn: đầu thanh đặt TẠI tâm tròn và rộng < đường kính (≈ 0.93·D), nếu không 2 góc vuông lòi ra.
+
 ## robot-nhen v1.0.0 (2026-12-22)
 - Tư thế đứng của robot chân phải đặt theo **vị trí bàn chân** (IK), không theo góc khớp: nâng gầm bằng góc làm chân khép vào thân.
 - Gầm cao = chân gần duỗi thẳng = hết dự trữ bù nghiêng → tự hạ gầm theo góc nghiêng (dự trữ ≈ tan(nghiêng) × bán kính chân).

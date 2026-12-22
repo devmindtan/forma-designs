@@ -1,5 +1,19 @@
 # CHANGELOG — robot-nhen
 
+## v1.0.1 — 2026-12-22
+
+- Sửa file in thân (thiếu hốc servo, lỗ dây, gá do xuat_in chỉ lấy dòng đầu) — **không dùng file thân v1.0.0**.
+- GLB/STEP lắp ráp đủ 41 chi tiết (v1.0.0 thiếu cờ `--scene`, chỉ có nắp vòm).
+- Mối nối: đầu vòm đùi gọn trong cầu nối; gốc cẳng chân gọn trong cầu nối; bỏ khe dây cũ ở gá hông; khuyên đùi dời khỏi khe thoát dây.
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm | quét 7 tư thế | Đạt (0) |
+| 14 file in 1 khối | tách thành phần STL | Đạt |
+| Mối nối không lòi góc | render 4 góc từng chi tiết | Đạt |
+| GLB lắp ráp đủ | đếm node | Đạt (41) |
+| Linh kiện mua / in thử | — | Chưa |
+
 ## v1.0.0 — 2026-12-22
 
 Bản phát hành đầu tiên (gộp toàn bộ nháp dưới đây). Chưa in thử.
