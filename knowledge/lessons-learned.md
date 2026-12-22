@@ -6,6 +6,14 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## robot-nhen v1.0.0 (2026-12-22)
+- Tư thế đứng của robot chân phải đặt theo **vị trí bàn chân** (IK), không theo góc khớp: nâng gầm bằng góc làm chân khép vào thân.
+- Gầm cao = chân gần duỗi thẳng = hết dự trữ bù nghiêng → tự hạ gầm theo góc nghiêng (dự trữ ≈ tan(nghiêng) × bán kính chân).
+- Nhấc chân/bước dài trong chu kỳ ngắn làm servo bão hoà → rung, ngã: giới hạn nhấc ≤ 60·T mm, bước ≤ 120·T mm (SG90).
+- Kiểm ổn định phải đo **độ rung** (RMS tốc độ góc thân), không chỉ góc nghiêng lớn nhất; quét nhiều tổ hợp thông số × địa hình trước khi báo xong.
+- Robot có servo ở chân: thiết kế đường dây từ đầu — khe thoát dây ở hốc servo, khuyên giữ dây in liền (lỗ ≥ đầu cắm + 1 mm/phía), lỗ dây đáy thân cạnh khớp xoay.
+- Máy in sai số lớn: hốc servo 0.4/phía, lỗ quay M3 Ø3.6, then hoa ăn trục servo +0.15 bán kính và in thử trước.
+
 ## khuon-banh-tho v1.0.0 (2026-12-21)
 - Offset hình ghép (tròn + elip) bằng phóng bán kính từng hình: chỗ lõm giữa 2 hình (khe giữa tai) bị hở/đáy phẳng → phải lấp khe riêng bằng bán nguyệt đồng tâm với đầu thanh trong.
 - Lưỡi vát dựng bằng bậc: bậc = chiều cao lớp in (0.2) để không thấy nấc; mép mỏng nhất ≥ đầu phun (0.4–0.5).
