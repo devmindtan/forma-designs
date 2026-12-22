@@ -4,7 +4,10 @@ out = sys.argv[1]; sys.argv = [sys.argv[0], os.path.join(os.path.dirname(os.path
 g = runpy.run_path(os.path.join(os.path.dirname(__file__), "gen_nhen.py"), run_name="gen")  # sinh robot_nhen.forma mac dinh
 P = g["leg_parts"]()
 src = open(os.path.join(os.path.dirname(__file__), "robot_nhen.forma")).read().split("\n")
-def dong(n): return [l for l in src if l.startswith(n + " ")][0].split(" = ", 1)[1].rsplit(" | mat(", 1)[0]
+def dong(n):   # v1.0.1: gom ca cac dong noi tiep ("  | ...") — truoc chi lay dong dau -> than mat hoc servo, lo day, gia
+    i = [k for k, l in enumerate(src) if l.startswith(n + " ")][0]; t = src[i]
+    while i + 1 < len(src) and src[i + 1].startswith("  |"): i += 1; t += " " + src[i].strip()
+    return t.split(" = ", 1)[1].rsplit(" | mat(", 1)[0]
 D = {  # ten: (bieu thuc, xoay huong in)
     "than": (dong("than"), "rot(0, 0, 0)"),                       # day xuong, support duoi 4 co om
     "nap_vom": (dong("nap_vom"), "rot(0, 0, 0)"),                 # mieng xuong
