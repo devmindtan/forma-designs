@@ -1,5 +1,14 @@
 # CHANGELOG — robot-nhen
 
 ## Nháp — 2026-12-22 (nhánh robot-nhen/ban-dau)
-- Bản đầu: thân tròn + nắp vòm, 4 chân nhện 3 servo SG90/chân, sàn pin 2×18650.
-- Chỉ tiêu: va chạm các chi tiết nhựa = 0 (Đạt, chỉ còn servo–còi trùng nhau là mô hình linh kiện); 1 khối kín (Đạt); kích thước SG90 (GIẢ ĐỊNH, chờ đo).
+- Thân tròn + vòm, 4 chân nhện cong, 12 SG90. Khớp xoay hông có vành ôm cổ đáy thân (khe ngang 0.4, mặt tì 0.3).
+- Mạch + pin 2 tầng trong vòm (san_mach có 4 cột, san_pin). Tư thế nghỉ hạ thân sát đất.
+- File in 10 loại chi tiết (`work/in/stl|3mf`), ảnh tách rời lưới có số.
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm (đứng + nghỉ) | pairs2: 126 / 104 cặp | Đạt (0) |
+| Mỗi file in 1 khối kín | tách thành phần STL | Đạt (10/10) |
+| In được | oh.py diện tích treo | Đạt có support: vòm, ga_hong, dui |
+| Kích thước linh kiện mua | bản vẽ / đo | Chưa — GIẢ ĐỊNH |
+| In thử | — | Chưa |

@@ -1,14 +1,53 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Trạng thái:** nháp (chưa phát hành)
-- **Firmware:** ~/Documents/code/robot-nhen-firmware (chưa tạo, session khác làm)
+- **Trạng thái:** nháp hoàn chỉnh, chưa in thử, chưa phát hành (nhánh `robot-nhen/ban-dau`)
+- **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng, chưa tạo)
+- **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
-Thân tròn Ø110 + nắp vòm, 4 chân xếp chéo kiểu nhện (45°/135°/225°/315°), mỗi chân 3 servo: xoay hông (trục đứng), nâng đùi, gập gối. 4 chân giống hệt nhau.
+Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay hông, nâng đùi, gập gối). 4 chân giống hệt nhau. Cao ~100 mm (đứng), sải ~260 mm.
 
-## Linh kiện (GIẢ ĐỊNH — chưa đo)
-- 12 × servo SG90 (bánh răng nhựa) 22.8 × 12.2 × 22.7, kèm còi 1 tay + vít
-- ESP32-S3, PCA9685 (16 kênh servo), MPU6050 (cân bằng)
-- 2 × pin 18650 + mạch hạ áp 5–6 V 5 A
+## Chi tiết in
+
+| # | Chi tiết | SL | Vật liệu | Hướng in / support |
+|---|---|---|---|---|
+| 1 | than | 1 | PLA | đáy xuống; support dưới đáy quanh 4 cổ ôm |
+| 2 | nap_vom | 1 | PLA | miệng xuống; support cây bên trong vòm |
+| 3 | san_mach (4 cột) | 1 | PLA | phẳng, không support |
+| 4 | san_pin | 1 | PLA | phẳng |
+| 5 | mat_to | 2 | PLA đỏ | không support |
+| 6 | mat_nho | 2 | PLA đỏ | không support |
+| 7 | ga_hong | 4 | PLA | vành lên; support trong hốc servo |
+| 8 | dui | 4 | PLA | nằm, bản đùi xuống; support trong hộp servo gối |
+| 9 | cang_chan | 4 | PLA | nằm phẳng |
+| 10 | dem_chan | 4 | **TPU** | mặt phẳng xuống |
+
+PLA lớp 0.2, 4 vòng thành, infill 25%. Ảnh: `work/tach_roi.png`.
+
+## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
+- 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6) + còi 1 tay + vít
+- ESP32-S3 DevKit 69 × 26; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
+- 2 × pin 18650 + mạch sạc/bảo vệ 2S, công tắc
+- Vít M2 × 8 (tai servo 24, còi 24, cột mạch 4)
+
+## Lắp ráp
+1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
+2. Mỗi chân: bắt servo nâng đùi vào ga_hong, servo gối vào dui (luồn từ lỗ bên, vít qua tai).
+3. Đặt servo về 90°, bắt còi vào hốc còi trên ga_hong / dui / cang_chan (2 vít M2 + vít tâm), rồi cắm còi lên trục servo.
+4. Bắt dem_chan (TPU) chụp mũi chân, nhỏ keo.
+5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên miệng thân; pin + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
+6. Úp nap_vom, ép 4 mắt vào lỗ (nhỏ keo).
+
+## Tư thế (cho firmware)
+| Tư thế | Đùi | Gối (so với đùi) |
+|---|---|---|
+| Đứng | −50° | +50° |
+| Nghỉ (thân chạm đất) | −10° | −70° |
+Khởi động: ra lệnh góc nghỉ trước rồi đứng dậy từ từ 1–2 s; tắt: hạ về nghỉ rồi mới ngắt PWM.
 
 ## Mạch
-PCA9685 & MPU6050 nối I2C chung với ESP32 (SDA/SCL); kênh servo PCA9685: chân 1 = 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11 (xoay, đùi, gối).
+I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11 (xoay, đùi, gối). Servo cấp từ hạ áp 5–6 V 5 A, không cấp từ ESP32.
+
+## Giới hạn đã biết
+- Kích thước servo/mạch là giả định → in thử 1 ga_hong + 1 servo trước.
+- SG90 bánh răng nhựa: dư mô-men ~2 lần khi đi; dễ mẻ răng khi rơi.
+- Khớp nâng đùi/gối chỉ đỡ một phía (trục servo).

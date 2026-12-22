@@ -1,0 +1,21 @@
+# Xuat file in robot-nhen: moi chi tiet in mot file, da xoay huong in, dat len ban (align_z0). Chay: python3 xuat_in.py <thu_muc_forma>
+import sys, os, runpy
+out = sys.argv[1]; sys.argv = [sys.argv[0], os.path.join(os.path.dirname(os.path.abspath(__file__)), "robot_nhen.forma")]
+g = runpy.run_path(os.path.join(os.path.dirname(__file__), "gen_nhen.py"), run_name="gen")  # sinh robot_nhen.forma mac dinh
+P = g["leg_parts"]()
+src = open(os.path.join(os.path.dirname(__file__), "robot_nhen.forma")).read().split("\n")
+def dong(n): return [l for l in src if l.startswith(n + " ")][0].split(" = ", 1)[1].rsplit(" | mat(", 1)[0]
+D = {  # ten: (bieu thuc, xoay huong in)
+    "than": (dong("than"), "rot(0, 0, 0)"),                       # day xuong, support duoi 4 co om
+    "nap_vom": (dong("nap_vom"), "rot(0, 0, 0)"),                 # mieng xuong
+    "san_mach": (dong("san_mach"), "rot(0, 0, 0)"),
+    "san_pin": (dong("san_pin"), "rot(0, 0, 0)"),
+    "mat_to": (dong("mat_1"), "rot(0, 0, 0)"), "mat_nho": (dong("mat_3"), "rot(0, 0, 0)"),
+    "ga_hong": (P["ga_hong"][0], "rot(0, 0, 0)"),                 # vanh len
+    "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # nam nghieng, ban dui xuong
+    "cang_chan": (P["cang_chan"][0], "rot(90, 0, 0)"),            # nam phang
+    "dem_chan": (P["dem_chan"][0], "rot(180, 0, 0)"),             # mat phang xuong (in TPU)
+}
+for k, (e, r) in D.items():
+    open(os.path.join(out, f"robot_nhen_{k}.forma"), "w").write(f"p__{k} = ({e}) | {r} | align_z0(0)\n")
+print(" ".join(D))
