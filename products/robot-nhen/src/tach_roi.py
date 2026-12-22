@@ -7,7 +7,7 @@ def tam(stl):   # tam hop bao xy tu STL nhi phan cung ten
             x, y, _ = struct.unpack('<3f', b[84+i*50+12+j*12:84+i*50+24+j*12]); xs.append(x); ys.append(y)
     return (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
 d, out = sys.argv[1], sys.argv[2]
-ORD = ["than", "nap_vom", "san_mach", "san_pin", "mat_to", "mat_nho", "ga_hong_trai", "ga_hong_phai", "dui_trai", "dui_phai", "ma_dui_trai", "ma_dui_phai", "cang_chan_trai", "cang_chan_phai", "ma_cang_trai", "ma_cang_phai", "dem_chan_trai", "dem_chan_phai"]
+ORD = ["than", "nap_vom", "san_mach", "san_pin", "mat_to", "mat_nho", "num_cong_tac", "ga_hong_trai", "ga_hong_phai", "dui_trai", "dui_phai", "ma_dui_trai", "ma_dui_phai", "cang_chan_trai", "cang_chan_phai", "ma_cang_trai", "ma_cang_phai", "dem_chan_trai", "dem_chan_phai"]
 L, x, y, rowh = [], 0.0, 0.0, 0.0
 W = {"than": 120, "nap_vom": 120, "san_mach": 115, "san_pin": 115}
 for i, k in enumerate(ORD):

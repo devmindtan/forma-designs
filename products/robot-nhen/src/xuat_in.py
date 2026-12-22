@@ -14,6 +14,7 @@ D = {  # ten: (bieu thuc, xoay huong in)
     "san_mach": (dong("san_mach"), "rot(0, 0, 0)"),
     "san_pin": (dong("san_pin"), "rot(0, 0, 0)"),                  # khung giu hop pin co san
     "mat_to": (dong("mat_1"), "rot(0, 0, 0)"), "mat_nho": (dong("mat_3"), "rot(0, 0, 0)"),
+    "num_cong_tac": (dong("num_cong_tac"), "rot(0, 0, -155) | rot(0, -90, 0)"),   # vanh xuong ban, than dung
     "ga_hong": (P["ga_hong"][0], "rot(0, 0, 0)"),                 # vanh len
     "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # ma SAU nam tren ban (ma truoc da tach)
     "ma_dui": (P["ma_dui"][0], "rot(-90, 0, 0)"),                 # mat ngoai ma xuong, moay o then hoa dung len

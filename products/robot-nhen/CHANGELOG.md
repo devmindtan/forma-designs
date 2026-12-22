@@ -5,6 +5,7 @@
 - Má trước cẳng: bỏ gờ lưỡi liềm (vòng R11 lòi 3.15 mm vào trong má), nối moay-ơ bằng trụ Ø11.
 - **Nắp vòm khóa xoay** (trước chỉ đặt chồng, không giữ): 3 đoạn váy + vấu trên nắp, 3 rãnh chữ L trong thành thân, xoay 15°. Thêm 3 gờ đỡ san_mach (trước không có gì đỡ).
 - **Sạc + công tắc + nguồn đủ theo mạch firmware**: lỗ USB-C và công tắc ở phía sau thân, ray giữ mạch sạc; XL4015 trên san_pin (hộp pin dịch +2.5 y); BMS + MP1584 trên nắp hộp pin. Vấu khóa nắp dời sang 0/120/240° để trống phía sau. Kiểm: giao 39 cặp trong thân = 0, công tắc không vướng chân ở 5 tư thế xoay hông.
+- Công tắc đổi sang **nút nhấn tự khóa 12 × 12** như xe-tang-trinh-sat + **núm nối dài in rời** ló 5 mm (người dùng: dễ ấn). Dời 155° để không đè mạch sạc. Kiểm: giao 41 cặp = 0 (cả lúc nhấn lún 1.9), 7 tư thế chân = 0, núm 1 khối.
 
 | Chỉ tiêu | Cách kiểm | Kết quả |
 |---|---|---|

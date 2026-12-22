@@ -220,7 +220,10 @@ for _a in LUG:
     for _k in range(7):
         th += f" | cut({_vau(_a-SWING+_k*SWING/6, 52.2, 53.9, 19.3, 21.4, 6.8)})"
 th += f"\n  | cut({box2((-56, -6.25, 9.7), (-50, 6.25, 16.7))} | bevel(vertical, 1.5))"          # lo phich USB-C (vo phich 12 x 6.5)
-th += f" | cut({_vau(157, 50, 57, 7.65, 16.35, 13.0)})"                                                # lo cong tac 13 x 8.7
+def _rc(r, h, r0, ang=155, z=12.3, segs=32): return f"cyl({r}, {h}, segs={segs}) | align_z0(0) | rot(0, 90, 0) | move({r0}, 0, {z}) | rot(0, 0, {ang})"
+th += f" | add({_vau(155, 41.0, 52.6, 4.8, 19.3, 16.4)})"                       # u lung om cong tac
+th += f" | cut({_vau(155, 40.0, 49.0, 6.1, 18.5, 12.4)}) | cut({_vau(155, 40.0, 46.0, 3.0, 6.2, 8)})"   # hoc 12.4 + ranh chan
+th += f" | cut({_rc(5.8, 3.2, 49.0)}) | cut({_rc(4.2, 8, 51.0)})"              # hoc vanh O11.6 + lo than O8.4
 for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.25), sat thanh, x <= -44 (tranh lo day)
     th += f" | add({box2((-52.6, _sy*8.5 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -8.5, 10))}) | add({box2((-52.6, 9.25 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -9.25, 12))})"
 th += f" | add(cyl(2.5, 10, segs=24) | align_z0(0) | move(-17, 0, 0))"                                  # cot do dau trong mach sac
@@ -251,7 +254,10 @@ def _hp(m, z0, z1): return box2((-HPX/2-m, HY-HPY/2-m, z0), (HPX/2+m, HY+HPY/2+m
 #   XL4015 5A (ha ap A, servo) 54 x 23 x 14 : tren san_pin phia y-, ke 2 thanh cao 3 o 2 dau (tranh dau vit cot (0,-40)).
 #   BMS 2S >= 8A 45 x 20 x 4 + MP1584 (ha ap B) 22 x 17 x 4 : dan bang keo 2 mat len NAP hop pin.
 #   Mach sac 2S Type-C 37 x 18 (icdayroi, cao GIA DINH 1.6 + cong 3.2): trong THAN phia sau, cong USB-C qua lo thanh o 180 do.
-#   Cong tac bap benh 6A (KCD11) 15 x 10, lo 13 x 8.7, sau 11: thanh than o 157 do.
+#   CONG TAC = nut nhan tu khoa vuong 12 x 12 day 6.5, nut tron O5.5 (giong xe-tang-trinh-sat; nguoi dung 2026-12-22), nut lo GIA DINH 4.
+#   Nam trong hoc 12.4 tren u lung thanh than o 155 do, mat nut huong ra ngoai (r 49). NUM NOI DAI in roi (num_cong_tac): vanh O11
+#   day 1 ket trong hoc O11.6 (khong rot ra), than O8 qua lo O8.4, lo ra ngoai than 5 mm; o cam O5.8 sau 2.1 chup dau nut.
+#   Hanh trinh an vao 1.9 (vanh cach mat cong tac). Luc khoa nut lun ~1.5 -> num van lo ~3.5.
 _ke = " | ".join(f"add({box2((x0, -44.6, 43.89), (x0+4, -20.4, 46.9))})" for x0 in (-27, 23))
 L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | cut(box(30, 12, 10) | move(-30, 0, 42) | bevel(vertical, 3)) | {_lo}"
          f" | add({_hp(2.5, 43.89, 48)} | cut({_hp(0.5, 43, 49)}))"
@@ -262,7 +268,8 @@ L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
 L.append(f"bms_2s = {box2((-37, HY-10, 43.9+HPZ), (8, HY+10, 47.9+HPZ))} {CB}")
 L.append(f"mp1584 = {box2((12, HY-8.5, 43.9+HPZ), (34, HY+8.5, 47.9+HPZ))} {CB}")
 L.append(f"mach_sac = {box2((-51.5, -9, 10), (-14.5, 9, 11.6))} | add({box2((-52.6, -4.5, 11.6), (-45.2, 4.5, 14.8))}) {CB}")
-L.append(f"cong_tac = ({_vau(157, 41.5, 55, 7.65, 16.35, 12.6)}) | add({_vau(157, 55, 57, 6.85, 17.15, 15)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
+L.append(f"cong_tac = ({_vau(155, 42.5, 49.0, 6.3, 18.3, 12)}) | add({_rc(2.75, 4, 49.0)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
+L.append(f"num_cong_tac = {_rc(5.5, 1, 50.9, segs=48)} | add({_rc(4.0, 9.1, 51.8, segs=48)} | bevel(all, 0.6)) | cut({_rc(2.9, 2.25, 50.8)}) | mat(\"num\", color=(0.75, 0.1, 0.1), roughness=0.4)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
 _mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
