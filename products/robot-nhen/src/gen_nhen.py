@@ -259,10 +259,9 @@ for phi in (45, 135, 225, 315):
     th += f"\n  | add(({box2((RC-SL/2+SO-16.6, -9, -0.1), (RC-SL/2+SO+16.6, 9, 4.3-C))}) | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
     th += f"\n  | add(cyl(14.4, 3.2, segs=72) | align_z0(-5.6) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
-for phi in (45, 135, 225, 315):   # LO DAY moi chan: 2 day (servo dui + goi) kem DAU CAM 7.6 x 2.5 lot qua; 13 x 7 bo tron (du sai so may in)
-    for sg in (1, -1):              # chan ben phai la guong -> lo ca 2 phia cho chung 1 thiet ke than
-        _a = math.radians(phi + sg*35)   # r32, 35 do (nguoi dung 2026-12-23: dua VAO GIUA, xa goc quay chan; cach truc hong 23 > vanh 19)
-        th += f"\n  | cut(box(6, 7, 10) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(3, 0, 0)) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(-3, 0, 0)) | rot(0, 0, {phi + sg*35 + 90:.1f}) | move({f(32*math.cos(_a))}, {f(32*math.sin(_a))}, 0))"
+for th_ in (0, 90, 270):   # (180 bit: nguoi dung 2026-12-23 day chan sau khong di duong nay) LO DAY: 1 lo bau duc TRON 20 x 8 GIUA 2 chan ke nhau (nguoi dung 2026-12-23: 2 lo r32 +-35 do chong nhau thanh nhon nhon), r32, cach truc hong 28.5; 2 chan x 2 day + dau cam 7.6 x 2.5 lot
+    _a = math.radians(th_)
+    th += f"\n  | cut(box(12, 8, 10) | add(cyl(4, 10, segs=40) | align_z0(-5) | move(6, 0, 0)) | add(cyl(4, 10, segs=40) | align_z0(-5) | move(-6, 0, 0)) | rot(0, 0, {th_ + 90}) | move({f(32*math.cos(_a))}, {f(32*math.sin(_a))}, 0))"
 th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"
 th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, segs=96) | align_z0(7.8)))"     # lo luon day
 # KHOA XOAY NAP VOM (nguoi dung 2026-12-22 chon "xoay khoa"): nap co vay R50.4..52.2 (khe 0.3 voi thanh trong R52.5) thong
