@@ -10,14 +10,14 @@ const D2R = Math.PI / 180;
 
 // ---------- hinh hoc (mm, khung chan: x huong ra ngoai, z len, goc than z = 0 = mat san than) ----------
 export const G = {
-  RB: 55, RC: 40, ZB: -8.2, XF: 68, ZF: -16.6, L1: 60, SX: 9, SZ: -80, RFOOT: 7,
+  RB: 55, RC: 40, ZB: -8.2, XF: 64, ZF: -20.4, L1: 68, SX: 13, SZ: -82, RFOOT: 5,
   PHI: [45, 135, 225, 315],                       // chan 1 truoc-trai, 2 sau-trai, 3 sau-phai, 4 truoc-phai (+x = truoc)
 };
 const L2 = Math.hypot(G.SX, G.SZ), SIG = Math.atan2(G.SZ, G.SX);
 // ---------- servo SG90 (GIA DINH theo datasheet: 1.8 kg.cm @4.8 V, 0.1 s/60 do) ----------
 export const SERVO = { TMAX: 0.176, WMAX: (60 * D2R) / 0.1, K: 3.0, D: 0.004 };
 // khoi luong (kg, uoc tinh): than + vom + mach + hop pin 2x18650 + 4 servo xoay; ga + servo dui; dui + servo goi; cang chan + dem
-export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.012 };
+export const MASS = { body: 0.3, coxa: 0.028, thigh: 0.024, shin: 0.022 };
 
 export interface Pose { yaw: number; a: number; b: number }        // do: xoay hong, nang dui, goi
 export const OPT = { ...DEF0() };   // thong so dang dung (lab chinh truc tiep); mac dinh o DEF0
