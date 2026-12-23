@@ -72,9 +72,9 @@ interface VisPart { node: THREE.Object3D; key: BodyKey; M0: THREE.Matrix4 }
 const vis: VisPart[] = [];
 function keyOf(name: string): BodyKey {
   const m = name.match(/_(\d)$/); const i = m ? +m[1] - 1 : -1;
-  if (/^(ga_hong|servo_dui)_\d$/.test(name)) return `coxa${i}`;
-  if (/^(dui|ma_dui|servo_goi)_\d$/.test(name)) return `thigh${i}`;
-  if (/^(cang_chan|ma_cang|dem_chan)_\d$/.test(name)) return `shin${i}`;
+  if (/^(ga_hong|servo_dui|coi_xoay|kep_day_ga)_\d$/.test(name)) return `coxa${i}`;
+  if (/^(dui|ma_dui|servo_goi|coi_dui|vit_m3_dui|kep_day_dui)_\d$/.test(name)) return `thigh${i}`;
+  if (/^(cang_chan|ma_cang|dem_chan|coi_goi|vit_m3_goi)_\d$/.test(name)) return `shin${i}`;
   return "body";                                     // than, vom, mat, servo_xoay, mach, pin...
 }
 const D2R = Math.PI / 180;
