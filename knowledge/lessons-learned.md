@@ -6,6 +6,14 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-23 · robot-nhen v1.3.0
+- **Không in chi tiết nhỏ ăn khớp kim loại/nhựa đúc (then hoa trục servo)** trên máy FDM sai số lớn: in ra Ø4.9 < 5, không lắp được. Dùng càng servo có sẵn + hốc tay càng (+0.4) + vít.
+- **Khe hở tối thiểu 0.3 mm/phía cho mọi lắp ghép** (người dùng). Rà toàn bộ khi chốt, kể cả chỗ "khít 0" như đệm chân.
+- **Kiểm vị trí ra dây servo thật** (SG90: đầu gần trục) và đường nhét servo vào hộp — dây/đầu cắm phải có rãnh luồn suốt hành trình lắp.
+- **Không để gì nhô dưới đáy** chi tiết gần đất (kẹp dây) — kiểm tư thế nằm nghỉ. Khuyên vòm in liền khó in → in rời, cắm hốc + keo.
+- **Chi tiết đổi dày/mặt tiếp giáp thì dời theo mọi thứ gắn ở mặt đó** (gờ chống xoay, lỗ vít) — kiểm số khối từng chi tiết sau mỗi đổi.
+- 1 vít thay 2 vít → luôn thêm chống xoay (gờ không tròn).
+
 ## 2026-12-23 · robot-nhen v1.2.0
 - **Mọi chi tiết đặt trong vỏ phải có chỗ tựa thật**: sàn mạch v1.0–v1.1 nằm lơ lửng (R nhỏ hơn thành trong, không gờ đỡ), nắp vòm chỉ đặt chồng. Kiểm "cái gì giữ chi tiết này theo 6 hướng" cho từng chi tiết, không chỉ kiểm va chạm.
 - **Cổng sạc/cổng cắm**: đầu cổng phải bằng mặt ngoài vỏ, lỗ = cổng + 0.3/phía; khoét mỏng thành trong (còn vỏ ≥ 0.8) thay vì khoét lỗ to. Phía sau mạch phải có gờ chặn lực cắm. Gộp đỡ + chặn thành 1 khối thay vì nhiều trụ lẻ.

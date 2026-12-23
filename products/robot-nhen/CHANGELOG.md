@@ -1,6 +1,8 @@
 # CHANGELOG — robot-nhen
 
-## Nháp sau v1.2.0 — 2026-12-23 (nhánh robot-nhen/coi-servo)
+## v1.3.0 — 2026-12-23
+
+Dùng càng servo có sẵn thay trục then hoa in liền (đổi cơ cấu → MINOR). Không lắp lẫn ga_hong/dui/ma_dui/cang_chan/ma_cang/thân/sàn với v1.2.0. `releases/v1.3.0/`.
 
 Phản hồi người dùng (in thử): trục then hoa in ra Ø4.9 < 5, chật; servo không nhét vào hốc được vì vướng dây; khuyên giữ dây in khó.
 - **Bỏ trục then hoa in liền, dùng càng 1 tay có sẵn của SG90** cho cả 3 khớp (hông, đùi, gối): mỗi chi tiết có đế ôm càng, hốc tay càng (+0.4/phía), 2 lỗ mồi Ø1.5 cho vít tự ren đi kèm servo, lỗ Ø5.4 xuyên tâm để vặn vít tâm. Càng đo thật (người dùng): moay-ơ Ø7.5 cao 7.5, dài tổng 21.5, đầu Ø5, tay càng bắt đầu cách đáy moay-ơ 2; GIẢ ĐỊNH: dày tay 1.6, đáy moay-ơ tựa z 4 trên mặt servo. Moay-ơ xuyên lỗ Ø8.2. Khớp hông: tay càng hướng ra ngoài; vành đáy thân gọt 0.5 cho tay càng quay qua.
