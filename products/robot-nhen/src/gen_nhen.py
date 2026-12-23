@@ -73,6 +73,12 @@ def ranh_lap_local(sau=4.5):
     ranh doc thanh dau GAN truc, tu khe thoat day len toi mieng hoc; 9.5 x 4.5 (nguoi dung: lot ca DAU CAM 7.6 x 2.5, du ~0.9/phia)."""
     x0 = -SO   # dau gan truc (noi day ra)
     return f"{box2((x0-C-sau, -4.75, -SH-C), (x0+0.5, 4.75, 1.0))}"
+def thanh_tai_local():
+    """THANH NGANG DO TAI NGOAI (nguoi dung 2026-12-23: 'lam cai ngang qua de bat oc' — ranh luon day da an het nhua duoi tai phia truc):
+    bac het be ngang hoc, ngay duoi tai servo (khe 0.3), day 6.5 cho vit M2 x 8; chua RANH DAY 2.7 x 4.2 sat than servo o 1 ben vit.
+    Lap: luon dau cam + day xuong day hoc truoc, day nam trong ranh, roi moi an servo vao."""
+    x1 = -SO - C + 0.02
+    return f"{box2((-11.2, -SW/2-C-0.3, -13.6), (x1, SW/2+C+0.3, -7.1))} | cut({box2((x1-2.7, 2.5, -14), (x1+1, SW/2+C+0.01, -7))})"
 R = {'+x': 'rot(0, 90, 0)', '-x': 'rot(0, -90, 0)', '+y': 'rot(-90, 0, 0)', '-y': 'rot(90, 0, 0)', '+z': 'rot(0, 0, 0)', '-z': 'rot(180, 0, 0)'}
 def place(expr, d, p, spin=0): return f"({expr}) | rot(0, 0, {spin}) | {R[d]} | {mv(p)}"
 def box2(lo, hi):
@@ -151,7 +157,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(19.0, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
-    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 180)}) | cut({place(vit_tai_local(), '+y', F, 180)}) | cut({place(lo_day_thong_local(), '+y', F, 180)}) | cut({place(ranh_lap_local(), '+y', F, 180)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 180)}) | cut({place(vit_tai_local(), '+y', F, 180)}) | cut({place(lo_day_thong_local(), '+y', F, 180)}) | cut({place(ranh_lap_local(), '+y', F, 180)}) | add({place(thanh_tai_local(), '+y', F, 180)}) | cut({place(vit_tai_local(), '+y', F, 180)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
     # KHE DAY servo dui thoat LEN mat tren ga hong (nguoi dung 2026-12-23: day ra dau gan truc; duoi day bi can dat khi nam) -> di an duoi day than vao lo day than; khong can kep
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
     _x2 = cx1 - ry; _t = min(1.0, (XF - RC)/(_x2 - RC))
@@ -187,7 +193,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     du += f" | add({plate_xz(hull2((XF+30.5, ZF+2.5), 4.5, (XF+30.5, ZF-2.5), 4.5), YE-4.9, YP+4)})"
     du += f" | add(cyl(5, 2.0, segs=48) | rot(90, 0, 0) | {mv((XF+LF, YK+4.0, ZF))})"                # vai chot goi (mat YP+5)
     du = f"({du}) | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(3.1, 2.8, segs=32) | rot(90, 0, 0) | {mv((XF, YE-4.1, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK, ZF))})"
-    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({place(khe_day_local(-1), '-y', K, 180)}) | cut({place(ranh_lap_local(), '-y', K, 180)}) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YF+5.4, YP+0.01)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
+    du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({place(khe_day_local(-1), '-y', K, 180)}) | cut({place(ranh_lap_local(), '-y', K, 180)}) | add({place(thanh_tai_local(), '-y', K, 180)} | intersect(cyl({f(RK-0.05)}, 80, segs=96) | rot(90, 0, 0) | {mv(K)})) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YF+5.4, YP+0.01)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     # TACH MA TRUOC (nguoi dung 2026-12-22: cang U lien khoi khong lap duoc vao truc servo + kho in):
     # ma_dui = ma truoc + moay o then hoa (an vao truc servo dui theo truc y), bat vao dau cau noi bang 2 vit M2.5 x 12 (nguoi dung co san): lo ma O2.9, hoc dau O5.2, lo moi O2.1.
     _sm = f"{box2((XF-20, YP, ZF-20), (XF+45, YP+10, ZF+20))} | add(cyl(7, {f(YP-YF-3.5)}, segs=48) | align_z0(0) | rot(-90, 0, 0) | {mv((XF, YF+3.5, ZF))}) | add({plate_xz(hull2((XF, ZF), 10.3, (XF+30.5, ZF), 7.3), YF+5.1, YP+0.02)})"

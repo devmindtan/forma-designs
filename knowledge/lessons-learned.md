@@ -6,6 +6,11 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## robot-nhen — nháp sau v1.3.0 (2026-12-23)
+
+- **Kiểm "bắt vít được" bằng thể tích nhựa quanh lỗ vít**, không nhìn mặt cắt: rãnh dây/giếng dây khoét sau có thể ăn hết trụ vít mà lưới vẫn kín, va chạm vẫn = 0. Đo ống R0.85–2.4 quanh trục vít giao với chi tiết, cần ≥ 90%.
+- **Cẳng/chi tiết hữu cơ**: vẽ hai mép viền ngang thành đường cong đã né sẵn đường quét khớp rồi loft; đừng dựng khối rồi cắt phẳng (nhìn "bị xén", "thô").
+
 ## 2026-12-23 · robot-nhen v1.3.0
 - **Không in chi tiết nhỏ ăn khớp kim loại/nhựa đúc (then hoa trục servo)** trên máy FDM sai số lớn: in ra Ø4.9 < 5, không lắp được. Dùng càng servo có sẵn + hốc tay càng (+0.4) + vít.
 - **Khe hở tối thiểu 0.3 mm/phía cho mọi lắp ghép** (người dùng). Rà toàn bộ khi chốt, kể cả chỗ "khít 0" như đệm chân.
