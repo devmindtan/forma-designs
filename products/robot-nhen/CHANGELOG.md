@@ -4,7 +4,8 @@
 
 Không lắp lẫn ga_hong / dui / cang_chan / ma_cang / dem_chan với v1.3.0. Mẫu cẳng "lưỡi vát" 113 mm đã thử, người dùng không chọn: `archive/v1.3.1-nhap_cang-luoi-vat.forma`.
 
-- **Gá hông gọn, đùi dài**: servo đùi lật ngược (trục ra ngoài); trục đùi cách trục hông 28 → 24 mm, hạ 3.8; đùi 60 → 68 mm. Lỗ vít tai trong không còn đâm vào lỗ vít tâm càng hông → bắt được cả 2 tai servo. Dây ra bằng giếng đứng ở đầu ngoài, thành 2 mm.
+- **Gá hông gọn, đùi dài**: servo đùi lật ngược (trục ra ngoài); trục đùi cách trục hông 28 → 24 mm, hạ 3.8; đùi 60 → 68 mm. Lỗ vít tai trong không còn đâm vào lỗ vít tâm càng hông. Dây ra bằng giếng đứng ở đầu ngoài, thành 2 mm.
+- **Thanh ngang đỡ tai servo phía ngoài** ở gá hông + đùi (người dùng: "chỉ bắt vít 1 bên"): rãnh luồn dây trước đây ăn hết nhựa dưới tai này (đo: 0% nhựa quanh vít) → thanh dày 6.5, vít M2 × 8, chừa rãnh dây 2.7 × 3.9 bên cạnh; nay 4 lỗ vít đều ≥ 94% nhựa ôm quanh. Lắp: luồn đầu cắm + dây trước, rồi ấn servo.
 - **Cẳng thân giáp** (người dùng: chữ U "như cây nạng"): một khối liền, nhìn ngang là một nét cong từ vòng gối xuống mũi (người dùng: bản trước "như bị xén", mặt trong "quá thô"), cạnh bo tròn, hốc servo R25.5 khoét vào trong, khe giảm khối; dài 87 mm như cũ.
 - **Mặt trong cẳng** (người dùng: vướng biên độ): nằm ngoài đường đùi quét, gối gập tới 80° (trước chạm từ ~60°).
 - **Mũi chân TPU** liền dáng cẳng thay đệm tròn Ø14; khe 0.3/phía, chấm keo khi lắp.
