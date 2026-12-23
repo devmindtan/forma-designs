@@ -67,7 +67,7 @@ def lo_day_thong_local():
     """LO DAY GA HONG THONG LEN (nguoi dung 2026-12-23: duc xuyen ngay cho day ra thay vi lo tron rieng tren mat): noi dai ranh luon
     (rong 4.9 theo x, 9.5 theo y — dau cam ~8 x 2.5 lot) thang len mat tren VA xuyen ra MAT SAU ga hong (phia day servo, nguoi dung 2026-12-23), bo vat 1.5 cac canh dung."""
     x0 = -SO
-    return f"{box2((x0-1.8, -16, -SH-20), (x0+3.6, 4.75, -SH+9.0))} | bevel(vertical, 1.5)"   # x0-1.8..x0+3.6: tranh vanh R19, giao ranh luon 2.3 (day lot, dau cam luon tu duoi truoc khi nhet servo)
+    return f"{box2((x0-10.1, -4.75, -SH-20), (x0+0.5, 4.75, -SH+9.0))} | bevel(vertical, 1.5) | add({box2((x0-1.8, -16, -SH-20), (x0+3.6, 4.75, -SH+9.0))})"   # + LO TREN (nguoi dung 2026-12-23: giu de day servo goi tu dui chui vao)   # (nguoi dung 2026-12-23, anh khoanh): thoat MAT BEN sat khoi tron hong (x the gioi 52..62.5), tranh ma sau dui (x >= 58 o z truc); day di thang len lo day than   # x0-1.8..x0+3.6: tranh vanh R19, giao ranh luon 2.3 (day lot, dau cam luon tu duoi truoc khi nhet servo)
 def ranh_lap_local(sau=4.5):
     """RANH LUON DAY KHI LAP servo vao hoc (nguoi dung 2026-12-23: day ra o day servo vuong, khong nhet servo vao duoc):
     ranh doc thanh dau GAN truc, tu khe thoat day len toi mieng hoc; 9.5 x 4.5 (nguoi dung: lot ca DAU CAM 7.6 x 2.5, du ~0.9/phia)."""
@@ -261,8 +261,8 @@ for phi in (45, 135, 225, 315):
     th += f"\n  | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
 for phi in (45, 135, 225, 315):   # LO DAY moi chan: 2 day (servo dui + goi) kem DAU CAM 7.6 x 2.5 lot qua; 13 x 7 bo tron (du sai so may in)
     for sg in (1, -1):              # chan ben phai la guong -> lo ca 2 phia cho chung 1 thiet ke than
-        _a = math.radians(phi + sg*35)
-        th += f"\n  | cut(box(6, 7, 10) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(3, 0, 0)) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(-3, 0, 0)) | rot(0, 0, {phi + sg*35 + 90:.1f}) | move({f(40*math.cos(_a))}, {f(40*math.sin(_a))}, 0))"
+        _a = math.radians(phi + sg*35)   # r32, 35 do (nguoi dung 2026-12-23: dua VAO GIUA, xa goc quay chan; cach truc hong 23 > vanh 19)
+        th += f"\n  | cut(box(6, 7, 10) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(3, 0, 0)) | add(cyl(3.5, 10, segs=32) | align_z0(-5) | move(-3, 0, 0)) | rot(0, 0, {phi + sg*35 + 90:.1f}) | move({f(32*math.cos(_a))}, {f(32*math.sin(_a))}, 0))"
 th += "\n  | cut(box(30, 10, 6) | move(0, 0, 0) | bevel(vertical, 3))"
 th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, segs=96) | align_z0(7.8)))"     # lo luon day
 # KHOA XOAY NAP VOM (nguoi dung 2026-12-22 chon "xoay khoa"): nap co vay R50.4..52.2 (khe 0.3 voi thanh trong R52.5) thong
@@ -292,7 +292,7 @@ th += (f" | add(({box2((-21, -8.5, 0), (-15.2, 8.5, 10))} | add({box2((-15.9, -8
        f" | add({box2((-15.9, 5.6, 0), (-13.0, 8.5, 13.6))}) | add({box2((-15.9, -8.5, 0), (-13.0, -5.6, 13.6))})))"
        f" | cut({box2((-21.5, -9.3, 10), (-15.9, 9.3, 14))})")   # o dat mach (khe 0.3)
 for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap
-    th += f"\n  | add({_vau(_a+60, 49.4, 52.6, 19.5, 23.5, 8)} | add({_vau(_a+60, 51.5, 52.6, 17.4, 19.6, 8)}))"
+    th += f"\n  | add({_vau(_a+60, 47.5, 52.6, 19.5, 23.5, 8)} | cut(cyl(0.8, 6, segs=16) | align_z0(18.6) | move(50.0, 0, 0) | rot(0, 0, {_a+60})) | add({_vau(_a+60, 51.5, 52.6, 17.4, 19.6, 8)}))"
 L.append(f"than = {th} {CP2}")
 for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8))):
     xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
@@ -311,7 +311,8 @@ _khia = " | ".join(f"cut({_vau(_a - 27 + _k*6.5, 50.0, 53, 23, 26.5, 6)})" for _
 # LO DAY san_mach (nguoi dung 2026-12-23: chi giu lo khong bi che): tranh PCA9685 (x +-31, y -27..-2), ESP32 (x -19.5..21.3, y 3..33), cot, go do 60/180/300
 _LOM = [(round(42*math.cos(math.radians(t)), 2), round(42*math.sin(math.radians(t)), 2)) for t in (17, -17, 163, 197, 44, 136, -50, 230)]   # R42: tranh khia khoa nap R50..53
 _lom = " | ".join(f"cut(box(12, 6, 10) | bevel(vertical, 2.9) | rot(0, 0, {f(math.degrees(math.atan2(y, x)) + 90)}) | move({x}, {y}, 24))" for x, y in _LOM)
-L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | cut(box(14, 13, 10) | move(-30, 8.5, 24) | bevel(vertical, 3)) | {_lom} | {_cot} | {_khung} {CP}")
+_vsm = " | ".join(f"cut(cyl(1.3, 5, segs=20) | align_z0(23) | move(50.0, 0, 0) | rot(0, 0, {a+60}))" for a in LUG)   # SAN MACH bat 3 vit M2x6 xuong 3 go do (nguoi dung 2026-12-23: san chua co dinh)
+L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | {_vsm} | cut(box(14, 13, 10) | move(-30, 8.5, 24) | bevel(vertical, 3)) | {_lom} | {_cot} | {_khung} {CP}")
 _lo = " | ".join(f"cut(cyl(1.55, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
 # HOP PIN CO SAN 2 x 18650 nam canh nhau: 73.2 x 40.5 x 20 (nguoi dung do 2026-12-23). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
 HPX, HPY, HPZ = 73.2, 40.5, 20.0   # nguoi dung DO 2026-12-23 (truoc GIA DINH 77 x 41 x 21)
@@ -336,6 +337,7 @@ L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
 L.append(f"bms_2s = {box2((-37, HY-10, 43.9+HPZ), (8, HY+10, 47.9+HPZ))} {CB}")
 L.append(f"mp1584 = {box2((12, HY-8.5, 43.9+HPZ), (34, HY+8.5, 47.9+HPZ))} {CB}")
 L.append(f"mach_sac = {box2((-53.2, -9, 10), (-16.2, 9, 11.6))} | add({_bd(1.63, 8.94, -55.0, -47.7, ZU)}) {CB}")
+L.append("vit_m2_san = " + " | ".join(f"{'add(' if i else ''}cyl(1.0, 6, segs=16) | align_z0(19.9) | add(cyl(1.9, 1.4, segs=20) | align_z0(25.9)) | move(50.0, 0, 0) | rot(0, 0, {a+60}){')' if i else ''}" for i, a in enumerate(LUG)) + ' | mat("vit", color=(0.35, 0.35, 0.38), roughness=0.3)')
 L.append(f"cong_tac = ({_vau(152, 40.5, 55, 13.45, 20.15, 18.8)}) | add({_vau(152, 55, 57, 12.0, 21.6, 21.0)}) | add({_vau(152, 32, 40.5, 14.8, 18.8, 13.8)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
