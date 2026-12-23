@@ -45,7 +45,7 @@ def kep_day(px, pz, th, yc):
 #   Lap: vit cang vao chi tiet (2 vit) -> an cang len truc servo -> vit tam qua lo O5.4.
 CR0, CR1, CL = 3.75, 2.5, 15.25   # nguoi dung do 2026-12-23: moay o O7.5, dau O5, dai tong 21.5   # tay cang: R goc, R dau, tam dau cach tam truc
 def coi_local(a=0):
-    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 9.5, 11.5)}))"
+    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 9.5, 11.45)}))"
             f" | cut(cyl(1.0, 20, segs=12) | move(0, 0, 0)) | rot(0, 0, {a})")
 def de_coi_local(a=0, z1=8.3, z0=5.4, m=2.8):
     """De om cang (them vao chi tiet): vien quanh tay cang, z 6.6..z1."""
