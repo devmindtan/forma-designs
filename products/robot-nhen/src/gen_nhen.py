@@ -134,11 +134,11 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     H = hull2((RC, 0), 17.5, (cx1 - ry, cyc), ry)
     zb0 = ZF - 6.1 - C - 2.2
     ga = (f"{ex2(H, zb0, ZB)} | intersect({box2((0, -60, zb0-1), (120, YF-0.3, ZB+1))})"
-          f" | add(cone(17.5, 20.6, 3.1, segs=72) | move({RC}, 0, {f(ZB-1.54)}))"   # VANH ROT R20.6 (nguoi dung 2026-12-23: tay cang dai 21.5 cat thung vanh R17.5) + con 45 do duoi vanh: in khong support
-          f" | add(cyl(20.6, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
+          f" | add(cone(17.5, 19.0, 1.5, segs=72) | move({RC}, 0, {f(ZB-0.74)}))"   # VANH R19 (nguoi dung 2026-12-23: thu nho, lo day cham vanh; hoc tay cang R18.15 -> thanh 0.85) truoc R20.6 (nguoi dung 2026-12-23: tay cang dai 21.5 cat thung vanh R17.5) + con 45 do duoi vanh: in khong support
+          f" | add(cyl(19.0, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
-    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(-1, 12, 1.6), '+y', F, 0)}) | cut({place(ranh_lap_local(), '+y', F, 0)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(-1, 12, 2.8), '+y', F, 0)}) | cut({place(ranh_lap_local(), '+y', F, 0)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
     # KHE DAY servo dui thoat LEN mat tren ga hong (nguoi dung 2026-12-23: day ra dau gan truc; duoi day bi can dat khi nam) -> di an duoi day than vao lo day than; khong can kep
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
     _x2 = cx1 - ry; _t = (XF - RC)/(_x2 - RC)
