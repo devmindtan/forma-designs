@@ -7,6 +7,7 @@ Phản hồi người dùng (in thử): trục then hoa in ra Ø4.9 < 5, chật;
 - **Dây SG90 ra ở đầu GẦN trục** (người dùng): khe thoát dây + **rãnh luồn khi lắp servo 9.5 × 4.5** (lọt đầu cắm) chuyển sang đầu gần trục (ga_hong, dui).
 - **Gá hông: dây thoát LÊN mặt trên** (trước xuống đáy) → đi khuất dưới đáy thân vào lỗ dây thân; không gì nhô dưới đáy (nằm nghỉ không cấn).
 - **Khuyên giữ dây → kẹp dây in rời** (`kep_day`, in × 4, nằm nghiêng không support), cắm vào hốc nông 0.8 trên đỉnh vòm đùi rồi nhỏ keo. Bỏ kẹp dưới gá hông.
+- **Má đùi, má cẳng làm giống gá hông** (người dùng): bỏ đế nổi, má dày phẳng tới sát càng, hốc tay càng khoét thẳng vào mặt (in mặt ngoài xuống, hốc hướng lên, không support). Rãnh luồn dây hộp servo gối khoét thông (trước còn vách mỏng).
 - **Vành khớp hông R17.5 → R20.6** + côn 45° dưới vành (tay càng dài 21.5 trước khoét thủng vành).
 - **Vít M3 trục xoay phụ** vẽ vào mô hình (đùi: M3 × 8 — trước dài, đâm servo 2 mm).
 - **Lỗ dây sàn**: sàn pin 8 lỗ 12 × 6 quanh mép (lấp lỗ cũ bị hộp pin che); sàn mạch 8 lỗ R42 (tránh khía khóa nắp) + thu lỗ cũ còn nửa không bị PCA9685 che.
