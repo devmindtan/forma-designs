@@ -1,5 +1,28 @@
 # CHANGELOG — robot-nhen
 
+## v1.3.0 — 2026-12-23
+
+Dùng càng servo có sẵn thay trục then hoa in liền (đổi cơ cấu → MINOR). Không lắp lẫn ga_hong/dui/ma_dui/cang_chan/ma_cang/thân/sàn với v1.2.0. `releases/v1.3.0/`.
+
+Phản hồi người dùng (in thử): trục then hoa in ra Ø4.9 < 5, chật; servo không nhét vào hốc được vì vướng dây; khuyên giữ dây in khó.
+- **Bỏ trục then hoa in liền, dùng càng 1 tay có sẵn của SG90** cho cả 3 khớp (hông, đùi, gối): mỗi chi tiết có đế ôm càng, hốc tay càng (+0.4/phía), 2 lỗ mồi Ø1.5 cho vít tự ren đi kèm servo, lỗ Ø5.4 xuyên tâm để vặn vít tâm. Càng đo thật (người dùng): moay-ơ Ø7.5 cao 7.5, dài tổng 21.5, đầu Ø5, tay càng bắt đầu cách đáy moay-ơ 2; GIẢ ĐỊNH: dày tay 1.6, đáy moay-ơ tựa z 4 trên mặt servo. Moay-ơ xuyên lỗ Ø8.2. Khớp hông: tay càng hướng ra ngoài; vành đáy thân gọt 0.5 cho tay càng quay qua.
+- **Dây SG90 ra ở đầu GẦN trục** (người dùng): khe thoát dây + **rãnh luồn khi lắp servo 9.5 × 4.5** (lọt đầu cắm) chuyển sang đầu gần trục (ga_hong, dui).
+- **Gá hông: dây thoát LÊN mặt trên** (trước xuống đáy) → đi khuất dưới đáy thân vào lỗ dây thân; không gì nhô dưới đáy (nằm nghỉ không cấn).
+- **Khuyên giữ dây → kẹp dây in rời** (`kep_day`, in × 4, nằm nghiêng không support), cắm vào hốc nông 0.8 trên đỉnh vòm đùi rồi nhỏ keo. Bỏ kẹp dưới gá hông.
+- **Má đùi, má cẳng làm giống gá hông** (người dùng): bỏ đế nổi, má dày phẳng tới sát càng, hốc tay càng khoét thẳng vào mặt (in mặt ngoài xuống, hốc hướng lên, không support). Rãnh luồn dây hộp servo gối khoét thông (trước còn vách mỏng).
+- **Má bắt vào cầu nối bằng 1 vít M3** (trước 2 vít M2.5, lỗ chồng nhau): má đùi M3 × 12, má cẳng M3 × 16; **gờ bầu dục chống xoay** 10.2 × 5.2 cao 1.5 trên đầu cầu nối, hốc +0.2 trong má.
+- **Đầu vít M3 trục xoay phụ chìm** trong má sau (hốc Ø6.2 sâu ~2.3): đùi M3 × 6, gối M3 × 10.
+- **Khe hở lắp ghép ≥ 0.3/phía** (người dùng): gờ chống xoay, hốc kẹp dây, lỗ M3 Ø3.6, hốc đầu M3 Ø6.2, ray + khối chặn mạch sạc, rãnh khóa nắp (đáy), đệm chân ôm mũi cẳng (trước khít 0), lỗ M2.5 sàn Ø3.1. Lỗ mồi vít tự ren giữ nhỏ có chủ ý.
+- **Vành khớp hông R17.5 → R20.6** + côn 45° dưới vành (tay càng dài 21.5 trước khoét thủng vành).
+- **Vít M3 trục xoay phụ** vẽ vào mô hình (đùi: M3 × 8 — trước dài, đâm servo 2 mm).
+- **Lỗ dây sàn**: sàn pin 8 lỗ 12 × 6 quanh mép (lấp lỗ cũ bị hộp pin che); sàn mạch 8 lỗ R42 (tránh khía khóa nắp) + thu lỗ cũ còn nửa không bị PCA9685 che.
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm | giao từng cặp, 8 tư thế gồm nằm nghỉ (chỉ còn càng–trục servo: cố ý) | Đạt |
+| In được | 19 file (thêm kep_day), mỗi file 1 khối, kín | Đạt |
+| Càng thật vừa hốc | theo số đo người dùng | Đạt trên mô hình; chưa in thử |
+
 ## v1.2.0 — 2026-12-23
 
 Không lắp lẫn thân/nắp/sàn với v1.1.0 (khóa nắp, gờ đỡ, cổng sạc). Chân lắp lẫn được trừ má trước cẳng. In toàn bộ PETG. `releases/v1.2.0/`.

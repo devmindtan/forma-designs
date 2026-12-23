@@ -37,7 +37,7 @@ canh["04_tu_the_nghi"] = (nghi, "iso", 1200)
 # 05 nhin phia sau (cong sac + cong tac neu co)
 canh["05_phia_sau"] = (ghi("sau", [f"{k} = ({sp(e)[0]}) | rot(0, 0, 160){sp(e)[1]}" for k, e in defs.items()]), "iso", 1400)
 # 06 ben trong (bo nap vom): mach, pin, nguon
-trong = [f"{k} = {defs[k]}" for k in defs if not re.match(r"^(nap_vom|mat_\d)$", k) and not re.match(r"^(ga_hong|dui|ma_dui|cang_chan|ma_cang|servo_dui|servo_goi|dem_chan)_", k)]
+trong = [f"{k} = {defs[k]}" for k in defs if not re.match(r"^(nap_vom|mat_\d)$", k) and not re.match(r"^(ga_hong|dui|ma_dui|cang_chan|ma_cang|servo_dui|servo_goi|dem_chan|coi_dui|coi_goi|coi_xoay|vit_m3_dui|vit_m3_goi|kep_day_dui|kep_day_ga)_", k)]
 canh["06_ben_trong"] = (ghi("trong", trong), "quad", 1400)
 # 07 khoa nap: than + nap lat ngua
 if "nap_vom" in defs:
