@@ -4,13 +4,17 @@
 
 Phản hồi người dùng (in thử): trục then hoa in ra Ø4.9 < 5, chật; servo không nhét vào hốc được vì vướng dây; khuyên giữ dây in khó.
 - **Bỏ trục then hoa in liền, dùng càng 1 tay có sẵn của SG90** cho cả 3 khớp (hông, đùi, gối): mỗi chi tiết có đế ôm càng, hốc tay càng (+0.4/phía), 2 lỗ mồi Ø1.5 cho vít tự ren đi kèm servo, lỗ Ø5.4 xuyên tâm để vặn vít tâm. Càng đo thật (người dùng): moay-ơ Ø7.5 cao 7.5, dài tổng 21.5, đầu Ø5, tay càng bắt đầu cách đáy moay-ơ 2; GIẢ ĐỊNH: dày tay 1.6, đáy moay-ơ tựa z 4 trên mặt servo. Moay-ơ xuyên lỗ Ø8.2. Khớp hông: tay càng hướng ra ngoài; vành đáy thân gọt 0.5 cho tay càng quay qua.
-- **Rãnh luồn dây khi lắp servo** (ga_hong, dui): rãnh dọc thành đầu xa trục, rộng 5.2, từ khe thoát dây lên tới miệng hốc.
-- **Khuyên giữ dây → lỗ dây rút** (ga_hong, dui): 2 lỗ 3.4 × 2 thông đáy, cầu 2.6 mm, in không support.
+- **Dây SG90 ra ở đầu GẦN trục** (người dùng): khe thoát dây + **rãnh luồn khi lắp servo 9.5 × 4.5** (lọt đầu cắm) chuyển sang đầu gần trục (ga_hong, dui).
+- **Gá hông: dây thoát LÊN mặt trên** (trước xuống đáy) → đi khuất dưới đáy thân vào lỗ dây thân; không gì nhô dưới đáy (nằm nghỉ không cấn).
+- **Khuyên giữ dây → kẹp dây in rời** (`kep_day`, in × 4, nằm nghiêng không support), cắm vào hốc nông 0.8 trên đỉnh vòm đùi rồi nhỏ keo. Bỏ kẹp dưới gá hông.
+- **Vành khớp hông R17.5 → R20.6** + côn 45° dưới vành (tay càng dài 21.5 trước khoét thủng vành).
+- **Vít M3 trục xoay phụ** vẽ vào mô hình (đùi: M3 × 8 — trước dài, đâm servo 2 mm).
+- **Lỗ dây sàn**: sàn pin 8 lỗ 12 × 6 quanh mép (lấp lỗ cũ bị hộp pin che); sàn mạch 8 lỗ R42 (tránh khía khóa nắp) + thu lỗ cũ còn nửa không bị PCA9685 che.
 
 | Chỉ tiêu | Cách kiểm | Kết quả |
 |---|---|---|
-| Không va chạm | giao từng cặp, 7 tư thế (chỉ còn càng–trục servo: cố ý) | Đạt |
-| In được | 18 file, mỗi file 1 khối, kín | Đạt |
+| Không va chạm | giao từng cặp, 8 tư thế gồm nằm nghỉ (chỉ còn càng–trục servo: cố ý) | Đạt |
+| In được | 19 file (thêm kep_day), mỗi file 1 khối, kín | Đạt |
 | Càng thật vừa hốc | theo số đo người dùng | Đạt trên mô hình; chưa in thử |
 
 ## v1.2.0 — 2026-12-23
