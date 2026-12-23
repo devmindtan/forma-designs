@@ -65,9 +65,9 @@ def lo_coi_local(a=0):
             f" | add(cyl(2.7, 40, segs=24) | align_z0(13.5)) | rot(0, 0, {a})")
 def lo_day_thong_local():
     """LO DAY GA HONG THONG LEN (nguoi dung 2026-12-23: duc xuyen ngay cho day ra thay vi lo tron rieng tren mat): noi dai ranh luon
-    (rong 4.9 theo x, 9.5 theo y — dau cam ~8 x 2.5 lot) thang len mat tren VA xuyen xuong mat duoi ga hong (nguoi dung 2026-12-23), bo vat 1.5 cac canh dung."""
+    (rong 4.9 theo x, 9.5 theo y — dau cam ~8 x 2.5 lot) thang len mat tren VA xuyen ra MAT SAU ga hong (phia day servo, nguoi dung 2026-12-23), bo vat 1.5 cac canh dung."""
     x0 = -SO
-    return f"{box2((x0-1.8, -16, -SH-C), (x0+3.6, 20, -SH+9.0))} | bevel(vertical, 1.5)"   # x0-1.8..x0+3.6: tranh vanh R19, giao ranh luon 2.3 (day lot, dau cam luon tu duoi truoc khi nhet servo)
+    return f"{box2((x0-1.8, -16, -SH-20), (x0+3.6, 4.75, -SH+9.0))} | bevel(vertical, 1.5)"   # x0-1.8..x0+3.6: tranh vanh R19, giao ranh luon 2.3 (day lot, dau cam luon tu duoi truoc khi nhet servo)
 def ranh_lap_local(sau=4.5):
     """RANH LUON DAY KHI LAP servo vao hoc (nguoi dung 2026-12-23: day ra o day servo vuong, khong nhet servo vao duoc):
     ranh doc thanh dau GAN truc, tu khe thoat day len toi mieng hoc; 9.5 x 4.5 (nguoi dung: lot ca DAU CAM 7.6 x 2.5, du ~0.9/phia)."""
