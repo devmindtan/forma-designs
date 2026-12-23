@@ -26,7 +26,7 @@ def khe_day_local(sgn=1, L=22, dx=0.0):
     Khe 6.5 x 6.5 quanh cho day ra (>= 1.5 mm moi phia cho sai so may in), keo dai L theo y cuc bo (sgn) de xuyen ra ngoai vo."""
     x0 = -SO + dx   # day SG90 ra o DAU GAN TRUC (nguoi dung 2026-12-23; truoc dat nham dau xa truc)
     y0, y1 = (-3.25, L) if sgn > 0 else (-L, 3.25)
-    return f"box(6.5, {f(y1-y0)}, 6.5) | move({f(x0)}, {f((y0+y1)/2)}, {f(-SH+2.25)}) | bevel(vertical, 1.5)"
+    return f"box(9, {f(y1-y0)}, 9) | move({f(x0)}, {f((y0+y1)/2)}, {f(-SH+3.5)}) | bevel(vertical, 1.5)"   # 9 x 9: dau cam 3 chan ~8 (nguoi dung 2026-12-23) lot qua
 KEP = "box(6, 12.7, 7.3) | move(0, 0, 2.85) | cut(box(8, 9.5, 4.5) | move(0, 0, 2.65))"
 def _dat(e, px, pz, th, yc): return f"({e}) | rot(0, {f(-th)}, 0) | move({f(px)}, {f(yc)}, {f(pz)})"
 def khuyen_day(px, pz, th, yc):
@@ -45,17 +45,18 @@ def kep_day(px, pz, th, yc):
 #   Lap: vit cang vao chi tiet (2 vit) -> an cang len truc servo -> vit tam qua lo O5.4.
 CR0, CR1, CL = 3.75, 2.5, 15.25   # nguoi dung do 2026-12-23: moay o O7.5, dau O5, dai tong 21.5   # tay cang: R goc, R dau, tam dau cach tam truc
 def coi_local(a=0):
-    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 6.0, 7.6)}))"
+    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 9.9, 11.5)}))"
             f" | cut(cyl(1.0, 20, segs=12) | move(0, 0, 0)) | rot(0, 0, {a})")
 def de_coi_local(a=0, z1=8.3, z0=5.4, m=2.8):
     """De om cang (them vao chi tiet): vien quanh tay cang, z 6.6..z1."""
     return f"{ex2(hull2((0, 0), CR0+m, (CL, 0), CR1+m, 40), z0, z1)} | rot(0, 0, {a})"
 def lo_coi_local(a=0):
-    """Hoc tay cang + lo moay o + lo van vit tam + 2 lo moi vit tu ren."""
-    k = 0.4   # +0.4/phia (khac R lo moay o 4.1 de tranh mat trung)
-    return (f"{ex2(hull2((0, 0), CR0+k, (CL, 0), CR1+k, 40), 4.6, 8.05)} | add(cyl(4.1, 40, segs=40) | align_z0(3.5))"
-            f" | add(cyl(2.7, 40, segs=24) | align_z0(3.5))"
-            f" | add(cyl(0.75, 8, segs=12) | align_z0(7) | move(9, 0, 0)) | add(cyl(0.75, 8, segs=12) | align_z0(7) | move(13, 0, 0)) | rot(0, 0, {a})")
+    """KHOA BANG VIT TAM (nguoi dung 2026-12-23, anh cang that: tay cang BANG mat tren moay o): hoc om ca moay o + tay cang (+0.4/phia)
+    sau toi z 11.5 = mat tren cang -> chi tiet TY LEN mat cang; vit tam M2 xuyen day hoc (lo O2.6, day 2.0) vao truc servo, ep chi tiet
+    xuong cang; tay cang trong hoc chong xoay. Tren day: lo O5.4 cho dau vit + tua vit. Khong con 2 lo vit nho."""
+    k = 0.4
+    return (f"{ex2(hull2((0, 0), CR0+k, (CL, 0), CR1+k, 40), 3.5, 11.5)} | add(cyl(1.3, 3, segs=20) | align_z0(11.0))"
+            f" | add(cyl(2.7, 40, segs=24) | align_z0(13.5)) | rot(0, 0, {a})")
 def ranh_lap_local(sau=4.5):
     """RANH LUON DAY KHI LAP servo vao hoc (nguoi dung 2026-12-23: day ra o day servo vuong, khong nhet servo vao duoc):
     ranh doc thanh dau GAN truc, tu khe thoat day len toi mieng hoc; 9.5 x 4.5 (nguoi dung: lot ca DAU CAM 7.6 x 2.5, du ~0.9/phia)."""
