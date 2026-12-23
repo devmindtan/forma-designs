@@ -3,7 +3,7 @@
 ## Nháp sau v1.2.0 — 2026-12-23 (nhánh robot-nhen/coi-servo)
 
 Phản hồi người dùng (in thử): trục then hoa in ra Ø4.9 < 5, chật; servo không nhét vào hốc được vì vướng dây; khuyên giữ dây in khó.
-- **Bỏ trục then hoa in liền, dùng càng 1 tay có sẵn của SG90** cho cả 3 khớp (hông, đùi, gối): mỗi chi tiết có đế ôm càng, hốc tay càng (+0.35/phía, sâu 2), 2 lỗ mồi Ø1.5 cho vít tự ren đi kèm servo, lỗ Ø5.4 xuyên tâm để vặn vít tâm. Kích thước càng GIẢ ĐỊNH (moay-ơ Ø7.2, tay dài 14, rộng 7 → 4, dày 1.6) — cần đo.
+- **Bỏ trục then hoa in liền, dùng càng 1 tay có sẵn của SG90** cho cả 3 khớp (hông, đùi, gối): mỗi chi tiết có đế ôm càng, hốc tay càng (+0.4/phía), 2 lỗ mồi Ø1.5 cho vít tự ren đi kèm servo, lỗ Ø5.4 xuyên tâm để vặn vít tâm. Càng đo thật (người dùng): moay-ơ Ø7.5 cao 7.5, dài tổng 21.5, đầu Ø5, tay càng bắt đầu cách đáy moay-ơ 2; GIẢ ĐỊNH: dày tay 1.6, đáy moay-ơ tựa z 4 trên mặt servo. Moay-ơ xuyên lỗ Ø8.2. Khớp hông: tay càng hướng ra ngoài; vành đáy thân gọt 0.5 cho tay càng quay qua.
 - **Rãnh luồn dây khi lắp servo** (ga_hong, dui): rãnh dọc thành đầu xa trục, rộng 5.2, từ khe thoát dây lên tới miệng hốc.
 - **Khuyên giữ dây → lỗ dây rút** (ga_hong, dui): 2 lỗ 3.4 × 2 thông đáy, cầu 2.6 mm, in không support.
 
@@ -11,7 +11,7 @@ Phản hồi người dùng (in thử): trục then hoa in ra Ø4.9 < 5, chật;
 |---|---|---|
 | Không va chạm | giao từng cặp, 7 tư thế (chỉ còn càng–trục servo: cố ý) | Đạt |
 | In được | 18 file, mỗi file 1 khối, kín | Đạt |
-| Càng thật vừa hốc | — | Chưa (GIẢ ĐỊNH, cần đo) |
+| Càng thật vừa hốc | theo số đo người dùng | Đạt trên mô hình; chưa in thử |
 
 ## v1.2.0 — 2026-12-23
 
