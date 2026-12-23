@@ -26,7 +26,7 @@ def khe_day_local(sgn=1, L=22, dx=0.0):
     Khe 6.5 x 6.5 quanh cho day ra (>= 1.5 mm moi phia cho sai so may in), keo dai L theo y cuc bo (sgn) de xuyen ra ngoai vo."""
     x0 = -SO + dx   # day SG90 ra o DAU GAN TRUC (nguoi dung 2026-12-23; truoc dat nham dau xa truc)
     y0, y1 = (-3.25, L) if sgn > 0 else (-L, 3.25)
-    return f"box(9, {f(y1-y0)}, 9) | move({f(x0)}, {f((y0+y1)/2)}, {f(-SH+3.5)}) | bevel(vertical, 1.5)"   # 9 x 9: dau cam 3 chan ~8 (nguoi dung 2026-12-23) lot qua
+    return f"cyl(4.6, {f(y1-y0)}, segs=40) | rot(90, 0, 0) | move({f(x0)}, {f((y0+y1)/2)}, {f(-SH+3.6)})"   # TRON O9.2 (nguoi dung 2026-12-23: gon hon lo vuong)   # 9 x 9: dau cam 3 chan ~8 (nguoi dung 2026-12-23) lot qua
 KEP = "box(6, 12.7, 7.3) | move(0, 0, 2.85) | cut(box(8, 9.5, 4.5) | move(0, 0, 2.65))"
 def _dat(e, px, pz, th, yc): return f"({e}) | rot(0, {f(-th)}, 0) | move({f(px)}, {f(yc)}, {f(pz)})"
 def khuyen_day(px, pz, th, yc):
