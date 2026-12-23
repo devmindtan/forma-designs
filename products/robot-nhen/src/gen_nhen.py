@@ -63,6 +63,11 @@ def lo_coi_local(a=0):
     k = 0.4
     return (f"{ex2(hull2((0, 0), CR0+k, (CL, 0), CR1+k, 40), 3.5, 11.5)} | add(cyl(1.3, 3, segs=20) | align_z0(11.0))"
             f" | add(cyl(2.7, 40, segs=24) | align_z0(13.5)) | rot(0, 0, {a})")
+def lo_day_thong_local():
+    """LO DAY GA HONG THONG LEN (nguoi dung 2026-12-23: duc xuyen ngay cho day ra thay vi lo tron rieng tren mat): noi dai ranh luon
+    (rong 4.9 theo x, 9.5 theo y — dau cam ~8 x 2.5 lot) thang len mat tren ga hong, bo vat 1.5 cac canh dung."""
+    x0 = -SO
+    return f"{box2((x0-1.8, -16, -SH-C), (x0+3.6, 4.75, -SH+9.0))} | bevel(vertical, 1.5)"   # x0-1.8..x0+3.6: tranh vanh R19, giao ranh luon 2.3 (day lot, dau cam luon tu duoi truoc khi nhet servo)
 def ranh_lap_local(sau=4.5):
     """RANH LUON DAY KHI LAP servo vao hoc (nguoi dung 2026-12-23: day ra o day servo vuong, khong nhet servo vao duoc):
     ranh doc thanh dau GAN truc, tu khe thoat day len toi mieng hoc; 9.5 x 4.5 (nguoi dung: lot ca DAU CAM 7.6 x 2.5, du ~0.9/phia)."""
@@ -145,7 +150,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(19.0, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
-    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(khe_day_local(-1, 12, 2.8), '+y', F, 0)}) | cut({place(ranh_lap_local(), '+y', F, 0)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
+    ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 0)}) | cut({place(vit_tai_local(), '+y', F, 0)}) | cut({place(lo_day_thong_local(), '+y', F, 0)}) | cut({place(ranh_lap_local(), '+y', F, 0)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
     # KHE DAY servo dui thoat LEN mat tren ga hong (nguoi dung 2026-12-23: day ra dau gan truc; duoi day bi can dat khi nam) -> di an duoi day than vao lo day than; khong can kep
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
     _x2 = cx1 - ry; _t = (XF - RC)/(_x2 - RC)
@@ -248,10 +253,12 @@ for i, phi in enumerate((45, 135, 225, 315)):
         L.append(f"{k}_{i+1} = ({e}){mi} | rot(0, 0, {phi}) {col}")
 # THAN: tru tron R55 (day + thanh, cao 26), 4 hoc servo xoay + gia do tai; SAN PIN (z 26); NAP VOM
 th = f"cyl({RB}, 26, segs=96) | align_z0({-T}) | cut(cyl({RB-T}, 30, segs=96) | align_z0(0))"
+HOC_THAN = f'box({SL+2*C}, {SW+2*C}, {SH+2*C+6}) | move({f(SL/2-SO)}, 0, {f(-(SH+6)/2)}) | add(cyl(6.4, 12, segs=40) | align_z0(-0.5)) | add(box({32.2+2*C}, {SW+2*C}, 3.3) | move({f(SL/2-SO)}, 0, -5.55))'   # khe tai: the gioi z 3.9..7.2, KHONG khoet xuong de
 for phi in (45, 135, 225, 315):
-    th += f"\n  | add(({box2((RC-16.9-C-2, -9, -0.1), (RC+SO+C+2, 9, 4.3-C))}) | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
+    # DE servo xoay phu CA 2 tai (nguoi dung 2026-12-23: vit 1 tai lo ra ngoai de)
+    th += f"\n  | add(({box2((RC-SL/2+SO-16.6, -9, -0.1), (RC-SL/2+SO+16.6, 9, 4.3-C))}) | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
     th += f"\n  | add(cyl(14.4, 3.2, segs=72) | align_z0(-5.6) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
-    th += f"\n  | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
+    th += f"\n  | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
 for phi in (45, 135, 225, 315):   # LO DAY moi chan: 2 day (servo dui + goi) kem DAU CAM 7.6 x 2.5 lot qua; 13 x 7 bo tron (du sai so may in)
     for sg in (1, -1):              # chan ben phai la guong -> lo ca 2 phia cho chung 1 thiet ke than
         _a = math.radians(phi + sg*35)
