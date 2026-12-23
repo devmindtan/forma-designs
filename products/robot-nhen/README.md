@@ -35,7 +35,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
   - BMS 2S ≥ 8 A (45 × 20 × 4) và hạ áp B MP1584 (22 × 17 × 4): dán keo 2 mặt lên nắp hộp pin.
   - Hạ áp A XL4015 5 A (54 × 23 × 14): trên san_pin phía y−, kê 2 thanh cao 3 mm.
   - Công tắc bập bênh 6 A (KCD11, lỗ 13 × 8.7, GIẢ ĐỊNH): thành thân 157°, cạnh cổng sạc, tâm cao z 16.8 (mặt công tắc cách rãnh luồn dây 2.45 mm). Đi trên dây dương sau BMS.
-- Vít M2 × 8 (tai servo 24, cột mạch 4); vít càng đi kèm servo (2/càng + vít tâm); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 4 × M3×6 (trục phụ đùi), 4 × M3×10 (trục phụ gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
+- Vít M2 × 8 (tai servo 24, cột mạch 4); vít càng đi kèm servo (2/càng + vít tâm); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 8 × M3×6 (trục phụ đùi + gối; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
@@ -80,6 +80,6 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 
 ## Khớp càng chữ U
 - Má trước (ma_dui, ma_cang) mặt phẳng có **hốc càng servo** như gá hông; bắt vào đầu cầu nối bằng **1 vít M3** + **gờ bầu dục chống xoay** (v1.3.0).
-- Má sau xoay quanh vít M3 đồng trục ở lưng servo, đầu vít **chìm** trong má (đùi M3 × 6, gối M3 × 10; không siết chết).
+- Má sau xoay quanh vít M3 đồng trục ở lưng servo, đầu vít **chìm** trong má (đùi, gối: M3 × 6; ren ăn vào gá hông/đùi, lỗ má xoay Ø3.6; không siết chết).
 - Lắp: servo vào hộp → lồng thân đùi/cẳng, vít M3 má sau → bắt càng vào má trước → ấn má lên trục servo, ăn gờ chống xoay → vít M3 má vào cầu nối → vít tâm càng.
 - In đùi/cẳng chân nằm trên má sau, **cần support dưới cầu nối**.

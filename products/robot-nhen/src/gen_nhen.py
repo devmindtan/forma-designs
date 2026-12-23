@@ -75,10 +75,8 @@ def ranh_lap_local(sau=4.5):
     return f"{box2((x0-C-sau, -4.75, -SH-C), (x0+0.5, 4.75, 1.0))}"
 def thanh_tai_local():
     """THANH NGANG DO TAI NGOAI (nguoi dung 2026-12-23: 'lam cai ngang qua de bat oc' — ranh luon day da an het nhua duoi tai phia truc):
-    bac het be ngang hoc, ngay duoi tai servo (khe 0.3), day 6.5 cho vit M2 x 8; chua RANH DAY 2.7 x 4.2 sat than servo o 1 ben vit.
-    Lap: luon dau cam + day xuong day hoc truoc, day nam trong ranh, roi moi an servo vao."""
-    x1 = -SO - C + 0.02
-    return f"{box2((-11.2, -SW/2-C-0.3, -13.6), (x1, SW/2+C+0.3, -7.1))} | cut({box2((x1-2.7, 2.5, -14), (x1+1, SW/2+C+0.01, -7))})"
+    bac LIEN het be ngang hoc, ngay duoi tai servo (khe 0.3), day 6.5 cho vit M2 x 8. Khong chua ranh day (nguoi dung: da co lo lon ben duoi)."""
+    return box2((-11.2, -SW/2-C-0.3, -13.6), (-SO - C + 0.02, SW/2+C+0.3, -7.1))
 R = {'+x': 'rot(0, 90, 0)', '-x': 'rot(0, -90, 0)', '+y': 'rot(-90, 0, 0)', '-y': 'rot(90, 0, 0)', '+z': 'rot(0, 0, 0)', '-z': 'rot(180, 0, 0)'}
 def place(expr, d, p, spin=0): return f"({expr}) | rot(0, 0, {spin}) | {R[d]} | {mv(p)}"
 def box2(lo, hi):
@@ -189,10 +187,10 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     du += f" | add({plate_xz(hull2((XF+LF-15, ZF), 9.0, (XF+LF, ZF), RK), YT+0.3, YK+3.5)})"
     du += f" | add({plate_xz(hull2((XF+LF-8, ZF), 9.0, (XF+LF, ZF), RK), YK+2.9, YK+4.1)})"
     # cang U (theo mau): ma sau quay quanh vit M3 dong truc o lung servo dui + cau noi ngoai tam quet ga hong
-    du += f" | add({plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YE-0.9-4, YE-0.9)})"
-    du += f" | add({plate_xz(hull2((XF+30.5, ZF+2.5), 4.5, (XF+30.5, ZF-2.5), 4.5), YE-4.9, YP+4)})"
+    du += f" | add({plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YE-5.5, YE-0.9)})"
+    du += f" | add({plate_xz(hull2((XF+30.5, ZF+2.5), 4.5, (XF+30.5, ZF-2.5), 4.5), YE-5.5, YP+4)})"
     du += f" | add(cyl(5, 2.0, segs=48) | rot(90, 0, 0) | {mv((XF+LF, YK+4.0, ZF))})"                # vai chot goi (mat YP+5)
-    du = f"({du}) | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(3.1, 2.8, segs=32) | rot(90, 0, 0) | {mv((XF, YE-4.1, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK, ZF))})"
+    du = f"({du}) | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF, YE-3, ZF))}) | cut(cyl(3.1, 2.8, segs=32) | rot(90, 0, 0) | {mv((XF, YE-4.7, ZF))}) | cut(cyl(1.3, 10, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK, ZF))})"
     du = f"({du}) | cut({place(hoc_local(0), '-y', K, 180)}) | cut({place(khe_day_local(-1), '-y', K, 180)}) | cut({place(ranh_lap_local(), '-y', K, 180)}) | add({place(thanh_tai_local(), '-y', K, 180)} | intersect(cyl({f(RK-0.05)}, 80, segs=96) | rot(90, 0, 0) | {mv(K)})) | cut({place(vit_tai_local(), '-y', K, 180)}) | add({plate_xz(hull2((XF, ZF), 10, (XF+30.5, ZF), 7), YF+5.4, YP+0.01)}) | cut({place(lo_coi_local(), '+y', F, 0)})"
     # TACH MA TRUOC (nguoi dung 2026-12-22: cang U lien khoi khong lap duoc vao truc servo + kho in):
     # ma_dui = ma truoc + moay o then hoa (an vao truc servo dui theo truc y), bat vao dau cau noi bang 2 vit M2.5 x 12 (nguoi dung co san): lo ma O2.9, hoc dau O5.2, lo moi O2.1.
@@ -201,7 +199,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     _vm = " | ".join(f"add(cyl(1.25, 10.6, segs=16) | align_z0(0) | rot(-90, 0, 0) | {mv((XF+30.5, YP-10.5, ZF+dz))})" for dz in (0,))
     P['kep_day_dui'] = (quay_y(_kd, F, A_F), CK)
     _v3 = lambda y0, y1, yh0, yh1, x, z: f"cyl(1.5, {f(y1-y0)}, segs=16) | align_z0(0) | rot(-90, 0, 0) | {mv((x, y0, z))} | add(cyl(2.75, {f(yh1-yh0)}, segs=24) | align_z0(0) | rot(-90, 0, 0) | {mv((x, yh0, z))})"
-    P['vit_m3_dui'] = (quay_y(_v3(YE-2.8, YE+2.4, YE-4.8, YE-2.8, XF, ZF), F, A_F), CV)
+    P['vit_m3_dui'] = (quay_y(_v3(YE-3.3, YE+2.7, YE-5.3, YE-3.3, XF, ZF), F, A_F), CV)
     # CHOT CHONG XOAY (nguoi dung 2026-12-23: 1 vit M3 -> ma co the xoay): go bau duc 10.2 x 5.2 cao 1.5 tren dau cau noi, hoc +0.3 trong ma (khe >= 0.3 - nguoi dung 2026-12-23)
     _tn = plate_xz(hull2((XF+30.5, ZF+2.5), 2.6, (XF+30.5, ZF-2.5), 2.6), YF+5.09, YF+6.6)
     _tp = plate_xz(hull2((XF+30.5, ZF+2.5), 2.8, (XF+30.5, ZF-2.5), 2.9), YF+5.0, YF+6.9)
@@ -262,7 +260,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     cg = (f"{_loft(-1, DV)} | add({_loft(DV-3, DL, 1.4, 12)}) | add({plate_xz(_tr, YC-9, YK+9.4)})"
           f" | cut(cyl(25.5, {f(_w)}, segs=96) | rot(90, 0, 0) | {mv((XF+LF, YC-3+_w/2, ZF))})"
           f" | cut({box2((XF+LF-40, YC-3, ZF-22), (XF+LF+40, YK+5.4, ZF+30))}) | cut({_mieng}) | cut({_khe})")
-    cg += f" | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK+11, ZF))})"
+    cg += f" | cut(cyl(1.8, 8, segs=24) | rot(90, 0, 0) | {mv((XF+LF, YK+8.5, ZF))})"   # O3.6 THONG het ma: cang XOAY quanh vit, ren chi an vao dui (truoc bit 1.6 mm -> vit ghi khop; nguoi dung nhac 2026-12-23)
     cg += f" | cut(cyl(3.1, 2.8, segs=32) | rot(90, 0, 0) | {mv((XF+LF, YK+8.6, ZF))})"   # hoc chim dau vit M3 (nguoi dung: khong de dau vit nho ra)
     cg += f" | add(cyl(5.5, 3.5, segs=48) | rot(90,0,0) | {mv((XF+LF, YC-1.4, ZF))})"   # chi bang day ma (YC-9..YC-3); truoc 9.3 -> loi 3.15 vao trong thanh go hinh luoi liem (nguoi dung 2026-12-22)
     cg = f"({cg}) | add({plate_xz(hull2((XF+LF, ZF), RK-0.13, (XF+LF+7.75, ZF-13.4), 7.0), YC-3.4, YT-5.4)}) | cut({place(lo_coi_local(A_COI), '-y', K, 180)})"
@@ -277,7 +275,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     _cm = " | ".join(f"add(cyl(1.25, 15, segs=16) | align_z0(0) | rot(-90, 0, 0) | {mv((XQ+dx, YC-3.1, ZQ))})" for dx in (0,))
     P['cang_chan'] = (quay_y(quay_y(f"({cg}) | cut({_sc}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_cm})", K, A_T), F, A_F), CP)
     P['ma_cang'] = (quay_y(quay_y(f"({cg}) | intersect({_sm}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_ct})", K, A_T), F, A_F), CP)
-    P['vit_m3_goi'] = (quay_y(quay_y(_v3(YK-3, YK+7.3, YK+7.3, YK+9.3, XF+LF, ZF), K, A_T), F, A_F), CV)
+    P['vit_m3_goi'] = (quay_y(quay_y(_v3(YK+1.3, YK+7.3, YK+7.3, YK+9.3, XF+LF, ZF), K, A_T), F, A_F), CV)
     # MUI CHAN (TPU): vo mat ngoai lien dang cang, dau bo tron; long = loi cang + khe 0.3 moi phia, day long cach 0.3
     foot = f"{_loft(DV, DM+RM, 0, 40, True)} | cut({_loft(DV-1, DL+0.3, 1.1, 14)})"
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
