@@ -1,5 +1,25 @@
 # CHANGELOG — robot-nhen
 
+## Nháp sau v1.3.0 — 2026-12-23 (nhánh `robot-nhen/hong-gon`)
+
+Không lắp lẫn ga_hong / dui / cang_chan / ma_cang / dem_chan với v1.3.0. Mẫu cẳng "lưỡi vát" 113 mm đã thử, người dùng không chọn: `archive/v1.3.1-nhap_cang-luoi-vat.forma`.
+
+- **Gá hông gọn, đùi dài**: servo đùi lật ngược (trục ra ngoài); trục đùi cách trục hông 28 → 24 mm, hạ 3.8; đùi 60 → 68 mm. Lỗ vít tai trong không còn đâm vào lỗ vít tâm càng hông → bắt được cả 2 tai servo. Dây ra bằng giếng đứng ở đầu ngoài, thành 2 mm.
+- **Cẳng thân giáp** (người dùng: chữ U "như cây nạng"): một khối liền, nhìn ngang là một nét cong từ vòng gối xuống mũi (người dùng: bản trước "như bị xén", mặt trong "quá thô"), cạnh bo tròn, hốc servo R25.5 khoét vào trong, khe giảm khối; dài 87 mm như cũ.
+- **Mặt trong cẳng** (người dùng: vướng biên độ): nằm ngoài đường đùi quét, gối gập tới 80° (trước chạm từ ~60°).
+- **Mũi chân TPU** liền dáng cẳng thay đệm tròn Ø14; khe 0.3/phía, chấm keo khi lắp.
+- **Má cẳng**: vít M3 × 16 dời ra ngoài 12 mm (tránh đùi), ăn ren 10.7 mm; then bầu dục quanh vít và đệm giọt nước ôm kín tay càng, hở 0.3/phía. Càng servo gối lắp chếch 30° ra ngoài so với trục cẳng.
+- Lab: XF 64, đùi 68, bán kính mũi 5, khối lượng cẳng 22 g (ước tính).
+
+| Chỉ tiêu | Cách kiểm | Kết quả |
+|---|---|---|
+| Không va chạm mới | giao từng cặp, 7 tư thế (còn càng–servo, vít ăn ren: cố ý) | Đạt |
+| Biên độ gối (đùi -30°) | quét -100°..90° | Đạt -100..80°; 85° chạm gá hông |
+| Biên độ đùi | quét -100°..80° | Đạt -80..80°; -90° chạm thân |
+| In được | 19 file, mỗi file 1 khối, kín | Đạt |
+| Đi trong lab | `test/nhen_test.ts` (phẳng, dốc, bậc, cầu thang) | Chạy hết, không lỗi; servo có lúc chạm 100% tải |
+| Vừa đồ thật | in thử | Chưa |
+
 ## v1.3.0 — 2026-12-23
 
 Dùng càng servo có sẵn thay trục then hoa in liền (đổi cơ cấu → MINOR). Không lắp lẫn ga_hong/dui/ma_dui/cang_chan/ma_cang/thân/sàn với v1.2.0. `releases/v1.3.0/`.
