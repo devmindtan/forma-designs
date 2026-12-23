@@ -19,7 +19,7 @@ D = {  # ten: (bieu thuc, xoay huong in)
     "ma_dui": (P["ma_dui"][0], "rot(-90, 0, 0)"),                 # mat ngoai ma xuong, moay o then hoa dung len
     "cang_chan": (P["cang_chan"][0], "rot(-90, 0, 0)"),           # ma SAU nam tren ban
     "ma_cang": (P["ma_cang"][0], "rot(90, 0, 0)"),                # mat ngoai ma xuong, moay o dung len
-    "dem_chan": (P["dem_chan_in"][0], "rot(0, 0, 0)"),           # mieng ong xuong, dau bi len (in TPU)
+    "dem_chan": (P["dem_chan_in"][0], "rot(0, 0, 0)"),           # mieng ong xuong, dau bi len (in PETG)
     "kep_day": (g["KEP"], "rot(0, 90, 0)"),                       # in x 4 (1/chan, dinh vom dui), truc x dung: khong support
 }
 for k in ("ga_hong", "dui", "ma_dui", "cang_chan", "ma_cang", "dem_chan"):     # chan phai = guong chan trai -> 2 ban, moi ban x2

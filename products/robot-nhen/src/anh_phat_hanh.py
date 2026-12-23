@@ -54,6 +54,16 @@ for k, c, d in (("ga_hong", "(0.78,0.79,0.81)", (0, 0, 0)), ("servo_dui", "(0.15
                 ("ma_cang", "(0.55,0.57,0.6)", (0, -30, 0))):
     if k in P: L.append(f"{k} = ({P[k][0]}) | move{d} | mat(\"{k}\", color={c}, roughness=0.5)")
 canh["09_chan_tach_khop"] = (ghi("chan", L), "iso", 1300)
+# 11 can canh cang chan (ca cang + ma + mui)
+m_ = {"cang_chan": "(0.78,0.79,0.81)", "ma_cang": "(0.55,0.57,0.6)", "dem_chan": "(0.1,0.1,0.11)", "servo_goi": "(0.15,0.25,0.75)", "coi_goi": "(0.9,0.9,0.92)", "vit_m3_goi": "(0.75,0.6,0.2)"}
+canh["11_cang_chan"] = (ghi("cang", [f"{k} = {P[k][0]} | mat(\"{k}\", color={c}, roughness=0.5)" for k, c in m_.items() if k in P]), "quad", 1400)
+# 12 mieng hoc servo ga hong + dui: thanh ngang bat vit tai ngoai
+X_, Z_, LF_ = G["XF"], G["ZF"], G["LF"]
+canh["12_thanh_bat_vit_tai"] = (ghi("tai", [f"ga_hong = ({P['ga_hong'][0]}) | move({-X_}, 0, {-Z_}) | rot(90, 0, 0) | mat(\"a\", color=(0.78,0.79,0.81), roughness=0.5)",
+    f"dui = ({P['dui'][0]}) | move({-X_-LF_}, 0, {-Z_}) | rot(-90, 0, 0) | move(60, 0, 0) | mat(\"b\", color=(0.55,0.57,0.6), roughness=0.5)"]), "quad", 1400)
+# 13 mat cat ngang qua truc goi (vit M3, cang servo, hoc servo)
+m2_ = dict(m_, dui="(0.6,0.7,0.6)"); m2_.pop("dem_chan")
+canh["13_cat_khop_goi"] = (ghi("cat", [f"{k} = ({P[k][0]}) | move({-X_-LF_}, 0, {-Z_}) | intersect(box(70, 90, 40) | move(5, 0, -20.07)) | mat(\"{k}\", color={c}, roughness=0.5)" for k, c in m2_.items() if k in P]), "top", 1300)
 # 10 huong in cac chi tiet (moi file in, xep hang)
 fs = sorted(f for f in os.listdir(fin) if f.endswith(".forma"))
 H = []
@@ -62,8 +72,11 @@ for i, f in enumerate(fs):
     H.append(f"{n} = ({e}) | move({(i % 5) * 130}, {-(i // 5) * 130}, 0) | mat(\"pla\", color=(0.78, 0.79, 0.81), roughness=0.5)")
 canh["10_huong_in"] = (ghi("huong_in", H), "iso", 1500)
 
-for ten, (f, v, sz) in canh.items():
-    r = subprocess.run(["limited", "timeout", "900", "npx", "-y", "forma-3d", "render", "--scene", f, "--view", v, "--size", str(sz),
+def _ve(muc):
+    ten, (f, v, sz) = muc
+    r = subprocess.run(["limited", "timeout", "900", "npx", "-y", "forma-3d", "render", "--no-strict", "--scene", f, "--view", v, "--size", str(sz),
                         "--out", os.path.join(out, ten + ".png")], capture_output=True, text=True)
     print(ten, "OK" if r.returncode == 0 and os.path.exists(os.path.join(out, ten + ".png")) else "LOI " + (r.stderr or r.stdout)[-200:])
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(4) as ex: list(ex.map(_ve, canh.items()))   # 4 anh cung luc (<= 7 luong)
 subprocess.run(["rm", "-rf", tmp])
