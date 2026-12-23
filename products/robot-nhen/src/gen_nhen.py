@@ -117,7 +117,7 @@ RC = 40.0                    # truc servo xoay hong (coxa, truc z) cach tam 40
 ZB = -HORN - 0.2             # mat tren ga hong (duoi day than)
 XF, ZF = RC + 24.0, ZB - 12.2 # (nguoi dung 2026-12-23: ga hong NGAN, truc dui lui vao 8, ha 3.8 de servo dui chui duoi cang xoay; dui dai them 8) truoc RC+28, ZB-8.4 # truc servo dui (truc +y) — dua ra ngoai mep than (R55) de dui nang/xoay khong vuong than (nguoi dung 2026-12-22)
 YF = 11.35                   # mat servo dui (than servo y = YF-22.7..YF, giua ~0)
-LF, LT = 68.0, 87.0          # dui (truc-truc), cang chan (truc goi -> dau mui TPU)
+LF, LT = 68.0, 87.0          # dui (truc-truc), cang chan (truc goi -> dau mui)
 YP = YF + HORN               # mat trong ban dui
 def _ye():
     cx1 = XF + SO + C + 6.5; cy0 = YF - SH - C - 2.2
@@ -222,7 +222,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     # CANG THAN GIAP (nguoi dung chon lai 2026-12-23 sau khi thu dang luoi vat): MOT loft bat giac truc goi -> mui, bap to o goi, hoc servo khoet vao trong.
     #   d = do sau duoi truc goi (mm). _CX: duong tam x; _WX: be rong x; _BY: nua be ngang y (24.15 = het 2 ma kep truc).
     #   Hoc: tru R25.5 quanh truc goi (duoi hop servo dui r 24.9, khe 0.6) + mo phia tren d=22, mieng hoc vong cung (giua sau 24.6).
-    #   Mui: vai o d=DV, loi cam vao mui TPU thut 1.4 (khe 0.3 -> vo TPU 1.1), mat ngoai mui phang lien voi cang.
+    #   Mui: vai o d=DV, loi cam vao mui roi (dem_chan) thut 1.4 (khe 0.3 -> vo 1.1), mat ngoai mui phang lien voi cang.
     DV, DL, DM, RM = 70.0, 80.5, 82.0, 5.0
     #   Vien ngang (nguoi dung 2026-12-23: 'nhin ngang nhu bi xen'): _NG/_TR chay MOT net cong tu vong goi xuong mui, khong con vat ma.
     #   _TR nam ngoai duong dui quet khi gap goi 80 do; trong long hoc R25.5 (duoi hop servo dui r 24.9).
@@ -276,7 +276,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     P['cang_chan'] = (quay_y(quay_y(f"({cg}) | cut({_sc}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_cm})", K, A_T), F, A_F), CP)
     P['ma_cang'] = (quay_y(quay_y(f"({cg}) | intersect({_sm}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_ct})", K, A_T), F, A_F), CP)
     P['vit_m3_goi'] = (quay_y(quay_y(_v3(YK+1.3, YK+7.3, YK+7.3, YK+9.3, XF+LF, ZF), K, A_T), F, A_F), CV)
-    # MUI CHAN (TPU): vo mat ngoai lien dang cang, dau bo tron; long = loi cang + khe 0.3 moi phia, day long cach 0.3
+    # MUI CHAN (dem_chan, PETG — nguoi dung chi co PETG): vo mat ngoai lien dang cang, dau bo tron; long = loi cang + khe 0.3 moi phia, day long cach 0.3
     foot = f"{_loft(DV, DM+RM, 0, 40, True)} | cut({_loft(DV-1, DL+0.3, 1.1, 14)})"
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
     P['dem_chan_in'] = (f"({foot}) | move({f(-XF-LF-13)}, {f(-YM)}, {f(-ZF+DV)}) | rot(180, 0, 0)", CF)   # huong in: mieng ong xuong ban, dau tron len

@@ -1,6 +1,6 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Phiên bản hiện hành:** v1.3.0 (2026-12-23) — `releases/v1.3.0/`, chưa in thử
+- **Phiên bản hiện hành:** v1.4.0 (2026-12-23) — `releases/v1.4.0/`, chưa in thử
 - **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng; mạch: docs/mach.md)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
@@ -24,23 +24,23 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | PETG | miệng ống xuống |
 | 11 | kep_day (kẹp dây, cắm hốc đỉnh vòm đùi + nhỏ keo) | 4 | PETG | nằm nghiêng như file, không support |
 
-**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.3.0/images/03_tach_roi.png`.
+**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.4.0/images/03_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
-- 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5 cao 7.5, đầu Ø5, tay cách đáy moay-ơ 2; dày tay 1.6 GIẢ ĐỊNH) bắt 2 vít nhỏ đi kèm servo vào hốc càng trên chi tiết, vít tâm qua lỗ Ø8.2.
+- 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5 cao 7.5, đầu Ø5, tay dày 2) đặt vào hốc càng trên chi tiết, khóa bằng vít tâm (lỗ đầu vít Ø5.4).
 - **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
-- **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (GIẢ ĐỊNH 77 × 41 × 21 — gửi số đo thật), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin
+- **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (73.2 × 40.5 × 20, người dùng đo), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin
 - **Nguồn** (theo `robot-nhen-firmware/docs/mach.md`; kích thước GIẢ ĐỊNH cỡ phổ biến, đo thật rồi báo):
   - Mạch sạc 2S Type-C 37 × 18 ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c), 5 V vào → 8.4 V 1.1 A, **không có bảo vệ**): trong thân phía sau, đỡ bằng 2 ray + 1 khối đỡ có gờ chặn (cắm sạc không đẩy mạch lùi); đầu cổng USB-C bằng mặt ngoài thân, lỗ bầu dục vừa cổng + 0.3. Dán keo 2 mặt.
   - BMS 2S ≥ 8 A (45 × 20 × 4) và hạ áp B MP1584 (22 × 17 × 4): dán keo 2 mặt lên nắp hộp pin.
   - Hạ áp A XL4015 5 A (54 × 23 × 14): trên san_pin phía y−, kê 2 thanh cao 3 mm.
-  - Công tắc bập bênh 6 A (KCD11, lỗ 13 × 8.7, GIẢ ĐỊNH): thành thân 157°, cạnh cổng sạc, tâm cao z 16.8 (mặt công tắc cách rãnh luồn dây 2.45 mm). Đi trên dây dương sau BMS.
-- Vít M2 × 8 (tai servo 24, cột mạch 4); vít càng đi kèm servo (2/càng + vít tâm); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 8 × M3×6 (trục phụ đùi + gối; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
+  - Công tắc bập bênh 6 A (mặt 21 × 9.6, lỗ 19.1 × 6.9 theo bản vẽ NSX): thành thân 152°, cạnh cổng sạc. Đi trên dây dương sau BMS.
+- Vít M2 × 8 (tai servo đùi + gối 16, cột mạch 4); M2 × 6 (tai servo xoay 8, sàn mạch 3); vít tâm đi kèm servo 12; **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 8 × M3×6 (trục phụ đùi + gối; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
-2. Mỗi chân: thả servo nâng đùi vào hộp ga_hong, servo gối vào hộp dui từ phía trục (tai nằm trong rãnh), luồn dây qua khe ở đầu hộp, vít M2 qua tai.
-3. Bắt càng servo vào hốc càng của ga_hong / ma_dui / ma_cang (2 vít nhỏ đi kèm servo, lỗ mồi sẵn). Đặt servo về góc lắp, ấn cả cụm lên trục servo, vặn vít tâm qua lỗ Ø8.2.
+2. Mỗi chân: thả servo nâng đùi vào hộp ga_hong, servo gối vào hộp dui từ phía trục (tai nằm trong rãnh), luồn đầu cắm + dây xuống lỗ lớn đáy hốc TRƯỚC rồi mới ấn servo, vít M2 × 8 qua cả 2 tai.
+3. Đặt càng servo vào hốc càng của ga_hong / ma_dui / ma_cang (càng gối chếch 30° ra ngoài). Đặt servo về góc lắp, ấn cả cụm lên trục servo, vặn vít tâm.
 4. Bắt dem_chan (PETG) chụp mũi chân, nhỏ keo. PETG cứng và trơn hơn TPU: dán thêm miếng cao su mỏng hoặc bọc ống co nhiệt ở mũi để chân bám sàn.
 5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên 3 gờ đỡ trong miệng thân (3 khía mép sàn trùng 3 rãnh khóa); hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2 vào 4 cột.
 6. Ép 4 mắt vào lỗ nap_vom (nhỏ keo). Úp nắp **lệch 15° ngược chiều kim đồng hồ** cho 3 vấu lọt 3 rãnh dọc trên miệng thân, ấn xuống rồi **xoay 15° thuận chiều** là khóa. Mở: xoay ngược rồi nhấc.
@@ -57,7 +57,7 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 
 ## Đi dây
 
-- Dây SG90 ra ở **đầu gần trục**. Khi nhét servo vào hộp, dây + đầu cắm trượt theo **rãnh luồn 9.5 × 4.5** ở đầu gần trục.
+- Dây SG90 ra ở **đầu gần trục**. Khi nhét servo vào hộp, luồn đầu cắm + dây xuống lỗ lớn đáy hốc trước (thanh ngang bắt vít tai nằm phía trên lỗ này).
 - Dây servo đùi: ra **lỗ vuông trên mặt trên gá hông** → đi khuất dưới đáy thân → vào thân qua lỗ ô-van đáy thân cạnh chân đó. Không có gì nhô dưới đáy gá hông (nằm nghỉ không cấn).
 - Dây servo gối: ra khe hộp servo gối trên đùi → **kẹp dây** (in rời, đỉnh vòm đùi) → về gá hông → cùng lỗ ô-van.
 - Dây servo xoay: nằm sẵn trong thân. Chừa dây chùng ~3 cm ở mỗi khớp. Lên các tầng: 8 lỗ dây trên sàn mạch (R42), 8 lỗ trên sàn pin (mép).
@@ -67,7 +67,7 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 | Chỗ | Khe |
 |---|---|
 | Hốc servo | 0.4/phía |
-| Hốc tay càng servo | 0.4/phía; lỗ moay-ơ Ø8.2 (+0.35) |
+| Hốc tay càng servo | 0.4/phía |
 | Lỗ vít M3 qua / hốc đầu M3 | Ø3.6 / Ø6.2 |
 | Gờ chống xoay cầu nối ↔ má | 0.3 |
 | Lỗ mồi vít tự ren (M3 Ø2.5–2.6, vít càng Ø1.5) | nhỏ có chủ ý |
@@ -76,10 +76,9 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 ## Giới hạn đã biết
 - Kích thước servo/mạch là giả định → in thử 1 ga_hong + 1 servo trước.
 - SG90 bánh răng nhựa: dư mô-men ~2 lần khi đi; dễ mẻ răng khi rơi.
-- Khớp nâng đùi/gối chỉ đỡ một phía (trục servo).
 
 ## Khớp càng chữ U
-- Má trước (ma_dui, ma_cang) mặt phẳng có **hốc càng servo** như gá hông; bắt vào đầu cầu nối bằng **1 vít M3** + **gờ bầu dục chống xoay** (v1.3.0).
+- Má trước (ma_dui, ma_cang) mặt phẳng có **hốc càng servo** như gá hông; bắt bằng **1 vít M3** + **gờ/then bầu dục chống xoay**.
 - Má sau xoay quanh vít M3 đồng trục ở lưng servo, đầu vít **chìm** trong má (đùi, gối: M3 × 6; ren ăn vào gá hông/đùi, lỗ má xoay Ø3.6; không siết chết).
 - Lắp: servo vào hộp → lồng thân đùi/cẳng, vít M3 má sau → bắt càng vào má trước → ấn má lên trục servo, ăn gờ chống xoay → vít M3 má vào cầu nối → vít tâm càng.
 - In đùi/cẳng chân nằm trên má sau, **cần support dưới cầu nối**.
