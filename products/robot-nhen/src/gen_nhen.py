@@ -12,6 +12,12 @@ def servo_local():
     cx = SL/2 - SO
     return (f"box({SL}, {SW}, {SH}) | move({f(cx)}, 0, {-SH/2}) | add(box(32.2, {SW}, 2.5) | move({f(cx)}, 0, -5.55))"
             f" | add(cyl(5.9, 4, segs=40) | align_z0(-0.01)) | add(gear(teeth=21, module=0.215, h=4) | move(0, 0, 5.99))")
+def vit_xoay_local(lo=True):
+    """SERVO XOAY treo nguoc trong than, tai tua len DE (nguoi dung 2026-12-23: servo chua co gi co dinh — lo vit cu khoan NGUOC len khong khi).
+    lo=True: lo moi O1.6 xuyen de (cuc bo z -4.4..0.3 = the gioi xuong qua de); False: 2 vit M2x6 (dau tren tai)."""
+    cx = SL/2 - SO
+    if lo: return " | ".join(f"cyl(0.8, 4.7, segs=16) | align_z0(-4.4) | move({f(cx+d)}, 0, 0)" for d in (13.8, -13.8)).replace(" | cyl", " | add(cyl", 1) + ")"
+    return " | ".join(f"{'add(' if i else ''}cyl(1.0, 6, segs=16) | align_z0(-6.8) | move({f(cx+d)}, 0, 0) | add(cyl(1.9, 1.4, segs=20) | align_z0(-8.2) | move({f(cx+d)}, 0, 0)){')' if i else ''}" for i, d in enumerate((13.8, -13.8)))
 def coi_local():
     return "cyl(3.75, 4, segs=32) | align_z0(4) | add(box(16, 5.5, 1.5) | move(6, 0, 7.25) | bevel(vertical, 2))"
 def hoc_local(extra=6):
@@ -126,6 +132,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     P = {}
     pc = (RC, 0, 0)
     P['servo_xoay'] = (place(servo_local(), '-z', pc, 180), CS)
+    P['vit_m2_xoay'] = (place(vit_xoay_local(False), '-z', pc, 180), CV)
     # GA HONG: tam ngang bat coi xoay (z ZB-3..ZB) + noi om servo dui (truc +y) treo duoi
     F = (XF, YF, ZF)
     cx0, cx1 = XF - SO - C - 2.2, XF + SL/2 - SO + 16.1 + C + 2.0   # dau ngoai bao ca tai servo
@@ -229,7 +236,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
     P['dem_chan_in'] = (f"({foot}) | move({f(-tip[0])}, {f(-tip[1])}, {f(-tip[2])}) | rot(0, {-math.degrees(math.atan2(dx, dz)):.3f}, 0)", CF)   # huong in: mieng ong xuong
     if yaw:   # xoay hong quanh truc servo xoay (servo_xoay dung yen trong than)
-        P = {k: ((f"({e}) | move({-RC}, 0, 0) | rot(0, 0, {yaw:.3f}) | move({RC}, 0, 0)" if k != 'servo_xoay' else e), c) for k, (e, c) in P.items()}
+        P = {k: ((f"({e}) | move({-RC}, 0, 0) | rot(0, 0, {yaw:.3f}) | move({RC}, 0, 0)" if k not in ('servo_xoay', 'vit_m2_xoay') else e), c) for k, (e, c) in P.items()}
     return P
 L = []
 import json as _js
@@ -242,7 +249,7 @@ for i, phi in enumerate((45, 135, 225, 315)):
 # THAN: tru tron R55 (day + thanh, cao 26), 4 hoc servo xoay + gia do tai; SAN PIN (z 26); NAP VOM
 th = f"cyl({RB}, 26, segs=96) | align_z0({-T}) | cut(cyl({RB-T}, 30, segs=96) | align_z0(0))"
 for phi in (45, 135, 225, 315):
-    th += f"\n  | add(({box2((RC-16.9-C-2, -9, -0.1), (RC+SO+C+2, 9, 4.3-C))}) | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)}) | cut({place(vit_tai_local(10), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
+    th += f"\n  | add(({box2((RC-16.9-C-2, -9, -0.1), (RC+SO+C+2, 9, 4.3-C))}) | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
     th += f"\n  | add(cyl(14.4, 3.2, segs=72) | align_z0(-5.6) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(hoc_local(), '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
 for phi in (45, 135, 225, 315):   # LO DAY moi chan: 2 day (servo dui + goi) kem DAU CAM 7.6 x 2.5 lot qua; 13 x 7 bo tron (du sai so may in)
