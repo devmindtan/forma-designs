@@ -39,13 +39,13 @@ def kep_day(px, pz, th, yc):
     return _dat(KEP, px, pz, th, yc)
 # CANG CO SAN SG90 (nguoi dung 2026-12-23: may in khong du net de in then hoa — truc in ra 4.9 < 5, chat): dung CANG 1 TAY
 #   di kem servo, bat vit vao chi tiet. CANG (GIA DINH, chua do): moay o O7.2 cao 4 (z 4..8 so voi mat servo), tay dai 14 tu tam
-#   (dau tron R2.5, goc R3.75 — DO), moay o cao 7.5 (z 4..11.5, GIA DINH day moay o tua tren vai truc z4), tay cang tu day moay o +2 (DO), day 1.6 (z 6..7.6, GIA DINH);
+#   (dau tron R2.5, goc R3.75 — DO), moay o cao 7.5 (z 4..11.5, GIA DINH day moay o tua tren vai truc z4), tay cang tu day moay o +2 (DO), day 2.0 (z 9.5..11.5, nguoi dung do 2026-12-23);
 #   moay o xuyen qua lo O8.2. Ma dui/ma cang: MAT PHANG day toi z 5.4, hoc tay cang khoet thang vao mat (giong ga hong — nguoi dung 2026-12-23, truoc la de noi). Vanh day than ha 0.5 (z -5.6) de tay cang khop hong quay khong quet. Khop hong: tay cang huong RA NGOAI doc ga hong (vao trong cham vanh R14.8). Chi tiet co HOC om tay cang (+0.4/phia, sau 2.0) -> truyen momen qua hoc,
 #   2 lo moi O1.5 (x 9, 13) cho vit tu ren di kem servo, lo O5.4 xuyen tam de van vit tam qua.
 #   Lap: vit cang vao chi tiet (2 vit) -> an cang len truc servo -> vit tam qua lo O5.4.
 CR0, CR1, CL = 3.75, 2.5, 15.25   # nguoi dung do 2026-12-23: moay o O7.5, dau O5, dai tong 21.5   # tay cang: R goc, R dau, tam dau cach tam truc
 def coi_local(a=0):
-    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 9.9, 11.5)}))"
+    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 9.5, 11.5)}))"
             f" | cut(cyl(1.0, 20, segs=12) | move(0, 0, 0)) | rot(0, 0, {a})")
 def de_coi_local(a=0, z1=8.3, z0=5.4, m=2.8):
     """De om cang (them vao chi tiet): vien quanh tay cang, z 6.6..z1."""
