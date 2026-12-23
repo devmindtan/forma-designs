@@ -306,8 +306,8 @@ _LOM = [(round(42*math.cos(math.radians(t)), 2), round(42*math.sin(math.radians(
 _lom = " | ".join(f"cut(box(12, 6, 10) | bevel(vertical, 2.9) | rot(0, 0, {f(math.degrees(math.atan2(y, x)) + 90)}) | move({x}, {y}, 24))" for x, y in _LOM)
 L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | cut(box(14, 13, 10) | move(-30, 8.5, 24) | bevel(vertical, 3)) | {_lom} | {_cot} | {_khung} {CP}")
 _lo = " | ".join(f"cut(cyl(1.55, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
-# HOP PIN CO SAN 2 x 18650 nam canh nhau: GIA DINH 77 x 41 x 21 (nguoi dung dung hop co san 2026-12-22, chua do). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
-HPX, HPY, HPZ = 77.0, 41.0, 21.0
+# HOP PIN CO SAN 2 x 18650 nam canh nhau: 73.2 x 40.5 x 20 (nguoi dung do 2026-12-23). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
+HPX, HPY, HPZ = 73.2, 40.5, 20.0   # nguoi dung DO 2026-12-23 (truoc GIA DINH 77 x 41 x 21)
 HY = 2.5   # hop pin dich +y 2.5 de chua cho XL4015 phia y-
 def _hp(m, z0, z1): return box2((-HPX/2-m, HY-HPY/2-m, z0), (HPX/2+m, HY+HPY/2+m, z1))
 # NGUON (repo firmware docs/mach.md; kich thuoc GIA DINH co pho bien, nguoi dung 2026-12-22 chon):
