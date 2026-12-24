@@ -1,6 +1,6 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Phiên bản hiện hành:** v1.4.0 (2026-12-23) — `releases/v1.4.0/`, **đừng in**: hốc càng servo và công tắc sai, đã sửa ở nháp (xem CHANGELOG)
+- **Phiên bản hiện hành:** v1.4.1 (2026-12-24) — `releases/v1.4.1/`, chưa in thử (đừng in v1.4.0: hốc càng servo và công tắc sai)
 - **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng; mạch: docs/mach.md)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
@@ -24,7 +24,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | PETG | miệng ống xuống |
 | 11 | kep_day (kẹp dây, cắm hốc đỉnh vòm đùi + nhỏ keo) | 4 | PETG | nằm nghiêng như file, không support |
 
-**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.4.0/images/03_tach_roi.png`.
+**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.4.1/images/03_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5, đỉnh cao 9.5 so với mặt servo, đầu Ø5, tay dày 2) đặt vào hốc càng trên chi tiết, khóa bằng vít tâm (lỗ đầu vít Ø5.4).
@@ -60,7 +60,7 @@ I2C chung (SDA/SCL) ESP32 ↔ PCA9685 ↔ MPU6050. Kênh PCA9685: chân 1 = 0–
 - Dây SG90 ra ở **đầu gần trục**. Khi nhét servo vào hộp, luồn đầu cắm + dây xuống lỗ lớn đáy hốc trước (thanh ngang bắt vít tai nằm phía trên lỗ này).
 - Dây servo đùi: ra **lỗ vuông trên mặt trên gá hông** → đi khuất dưới đáy thân → vào thân qua lỗ ô-van đáy thân cạnh chân đó. Không có gì nhô dưới đáy gá hông (nằm nghỉ không cấn).
 - Dây servo gối: ra khe hộp servo gối trên đùi → **kẹp dây** (in rời, đỉnh vòm đùi) → về gá hông → cùng lỗ ô-van.
-- Dây servo xoay: nằm sẵn trong thân. Chừa dây chùng ~3 cm ở mỗi khớp. Lên các tầng: 8 lỗ dây trên sàn mạch (R42), 8 lỗ trên sàn pin (mép).
+- Dây servo xoay: nằm sẵn trong thân. Chừa dây chùng ~3 cm ở mỗi khớp. Lên các tầng: 7 lỗ dây + 1 lỗ lớn trên sàn mạch, 8 lỗ trên sàn pin (mép).
 
 ## Khe hở lắp ghép (máy in sai số lớn: **tối thiểu 0.3 mm/phía** — người dùng 2026-12-23)
 
