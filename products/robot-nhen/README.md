@@ -1,6 +1,6 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Phiên bản hiện hành:** v1.4.1 (2026-12-24) — `releases/v1.4.1/`, **in thử: hốc servo ở đùi nông khoảng 2 mm, servo không xuống hết** → đã sửa ở nháp (nhánh `main`), chờ chốt
+- **Phiên bản hiện hành:** v1.4.2 (2026-12-24) — `releases/v1.4.2/`, chưa in thử (v1.4.1: hốc servo ở đùi và gá hông nông khoảng 2 mm, đừng in hai món đó)
 - **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng; mạch: docs/mach.md)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
@@ -24,7 +24,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 10 | dem_chan_trai / dem_chan_phai | 2 + 2 | PETG | miệng ống xuống |
 | 11 | kep_day (kẹp dây, cắm hốc đỉnh vòm đùi + nhỏ keo) | 4 | PETG | nằm nghiêng như file, không support |
 
-**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.4.1/images/03_tach_roi.png`.
+**Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.4.2/images/03_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (người dùng: 22.2 × 11.8, cao tổng 32 tới đỉnh trục → thân cao khoảng 24.2; hốc 23.6 × 13.0, đáy hốc cách bậc đỡ tai 18.3; lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5, đỉnh cao 9.5 so với mặt servo, đầu Ø5, tay dày 2) đặt vào hốc càng trên chi tiết, khóa bằng vít tâm (lỗ đầu vít Ø5.4).
