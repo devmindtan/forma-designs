@@ -11,6 +11,7 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 - **Số đo người dùng đưa phải ghi rõ là đường kính hay chiều cao**, rồi đối chiếu với tổng chiều cao của trang bán. Nhầm Ø7.5 thành cao 7.5 làm sai cả 3 khớp servo qua 2 bản phát hành.
 - **"Không va chạm" chỉ đúng khi mô hình linh kiện đúng**: càng vẽ sai thì hốc vẽ theo càng vẫn "sạch".
 - **Dời linh kiện trong thân phải kiểm giao với MỌI thứ trong thân, kể cả servo** (công tắc đâm servo xoay lọt qua v1.4.0).
+- **Quét độ dày thành trên file in trước khi báo xong** (bắn tia từ mặt vào trong, báo chỗ < 0.8): kín + 1 khối không phát hiện được vách 0.1 mm sót giữa hốc và mặt cong.
 - **Mỗi vít kiểm 3 thứ**: chi tiết bị kẹp/xoay trống > Ø vít + 0.6, chi tiết ăn ren có ≥ 1.5 × Ø vít nhựa, dưới đầu vít còn ≥ 1.2 mm.
 
 ## 2026-12-23 · robot-nhen v1.4.0
