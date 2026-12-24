@@ -1,6 +1,6 @@
 # robot-nhen — robot nhện 4 chân tự cân bằng
 
-- **Phiên bản hiện hành:** v1.4.1 (2026-12-24) — `releases/v1.4.1/`, chưa in thử (đừng in v1.4.0: hốc càng servo và công tắc sai)
+- **Phiên bản hiện hành:** v1.4.1 (2026-12-24) — `releases/v1.4.1/`, **in thử: hốc servo ở đùi nông khoảng 2 mm, servo không xuống hết** → đã sửa ở nháp (nhánh `main`), chờ chốt
 - **Firmware:** ~/Documents/code/robot-nhen-firmware (repo riêng; mạch: docs/mach.md)
 - **Nguồn:** `src/gen_nhen.py` → `src/robot_nhen.forma` (đứng); `python3 gen_nhen.py <file> af=-10 at=-70` → tư thế nghỉ. File in: `python3 xuat_in.py <thư mục>`.
 
@@ -27,7 +27,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 **Toàn bộ in PETG** (người dùng 2026-12-22: chỉ có PETG). Lớp 0.2, 4 vòng thành, infill 25%; đầu phun ~240 °C, bàn ~80 °C, quạt 30–50 %; support khoảng hở Z 0.25 (PETG dính support chặt hơn PLA). Ảnh: `releases/v1.4.1/images/03_tach_roi.png`.
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
-- 12 × SG90 (22.8 × 12.2 × 22.7, lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5, đỉnh cao 9.5 so với mặt servo, đầu Ø5, tay dày 2) đặt vào hốc càng trên chi tiết, khóa bằng vít tâm (lỗ đầu vít Ø5.4).
+- 12 × SG90 (người dùng: 22.2 × 11.8, cao tổng 32 tới đỉnh trục → thân cao khoảng 24.2; hốc 23.6 × 13.0, đáy hốc cách bậc đỡ tai 18.3; lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5, đỉnh cao 9.5 so với mặt servo, đầu Ø5, tay dày 2) đặt vào hốc càng trên chi tiết, khóa bằng vít tâm (lỗ đầu vít Ø5.4).
 - **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
 - **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (73.2 × 40.5 × 20, người dùng đo), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin
 - **Nguồn** (theo `robot-nhen-firmware/docs/mach.md`; kích thước GIẢ ĐỊNH cỡ phổ biến, đo thật rồi báo):
@@ -35,7 +35,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
   - BMS HX-2S-JH20 (chừa 50 × 23 × 3.5) và hạ áp B MP1584 (22 × 17 × 4): dán keo 2 mặt lên nắp hộp pin.
   - Hạ áp A XL4015 5 A (54 × 23 × 14): trên san_pin phía y−, kê 2 thanh cao 3 mm.
   - Công tắc bập bênh 6 A (mặt 21 × 9.6, lỗ 19.1 × 6.9 theo bản vẽ NSX): thành thân 162°, cạnh cổng sạc. Đi trên dây dương sau BMS.
-- Vít M2 × 8 (tai servo đùi + gối 16, vít tâm càng 12: vít kèm servo có thể ngắn vì phải qua 2 mm nhựa); M2 × 6 (tai servo xoay 8, sàn mạch 3); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 8 × M3×6 (trục phụ đùi + gối; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
+- Vít M2 × 8 (tai servo đùi + gối 16, vít tâm càng 12: vít kèm servo có thể ngắn vì phải qua 2 mm nhựa); M2 × 6 (tai servo xoay 8, sàn mạch 3); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 4 × M3×6 (trục phụ đùi), 4 × M3×5 (trục phụ gối; chỉ có M3×6 thì kê thêm 1 vòng đệm M3 dưới đầu vít; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).

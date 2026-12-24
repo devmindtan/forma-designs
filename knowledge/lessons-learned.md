@@ -6,6 +6,11 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-24 · robot-nhen — in thử v1.4.1: servo nhô 2 mm
+
+- **Suy tỉ lệ ảnh từ một cạnh ĐÃ BIẾT CHẮC rồi đo mọi cạnh còn lại**, đừng lấy chính số nghi ngờ làm thước. Dùng thân 22.7 làm tỉ lệ nên không thấy thân thật cao 24.
+- **Bản vẽ SG90 mỗi nơi một số** (đáy → tai 16 theo shop, hàng thật khoảng 17.2). Hốc servo: tựa bằng TAI, đáy hốc chừa ≥ 1.2, không để đáy servo chạm.
+
 ## 2026-12-24 · robot-nhen — rà vít và linh kiện
 
 - **Số đo người dùng đưa phải ghi rõ là đường kính hay chiều cao**, rồi đối chiếu với tổng chiều cao của trang bán. Nhầm Ø7.5 thành cao 7.5 làm sai cả 3 khớp servo qua 2 bản phát hành.

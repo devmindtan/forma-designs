@@ -1,10 +1,11 @@
 # Sinh robot_nhen.forma — robot NHEN 4 chan, 12 servo SG90 (nguoi dung 2026-12-22: dang nhen, dep, khac mau).
 # TRUC: z len. Chan dat theo goc PHI = 45/135/225/315; moi chan dung trong khung cuc bo (x = huong ra ngoai, y = tiep tuyen).
 # 4 CHAN GIONG HET NHAU (chi quay quanh z) -> in 1 bo x 4.
-# SERVO SG90 (GIA DINH - chua do): than 22.8 x 12.2 x 22.7; truc cach dau 5.9; tai 32.2 x 2.5 o 4.3..6.8 duoi mat tren; lo tai cach 27.6;
+# SERVO SG90 (nguoi dung 2026-12-24: 22.2 x 11.8 x 32 tong cao toi dinh truc -> than cao 32 - 7.8 = 24.2; do tren anh that 23.6..24.4; truoc 22.7 SAI, in thu servo nho ~2): than 22.8 x 12.2 x 24.2; truc cach dau 5.9; tai 32.2 x 2.5 o 4.3..6.8 duoi mat tren; lo tai cach 27.6;
 #   coi 1 tay: mat tren coi cao 8 so voi mat servo.
 import sys, math
-SL, SW, SH, SO = 22.8, 12.2, 22.7, 5.9
+SL, SW, SH, SO = 22.8, 12.2, 24.2, 5.9
+DAY = 1.2   # khe duoi day servo: servo TUA BANG TAI len bac bat vit, day hoc khong duoc cham (hoc sau hon v1.4.1 dung 2.3)
 HORN, C = 8.0, 0.4   # C: khe hoc servo moi phia (0.3 -> 0.4: nguoi dung 2026-12-22, may in sai so lon)
 def f(v): return f"{v:.3f}"
 def mv(p): return f"move({f(p[0])}, {f(p[1])}, {f(p[2])})"
@@ -22,7 +23,7 @@ def coi_local():
     return "cyl(3.75, 4, segs=32) | align_z0(4) | add(box(16, 5.5, 1.5) | move(6, 0, 7.25) | bevel(vertical, 2))"
 def hoc_local(extra=6):
     cx = SL/2 - SO
-    return (f"box({SL+2*C}, {SW+2*C}, {SH+2*C+extra}) | move({f(cx)}, 0, {f(-(SH+extra)/2)}) | add(cyl(6.4, 12, segs=40) | align_z0(-0.5))"
+    return (f"box({SL+2*C}, {SW+2*C}, {f(SH+DAY+C+extra)}) | move({f(cx)}, 0, {f((C-SH-DAY-extra)/2)}) | add(cyl(6.4, 12, segs=40) | align_z0(-0.5))"
             f" | add(box({32.2+2*C}, {SW+2*C}, 3.1) | move({f(cx)}, 0, -5.55)) | add(box({32.2+2*C}, {SW+2*C}, 8.1) | move({f(cx)}, 0, -3.05))")
 def vit_tai_local(L=8):
     cx = SL/2 - SO
@@ -69,12 +70,12 @@ def lo_day_thong_local():
     """LO DAY GA HONG THONG LEN (nguoi dung 2026-12-23: duc xuyen ngay cho day ra thay vi lo tron rieng tren mat): noi dai ranh luon
     (rong 4.9 theo x, 9.5 theo y — dau cam ~8 x 2.5 lot) thang len mat tren VA xuyen ra MAT SAU ga hong (phia day servo, nguoi dung 2026-12-23), bo vat 1.5 cac canh dung."""
     x0 = -SO
-    return f"{box2((x0-C-4.5, -4.75, -SH-C), (x0+2.0, 16, -SH+9.0))}"   # SERVO LAT (2026-12-23): day ra dau truc = dau NGOAI ga -> GIENG DUNG 4.9+ x 9.5 tu ranh luon len mat tren (dau cam lot), thanh ngoai 2.0
+    return f"{box2((x0-C-4.5, -4.75, -SH-DAY), (x0+2.0, 16, -SH+9.0))}"   # SERVO LAT (2026-12-23): day ra dau truc = dau NGOAI ga -> GIENG DUNG 4.9+ x 9.5 tu ranh luon len mat tren (dau cam lot), thanh ngoai 2.0
 def ranh_lap_local(sau=4.5):
     """RANH LUON DAY KHI LAP servo vao hoc (nguoi dung 2026-12-23: day ra o day servo vuong, khong nhet servo vao duoc):
     ranh doc thanh dau GAN truc, tu khe thoat day len toi mieng hoc; 9.5 x 4.5 (nguoi dung: lot ca DAU CAM 7.6 x 2.5, du ~0.9/phia)."""
     x0 = -SO   # dau gan truc (noi day ra)
-    return f"{box2((x0-C-sau, -4.75, -SH-C), (x0+0.5, 4.75, 1.0))}"
+    return f"{box2((x0-C-sau, -4.75, -SH-DAY), (x0+0.5, 4.75, 1.0))}"
 def mieng_tai_local():
     """MO HAN dau ngoai khe tai (nguoi dung 2026-12-24: 'cho mong dinh nay la sao'): tai servo toi 10.6, vo tron R11 -> vach con ~0; cat thong ra ngoai cho sach."""
     return box2((-16, -SW/2-C, -7.1), (-10.3, SW/2+C, 2.0))
@@ -125,11 +126,11 @@ YF = 11.35                   # mat servo dui (than servo y = YF-22.7..YF, giua ~
 LF, LT = 68.0, 87.0          # dui (truc-truc), cang chan (truc goi -> dau mui)
 YP = YF + HORN               # mat trong ban dui
 def _ye():
-    cx1 = XF + SO + C + 7.3; cy0 = YF - SH - C - 2.2
+    cx1 = XF + SO + C + 8.0; cy0 = YF - SH - DAY - 2.2
     cyc = (cy0 + YF - 0.3)/2; ry = (YF - 0.3 - cy0)/2; t = min(1.0, (XF - RC)/((cx1 - ry) - RC))   # servo lat: truc ngoai tam tron dau -> mep sau = day tron
     return (-17.5)*(1-t) + (cyc - ry)*t - 0.4
 YT = ((_ye() - 4.9) + (YF + HORN + 4))/2 - 13.5   # mat servo goi: hop servo goi (YT+0.3..YK+3.5) nam GIUA cang U hong (YE-4.9..YP+4) — nguoi dung 2026-12-22
-YK = YT + 23.2               # mat lung servo goi + 0.5 (vai chot vit M3 goi)
+YK = YT + 23.2               # moc MAT NGOAI lung dui (giu nguyen tu v1.4.1 de cang_chan khong doi); day hoc servo = YK + 2.2
 A_COI = 120                   # tay cang servo goi chech 30 do ra ngoai so voi truc cang -> dem om tay cang nam gon trong ma
 RK = 11.0                    # v1.0.2: MOI mat tron o khop goi DONG TAM truc goi, cung ban kinh (truoc hop servo r9 lech tam 6.5 -> bac khuyet)
 YC = YT - HORN               # mat ngoai ban cang chan (phia trong)
@@ -150,8 +151,8 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     P['vit_m2_xoay'] = (place(vit_xoay_local(False), '-z', pc, 180), CV)
     # GA HONG: tam ngang bat coi xoay (z ZB-3..ZB) + noi om servo dui (truc +y) treo duoi
     F = (XF, YF, ZF)
-    cx0, cx1 = XF - SL/2 + SO - 16.1 - C - 2.0, XF + SO + C + 7.3   # (gieng day 4.9 + thanh 2.0) SERVO DUI LAT NGUOC (nguoi dung 2026-12-23): than servo huong VAO hong, truc o DAU NGOAI -> ga ket thuc ngay sau truc
-    cy0 = YF - SH - C - 2.2
+    cx0, cx1 = XF - SL/2 + SO - 16.1 - C - 2.0, XF + SO + C + 8.0   # (gieng day 4.9 + thanh 2.0) SERVO DUI LAT NGUOC (nguoi dung 2026-12-23): than servo huong VAO hong, truc o DAU NGOAI -> ga ket thuc ngay sau truc
+    cy0 = YF - SH - DAY - 2.2
     cyc = (cy0 + YF - 0.3)/2; ry = (YF - 0.3 - cy0)/2              # bao KIN than servo dui toi mat truc (nguoi dung 2026-12-22)
     H = hull2((RC, 0), 17.5, (cx1 - ry, cyc), ry)
     zb0 = ZF - 6.1 - C - 2.2
@@ -160,7 +161,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
           f" | add(cyl(19.0, {f(-2.8-ZB)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0) | cut(cyl(14.8, 20, segs=72) | align_z0({f(ZB-1)}) | move({RC}, 0, 0)) | bevel(top_rim, 0.6))"
           f" | add(cyl(14.85, {f(-6.5-ZB+0.01)}, segs=72) | align_z0({f(ZB-0.01)}) | move({RC}, 0, 0))"
           )
-    _trg = f"cyl({f(ry-1.3)}, 90, segs=96) | move({f(cx1-ry)}, {f(cyc)}, {f(ZF)}) | add({box2((0, -60, ZF-45), (cx1-ry, 60, ZF+45))})"   # ranh day chi khoet toi cach mat ngoai 1.3
+    _trg = f"cyl({f(ry-1.3)}, 90, segs=96) | move({f(cx1-ry)}, {f(cyc)}, {f(ZF)}) | add({box2((0, -60, ZF-45), (cx1-ry, 60, ZF+45))}) | intersect({box2((0, _ye()+0.9, ZF-46), (200, 100, ZF+46))})"   # ranh day chi khoet toi cach mat ngoai 1.3
     ga = f"({ga}) | cut({place(hoc_local(0), '+y', F, 180)}) | cut({place(vit_tai_local(), '+y', F, 180)}) | cut(({place(lo_day_thong_local(), '+y', F, 180)} | add({place(ranh_lap_local(), '+y', F, 180)})) | intersect({_trg})) | cut({place(mieng_tai_local(), '+y', F, 180)}) | add({place(thanh_tai_local(), '+y', F, 180)}) | cut({place(vit_tai_local(), '+y', F, 180)}) | add({place(de_coi_local(180, z0=5.9), '-z', pc, 180)}) | cut({place(lo_coi_local(180), '-z', pc, 180)})"
     # KHE DAY servo dui thoat LEN mat tren ga hong (nguoi dung 2026-12-23: day ra dau gan truc; duoi day bi can dat khi nam) -> di an duoi day than vao lo day than; khong can kep
     # mep sau ga hong tai x=XF (tiep tuyen 2 duong tron cua vien thuoc) -> vi tri ma sau cang U dui
@@ -281,7 +282,7 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     _cm = " | ".join(f"add(cyl(1.25, 15, segs=16) | align_z0(0) | rot(-90, 0, 0) | {mv((XQ+dx, YC-3.1, ZQ))})" for dx in (0,))
     P['cang_chan'] = (quay_y(quay_y(f"({cg}) | cut({_sc}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_cm})", K, A_T), F, A_F), CP)
     P['ma_cang'] = (quay_y(quay_y(f"({cg}) | intersect({_sm}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_ct})", K, A_T), F, A_F), CP)
-    P['vit_m3_goi'] = (quay_y(quay_y(_v3(YK+1.3, YK+7.3, YK+7.3, YK+9.3, XF+LF, ZF), K, A_T), F, A_F), CV)
+    P['vit_m3_goi'] = (quay_y(quay_y(_v3(YK+2.3, YK+7.3, YK+7.3, YK+9.3, XF+LF, ZF), K, A_T), F, A_F), CV)
     # MUI CHAN (dem_chan, PETG — nguoi dung chi co PETG): vo mat ngoai lien dang cang, dau bo tron; long = loi cang + khe 0.3 moi phia, day long cach 0.3
     foot = f"{_loft(DV, DM+RM, 0, 40, True)} | cut({_loft(DV-1, DL+0.3, 1.1, 14)})"
     P['dem_chan'] = (quay_y(quay_y(foot, K, A_T), F, A_F), CF)
@@ -359,7 +360,9 @@ _khia = " | ".join(f"cut({_vau(_a - 27 + _k*6.5, 50.0, 53, 23, 26.5, 6)})" for _
 _LOM = [(round(42*math.cos(math.radians(t)), 2), round(42*math.sin(math.radians(t)), 2)) for t in (17, -17, 197, 44, 136, -50, 230)]   # R42: tranh khia khoa nap R50..53
 _lom = " | ".join(f"cut(box(12, 6, 10) | bevel(vertical, 2.9) | rot(0, 0, {f(math.degrees(math.atan2(y, x)) + 90)}) | move({x}, {y}, 24))" for x, y in _LOM)
 _vsm = " | ".join(f"cut(cyl(1.3, 5, segs=20) | align_z0(23) | move(50.0, 0, 0) | rot(0, 0, {a+60}))" for a in LUG)   # SAN MACH bat 3 vit M2x6 xuong 3 go do (nguoi dung 2026-12-23: san chua co dinh)
-L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | {_vsm} | cut(box(14, 13, 10) | move(-30, 8.5, 24) | bevel(vertical, 3)) | {_lom} | {_cot} | {_khung} {CP}")
+# LOM DUOI san_mach cho lung 4 servo xoay (than servo cao toi z 24.2, san z 23.5): sau 1.4, con 1.0
+_lomsv = " | ".join(f"cut({place(box2((-SO-0.9, -SW/2-0.9, -24.9), (SL-SO+0.9, SW/2+0.9, -23.0)), '-z', (RC, 0, 0), 180)} | rot(0, 0, {p_}))" for p_ in (45, 135, 225, 315))
+L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | {_vsm} | cut(box(14, 13, 10) | move(-30, 8.5, 24) | bevel(vertical, 3)) | {_lom} | {_lomsv} | {_cot} | {_khung} {CP}")
 _lo = " | ".join(f"cut(cyl(1.55, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
 # HOP PIN CO SAN 2 x 18650 nam canh nhau: 73.2 x 40.5 x 20 (nguoi dung do 2026-12-23). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
 HPX, HPY, HPZ = 73.2, 40.5, 20.0   # nguoi dung DO 2026-12-23 (truoc GIA DINH 77 x 41 x 21)
