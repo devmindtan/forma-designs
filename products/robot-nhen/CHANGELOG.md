@@ -1,6 +1,8 @@
 # CHANGELOG — robot-nhen
 
-## Nháp sau v1.4.0 — 2026-12-24 (nhánh `robot-nhen/cang-dung-kich-thuoc`)
+## v1.4.1 — 2026-12-24
+
+`releases/v1.4.1/`. Không đổi kích thước chân.
 
 Rà vít và linh kiện sắp mua theo yêu cầu người dùng. In lại so với v1.4.0: ga_hong, dui, ma_dui, ma_cang, than, san_mach, nap_vom.
 - **Bỏ vách mỏng** (người dùng chỉ ra ở đầu tròn đùi): rãnh luồn dây và khe tai servo khoét sát mặt ngoài, sót vách 0–0.2 mm ở đùi và gá hông. Rãnh nay cách mặt ngoài 1.3 mm, miệng khe tai cắt thông ra ngoài; vành gá hông không còn bị xén 0.2; san_mach bỏ 1 lỗ dây sát lỗ lớn (vách 0.16).
@@ -12,7 +14,7 @@ Rà vít và linh kiện sắp mua theo yêu cầu người dùng. In lại so v
 
 ## v1.4.0 — 2026-12-23
 
-**ĐỪNG IN v1.4.0** (phát hiện 2026-12-24): hốc càng sâu dư 2 mm ở cả 3 khớp, công tắc đâm servo xoay, má đùi mỏng 0.5 mm dưới vít tâm; bảng vít thừa 4 × M2×8 "cột mạch". Đã sửa ở nháp.
+**ĐỪNG IN v1.4.0** (phát hiện 2026-12-24): hốc càng sâu dư 2 mm ở cả 3 khớp, công tắc đâm servo xoay, má đùi mỏng 0.5 mm dưới vít tâm; bảng vít thừa 4 × M2×8 "cột mạch". Đã sửa ở v1.4.1.
 
 Đổi cơ cấu chân → MINOR. `releases/v1.4.0/`. Không lắp lẫn thân / sàn mạch / ga_hong / dui / ma_dui / cang_chan / ma_cang / dem_chan với v1.3.0. Mẫu cẳng "lưỡi vát" 113 mm đã thử, người dùng không chọn: `archive/v1.3.1-nhap_cang-luoi-vat.forma`.
 
