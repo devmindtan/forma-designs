@@ -1,6 +1,8 @@
 # CHANGELOG — robot-nhen
 
-## Nháp sau v1.4.1 — 2026-12-24
+## v1.4.2 — 2026-12-24
+
+`releases/v1.4.2/`. Không đổi kích thước chân. Chưa in thử.
 
 In lại so với v1.4.1: **ga_hong, dui, san_mach** (cang_chan, ma_cang, ma_dui, than, nap_vom... giữ được).
 - **Hốc servo sâu thêm 2.3 mm** ở đùi và gá hông (người dùng in thử: servo nhô khoảng 2 mm). Thân SG90 thật cao khoảng 24.2 (tổng 32 tới đỉnh trục), thiết kế cũ dùng 22.7. Servo nay tựa bằng tai lên bậc bắt vít, đáy hốc hở 1.2.

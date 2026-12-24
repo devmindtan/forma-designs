@@ -20,7 +20,7 @@ Danh mục sản phẩm in 3D. Quy ước và quy trình: xem [CLAUDE.md](CLAUDE
 | [moc-treo-gio-meo](products/moc-treo-gio-meo/) | Móc treo giỏ bắt vít hình đầu mèo, móc J dẹt bo lõm gốc, 5 kg | [v1.0.0](products/moc-treo-gio-meo/releases/v1.0.0/) | Chờ in thử |
 | [ke-ban-nghieng](products/ke-ban-nghieng/) | Kê bàn viết nghiêng A4, 3 nấc 10/15/20°, mặt phẳng, 3 ray đế ngang mép, đối xứng | [v1.0.0](products/ke-ban-nghieng/releases/v1.0.0/) | Chờ in thử |
 | [khuon-banh-tho](products/khuon-banh-tho/) | Khuôn cắt bánh hình đầu thỏ 45 × 30, tai dài, thành 1.6, lưỡi vát mép 0.5, vành cầm | [v1.0.1](products/khuon-banh-tho/releases/v1.0.1/) | Chờ in thử |
-| [robot-nhen](products/robot-nhen/) | Robot nhện 4 chân Ø110, 12 SG90, khớp càng chữ U, ESP32 D1 mini + PCA9685 + MPU6050, pin 2×18650 sạc USB-C, công tắc, nắp khóa xoay, khớp bắt càng servo có sẵn, in PETG; lab mô phỏng `viewer/nhen.html` | [v1.4.1](products/robot-nhen/releases/v1.4.1/) | Chờ in thử |
+| [robot-nhen](products/robot-nhen/) | Robot nhện 4 chân Ø110, 12 SG90, khớp càng chữ U, ESP32 D1 mini + PCA9685 + MPU6050, pin 2×18650 sạc USB-C, công tắc, nắp khóa xoay, khớp bắt càng servo có sẵn, in PETG; lab mô phỏng `viewer/nhen.html` | [v1.4.2](products/robot-nhen/releases/v1.4.2/) | Chờ in thử |
 
 Kiến thức tích lũy: [knowledge/lessons-learned.md](knowledge/lessons-learned.md) · [knowledge/references.md](knowledge/references.md)
 
