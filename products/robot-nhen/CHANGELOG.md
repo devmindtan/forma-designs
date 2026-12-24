@@ -2,7 +2,8 @@
 
 ## Nháp sau v1.4.0 — 2026-12-24 (nhánh `robot-nhen/cang-dung-kich-thuoc`)
 
-Rà vít và linh kiện sắp mua theo yêu cầu người dùng. In lại: ga_hong, ma_dui, ma_cang, than, nap_vom; chi tiết khác giữ nguyên.
+Rà vít và linh kiện sắp mua theo yêu cầu người dùng. In lại so với v1.4.0: ga_hong, dui, ma_dui, ma_cang, than, san_mach, nap_vom.
+- **Bỏ vách mỏng** (người dùng chỉ ra ở đầu tròn đùi): rãnh luồn dây và khe tai servo khoét sát mặt ngoài, sót vách 0–0.2 mm ở đùi và gá hông. Rãnh nay cách mặt ngoài 1.3 mm, miệng khe tai cắt thông ra ngoài; vành gá hông không còn bị xén 0.2; san_mach bỏ 1 lỗ dây sát lỗ lớn (vách 0.16).
 - **Hốc càng servo sâu dư 2 mm**: đỉnh moay-ơ thật cao 9.5 mm so với mặt servo (đo trên ảnh càng thật, khớp chiều cao 32 mm của trang bán), bản cũ để 11.5 do nhầm đường kính 7.5 thành chiều cao. Bản cũ xiết vít tâm là chi tiết bị kéo cạ vào servo. Hốc nay sâu tới 9.5.
 - **Má đùi**: nhựa dưới đầu vít tâm 0.5 → 2.0 mm.
 - **Công tắc** dời 152° → 162°: vị trí cũ đâm vào servo xoay (161 mm³). Thêm mặt phẳng 21.8 mm trên thành cong cho viền công tắc áp sát.
