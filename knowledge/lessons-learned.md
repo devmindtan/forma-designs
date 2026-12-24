@@ -6,6 +6,13 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-24 · robot-nhen — rà vít và linh kiện
+
+- **Số đo người dùng đưa phải ghi rõ là đường kính hay chiều cao**, rồi đối chiếu với tổng chiều cao của trang bán. Nhầm Ø7.5 thành cao 7.5 làm sai cả 3 khớp servo qua 2 bản phát hành.
+- **"Không va chạm" chỉ đúng khi mô hình linh kiện đúng**: càng vẽ sai thì hốc vẽ theo càng vẫn "sạch".
+- **Dời linh kiện trong thân phải kiểm giao với MỌI thứ trong thân, kể cả servo** (công tắc đâm servo xoay lọt qua v1.4.0).
+- **Mỗi vít kiểm 3 thứ**: chi tiết bị kẹp/xoay trống > Ø vít + 0.6, chi tiết ăn ren có ≥ 1.5 × Ø vít nhựa, dưới đầu vít còn ≥ 1.2 mm.
+
 ## 2026-12-23 · robot-nhen v1.4.0
 
 - **Kiểm "bắt vít được" bằng thể tích nhựa quanh lỗ vít**, không nhìn mặt cắt: rãnh dây/giếng dây khoét sau có thể ăn hết trụ vít mà lưới vẫn kín, va chạm vẫn = 0. Đo ống R0.85–2.4 quanh trục vít giao với chi tiết, cần ≥ 90%.

@@ -1,6 +1,17 @@
 # CHANGELOG — robot-nhen
 
+## Nháp sau v1.4.0 — 2026-12-24 (nhánh `robot-nhen/cang-dung-kich-thuoc`)
+
+Rà vít và linh kiện sắp mua theo yêu cầu người dùng. In lại: ga_hong, ma_dui, ma_cang, than, nap_vom; chi tiết khác giữ nguyên.
+- **Hốc càng servo sâu dư 2 mm**: đỉnh moay-ơ thật cao 9.5 mm so với mặt servo (đo trên ảnh càng thật, khớp chiều cao 32 mm của trang bán), bản cũ để 11.5 do nhầm đường kính 7.5 thành chiều cao. Bản cũ xiết vít tâm là chi tiết bị kéo cạ vào servo. Hốc nay sâu tới 9.5.
+- **Má đùi**: nhựa dưới đầu vít tâm 0.5 → 2.0 mm.
+- **Công tắc** dời 152° → 162°: vị trí cũ đâm vào servo xoay (161 mm³). Thêm mặt phẳng 21.8 mm trên thành cong cho viền công tắc áp sát.
+- **Cổng USB-C**: lỗ rộng thêm 0.6, dịch 0.3 (ảnh trang bán cho thấy cổng lệch tâm bo khoảng 0.6).
+- BMS theo HX-2S-JH20 (chừa 50 × 23 × 3.5), dời MP1584. Lỗ mắt khe 0.15 → 0.3.
+
 ## v1.4.0 — 2026-12-23
+
+**ĐỪNG IN v1.4.0** (phát hiện 2026-12-24): hốc càng sâu dư 2 mm ở cả 3 khớp, công tắc đâm servo xoay, má đùi mỏng 0.5 mm dưới vít tâm; bảng vít thừa 4 × M2×8 "cột mạch". Đã sửa ở nháp.
 
 Đổi cơ cấu chân → MINOR. `releases/v1.4.0/`. Không lắp lẫn thân / sàn mạch / ga_hong / dui / ma_dui / cang_chan / ma_cang / dem_chan với v1.3.0. Mẫu cẳng "lưỡi vát" 113 mm đã thử, người dùng không chọn: `archive/v1.3.1-nhap_cang-luoi-vat.forma`.
 

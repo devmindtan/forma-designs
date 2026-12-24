@@ -11,7 +11,7 @@ def mv(p): return f"move({f(p[0])}, {f(p[1])}, {f(p[2])})"
 def servo_local():
     cx = SL/2 - SO
     return (f"box({SL}, {SW}, {SH}) | move({f(cx)}, 0, {-SH/2}) | add(box(32.2, {SW}, 2.5) | move({f(cx)}, 0, -5.55))"
-            f" | add(cyl(5.9, 4, segs=40) | align_z0(-0.01)) | add(gear(teeth=21, module=0.215, h=4) | move(0, 0, 5.99))")
+            f" | add(cyl(5.9, 4.4, segs=40) | align_z0(-0.01)) | add(gear(teeth=21, module=0.215, h=4) | move(0, 0, 5.99))")
 def vit_xoay_local(lo=True):
     """SERVO XOAY treo nguoc trong than, tai tua len DE (nguoi dung 2026-12-23: servo chua co gi co dinh — lo vit cu khoan NGUOC len khong khi).
     lo=True: lo moi O1.6 xuyen de (cuc bo z -4.4..0.3 = the gioi xuong qua de); False: 2 vit M2x6 (dau tren tai)."""
@@ -44,25 +44,27 @@ def kep_day(px, pz, th, yc):
     In NAM NGHIENG (truc x dung): bien dang chu nhat rong in thang, khong support."""
     return _dat(KEP, px, pz, th, yc)
 # CANG CO SAN SG90 (nguoi dung 2026-12-23: may in khong du net de in then hoa — truc in ra 4.9 < 5, chat): dung CANG 1 TAY
-#   di kem servo, bat vit vao chi tiet. CANG (GIA DINH, chua do): moay o O7.2 cao 4 (z 4..8 so voi mat servo), tay dai 14 tu tam
+#   di kem servo, bat vit vao chi tiet. CANG (GIA DINH, chua do): so dung: xem Z_COI + coi_local (moay o z 4.4..9.5, tay z 6.3..8.2); cac so z cu o duoi la lich su. Tay dai 15.25 tu tam
 #   (dau tron R2.5, goc R3.75 — DO), moay o cao 7.5 (z 4..11.5, GIA DINH day moay o tua tren vai truc z4), tay cang tu day moay o +2 (DO), day 2.0 (z 9.5..11.5, nguoi dung do 2026-12-23);
 #   moay o xuyen qua lo O8.2. Ma dui/ma cang: MAT PHANG day toi z 5.4, hoc tay cang khoet thang vao mat (giong ga hong — nguoi dung 2026-12-23, truoc la de noi). Vanh day than ha 0.5 (z -5.6) de tay cang khop hong quay khong quet. Khop hong: tay cang huong RA NGOAI doc ga hong (vao trong cham vanh R14.8). Chi tiet co HOC om tay cang (+0.4/phia, sau 2.0) -> truyen momen qua hoc,
 #   2 lo moi O1.5 (x 9, 13) cho vit tu ren di kem servo, lo O5.4 xuyen tam de van vit tam qua.
 #   Lap: vit cang vao chi tiet (2 vit) -> an cang len truc servo -> vit tam qua lo O5.4.
+Z_COI = 9.5   # dinh moay o cang so voi mat servo (truoc 11.5 SAI: nham duong kinh moay o 7.5 thanh chieu cao)
 CR0, CR1, CL = 3.75, 2.5, 15.25   # nguoi dung do 2026-12-23: moay o O7.5, dau O5, dai tong 21.5   # tay cang: R goc, R dau, tam dau cach tam truc
 def coi_local(a=0):
-    return (f"(cyl(3.75, 7.5, segs=32) | align_z0(4) | add({ex2(hull2((0, 0), CR0, (CL, 0), CR1, 32), 9.5, 11.45)}))"
+    # DO TREN ANH CANG THAT (2026-12-24, ti le theo than 22.7 / tai 32.2; khop tong cao 32 cua trang ban): moay o z 4.4..9.5 (cao ~5.1), tay z 6.3..8.2.
+    return (f"(cyl(3.75, {f(Z_COI-4.45)}, segs=32) | align_z0(4.45) | add({ex2(hull2((0, 0), CR0-0.05, (CL, 0), CR1, 32), 6.3, 8.25)}))"
             f" | cut(cyl(1.0, 20, segs=12) | move(0, 0, 0)) | rot(0, 0, {a})")
 def de_coi_local(a=0, z1=8.3, z0=5.4, m=2.8):
     """De om cang (them vao chi tiet): vien quanh tay cang, z 6.6..z1."""
     return f"{ex2(hull2((0, 0), CR0+m, (CL, 0), CR1+m, 40), z0, z1)} | rot(0, 0, {a})"
 def lo_coi_local(a=0):
     """KHOA BANG VIT TAM (nguoi dung 2026-12-23, anh cang that: tay cang BANG mat tren moay o): hoc om ca moay o + tay cang (+0.4/phia)
-    sau toi z 11.5 = mat tren cang -> chi tiet TY LEN mat cang; vit tam M2 xuyen day hoc (lo O2.6, day 2.0) vao truc servo, ep chi tiet
+    sau toi z Z_COI = dinh moay o -> chi tiet TY LEN mat cang; vit tam M2 xuyen day hoc (lo O2.6, day 2.0) vao truc servo, ep chi tiet
     xuong cang; tay cang trong hoc chong xoay. Tren day: lo O5.4 cho dau vit + tua vit. Khong con 2 lo vit nho."""
     k = 0.4
-    return (f"{ex2(hull2((0, 0), CR0+k, (CL, 0), CR1+k, 40), 3.5, 11.5)} | add(cyl(1.3, 3, segs=20) | align_z0(11.0))"
-            f" | add(cyl(2.7, 40, segs=24) | align_z0(13.5)) | rot(0, 0, {a})")
+    return (f"{ex2(hull2((0, 0), CR0+k, (CL, 0), CR1+k, 40), 3.5, Z_COI)} | add(cyl(1.3, 3, segs=20) | align_z0({f(Z_COI-0.5)}))"
+            f" | add(cyl(2.7, 40, segs=24) | align_z0({f(Z_COI+2.0)})) | rot(0, 0, {a})")
 def lo_day_thong_local():
     """LO DAY GA HONG THONG LEN (nguoi dung 2026-12-23: duc xuyen ngay cho day ra thay vi lo tron rieng tren mat): noi dai ranh luon
     (rong 4.9 theo x, 9.5 theo y — dau cam ~8 x 2.5 lot) thang len mat tren VA xuyen ra MAT SAU ga hong (phia day servo, nguoi dung 2026-12-23), bo vat 1.5 cac canh dung."""
@@ -307,6 +309,7 @@ th += f"\n  | cut(cyl({RB+1}, 1.2, segs=96) | align_z0(8) | cut(cyl({RB-1}, 2, s
 # KHOA XOAY NAP VOM (nguoi dung 2026-12-22 chon "xoay khoa"): nap co vay R50.4..52.2 (khe 0.3 voi thanh trong R52.5) thong
 # xuong than z 19.5..23.5, 3 vau 6 x 1.6 x 1.6 lo ra R53.6. Than: 3 ranh L khoet vao thanh toi R53.9 (con vo 1.1 >= 0.8):
 # dung (vao tu mieng, goc LUG-15) + ngang 15 do (z 19.3..21.4, tran treo 1.6 in duoc). Up nap lech -15 do, xoay +15 do la khoa.
+A_CT = ([float(x.split('=')[1]) for x in sys.argv if x.startswith('act=')] or [162.0])[0]   # goc dat cong tac: 152 DAM vao servo xoay chan 135 (kiem 2026-12-24)
 LUG, SWING = (0.0, 120.0, 240.0), 15.0   # 0/120/240: chua phia sau (180) cho cong sac + cong tac
 def _vau(ang, r0, r1, z0, z1, w):
     return f"box({f(r1-r0)}, {f(w)}, {f(z1-z0)}) | move({f((r0+r1)/2)}, 0, {f((z0+z1)/2)}) | rot(0, 0, {f(ang)})"
@@ -320,9 +323,10 @@ def _bd(rr, w, x0, x1, z):   # thanh bau duc (stadium) theo truc x: be rong w (y
 ZU = 13.2   # tam cong USB-C (ban mach z 10..11.6, cong 3.26 cao)
 # CONG SAC BANG MAT NGOAI (nguoi dung 2026-12-23): hoc trong thanh toi r 54.2 (con vo 0.8) quanh mach, mach sat vo,
 # dau cong USB-C (8.94 x 3.26) cham mat ngoai r 55; lo vo = cong + 0.3 moi phia (9.54 x 3.86), vat 0.4.
-th += f"\n  | cut(cyl(54.2, 5.6, segs=96) | align_z0(9.7) | intersect({box2((-56, -9.6, 9), (-49, 9.6, 16))}))"
-th += f" | cut({_bd(1.93, 9.54, -57, -53, ZU)}) | cut({_bd(2.33, 10.34, -57, -54.6, ZU)})"
-th += f" | cut({_vau(152, 50, 57, 13.05, 20.55, 19.7)})"   # lo khoet NSX 19.1 x 6.9 (icdayroi) + 0.3/phia = 19.7 x 7.5, tam z 16.8                                                # lo cong tac bap benh 19 x 13 (nguoi dung 2026-12-23)
+th += f"\n  | cut(cyl(54.2, 5.6, segs=96) | align_z0(9.7) | intersect({box2((-56, -9.6, 9), (-49, 9.6, 11.9))} | add({box2((-56, -5.6, 9), (-49, 5.2, 16))})))"   # tren tam bo chi khoet be rong cong (thanh canh cong tac khong mong)
+th += f" | cut({_bd(1.93, 10.14, -57, -53, ZU)} | move(0, -0.3, 0)) | cut({_bd(2.33, 10.94, -57, -54.6, ZU)} | move(0, -0.3, 0))"
+th += f" | cut({_vau(A_CT, 53.9, 57, 11.7, 21.9, 21.8)})"   # MAT PHANG 21.8 x 10.8 cho vien cong tac 21 x 9.6 (thanh cong R55 -> 2 dau vien ho 1.1, ngam khong an); thanh con 1.4 o giua
+th += f" | cut({_vau(A_CT, 50, 57, 13.05, 20.55, 19.7)})"   # lo khoet NSX 19.1 x 6.9 (icdayroi) + 0.3/phia = 19.7 x 7.5, tam z 16.8                                                # lo cong tac bap benh 19 x 13 (nguoi dung 2026-12-23)
 for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.3), sat thanh, x <= -44 (tranh lo day)
     th += f" | add({box2((-52.6, _sy*8.5 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -8.5, 10))}) | add({box2((-52.6, 9.3 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -9.3, 12))})"
 # KHOI DO + CHAN mach sac (nguoi dung 2026-12-23: gop 1 khoi, gon): de x -21..-15.2 do mep trong mach (z 10), go sau cao toi z 13.6
@@ -359,7 +363,7 @@ HY = 2.5   # hop pin dich +y 2.5 de chua cho XL4015 phia y-
 def _hp(m, z0, z1): return box2((-HPX/2-m, HY-HPY/2-m, z0), (HPX/2+m, HY+HPY/2+m, z1))
 # NGUON (repo firmware docs/mach.md; kich thuoc GIA DINH co pho bien, nguoi dung 2026-12-22 chon):
 #   XL4015 5A (ha ap A, servo) 54 x 23 x 14 : tren san_pin phia y-, ke 2 thanh cao 3 o 2 dau (tranh dau vit cot (0,-40)).
-#   BMS 2S >= 8A 45 x 20 x 4 + MP1584 (ha ap B) 22 x 17 x 4 : dan bang keo 2 mat len NAP hop pin.
+#   BMS HX-2S-JH20 (cac noi ban ghi 46.7 x 23 x 3.2 .. 50 x 22 x 3.5 -> dung 50 x 23 x 3.5) + MP1584 (ha ap B) 22 x 17 x 4 : dan bang keo 2 mat len NAP hop pin.
 #   Mach sac 2S Type-C 37 x 18 (icdayroi, cao GIA DINH 1.6 + cong 3.2): trong THAN phia sau, cong USB-C qua lo thanh o 180 do.
 #   CONG TAC bap benh (ban ve NSX icdayroi nguoi dung gui 2026-12-23): mat 21 x 9.6, than 18.8 x 6.7 sau 14.5, chan cam toi 24.5; lo khoet 19.1 x 6.9 (+0.3/phia): thanh than o 157 do canh cong sac, tam z 16.8 (mat 11.65..21.95 cach ranh luon day z 9.2 la 2.45 — nguoi dung 2026-12-23) (nguoi dung 2026-12-23 quay lai bap benh).
 # LO DAY san_pin (nguoi dung 2026-12-23: them nhieu lo cho day di xuong): 8 lo bau duc 12 x 6 (dau cam 7.6 x 2.5 lot), tiep tuyen,
@@ -373,14 +377,14 @@ L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | {_lo}"
 L.append(f"hop_pin = {_hp(0, 43.9, 43.9+HPZ)} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
 L.append(f"mpu6050 = {box2((-10.5, 26.5, 43.9), (10.5, 42.5, 47))} {CB}")
 L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
-L.append(f"bms_2s = {box2((-37, HY-10, 43.9+HPZ), (8, HY+10, 47.9+HPZ))} {CB}")
-L.append(f"mp1584 = {box2((12, HY-8.5, 43.9+HPZ), (34, HY+8.5, 47.9+HPZ))} {CB}")
+L.append(f"bms_2s = {box2((-36.5, HY-11.5, 43.9+HPZ), (13.5, HY+11.5, 47.4+HPZ))} {CB}")
+L.append(f"mp1584 = {box2((14.5, HY-8.5, 43.9+HPZ), (36.5, HY+8.5, 47.9+HPZ))} {CB}")
 L.append(f"mach_sac = {box2((-53.2, -9, 10), (-16.2, 9, 11.6))} | add({_bd(1.63, 8.94, -55.0, -47.7, ZU)}) {CB}")
 L.append("vit_m2_san = " + " | ".join(f"{'add(' if i else ''}cyl(1.0, 6, segs=16) | align_z0(19.9) | add(cyl(1.9, 1.4, segs=20) | align_z0(25.9)) | move(50.0, 0, 0) | rot(0, 0, {a+60}){')' if i else ''}" for i, a in enumerate(LUG)) + ' | mat("vit", color=(0.35, 0.35, 0.38), roughness=0.3)')
-L.append(f"cong_tac = ({_vau(152, 40.5, 55, 13.45, 20.15, 18.8)}) | add({_vau(152, 55, 57, 12.0, 21.6, 21.0)}) | add({_vau(152, 32, 40.5, 14.8, 18.8, 13.8)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
+L.append(f"cong_tac = ({_vau(A_CT, 39.4, 53.9, 13.45, 20.15, 18.8)}) | add({_vau(A_CT, 53.9, 55.9, 12.0, 21.6, 21.0)}) | add({_vau(A_CT, 29.4, 39.4, 14.8, 18.8, 13.8)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
 L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
-_mat = " | ".join(f"cut(sphere({rr+0.15}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
+_mat = " | ".join(f"cut(sphere({rr+0.3}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
 _NO = f"cyl({RB}, 34.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 58))"
 _NI = f"cyl({RB-T}, 35.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 58))"
 _vay = " | ".join(f"add((cyl(52.2, 4.2, segs=96) | align_z0(19.5) | add(cyl(52.7, 1.5, segs=96) | align_z0(23.5)) | cut(cyl(50.4, 9, segs=96) | align_z0(19))"
