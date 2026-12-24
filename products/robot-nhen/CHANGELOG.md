@@ -1,8 +1,17 @@
 # CHANGELOG — robot-nhen
 
+## Nháp sau v1.4.1 — 2026-12-24
+
+In lại so với v1.4.1: **ga_hong, dui, san_mach** (cang_chan, ma_cang, ma_dui, than, nap_vom... giữ được).
+- **Hốc servo sâu thêm 2.3 mm** ở đùi và gá hông (người dùng in thử: servo nhô khoảng 2 mm). Thân SG90 thật cao khoảng 24.2 (tổng 32 tới đỉnh trục), thiết kế cũ dùng 22.7. Servo nay tựa bằng tai lên bậc bắt vít, đáy hốc hở 1.2.
+- Gá hông dày thêm 2.3 về phía sau, chữ U của đùi rộng theo. Mặt ngoài đầu gối đùi giữ nguyên nên cẳng không đổi; đáy hốc gối còn 1.9 mm, vít trục gối **M3×6 → M3×5**.
+- **san_mach**: 4 lõm sâu 1.4 ở mặt dưới (còn 1.0) cho lưng servo xoay, vì servo cao hơn thì đội sàn 0.3–0.7 mm.
+
 ## v1.4.1 — 2026-12-24
 
 `releases/v1.4.1/`. Không đổi kích thước chân.
+
+**Phản hồi in thử (2026-12-24):** hốc servo ở đùi nông khoảng 2 mm; gá hông cùng lỗi, chưa in lại thì đừng in hai món này.
 
 Rà vít và linh kiện sắp mua theo yêu cầu người dùng. In lại so với v1.4.0: ga_hong, dui, ma_dui, ma_cang, than, san_mach, nap_vom.
 - **Bỏ vách mỏng** (người dùng chỉ ra ở đầu tròn đùi): rãnh luồn dây và khe tai servo khoét sát mặt ngoài, sót vách 0–0.2 mm ở đùi và gá hông. Rãnh nay cách mặt ngoài 1.3 mm, miệng khe tai cắt thông ra ngoài; vành gá hông không còn bị xén 0.2; san_mach bỏ 1 lỗ dây sát lỗ lớn (vách 0.16).
