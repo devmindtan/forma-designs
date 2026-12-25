@@ -1,6 +1,8 @@
 # CHANGELOG — robot-nhen
 
-## Nháp sau v1.4.2 — 2026-12-25
+## v1.5.0 — 2026-12-25
+
+`releases/v1.5.0/`. Không đổi kích thước chân. Chưa in thử.
 
 - **Tách má sau đùi** thành miếng riêng `ma_dui_sau` (người dùng: cắt rời cho dễ in, có khấc như bên kia, dán keo, không cần ốc). Khấc bầu dục 5.2 × 10.2 cao 4 trên má, hốc sâu 4.4 trong đùi, khe 0.3/phía. Miếng đối xứng: **1 file in × 4** cho cả chân trái và phải.
 - `dui` in úp miệng hốc servo xuống bàn, nằm phẳng, hết phần nhô cần support cao bên dưới; support trong hốc servo vẫn cần. Hình sau khi dán giống v1.4.2, lắp lẫn với mọi chi tiết v1.4.2.
