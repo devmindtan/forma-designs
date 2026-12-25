@@ -6,6 +6,10 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-25 · robot-nhen v1.5.0 — tách chi tiết cho dễ in
+
+- **Chi tiết chữ U in một khối là phải kê support cao**: cắt ngang mặt phẳng lớn có sẵn (mặt miệng hốc) để phần còn lại nằm phẳng trên bàn; khấc đặt ở miếng nằm, hốc đặt ở mặt chạm bàn (miệng loe 0.4 chống phình lớp đầu).
+
 ## 2026-12-24 · robot-nhen — in thử v1.4.1: servo nhô 2 mm
 
 - **Suy tỉ lệ ảnh từ một cạnh ĐÃ BIẾT CHẮC rồi đo mọi cạnh còn lại**, đừng lấy chính số nghi ngờ làm thước. Dùng thân 22.7 làm tỉ lệ nên không thấy thân thật cao 24.
