@@ -73,7 +73,7 @@ const vis: VisPart[] = [];
 function keyOf(name: string): BodyKey {
   const m = name.match(/_(\d)$/); const i = m ? +m[1] - 1 : -1;
   if (/^(ga_hong|servo_dui|coi_xoay|kep_day_ga)_\d$/.test(name)) return `coxa${i}`;
-  if (/^(dui|ma_dui|servo_goi|coi_dui|vit_m3_dui|kep_day_dui)_\d$/.test(name)) return `thigh${i}`;
+  if (/^(dui|ma_dui|ma_dui_sau|servo_goi|coi_dui|vit_m3_dui|kep_day_dui)_\d$/.test(name)) return `thigh${i}`;
   if (/^(cang_chan|ma_cang|dem_chan|coi_goi|vit_m3_goi)_\d$/.test(name)) return `shin${i}`;
   return "body";                                     // than, vom, mat, servo_xoay, mach, pin...
 }

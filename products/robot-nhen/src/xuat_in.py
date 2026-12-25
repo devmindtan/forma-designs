@@ -15,8 +15,9 @@ D = {  # ten: (bieu thuc, xoay huong in)
     "san_pin": (dong("san_pin"), "rot(0, 0, 0)"),                  # khung giu hop pin co san
     "mat_to": (dong("mat_1"), "rot(0, 0, 0)"), "mat_nho": (dong("mat_3"), "rot(0, 0, 0)"),
     "ga_hong": (P["ga_hong"][0], "rot(0, 0, 0)"),                 # vanh len
-    "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # ma SAU nam tren ban (ma truoc da tach)
+    "dui": (P["dui"][0], "rot(90, 0, 0)"),                        # mat mieng hoc servo nam phang tren ban (2 ma da tach)
     "ma_dui": (P["ma_dui"][0], "rot(-90, 0, 0)"),                 # mat ngoai ma xuong, moay o then hoa dung len
+    "ma_dui_sau": (P["ma_dui_sau"][0], "rot(90, 0, 0)"),         # mat ngoai xuong, khac huong len; doi xung -> 1 file x 4
     "cang_chan": (P["cang_chan"][0], "rot(-90, 0, 0)"),           # ma SAU nam tren ban
     "ma_cang": (P["ma_cang"][0], "rot(90, 0, 0)"),                # mat ngoai ma xuong, moay o dung len
     "dem_chan": (P["dem_chan_in"][0], "rot(0, 0, 0)"),           # mieng ong xuong, dau bi len (in PETG)

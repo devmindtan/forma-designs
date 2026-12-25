@@ -37,7 +37,7 @@ canh["04_tu_the_nghi"] = (nghi, "iso", 1200)
 # 05 nhin phia sau (cong sac + cong tac neu co)
 canh["05_phia_sau"] = (ghi("sau", [f"{k} = ({sp(e)[0]}) | rot(0, 0, 160){sp(e)[1]}" for k, e in defs.items()]), "iso", 1400)
 # 06 ben trong (bo nap vom): mach, pin, nguon
-trong = [f"{k} = {defs[k]}" for k in defs if not re.match(r"^(nap_vom|mat_\d)$", k) and not re.match(r"^(ga_hong|dui|ma_dui|cang_chan|ma_cang|servo_dui|servo_goi|dem_chan|coi_dui|coi_goi|coi_xoay|vit_m3_dui|vit_m3_goi|kep_day_dui|kep_day_ga)_", k)]
+trong = [f"{k} = {defs[k]}" for k in defs if not re.match(r"^(nap_vom|mat_\d)$", k) and not re.match(r"^(ga_hong|dui|ma_dui|ma_dui_sau|cang_chan|ma_cang|servo_dui|servo_goi|dem_chan|coi_dui|coi_goi|coi_xoay|vit_m3_dui|vit_m3_goi|kep_day_dui|kep_day_ga)_", k)]
 canh["06_ben_trong"] = (ghi("trong", trong), "quad", 1400)
 # 07 khoa nap: than + nap lat ngua
 if "nap_vom" in defs:
@@ -50,7 +50,7 @@ if "mach_sac" in defs:
 P = G["leg_parts"](0.0, 0.0)
 L = []
 for k, c, d in (("ga_hong", "(0.78,0.79,0.81)", (0, 0, 0)), ("servo_dui", "(0.15,0.25,0.75)", (0, 0, 0)), ("dui", "(0.78,0.79,0.81)", (0, 0, 0)),
-                ("ma_dui", "(0.55,0.57,0.6)", (0, 30, 0)), ("servo_goi", "(0.15,0.25,0.75)", (0, 0, 0)), ("cang_chan", "(0.78,0.79,0.81)", (0, 0, 0)),
+                ("ma_dui", "(0.55,0.57,0.6)", (0, 30, 0)), ("ma_dui_sau", "(0.55,0.57,0.6)", (0, -25, 0)), ("servo_goi", "(0.15,0.25,0.75)", (0, 0, 0)), ("cang_chan", "(0.78,0.79,0.81)", (0, 0, 0)),
                 ("ma_cang", "(0.55,0.57,0.6)", (0, -30, 0))):
     if k in P: L.append(f"{k} = ({P[k][0]}) | move{d} | mat(\"{k}\", color={c}, roughness=0.5)")
 canh["09_chan_tach_khop"] = (ghi("chan", L), "iso", 1300)
