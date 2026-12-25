@@ -210,6 +210,14 @@ def leg_parts(A_F=A_F, A_T=A_T, yaw=0.0):
     # CHOT CHONG XOAY (nguoi dung 2026-12-23: 1 vit M3 -> ma co the xoay): go bau duc 10.2 x 5.2 cao 1.5 tren dau cau noi, hoc +0.3 trong ma (khe >= 0.3 - nguoi dung 2026-12-23)
     _tn = plate_xz(hull2((XF+30.5, ZF+2.5), 2.6, (XF+30.5, ZF-2.5), 2.6), YF+5.09, YF+6.6)
     _tp = plate_xz(hull2((XF+30.5, ZF+2.5), 2.8, (XF+30.5, ZF-2.5), 2.9), YF+5.0, YF+6.9)
+    # TACH MA SAU (nguoi dung 2026-12-25: cat roi cho de in, khong can oc, co khac dinh vi, DAN KEO): cat ngang mat mieng hoc servo goi (YT+0.3)
+    #   -> dui nam phang tren ban. Khac bau duc 5.2 x 10.2 cao 4 tren ma sau, hoc sau 4.4 trong cau noi, khe 0.3/phia; mieng hoc loe 0.4 (chong phinh lop dau).
+    #   Ma sau doi xung -> 1 file dung cho ca 4 chan.
+    _yc0 = YT + 0.3
+    _ss = box2((XF-20, YE-10, ZF-20), (XF+45, _yc0, ZF+20))
+    _kh = lambda r_, y0, y1: plate_xz(hull2((XF+30.5, ZF+2.5), r_, (XF+30.5, ZF-2.5), r_), y0, y1)
+    P['ma_dui_sau'] = (quay_y(f"({du}) | intersect({_ss}) | add({_kh(2.6, _yc0-0.5, _yc0+4)})", F, A_F), CP)
+    du = f"({du}) | cut({_ss}) | cut({_kh(2.9, _yc0-0.5, _yc0+4.4)}) | cut({_kh(3.3, _yc0-0.5, _yc0+0.5)})"
     P['dui'] = (quay_y(f"({du}) | cut({_sm}) | add({_tn}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_vm})", F, A_F), CP)
     P['ma_dui'] = (quay_y(f"({du}) | intersect({_sm}) | cut({_tp}) | cut(box(0.01, 0.01, 0.01) | move(0, 0, -500) | {_vt})", F, A_F), CP)
     # NAP KHOP GOI: kep tai servo goi, bo kin than servo, lo boss O13

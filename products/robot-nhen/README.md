@@ -17,7 +17,8 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 | 5 | mat_to | 2 | PETG đỏ | không support |
 | 6 | mat_nho | 2 | PETG đỏ | không support |
 | 7 | ga_hong_trai / ga_hong_phai | 2 + 2 | PETG | vành lên; support trong hốc servo |
-| 8 | dui_trai / dui_phai | 2 + 2 | PETG | má sau nằm trên bàn; support trong hộp servo gối |
+| 8 | dui_trai / dui_phai | 2 + 2 | PETG | miệng hốc servo úp xuống bàn; support trong hốc |
+| 8a | ma_dui_sau (má sau đùi, dán keo) — nháp sau v1.4.2 | 4 | PETG | mặt ngoài xuống, khấc hướng lên, không support |
 | 8b | ma_dui_trai / ma_dui_phai (má trước đùi, hốc càng servo) | 2 + 2 | PETG | mặt ngoài xuống, hốc càng hướng lên, không support |
 | 9 | cang_chan_trai / cang_chan_phai | 2 + 2 | PETG | má sau nằm trên bàn; support nhỏ dưới cẳng |
 | 9b | ma_cang_trai / ma_cang_phai (má trước cẳng, hốc càng servo) | 2 + 2 | PETG | mặt ngoài xuống, hốc càng hướng lên |
@@ -40,6 +41,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
 2. Mỗi chân: thả servo nâng đùi vào hộp ga_hong, servo gối vào hộp dui từ phía trục (tai nằm trong rãnh), luồn đầu cắm + dây xuống lỗ lớn đáy hốc TRƯỚC rồi mới ấn servo, vít M2 × 8 qua cả 2 tai.
+   Dán ma_dui_sau vào đùi (khấc vào hốc): chà nhám 2 mặt, keo 2 thành phần; lắp thử vào gá hông để chỉnh thẳng rồi mới để khô.
 3. Đặt càng servo vào hốc càng của ga_hong / ma_dui / ma_cang (càng gối chếch 30° ra ngoài). Đặt servo về góc lắp, ấn cả cụm lên trục servo, vặn vít tâm.
 4. Bắt dem_chan (PETG) chụp mũi chân, nhỏ keo. PETG cứng và trơn hơn TPU: dán thêm miếng cao su mỏng hoặc bọc ống co nhiệt ở mũi để chân bám sàn.
 5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên 3 gờ đỡ trong miệng thân (3 khía mép sàn trùng 3 rãnh khóa); hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2.5 × 6 vào 4 cột.
