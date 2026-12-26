@@ -1,14 +1,14 @@
 # MOC TAI KINH — sinh bien dang. Chay: python3 gen_moc_tai.py  -> src/<bien-the>/moc_tai.forma + work/<bien-the>/lap_*.forma
 # TRUC: x = ra sau dau, y = len, z = be day (z 0 = mat ap ban in). Ong lua vao DUOI cang kinh, moc om chan vanh tai.
 # CHI TIEU: (1) lua vao/rut ra bang tay, khong oc, khong keo; (2) khong vat gi nam giua tai va dau: ong nam SAU dinh tai;
-#   (3) canh cham da deu bo/vat >= 0.9; (4) in nam, khong support; (5) luoi giu uon eps <= 2%.
+#   (3) canh cham da deu bo/vat 0.8, mieng ong khong co mep sac; (4) in nam, khong support; (5) luoi giu uon eps <= 2%.
 import math, os
 # ---- GIA DINH, cho anh + so do that cua nguoi dung ----
 CAO, DAY_ = 6.0, 3.0      # duoi cang kinh: cao x day
 G = 0.3                   # khe lap moi phia
 A, B = 12.0, 20.0         # elip chan vanh tai: nua ngang, nua doc
 # ---- ong ----
-L, W, WT, WZ = 22.0, 1.6, 1.8, 1.0        # dai, thanh duoi, luoi/thanh tren, 2 ma ben
+L, W, WT, WZ = 22.0, 1.6, 1.8, 1.3        # dai, thanh duoi, luoi/thanh tren, 2 ma ben
 H, TZ = CAO + 2*G, DAY_ + 2*G; Z = TZ + 2*WZ
 X0, X1, KH = 3.5, 17.0, 0.8               # luoi: goc, ngon, khe dau
 GU = 1.3                                  # gu giu; uon khi lap y = CAO - (H - GU)
@@ -17,7 +17,7 @@ Pn = Z*WT**2*2000*eps/(6*(X1-X0))         # E PETG ~2000 MPa
 f = lambda v: f"{v:.3f}"
 def ex(p, z0=0, z1=Z): return f"extrude2d([{','.join(f'({f(a)},{f(b)})' for a, b in p)}], {f(z0)}, {f(z1)})"
 def box(x0, x1, y0, y1, z0, z1): return f"box({f(x1-x0)}, {f(y1-y0)}, {f(z1-z0)}) | move({f((x0+x1)/2)}, {f((y0+y1)/2)}, {f((z0+z1)/2)})"
-BO = "bevel(top_rim, 1.2, segs=4) | bevel(bottom_rim, 0.9)"   # tren bo tron, duoi vat 45 do (mat ap ban in)
+BO = "bevel(top_rim, 0.8, segs=4) | bevel(bottom_rim, 0.8)"   # tren bo tron, duoi vat 45 do (mat ap ban in)
 def vien(t0, t1, w0, w1, rb):
     """MOT duong vien lien: ong + moc + dau cau (khong ghep khoi -> khong go). Canh trong bam elip chan tai; dau cau chi phinh RA NGOAI."""
     cx, cy = -A/2, -B; n = 40; I, O = [], []
@@ -40,7 +40,7 @@ def cat():
     zi0, zi1 = WZ, WZ + TZ
     # long ong; cua so quanh luoi (2 ma ben chi cao toi 4.7); khe dau luoi; loe mieng truoc
     return (f"cut({box(-1, L+1, 0, H, zi0, zi1)}) | cut({box(X0, X1+KH, H-1.9, H, -1, Z+1)}) | cut({box(X1, X1+KH, H-1, H+WT+1, -1, Z+1)})"
-            f" | cut({box(-1, 0.8, -0.4, H+0.4, zi0-0.4, zi1+0.4)})")
+            )   # mieng khong loe: thanh mieng con 0.5 phang, khong thanh mep sac ap da
 gu = ex([(X1-6.5, H+0.02), (X1-2.2, H-GU), (X1-0.8, H-GU), (X1, H-GU+0.8), (X1, H+0.02)])   # gu doc thoai o phia lap vao
 CP = '| mat("pla", color=(0.78, 0.79, 0.81), roughness=0.5)'
 BT = {"moc-dai": (60, -38, 5.2, 3.2, 3.0, "om vong sau vanh tai"), "moc-ngan": (60, 0, 5.0, 3.4, 3.0, "chi chan sau dinh tai")}
