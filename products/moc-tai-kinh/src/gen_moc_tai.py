@@ -4,9 +4,9 @@
 # CHI TIEU: (1) bam vao/thao ra bang tay, khong oc keo; (2) khong tuot qua dau loe: long kep hep hon dau loe;
 #   (3) khong co gi giua dinh tai va dau: kep nam sau dinh tai >= 12; (4) in nam khong support (gom nghieng 45 do); (5) luoi eps <= 2%.
 import math, os
-# ---- DANG CANG: do tren anh nguoi dung 2026-12-26 (px). TI LE: tem Intel canh 241 px = 18 mm (GIA DINH) ----
-PX = 241/18.0
-K_DAY = 3.0          # be day cang (GIA DINH — chua do)
+# ---- DANG CANG: do tren anh nguoi dung 2026-12-26 (px). TI LE: dau loe 101.1 px = 7.7 mm (nguoi dung DO 2026-12-26; khop tem Intel 18 mm: 7.6) ----
+PX = 101.12/7.7
+K_DAY = 3.0          # be day cang (nguoi dung do 2026-12-26: hep nhat 3)
 ANH = [(400,862,950,43,49),(450,887,965,39.5,42),(500,912,980,37.5,36),(550,932,997,35.5,33),(600,952,1015,34.5,30),(650,972,1032,35,27),(700,990,1048,35,24),
        (750,1003,1058,32,25),(800,1013,1066,30,24.5),(870,1020,1072,28,26),(950,1020,1072,31,26),(1050,1003,1060,33,28.5),(1130,988,1045,35,27),(1200,972,1030,35.5,26),(1280,953,1012,36,25),(1350,935,995,35,25.5)]
 DAU = [(840,345),(836.7,330),(845,295),(860,260),(872,246),(887,241),(905,243),(918,251),(929,273),(936,305),(941,340)]   # vien dau loe
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     print("be cao cang:", {s: round(2*P(s)[2], 2) for s in (0, S0, 20, A1, S1)}, "dau loe", round(math.dist(mm((840,345)), mm((941,340))), 1), "s dau", round(mm((887,241))[0], 1))
     for k, (t1, w0, w1, rb, mo) in BT.items():
         v, thap = vien(t1, w0, w1, rb); e = f"({ex(v, 0, Z)} | bevel(top_rim, 0.7, segs=3) | bevel(bottom_rim, 0.7)) | {long_kep()}"
-        hd = (f'units("mm")\n# MOC TAI KINH / {k}: {mo}. SINH TU src/gen_moc_tai.py.\n# Dang cang do tren anh (ti le tem Intel 18 mm GIA DINH), be day {K_DAY} GIA DINH. Khe {G}/phia.\n'
+        hd = (f'units("mm")\n# MOC TAI KINH / {k}: {mo}. SINH TU src/gen_moc_tai.py.\n# Dang cang do tren anh, ti le theo dau loe 7.7 (do); be day {K_DAY} (do). Khe {G}/phia.\n'
               f'# Luoi dai {LL} day {WU}, uon {y_u:.2f} mm khi bam: eps {eps*100:.2f}% (<= 2%), ~{Pn:.1f} N. IN: nam nhu file, khong support.\n')
         for b, m in (("trai", ""), ("phai", " | scale(1, -1, 1)")): open(f"{g}/src/{k}/moc_tai_{b}.forma", "w").write(hd + f"moc_tai_{b} = {e}{m} {CP}\n")
         tai = [(CX+(A-.3)*math.cos(math.radians(q*6)), CY+(B-.3)*math.sin(math.radians(q*6))) for q in range(60)]

@@ -3,7 +3,7 @@
 Miếng rời bấm ngang vào cổ hẹp của đuôi càng kính, móc sau vành tai để kính không tuột. Không ốc, không keo, tháo ra được.
 
 - **Phiên bản hiện hành:** _(chưa phát hành)_
-- **Trạng thái:** nháp theo ảnh gọng, chờ 2 số đo (rộng đầu loe, bề dày càng)
+- **Trạng thái:** nháp theo ảnh + số đo gọng, chờ in thử
 - **Mã nguồn đang làm:** `src/gen_moc_tai.py` → `src/<bien-the>/moc_tai_{trai,phai}.forma`
 - **Lịch sử:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -18,8 +18,8 @@ Miếng rời bấm ngang vào cổ hẹp của đuôi càng kính, móc sau và
 
 | | | |
 |---|---|---|
-| Dáng đuôi càng | cong xuống khoảng 33°, cổ hẹp 4.2, chỗ kẹp 4.4–6.4, đầu loe 7.6 | đo trên ảnh, **tỉ lệ GIẢ ĐỊNH** (tem Intel 18 mm) |
-| Bề dày càng | 3.0 | **GIẢ ĐỊNH** (`K_DAY`) |
+| Dáng đuôi càng | cong xuống khoảng 33°, cổ hẹp 4.2, chỗ kẹp 4.5–6.4, đầu loe 7.7 | đo trên ảnh, tỉ lệ theo đầu loe 7.7 (người dùng đo) |
+| Bề dày càng | 3.0 | người dùng đo (`K_DAY`) |
 | Chân vành tai | elip 24 × 40, đỉnh ngay chỗ càng cong | **GIẢ ĐỊNH** |
 | Kẹp | dài 22, dày 5.8, sàn áp đầu 1.3, khe 0.3/phía, gờ giữ 0.6 nghiêng 45° | |
 | Lưỡi | dài 14.5, dày 1.6, uốn 1.1 khi bấm, ε 1.26 %, khoảng 4 N (tính) | |
