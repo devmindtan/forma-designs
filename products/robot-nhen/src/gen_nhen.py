@@ -6,13 +6,17 @@
 import sys, math
 SL, SW, SH, SO = 22.8, 12.2, 24.2, 5.9
 DAY = 1.2   # khe duoi day servo: servo TUA BANG TAI len bac bat vit, day hoc khong duoc cham (hoc sau hon v1.4.1 dung 2.3)
+VOM2, RV2 = 19.5 - SO, 3.0   # VOM NHO canh vom truc (nguoi dung do 2026-12-28: tong 2 vom dai 19.5, tinh tu dau than gan truc -> dau xa cach truc 13.6); R 3.0 GIA DINH
 HORN, C = 8.0, 0.4   # C: khe hoc servo moi phia (0.3 -> 0.4: nguoi dung 2026-12-22, may in sai so lon)
 def f(v): return f"{v:.3f}"
 def mv(p): return f"move({f(p[0])}, {f(p[1])}, {f(p[2])})"
+def vom_nho_local(k, z0, z1):
+    """Vom nho (bau duc tu truc toi VOM2), noi deu k moi phia."""
+    return ex2(hull2((0, 0), RV2+k, (VOM2-RV2, 0), RV2+k, 32), z0, z1)
 def servo_local():
     cx = SL/2 - SO
     return (f"box({SL}, {SW}, {SH}) | move({f(cx)}, 0, {-SH/2}) | add(box(32.2, {SW}, 2.5) | move({f(cx)}, 0, -5.55))"
-            f" | add(cyl(5.9, 4.4, segs=40) | align_z0(-0.01)) | add(gear(teeth=21, module=0.215, h=4) | move(0, 0, 5.99))")
+            f" | add(cyl(5.9, 4.4, segs=40) | align_z0(-0.01)) | add({vom_nho_local(0, -0.01, 4.39)}) | add(gear(teeth=21, module=0.215, h=4) | move(0, 0, 5.99))")
 def vit_xoay_local(lo=True):
     """SERVO XOAY treo nguoc trong than, tai tua len DE (nguoi dung 2026-12-23: servo chua co gi co dinh — lo vit cu khoan NGUOC len khong khi).
     lo=True: lo moi O1.6 xuyen de (cuc bo z -4.4..0.3 = the gioi xuong qua de); False: 2 vit M2x6 (dau tren tai)."""
@@ -314,6 +318,8 @@ for phi in (45, 135, 225, 315):
     th += f"\n  | add(({box2((RC-SL/2+SO-16.6, -9, -0.1), (RC-SL/2+SO+16.6, 9, 4.3-C))}) | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
     th += f"\n  | add(cyl(14.4, 3.2, segs=72) | align_z0(-5.6) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
+    # KHE VOM NHO: thong day + cat dut vanh co (vanh chi la go che, khong chiu luc; de lai thi con vach 0.3)
+    th += f"\n  | cut(({place(vom_nho_local(1.0, -0.5, 2.8), '-z', (RC, 0, 0), 180)} | add({box2((RC-15.5, -RV2-1, -6.5), (RC-7, RV2+1, -T))})) | rot(0, 0, {phi}))"
 for th_ in (0, 90, 270):   # (180 bit: nguoi dung 2026-12-23 day chan sau khong di duong nay) LO DAY: 1 lo bau duc TRON 20 x 8 GIUA 2 chan ke nhau (nguoi dung 2026-12-23: 2 lo r32 +-35 do chong nhau thanh nhon nhon), r32, cach truc hong 28.5; 2 chan x 2 day + dau cam 7.6 x 2.5 lot
     _a = math.radians(th_)
     th += f"\n  | cut(box(12, 8, 10) | add(cyl(4, 10, segs=40) | align_z0(-5) | move(6, 0, 0)) | add(cyl(4, 10, segs=40) | align_z0(-5) | move(-6, 0, 0)) | rot(0, 0, {th_ + 90}) | move({f(32*math.cos(_a))}, {f(32*math.sin(_a))}, 0))"
@@ -347,8 +353,9 @@ for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.3), sat tha
 th += (f" | add(({box2((-21, -8.5, 0), (-15.02, 8.5, 10))} | add({box2((-15.9, -8.5, 0), (-15.02, 8.5, 13.6))})"
        f" | add({box2((-15.9, 5.6, 0), (-13.0, 8.5, 13.6))}) | add({box2((-15.9, -8.5, 0), (-13.0, -5.6, 13.6))})))"
        f" | cut({box2((-21.5, -9.3, 10), (-15.9, 9.3, 14))})")   # o dat mach (khe 0.3)
-for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap
-    th += f"\n  | add({_vau(_a+60, 47.5, 52.6, 19.5, 23.5, 8)} | cut(cyl(0.8, 6, segs=16) | align_z0(18.6) | move(50.0, 0, 0) | rot(0, 0, {_a+60})) | add({_vau(_a+60, 51.5, 52.6, 17.4, 19.6, 8)}))"
+for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap. MAT DUOI XIEN >= 45 do tu vach ra (nguoi dung 2026-12-28: khoi support, cung hon)
+    _zt, _zv, _zl = (20.4, 15.4, 19.5) if _a+60 == 180 else (19.5, 13.5, 18.6)   # go 180 nam tren cong USB-C (dinh 14.83) -> chan xien ngan hon
+    th += f"\n  | add({plate_xz([(47.5, 23.5), (47.5, _zt), (52.5, _zv), (53.2, _zv), (53.2, 23.5)], -4, 4)} | cut(cyl(0.8, 6, segs=16) | align_z0({_zl}) | move(50.0, 0, 0)) | rot(0, 0, {_a+60}))"
 L.append(f"than = {th} {CP2}")
 for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8))):
     xx = math.sqrt(max(RB**2 - yy**2 - ((zz-36)/0.42)**2, 0)) if zz > 36 else math.sqrt(RB**2 - yy**2)
