@@ -316,10 +316,12 @@ HOC_THAN = f'box({SL+2*C}, {SW+2*C}, {SH+2*C+6}) | move({f(SL/2-SO)}, 0, {f(-(SH
 for phi in (45, 135, 225, 315):
     # DE servo xoay phu CA 2 tai (nguoi dung 2026-12-23: vit 1 tai lo ra ngoai de)
     th += f"\n  | add(({box2((RC-SL/2+SO-16.6, -9, -0.1), (RC-SL/2+SO+16.6, 9, 4.3-C))}) | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
-    th += f"\n  | add(cyl(14.4, 3.2, segs=72) | align_z0(-5.6) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
+    # VANH CO O27.6 trong long ga hong O29.6: khe 1.0/phia (nguoi dung in thu 2026-12-28: O28.8 khe 0.4 chat). RANH TRON sau 0.5 tren mep vanh ga hong: khe dung 0.3 -> 0.8 (mat nay in tren support, san); vanh ngan 0.5 (day -5.1) cung ly do
+    th += f"\n  | cut(cyl(20.0, 1.5, segs=96) | align_z0({-T-1.0}) | cut(cyl(13.4, 5, segs=72) | align_z0(-5)) | move({RC}, 0, 0) | rot(0, 0, {phi}))"
+    th += f"\n  | add(cyl(13.8, 2.7, segs=72) | align_z0(-5.1) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
     # KHE VOM NHO: thong day + cat dut vanh co (vanh chi la go che, khong chiu luc; de lai thi con vach 0.3)
-    th += f"\n  | cut(({place(vom_nho_local(1.0, -0.5, 2.8), '-z', (RC, 0, 0), 180)} | add({box2((RC-15.5, -RV2-1, -6.5), (RC-7, RV2+1, -T))})) | rot(0, 0, {phi}))"
+    th += f"\n  | cut(({place(vom_nho_local(1.0, -0.5, 2.8), '-z', (RC, 0, 0), 180)} | add({box2((RC-15.5, -RV2-1, -6.5), (RC-7, RV2+1, -T+0.51))})) | rot(0, 0, {phi}))"
 for th_ in (0, 90, 270):   # (180 bit: nguoi dung 2026-12-23 day chan sau khong di duong nay) LO DAY: 1 lo bau duc TRON 20 x 8 GIUA 2 chan ke nhau (nguoi dung 2026-12-23: 2 lo r32 +-35 do chong nhau thanh nhon nhon), r32, cach truc hong 28.5; 2 chan x 2 day + dau cam 7.6 x 2.5 lot
     _a = math.radians(th_)
     th += f"\n  | cut(box(12, 8, 10) | add(cyl(4, 10, segs=40) | align_z0(-5) | move(6, 0, 0)) | add(cyl(4, 10, segs=40) | align_z0(-5) | move(-6, 0, 0)) | rot(0, 0, {th_ + 90}) | move({f(32*math.cos(_a))}, {f(32*math.sin(_a))}, 0))"
