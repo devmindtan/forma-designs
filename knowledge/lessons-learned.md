@@ -6,6 +6,14 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-28 · robot-nhen v1.6.0 — chỗ cho mạch
+
+- **Mạch có chân cắm phải tính chiều cao KHI ĐÃ CẮM DÂY**: PCA9685 trần 12 mm, cắm đầu servo + uốn dây khoảng 21.5 mm trên mặt bo. Đưa hàng chân ra ngoài khối cao và mở khe cho đầu cắm chui lên thì không phải nâng vỏ.
+- **Đầu SG90 không tròn**: cạnh vòm trục còn vòm nhỏ, tổng 14.5 tính từ đầu thân gần trục. Lỗ qua đầu servo phải hình lỗ khóa.
+- **Khớp xoay có mặt in trên support**: khe 0.4/phía vẫn chật khi in thật → dùng khoảng 1.0.
+- **Kiểm khe bằng cách đẩy lệch từng chi tiết 0.29 ra 4 phía rồi đo giao**, giao = 0 ở vị trí đúng chưa nói được khe đủ.
+- Script kiểm không ghi `.forma` tạm trong `products/`: viewer tự xuất từng file, nghẽn hàng đợi.
+
 ## 2026-12-25 · robot-nhen v1.5.0 — tách chi tiết cho dễ in
 
 - **Chi tiết chữ U in một khối là phải kê support cao**: cắt ngang mặt phẳng lớn có sẵn (mặt miệng hốc) để phần còn lại nằm phẳng trên bàn; khấc đặt ở miếng nằm, hốc đặt ở mặt chạm bàn (miệng loe 0.4 chống phình lớp đầu).
