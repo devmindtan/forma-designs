@@ -351,9 +351,9 @@ for _sy in (1, -1):   # ray giu mach sac (do canh bo tai z 10, khe 0.3), sat tha
     th += f" | add({box2((-52.6, _sy*8.5 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -8.5, 10))}) | add({box2((-52.6, 9.3 if _sy > 0 else -10.8, 0), (-44, 10.8 if _sy > 0 else -9.3, 12))})"
 # KHOI DO + CHAN mach sac (nguoi dung 2026-12-23: gop 1 khoi, gon): de x -21..-15.2 do mep trong mach (z 10), go sau cao toi z 13.6
 # (tren mat mach 2) chan mach khi cam sac; rong +-8.5 (tranh tai servo xoay y 8.7), mat chan x -15.9 (khe 0.3). Giua chi day 0.8 (lo giua day x >= -15); 2 dau |y| >= 5.6 day 3.
-th += (f" | add(({box2((-21, -8.5, 0), (-15.02, 8.5, 10))} | add({box2((-15.9, -8.5, 0), (-15.02, 8.5, 13.6))})"
-       f" | add({box2((-15.9, 5.6, 0), (-13.0, 8.5, 13.6))}) | add({box2((-15.9, -8.5, 0), (-13.0, -5.6, 13.6))})))"
-       f" | cut({box2((-21.5, -9.3, 10), (-15.9, 9.3, 14))})")   # o dat mach (khe 0.3)
+th += (f" | add(({box2((-21, -8.0, 0), (-15.02, 8.0, 10))} | add({box2((-15.9, -8.0, 0), (-15.02, 8.0, 13.6))})"
+       f" | add({box2((-15.9, 5.6, 0), (-13.0, 8.0, 13.6))}) | add({box2((-15.9, -8.0, 0), (-13.0, -5.6, 13.6))})))"
+       f" | cut({box2((-21.5, -9.3, 10), (-15.9, 9.3, 14))})")   # o dat mach (khe 0.3); nua rong 8.0 (truoc 8.5: cach tai servo xoay 0.2, nguoi dung 2026-12-28 nhac offset)
 for _a in LUG:   # 3 GO DO san_mach (mat tren z 23.5), lech 60 do khoi vay nap. MAT DUOI XIEN >= 45 do tu vach ra (nguoi dung 2026-12-28: khoi support, cung hon)
     _zt, _zv, _zl = (20.4, 15.4, 19.5) if _a+60 == 180 else (19.5, 13.5, 18.6)   # go 180 nam tren cong USB-C (dinh 14.83) -> chan xien ngan hon
     th += f"\n  | add({plate_xz([(47.5, 23.5), (47.5, _zt), (52.5, _zv), (53.2, _zv), (53.2, 23.5)], -4, 4)} | cut(cyl(0.8, 6, segs=16) | align_z0({_zl}) | move(50.0, 0, 0)) | rot(0, 0, {_a+60}))"
