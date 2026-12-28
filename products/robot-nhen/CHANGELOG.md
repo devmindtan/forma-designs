@@ -1,6 +1,8 @@
 # CHANGELOG — robot-nhen
 
-## Nháp — 2026-12-28 (chưa phát hành)
+## v1.6.0 — 2026-12-28
+
+`releases/v1.6.0/`. Chưa in thử.
 
 In lại **than, san_mach, san_pin**. Nắp vòm và chân không đổi.
 - **Xếp lại mạch** (người dùng: PCA9685 cắm dây không đủ chỗ, tận dụng chỗ trống, không để mạch trên lưng pin): bản cũ chừa 12 mm cho PCA9685 (chưa tính đầu cắm), nay 21.5 mm trên mặt bo. Hàng chân cắm đưa ra ngoài hộp pin, san_pin có khe 60 × 14.9; XL4015 dời xuống khoảng rỗng giữa 4 servo; BMS lên 4 trụ trên ESP32; MP1584 cạnh MPU6050. San_pin cao thêm 3.4, nắp vòm còn dư > 1.5. Cỡ PCA9685, BMS, XL4015, MP1584 là GIẢ ĐỊNH.
