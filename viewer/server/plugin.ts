@@ -70,6 +70,9 @@ function runNext() {
   if (busy || !queue.length) return;
   busy = true;
   const job = queue.shift()!;
+  if (!fs.existsSync(job.file)) {   // file tam da bi xoa trong luc cho
+    job.resolve({ ok: false, log: "file khong con", ms: 0 }); busy = false; return runNext();
+  }
   const t0 = Date.now();
   const tmp = `${job.out}.tmp.glb`;
   const args = ["-y", "forma-3d", "eval", "--scene", "--out", tmp, job.file];
@@ -87,12 +90,17 @@ function runNext() {
   });
 }
 
-export function exportForma(abs: string): Promise<ExportResult> {
+// gap = nguoi dung dang mo canh nay: chen len dau hang doi, truoc cac viec xuat san do file thay doi.
+export function exportForma(abs: string, gap = false): Promise<ExportResult> {
   const out = cacheFile(abs);
   if (fs.existsSync(out)) return Promise.resolve({ ok: true, out, log: "cache", ms: 0 });
   const running = pending.get(out);
-  if (running) return running;
-  const pr = new Promise<ExportResult>((resolve) => { queue.push({ file: abs, out, resolve }); runNext(); });
+  if (running) {
+    const i = gap ? queue.findIndex((j) => j.out === out) : -1;
+    if (i > 0) queue.unshift(...queue.splice(i, 1));
+    return running;
+  }
+  const pr = new Promise<ExportResult>((resolve) => { queue[gap ? "unshift" : "push"]({ file: abs, out, resolve }); runNext(); });
   pending.set(out, pr);
   pr.finally(() => pending.delete(out));
   return pr;
@@ -117,7 +125,7 @@ export function formaPlugin(): Plugin {
             const abs = safePath(url.searchParams.get("path") ?? "");
             if (!abs || !/\.(forma|glb)$/.test(abs) || !fs.existsSync(abs)) return send(res, 404, '{"error":"khong tim thay"}');
             if (abs.endsWith(".glb")) return send(res, 200, fs.readFileSync(abs), MIME[".glb"]);
-            const r = await exportForma(abs);
+            const r = await exportForma(abs, true);
             if (!r.ok || !r.out) return send(res, 500, JSON.stringify({ error: "xuat loi", log: r.log }));
             return send(res, 200, fs.readFileSync(r.out), MIME[".glb"]);
           }
@@ -179,6 +187,7 @@ export function formaPlugin(): Plugin {
       const onChange = (f: string) => {
         if (!f.startsWith(products)) return;
         const r = path.relative(REPO, f).split(path.sep).join("/");
+        if (/\/work\/(.*\/)?(kiem|tmp[^/]*)\//.test(r)) return;   // file tam cua script kiem: hang tram .forma lam nghen hang doi (2026-12-28)
         if (f.endsWith(".forma")) {
           // Xuat truoc de client tai ve nhanh; gui su kien khi xong.
           exportForma(f).then((x) => server.ws.send({ type: "custom", event: "forma:changed", data: { path: r, ok: x.ok, log: x.ok ? "" : x.log } }));
