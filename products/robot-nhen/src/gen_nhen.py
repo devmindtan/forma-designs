@@ -316,8 +316,7 @@ HOC_THAN = f'box({SL+2*C}, {SW+2*C}, {SH+2*C+6}) | move({f(SL/2-SO)}, 0, {f(-(SH
 for phi in (45, 135, 225, 315):
     # DE servo xoay phu CA 2 tai (nguoi dung 2026-12-23: vit 1 tai lo ra ngoai de)
     th += f"\n  | add(({box2((RC-SL/2+SO-16.6, -9, -0.1), (RC-SL/2+SO+16.6, 9, 4.3-C))}) | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)}) | cut({place(vit_xoay_local(), '-z', (RC,0,0), 180)}) | rot(0, 0, {phi}))"
-    # VANH CO O27.6 trong long ga hong O29.6: khe 1.0/phia (nguoi dung in thu 2026-12-28: O28.8 khe 0.4 chat). RANH TRON sau 0.5 tren mep vanh ga hong: khe dung 0.3 -> 0.8 (mat nay in tren support, san); vanh ngan 0.5 (day -5.1) cung ly do
-    th += f"\n  | cut(cyl(20.0, 1.5, segs=96) | align_z0({-T-1.0}) | cut(cyl(13.4, 5, segs=72) | align_z0(-5)) | move({RC}, 0, 0) | rot(0, 0, {phi}))"
+    # VANH CO O27.6 trong long ga hong O29.6: khe 1.0/phia (nguoi dung in thu 2026-12-28: O28.8 khe 0.4 chat); vanh ngan 0.5 (day -5.1): khe dung voi ga hong 0.8. Day than PHANG (nguoi dung khong can ranh lom), khe voi mep vanh ga hong 0.3
     th += f"\n  | add(cyl(13.8, 2.7, segs=72) | align_z0(-5.1) | move({RC}, 0, 0) | cut(cyl(9.5, 10, segs=48) | align_z0(-7) | move({RC}, 0, 0)) | bevel(bottom_rim, 0.5) | rot(0, 0, {phi}))"
     th += f"\n  | cut({place(HOC_THAN, '-z', (RC, 0, 0), 180)} | rot(0, 0, {phi}))"
     # KHE VOM NHO: thong day, khe 0.7/phia -> dau khe r 9.3, nam gon trong long vanh co r 9.5 (vanh giu nguyen vong)

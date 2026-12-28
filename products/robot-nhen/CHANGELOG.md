@@ -4,7 +4,7 @@
 
 Chỉ in lại **than**. Không đổi kích thước chân.
 - **Khe vòm nhỏ của servo xoay** (người dùng: đầu servo không tròn, cạnh vòm trục còn 1 vòm nhỏ, tổng dài 14.5): lỗ đáy thân từ tròn Ø12.8 thành lỗ khóa, chừa tới 9.3 mm tính từ trục, rộng 7.4, khe 0.7/phía. Bản cũ cấn 23 mm³ mỗi servo. Đùi, gá hông, má đã có sẵn chỗ trống. Bán kính vòm nhỏ 3.0 là GIẢ ĐỊNH.
-- **Nới khớp xoay hông** (người dùng in thử: chật): vành tròn dưới đáy Ø28.8 → Ø27.6, khe với lòng gá hông 0.4 → 1.0/phía. Khe đứng 0.3 → 0.8: rãnh sâu 0.5 trên đáy thân ngay mép vành gá hông, vành ngắn 0.5. Gá hông giữ nguyên.
+- **Nới khớp xoay hông** (người dùng in thử: chật): vành tròn dưới đáy Ø28.8 → Ø27.6, khe với lòng gá hông 0.4 → 1.0/phía. Vành ngắn 0.5 nên khe đứng dưới vành 0.3 → 0.8. Đáy thân vẫn phẳng, cách mép gá hông 0.3 như cũ (đã thử rãnh lõm 0.5, người dùng không cần). Gá hông giữ nguyên.
 - **3 gờ đỡ sàn mạch**: mặt dưới xiên từ vách ra (45–48°), không cần support. Gờ phía cổng USB-C xiên ngắn hơn để chừa mạch sạc; đưa mạch vào phải nghiêng khoảng 15° (trước 10°).
 
 ## v1.5.0 — 2026-12-25
