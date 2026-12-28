@@ -29,14 +29,14 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
 
 ## Linh kiện mua (kích thước GIẢ ĐỊNH — chưa đo)
 - 12 × SG90 (người dùng: 22.2 × 11.8, cao tổng 32 tới đỉnh trục → thân cao khoảng 24.2; hốc 23.6 × 13.0, đáy hốc cách bậc đỡ tai 18.3; lỗ tai cách 27.6 — GIẢ ĐỊNH; **dây ra ở đầu gần trục** — người dùng). **Dùng càng 1 tay có sẵn** (người dùng đo: dài 21.5, moay-ơ Ø7.5, đỉnh cao 9.5 so với mặt servo, đầu Ø5, tay dày 2) đặt vào hốc càng trên chi tiết, khóa bằng vít tâm (lỗ đầu vít Ø5.4).
-- **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62 × 25; MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
+- **ESP32 WROOM D1 mini** 39 × 30 (USB-C nhô ra ~41, người dùng đo 2026-12-22) — không có lỗ vít: nằm trong **khung giữ** trên san_mach (khe 0.5, cao 3, hở đầu USB-C + nút RST). Hàn dây thẳng vào lỗ chân, không hàn header chĩa xuống; PCA9685 62.5 × 25.4 (lỗ 55.9 × 19.05, GIẢ ĐỊNH) trên 4 trụ cao 4, hàng chân cắm servo quay ra ngoài, đầu cắm chui qua khe lớn trên san_pin (chừa 21.5 trên mặt bo); MPU6050 21 × 16; hạ áp 5–6 V 5 A loại nhỏ 22 × 17
 - **Hộp pin có sẵn** 2 × 18650 nằm cạnh nhau (73.2 × 40.5 × 20, người dùng đo), dán băng dính/quai dán 10 mm qua 2 khe trên san_pin
 - **Nguồn** (theo `robot-nhen-firmware/docs/mach.md`; kích thước GIẢ ĐỊNH cỡ phổ biến, đo thật rồi báo):
   - Mạch sạc 2S Type-C 37 × 18 ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c), 5 V vào → 8.4 V 1.1 A, **không có bảo vệ**): trong thân phía sau, đỡ bằng 2 ray + 1 khối đỡ có gờ chặn (cắm sạc không đẩy mạch lùi); đầu cổng USB-C bằng mặt ngoài thân, lỗ bầu dục vừa cổng + 0.3. Dán keo 2 mặt.
-  - BMS HX-2S-JH20 (chừa 50 × 23 × 3.5) và hạ áp B MP1584 (22 × 17 × 4): dán keo 2 mặt lên nắp hộp pin.
-  - Hạ áp A XL4015 5 A (54 × 23 × 14): trên san_pin phía y−, kê 2 thanh cao 3 mm.
+  - BMS HX-2S-JH20 (chừa 50 × 23 × 3.5): đặt lên 4 trụ phía trên ESP32, dán băng xốp. Hạ áp B MP1584 (22 × 17 × 4): dán trên san_pin cạnh MPU6050.
+  - Hạ áp A XL4015 5 A (54 × 23 × 14): giữa 4 servo xoay, áp vào **mặt dưới san_mach** (mặt hàn dán băng xốp 0.8, linh kiện quay xuống), 2 dây rút ≤ 4.8 qua 4 khe. Chỉnh điện áp ra TRƯỚC khi gắn.
   - Công tắc bập bênh 6 A (mặt 21 × 9.6, lỗ 19.1 × 6.9 theo bản vẽ NSX): thành thân 162°, cạnh cổng sạc. Đi trên dây dương sau BMS.
-- Vít M2 × 8 (tai servo đùi + gối 16, vít tâm càng 12: vít kèm servo có thể ngắn vì phải qua 2 mm nhựa); M2 × 6 (tai servo xoay 8, sàn mạch 3); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 4 × M3×6 (trục phụ đùi), 4 × M3×5 (trục phụ gối; chỉ có M3×6 thì kê thêm 1 vòng đệm M3 dưới đầu vít; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
+- Vít M2 × 8 (tai servo đùi + gối 16, vít tâm càng 12: vít kèm servo có thể ngắn vì phải qua 2 mm nhựa); M2 × 6 (tai servo xoay 8, sàn mạch 3, PCA9685 4); **M2.5 × 6 × 4** (sàn pin vào cột). **M3**: 4 × M3×6 (trục phụ đùi), 4 × M3×5 (trục phụ gối; chỉ có M3×6 thì kê thêm 1 vòng đệm M3 dưới đầu vít; M3×10 ghi ở v1.3.0 đâm vào servo gối), 4 × M3×12 (má đùi vào cầu nối), 4 × M3×16 (má cẳng vào cầu nối).
 
 ## Lắp ráp
 1. Bắt 4 servo xoay vào hốc đáy thân (trục chĩa xuống, 2 vít M2 qua tai).
@@ -44,7 +44,7 @@ Thân tròn Ø110 + vòm, 4 chân nhện xếp chéo, mỗi chân 3 servo (xoay 
    Dán ma_dui_sau vào đùi (khấc vào hốc): chà nhám 2 mặt, keo 2 thành phần; lắp thử vào gá hông để chỉnh thẳng rồi mới để khô.
 3. Đặt càng servo vào hốc càng của ga_hong / ma_dui / ma_cang (càng gối chếch 30° ra ngoài). Đặt servo về góc lắp, ấn cả cụm lên trục servo, vặn vít tâm.
 4. Bắt dem_chan (PETG) chụp mũi chân, nhỏ keo. PETG cứng và trơn hơn TPU: dán thêm miếng cao su mỏng hoặc bọc ống co nhiệt ở mũi để chân bám sàn.
-5. Bắt ESP32 + PCA9685 lên san_mach, đặt san_mach lên 3 gờ đỡ trong miệng thân (3 khía mép sàn trùng 3 rãnh khóa); hộp pin (đặt vào khung, quai dán) + MPU6050 + hạ áp lên san_pin, vặn vít M2.5 × 6 vào 4 cột.
+5. Treo XL4015 dưới san_mach, đặt ESP32 vào khung, bắt PCA9685 bằng 4 vít M2 × 6, đặt BMS lên 4 trụ; đặt san_mach lên 3 gờ đỡ trong miệng thân (3 khía mép sàn trùng 3 rãnh khóa); hộp pin (đặt vào khung, quai dán) + MPU6050 + MP1584 lên san_pin, vặn vít M2.5 × 6 vào 4 cột. Cắm 12 dây servo từ trên qua khe lớn, sau khi đã vặn san_pin.
 6. Ép 4 mắt vào lỗ nap_vom (nhỏ keo). Úp nắp **lệch 15° ngược chiều kim đồng hồ** cho 3 vấu lọt 3 rãnh dọc trên miệng thân, ấn xuống rồi **xoay 15° thuận chiều** là khóa. Mở: xoay ngược rồi nhấc.
 
 ## Tư thế (cho firmware)

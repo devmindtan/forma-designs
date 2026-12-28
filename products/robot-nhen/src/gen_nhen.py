@@ -365,21 +365,32 @@ for k_, (yy, zz, rr) in enumerate(((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (
 # Tang 1 (san_mach z 25.9): ESP32 WROOM D1 mini 39 x 30 (USB-C nho ra -> ~41; nguoi dung do 2026-12-22), khong lo vit -> KHUNG GIU khe 0.5 cao 3, ho dau USB-C (y+), PCA9685 62x25 (y-), cao ke chan cam 13.
 # Tang 2 (san_pin z 41.5, dung tren 4 cot): hop pin co san 2 x 18650 (giua); MPU6050 (y+), buck 5V 5A mini (y-).
 CB = '| mat("mach", color=(0.1, 0.4, 0.2), roughness=0.6)'
+# XEP LAI (nguoi dung 2026-12-28: "tan dung cho trong"): dau cam servo tren PCA9685 cao ~17 tren mat bo (truoc tinh 12 = chua cam day) -> dat hang chan cam ra NGOAI hop pin,
+#   khe lon o san_pin cho dau cam + day nho len; XL4015 dat vao khoang rong giua 4 servo (treo duoi san_mach bang keo + 2 day rut). Than, nap vom KHONG doi.
+ZP = 44.9            # mat duoi san_pin (truoc 41.5: nap vom con du)
+PX, PY, PYC = 62.5, 25.4, -18.5   # PCA9685 kieu Adafruit, lo 55.9 x 19.05 (GIA DINH, chua do); hang chan cam o mep y-
+PZ = 29.9            # mat duoi bo PCA9685: 4 tru cao 4 -> vit M2x6 khong cham lung servo xoay
 COT = [(44, 0), (-44, 0), (0, 40), (0, -40)]
-_cot = " | ".join(f"add(cyl(3, 15.6, segs=32) | align_z0(25.89) | move({x}, {y}, 0) | cut(cyl(1.05, 20, segs=16) | align_z0(33) | move({x}, {y}, 0)))" for x, y in COT)
+_cot = " | ".join(f"add(cyl(3, {f(ZP-25.89)}, segs=32) | align_z0(25.89) | move({x}, {y}, 0) | cut(cyl(1.05, 20, segs=16) | align_z0(33) | move({x}, {y}, 0)))" for x, y in COT)
 _D1 = (-19.5, 3.0, 19.5, 33.0)   # x0, y0, x1, y1 cua board D1 mini (USB-C o dau x+)
 _khung = (f"add({box2((_D1[0]-2.5, _D1[1]-2.5, 25.89), (_D1[2]+2.5, _D1[3]+2.5, 29.0))} | bevel(vertical, 1.5)"
           f" | cut({box2((_D1[0]-0.5, _D1[1]-0.5, 25), (_D1[2]+0.5, _D1[3]+0.5, 30))})"
           f" | cut({box2((_D1[2]-2, _D1[1]+7, 25), (_D1[2]+4, _D1[3]-7, 30))}))")   # mo dau USB-C + nut RST
 _khia = " | ".join(f"cut({_vau(_a - 27 + _k*6.5, 50.0, 53, 23, 26.5, 6)})" for _a in LUG for _k in range(7))   # khia cho chan vay nap xoay qua
 # LO DAY san_mach (nguoi dung 2026-12-23: chi giu lo khong bi che): tranh PCA9685 (x +-31, y -27..-2), ESP32 (x -19.5..21.3, y 3..33), cot, go do 60/180/300
-_LOM = [(round(42*math.cos(math.radians(t)), 2), round(42*math.sin(math.radians(t)), 2)) for t in (17, -17, 197, 44, 136, -50, 230)]   # R42: tranh khia khoa nap R50..53
+_LOM = [(round(42*math.cos(math.radians(t)), 2), round(42*math.sin(math.radians(t)), 2)) for t in (17, -17, 197, 36, 144, -68, 248)]   # R42: tranh khia khoa nap R50..53
 _lom = " | ".join(f"cut(box(12, 6, 10) | bevel(vertical, 2.9) | rot(0, 0, {f(math.degrees(math.atan2(y, x)) + 90)}) | move({x}, {y}, 24))" for x, y in _LOM)
 _vsm = " | ".join(f"cut(cyl(1.3, 5, segs=20) | align_z0(23) | move(50.0, 0, 0) | rot(0, 0, {a+60}))" for a in LUG)   # SAN MACH bat 3 vit M2x6 xuong 3 go do (nguoi dung 2026-12-23: san chua co dinh)
 # LOM DUOI san_mach cho lung 4 servo xoay (than servo cao toi z 24.2, san z 23.5): sau 1.4, con 1.0
 _lomsv = " | ".join(f"cut({place(box2((-SO-0.9, -SW/2-0.9, -24.9), (SL-SO+0.9, SW/2+0.9, -23.0)), '-z', (RC, 0, 0), 180)} | rot(0, 0, {p_}))" for p_ in (45, 135, 225, 315))
-L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | {_vsm} | cut(box(14, 13, 10) | move(-30, 8.5, 24) | bevel(vertical, 3)) | {_lom} | {_lomsv} | {_cot} | {_khung} {CP}")
-_lo = " | ".join(f"cut(cyl(1.55, 10, segs=16) | align_z0(40) | move({x}, {y}, 0))" for x, y in COT)
+_trupca = " | ".join(f"add(cyl(2.6, {f(PZ-25.89)}, segs=32) | align_z0(25.89) | move({f(sx*27.95)}, {f(PYC+sy*9.525)}, 0)) | cut(cyl(0.8, 8, segs=16) | align_z0(25.5) | move({f(sx*27.95)}, {f(PYC+sy*9.525)}, 0))" for sx in (1, -1) for sy in (1, -1))
+# 4 TRU DO BMS phia tren ESP32 (nguoi dung 2026-12-28: khong de mach tren lung pin): mat do z 36.5, go chan 3 mm quanh 4 goc (khe 0.5), nho vao 45 do; giua 2 tru ho 17 cho dau USB
+BMS = (-25, 5.5, 25, 28.5); ZB_ = 36.5
+_tb = " | ".join(f"add({plate_xz([(sx*a, z) for a, z in ((23, 25.89), (27.8, 25.89), (27.8, ZB_+3), (20.2, ZB_+3), (20.2, ZB_-0.6), (23, ZB_-3.4))][::sx], y0, y0+5.8)})" for sx in (1, -1) for y0 in (BMS[1]-2.8, BMS[3]-3.0))
+_tb += f" | cut({box2((BMS[0]-0.5, BMS[1]-0.5, ZB_), (BMS[2]+0.5, BMS[3]+0.5, ZB_+9))})"
+_rut = " | ".join(f"cut(box(2.4, 5.4, 10) | move({sx*13.2}, {y}, 24))" for sx in (1, -1) for y in (-2.9, -20))   # khe day rut 4.8 giu XL4015
+L.append(f"san_mach = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(23.5) | {_khia} | {_vsm} | cut(box(7, 12, 10) | move(-32.5, 7, 24) | bevel(vertical, 2)) | {_lom} | {_lomsv} | {_cot} | {_khung} | {_trupca} | {_rut} | {_tb} {CP}")
+_lo = " | ".join(f"cut(cyl(1.55, 10, segs=16) | align_z0({f(ZP-1.5)}) | move({x}, {y}, 0))" for x, y in COT)
 # HOP PIN CO SAN 2 x 18650 nam canh nhau: 73.2 x 40.5 x 20 (nguoi dung do 2026-12-23). Khung giu khe 0.5 + 2 khe quai dan (day dan 10 mm).
 HPX, HPY, HPZ = 73.2, 40.5, 20.0   # nguoi dung DO 2026-12-23 (truoc GIA DINH 77 x 41 x 21)
 HY = 2.5   # hop pin dich +y 2.5 de chua cho XL4015 phia y-
@@ -391,22 +402,25 @@ def _hp(m, z0, z1): return box2((-HPX/2-m, HY-HPY/2-m, z0), (HPX/2+m, HY+HPY/2+m
 #   CONG TAC bap benh (ban ve NSX icdayroi nguoi dung gui 2026-12-23): mat 21 x 9.6, than 18.8 x 6.7 sau 14.5, chan cam toi 24.5; lo khoet 19.1 x 6.9 (+0.3/phia): thanh than o 157 do canh cong sac, tam z 16.8 (mat 11.65..21.95 cach ranh luon day z 9.2 la 2.45 — nguoi dung 2026-12-23) (nguoi dung 2026-12-23 quay lai bap benh).
 # LO DAY san_pin (nguoi dung 2026-12-23: them nhieu lo cho day di xuong): 8 lo bau duc 12 x 6 (dau cam 7.6 x 2.5 lot), tiep tuyen,
 #   tranh cot (+-44,0)/(0,+-40), khung hop pin, XL4015 (x +-27, y -44..-21), MPU6050 (x +-10.5, y 26.5..42.5).
-_LOP = [(46, 14), (46, -14), (-46, 14), (-46, -14), (34, 33), (-34, 33), (33, -30), (-33, -30)]
-_lop = " | ".join(f"cut(box(12, 6, 10) | bevel(vertical, 2.9) | rot(0, 0, {f(math.degrees(math.atan2(y, x)) + 90)}) | move({x}, {y}, 42))" for x, y in _LOP)
-_ke = " | ".join(f"add({box2((x0, -44.6, 43.89), (x0+4, -20.4, 46.9))})" for x0 in (-27, 23))
-L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0(41.5) | {_lo}"
-         f" | add({_hp(2.5, 43.89, 48)} | cut({_hp(0.5, 43, 49)}))"
-         f" | cut({box2((-20, HY-HPY/2-4, 40), (-17, HY+HPY/2+4, 50))}) | cut({box2((17, HY-HPY/2-4, 40), (20, HY+HPY/2+4, 50))}) | {_ke} | {_lop} {CP}")
-L.append(f"hop_pin = {_hp(0, 43.9, 43.9+HPZ)} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
-L.append(f"mpu6050 = {box2((-10.5, 26.5, 43.9), (10.5, 42.5, 47))} {CB}")
-L.append(f"xl4015 = {box2((-27, -44, 46.9), (27, -21, 60.9))} {CB}")
-L.append(f"bms_2s = {box2((-36.5, HY-11.5, 43.9+HPZ), (13.5, HY+11.5, 47.4+HPZ))} {CB}")
-L.append(f"mp1584 = {box2((14.5, HY-8.5, 43.9+HPZ), (36.5, HY+8.5, 47.9+HPZ))} {CB}")
+_LOP = [(46, 14), (46, -14), (-46, 14), (-46, -14), (34, 33), (-34, 33)]   # 2 lo (+-33,-30) nhap vao khe dau cam
+_lop = " | ".join(f"cut(box(12, 6, 10) | bevel(vertical, 2.9) | rot(0, 0, {f(math.degrees(math.atan2(y, x)) + 90)}) | move({x}, {y}, {f(ZP+0.5)}))" for x, y in _LOP)
+ZT = ZP + 2.4        # mat tren san_pin
+_khecam = f"cut({box2((-30, -35.5, ZP-2), (30, -20.6, ZT+0.01))} | bevel(vertical, 3))"   # dau cam servo + day chui len; cam/rut tu tren khi mo nap
+L.append(f"san_pin = cyl({RB-T-0.4}, 2.4, segs=96) | align_z0({f(ZP)}) | {_lo}"
+         f" | add({_hp(2.5, ZT-0.01, ZT+4.1)} | cut({_hp(0.5, ZT-1, ZT+5)}))"
+         f" | cut({box2((-20, HY-HPY/2-4, ZP-2), (-17, HY+HPY/2+4, ZT+7))}) | cut({box2((17, HY-HPY/2-4, ZP-2), (20, HY+HPY/2+4, ZT+7))}) | {_khecam} | {_lop} {CP}")
+L.append(f"hop_pin = {_hp(0, ZT, ZT+HPZ)} | mat(\"pin\", color=(0.12, 0.12, 0.12), roughness=0.7)")
+L.append(f"mpu6050 = {box2((-25, 26.5, ZT), (-4, 42.5, ZT+3.1))} {CB}")
+L.append(f"mp1584 = {box2((4, 26.5, ZT), (26, 43.5, ZT+4))} {CB}")
+L.append(f"bms_2s = {box2((BMS[0], BMS[1], ZB_), (BMS[2], BMS[3], ZB_+3.5))} {CB}")
+L.append(f"xl4015 = {box2((-11.5, -27, 8.7), (11.5, 27, 22.7))} {CB}")   # keo xop 0.8 duoi san_mach; tai servo cao 6.8
 L.append(f"mach_sac = {box2((-53.2, -9, 10), (-16.2, 9, 11.6))} | add({_bd(1.63, 8.94, -55.0, -47.7, ZU)}) {CB}")
 L.append("vit_m2_san = " + " | ".join(f"{'add(' if i else ''}cyl(1.0, 6, segs=16) | align_z0(19.9) | add(cyl(1.9, 1.4, segs=20) | align_z0(25.9)) | move(50.0, 0, 0) | rot(0, 0, {a+60}){')' if i else ''}" for i, a in enumerate(LUG)) + ' | mat("vit", color=(0.35, 0.35, 0.38), roughness=0.3)')
 L.append(f"cong_tac = ({_vau(A_CT, 39.4, 53.9, 13.45, 20.15, 18.8)}) | add({_vau(A_CT, 53.9, 55.9, 12.0, 21.6, 21.0)}) | add({_vau(A_CT, 29.4, 39.4, 14.8, 18.8, 13.8)}) | mat(\"ct\", color=(0.1, 0.1, 0.1), roughness=0.6)")
 L.append(f"esp32_d1_mini = {box2((_D1[0], _D1[1], 25.9), (_D1[2], _D1[3], 27.5))} | add({box2((-9, _D1[1]+6, 27.5), (9, _D1[3]-1, 30.7))}) | add({box2((_D1[2]-6, 14.5, 26.3), (_D1[2]+1.8, 21.5, 29.5))}) | mat(\"mach2\", color=(0.1, 0.2, 0.6), roughness=0.6)")
-L.append(f"pca9685 = {box2((-31, -27, 25.9), (31, -2, 37.9))} {CB}")
+_pb = PZ + 1.6; _py0 = PYC - PY/2
+L.append(f"pca9685 = {box2((-PX/2, _py0, PZ), (PX/2, _py0+PY, _pb))} | add({box2((-25, _py0+3, PZ-2), (25, _py0+PY-3, PZ+0.01))}) | add({box2((-6, -16.5, _pb-0.01), (6, -6.5, _pb+11))}) {CB}")   # bo + moi han duoi + cau dau nguon/tu cao 11
+L.append(f"dau_cam_servo = {box2((-27, _py0+1.3, _pb), (27, _py0+9.7, _pb+16.5))} | add({box2((-27, _py0+2, _pb+16.49), (27, _py0+9, _pb+21.5))}) | mat(\"cam\", color=(0.15, 0.15, 0.16), roughness=0.7)")   # dau cam 14 + de 2.5 + day uon 5
 _mat = " | ".join(f"cut(sphere({rr+0.3}, segs=32) | move({f(math.sqrt(RB**2-yy**2)-rr*0.4)}, {yy}, {zz}))" for yy, zz, rr in ((9, 33, 4.5), (-9, 33, 4.5), (19, 31, 2.8), (-19, 31, 2.8)))
 _NO = f"cyl({RB}, 34.8, segs=96) | align_z0(23.2) | add(sphere({RB}, segs=96) | scale(1, 1, 0.42) | move(0, 0, 58))"
 _NI = f"cyl({RB-T}, 35.7, segs=96) | align_z0(22.6) | add(sphere({RB-T}, segs=88) | rot(0,0,5.3) | scale(1, 1, {(0.42*RB-T)/(RB-T):.4f}) | move(0, 0, 58))"
