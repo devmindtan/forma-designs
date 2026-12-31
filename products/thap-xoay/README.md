@@ -14,7 +14,7 @@ Hộp để bàn dạng tháp Maya 9 bậc: xoay tầng trên, bốn hộp bên 
 |---|---|
 | Đóng | 177 × 177 × 222 mm |
 | Dung tích mỗi hộp | tầng 1: khoảng 235 ml; tầng 2: khoảng 96 ml |
-| Mở | tầng 1 xoay 36° → hộp xòe 47°; tầng 2 xoay 29° → hộp xòe 42° |
+| Mở | tầng 1 xoay 36° → hộp xòe 45°; tầng 2 xoay 29° → hộp xòe 40° |
 | Khe | chốt quay 0.4, chốt trong rãnh 0.45, trục 0.4, hộp–hộp 0.7, vành hộp–sàn 0.8 |
 
 ## Chi tiết in (PETG, không support)

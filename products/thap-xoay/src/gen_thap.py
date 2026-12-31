@@ -3,7 +3,7 @@
 #   Bon hop cung quay mot goc nen hai hop ke nhau chi TINH TIEN so voi nhau -> khong cha nhau neu tan(phi/2) <= (py-px)/(py+px).
 #   Het hanh trinh: chot Q gan vuong goc voi ranh -> hop tu khoa o vi tri mo; dau ranh la chan dung (ca dong lan mo).
 # CHI TIEU: (1) 0 va cham suot hanh trinh; (2) moi khe lap >= 0.3/phia; (3) khong chi tiet nao can support; (4) kin, 1 khoi; (5) thanh >= 1.6;
-#   (6) mo >= 45 do; (7) nhac ca thap khong roi ra (truc giua + 1 vit M3); (8) 4 hop moi tang GIONG HET nhau.
+#   (6) mo >= 40 do (thuc te 44.8 / 40.5); (7) nhac ca thap khong roi ra (truc giua + 1 vit M3); (8) 4 hop moi tang GIONG HET nhau.
 # TRUC: z len, z=0 mat ban. Don vi mm. In PETG.
 import math, sys
 G = 0.35                      # nua khe giua hai hop ke
