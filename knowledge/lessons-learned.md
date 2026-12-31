@@ -6,6 +6,13 @@ Bài học nào thành quy tắc chung → thêm vào skill `mech-design-3dprint
 
 
 
+## 2026-12-31 · thap-xoay (nháp) — hộp xòe bằng chốt + rãnh
+
+- **`loft` của Forma chia lại điểm theo chiều dài viền** (kể cả khi các mặt cắt cùng số điểm) → dạng có góc lõm bị nhòe, lưới vẫn kín nên kiểm máy không báo. Dạng bậc/khắc góc: lấy GIAO của hai khối đùn thẳng (mặt cắt xz × mặt cắt yz).
+- **Các chi tiết quay cùng một góc quanh các chốt khác nhau thì chỉ tịnh tiến so với nhau** → điều kiện không chạm viết được thành công thức, khỏi dò.
+- **Rãnh khoét gần vách khác phải kiểm cả hai đầu hành trình**: rãnh ăn thủng vách mà lưới vẫn kín, va chạm vẫn 0; đo độ dày thành mới thấy. Kiểm thêm "xoay lố 2° thì phải chạm" để chắc có đầu chặn.
+- **Trần chóp vát góc**: hai mặt bên nghiêng 45° thì mặt chéo ở góc thoải hơn 45°, phải tính riêng.
+
 ## 2026-12-28 · robot-nhen v1.6.0 — chỗ cho mạch
 
 - **Mạch có chân cắm phải tính chiều cao KHI ĐÃ CẮM DÂY**: PCA9685 trần 12 mm, cắm đầu servo + uốn dây khoảng 21.5 mm trên mặt bo. Đưa hàng chân ra ngoài khối cao và mở khe cho đầu cắm chui lên thì không phải nâng vỏ.
